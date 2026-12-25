@@ -1,0 +1,498 @@
+{
+  "id": "1060000000000000",
+  "filename": "a06",
+  "group": "7000000000000001",
+  "title": "冒险六 · 诡厄巫法",
+  "icon": "goety:totem_of_souls",
+  "order_index": 6,
+  "subtitle": [
+    "从黑暗秘典与灵魂图腾起步，掌握聚晶仪式、仆从规范并讨伐五强首领。"
+  ],
+  "quests": [
+    {
+      "id": "1060000000000001",
+      "title": "1 · 合成黑暗秘典",
+      "subtitle": "书加绿宝石或灵质合秘典，随时查仪式与法术",
+      "icon": "patchouli:guide_book",
+      "x": -5.5,
+      "y": -3.0,
+      "description": [
+        "用书搭配绿宝石、灵质或阴暗石合成黑暗秘典。诡厄巫法的仪式摆法、聚晶配方与首领机制均收录在书中，可随时翻阅。"
+      ],
+      "tasks": [
+        {
+          "id": "1060000000000101",
+          "type": "item",
+          "item": "patchouli:guide_book",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "1060000000000002",
+      "title": "2 · 制作灵魂图腾",
+      "subtitle": "随身或饰品栏佩戴图腾，杀怪积攒灵魂能量",
+      "icon": "goety:totem_of_souls",
+      "x": -3.5,
+      "y": -3.0,
+      "description": [
+        "合成灵魂图腾并放在背包或按 G 装入饰品栏，击杀生物即可吸收灵魂能量，作为后续施法与举行仪式的基础燃料。"
+      ],
+      "tasks": [
+        {
+          "id": "1060000000000102",
+          "type": "item",
+          "item": "goety:totem_of_souls",
+          "consume_items": false
+        }
+      ],
+      "dependencies": [
+        "1060000000000001"
+      ]
+    },
+    {
+      "id": "1060000000000003",
+      "title": "3 · 合成黑暗魔杖",
+      "subtitle": "做出首柄施法魔杖，装入聚晶即可施法",
+      "icon": "goety:dark_wand",
+      "x": -1.5,
+      "y": -3.0,
+      "description": [
+        "合成黑暗魔杖，手持按 Z 打开聚晶槽放入法术聚晶，右键即可消耗灵魂能量施法。"
+      ],
+      "tasks": [
+        {
+          "id": "1060000000000103",
+          "type": "item",
+          "item": "goety:dark_wand",
+          "consume_items": false
+        }
+      ],
+      "dependencies": [
+        "1060000000000002"
+      ]
+    },
+    {
+      "id": "1060000000000005",
+      "title": "4 · 制作灵魂束聚晶",
+      "subtitle": "装入魔杖体验远程法术输出",
+      "icon": "goety:soul_bolt_focus",
+      "x": 0.5,
+      "y": -3.0,
+      "description": [
+        "合成灵魂束聚晶并装入黑暗魔杖，右键发射低消耗的远程灵魂弹，是诡厄前期最顺手的常规输出手段。"
+      ],
+      "tasks": [
+        {
+          "id": "1060000000000105",
+          "type": "item",
+          "item": "goety:soul_bolt_focus",
+          "consume_items": false
+        }
+      ],
+      "dependencies": [
+        "1060000000000003"
+      ]
+    },
+    {
+      "id": "1060000000000007",
+      "title": "5 · 合成聚晶包",
+      "subtitle": "集中收纳多种聚晶，快捷键随时切换法术",
+      "icon": "goety:focus_bag",
+      "x": 2.5,
+      "y": -3.0,
+      "description": [
+        "制作聚晶包按 G 佩戴在腰带或专属槽位，集中存放各类法术聚晶，手持魔杖时可按快捷键直接切换法术且不占背包。"
+      ],
+      "tasks": [
+        {
+          "id": "1060000000000107",
+          "type": "item",
+          "item": "goety:focus_bag",
+          "consume_items": false
+        }
+      ],
+      "dependencies": [
+        "1060000000000005"
+      ]
+    },
+    {
+      "id": "1060000000000006",
+      "title": "6 · 制作照明辅助聚晶",
+      "subtitle": "远程布光减负，探洞与跑图更省火把",
+      "icon": "goety:soul_light_focus",
+      "x": 4.5,
+      "y": -3.0,
+      "description": [
+        "合成灵魂光聚晶装入魔杖，消耗少量灵魂即可远程发射常亮光源，适合探索地下洞穴、深暗之园与大型遗迹。"
+      ],
+      "tasks": [
+        {
+          "id": "1060000000000106",
+          "type": "item",
+          "item": "goety:soul_light_focus",
+          "consume_items": false
+        }
+      ],
+      "dependencies": [
+        "1060000000000007"
+      ]
+    },
+    {
+      "id": "1060000000000004",
+      "title": "7 · 筑起灵魂方舟",
+      "subtitle": "在家安置方舟储存海量灵魂，死亡不丢失",
+      "icon": "goety:arca",
+      "x": -3.5,
+      "y": -1.0,
+      "description": [
+        "通过锻造仪式合成灵魂方舟并放在家中，方舟自动绑定放置者且优先级高于图腾，可跨维度供应灵魂并防止死亡流失。"
+      ],
+      "tasks": [
+        {
+          "id": "1060000000000104",
+          "type": "item",
+          "item": "goety:arca",
+          "consume_items": false
+        }
+      ],
+      "dependencies": [
+        "1060000000000002"
+      ]
+    },
+    {
+      "id": "1060000000000009",
+      "title": "8 · 搭建黑暗祭坛与基座",
+      "subtitle": "摆好中央祭坛与周边基座，准备举行仪式",
+      "icon": "goety:dark_altar",
+      "x": -1.5,
+      "y": -1.0,
+      "description": [
+        "合成黑暗祭坛与数座祭坛基座，将祭坛放在诅咒之笼上方供电，在周边八格范围内摆放基座放置配方材料，右键中央祭坛启动仪式。"
+      ],
+      "tasks": [
+        {
+          "id": "1060000000000109",
+          "type": "item",
+          "item": "goety:dark_altar",
+          "consume_items": false
+        }
+      ],
+      "dependencies": [
+        "1060000000000004"
+      ]
+    },
+    {
+      "id": "106000000000000A",
+      "title": "9 · 认识地形仪式规则",
+      "subtitle": "不同学派仪式需在祭坛周围布置指定方块",
+      "icon": "goety:pedestal",
+      "x": 0.5,
+      "y": -1.0,
+      "description": [
+        "锻造、死灵、大地、魔法、下界、末地与安息等仪式各自要求周边摆放铁砧、书架、坟壤或黑曜石等方块，详细清单可查黑暗秘典。"
+      ],
+      "tasks": [
+        {
+          "id": "106000000000010A",
+          "type": "checkmark",
+          "title": "确认仪式场地要求"
+        }
+      ],
+      "dependencies": [
+        "1060000000000009"
+      ]
+    },
+    {
+      "id": "106000000000000B",
+      "title": "10 · 缝制黑暗长袍",
+      "subtitle": "穿戴施法长袍降低所有法术的灵魂消耗",
+      "icon": "goety:dark_robe",
+      "x": 2.5,
+      "y": -1.0,
+      "description": [
+        "制作黑暗长袍按 G 装入身体槽位，可降低全部法术的灵魂消耗；搭配黑暗帽子或皇冠还能将施法时间减半。"
+      ],
+      "tasks": [
+        {
+          "id": "106000000000010B",
+          "type": "item",
+          "item": "goety:dark_robe",
+          "consume_items": false
+        }
+      ],
+      "dependencies": [
+        "106000000000000A"
+      ]
+    },
+    {
+      "id": "106000000000000C",
+      "title": "11 · 进阶学派魔杖",
+      "subtitle": "升级死灵或各学派魔杖大幅强化法术威力",
+      "icon": "goety:necro_staff",
+      "x": 4.5,
+      "y": -1.0,
+      "description": [
+        "通过对应仪式将黑暗魔杖升级为死灵魔杖、下界魔杖或虚空魔杖等学派魔杖，获得额外法术威力与特殊强化效果。"
+      ],
+      "tasks": [
+        {
+          "id": "106000000000010C",
+          "type": "item",
+          "item": "goety:necro_staff",
+          "consume_items": false
+        }
+      ],
+      "dependencies": [
+        "106000000000000B"
+      ]
+    },
+    {
+      "id": "106000000000000D",
+      "title": "12 · 召唤第一位仆从",
+      "subtitle": "用死灵聚晶唤出帮手，右键切换跟随待命",
+      "icon": "goety:rotting_focus",
+      "x": 0.5,
+      "y": 1.0,
+      "description": [
+        "合成腐烂聚晶召唤亡灵仆从助战，空手或潜行右键仆从可在跟随、待命、警戒与闲逛模式之间切换。"
+      ],
+      "tasks": [
+        {
+          "id": "106000000000010D",
+          "type": "item",
+          "item": "goety:rotting_focus",
+          "consume_items": false
+        }
+      ],
+      "dependencies": [
+        "106000000000000A"
+      ]
+    },
+    {
+      "id": "106000000000000E",
+      "title": "13 · 活力核心与构装护卫",
+      "subtitle": "筹备活力核心，搭建红石或墓灵傀儡防线",
+      "icon": "goety:animation_core",
+      "x": 2.5,
+      "y": 1.0,
+      "description": [
+        "通过活力仪式或击败术士取得活力核心，阅读战争卷轴后可搭建方块模具并用核心唤醒高坦度红石傀儡助战。"
+      ],
+      "tasks": [
+        {
+          "id": "106000000000010E",
+          "type": "item",
+          "item": "goety:animation_core",
+          "consume_items": false
+        }
+      ],
+      "dependencies": [
+        "106000000000000D"
+      ]
+    },
+    {
+      "id": "106000000000000F",
+      "title": "14 · 联机仆从与防拆家约定",
+      "subtitle": "本服已关法术拆家与自动袭击，限各类仆从数",
+      "icon": "goety:cursed_infuser",
+      "x": 4.5,
+      "y": 1.0,
+      "description": [
+        "本服已关闭六项破坏地形法术、高灵魂自动袭击、使徒蒸水与转化村民。普通仆从每类上限八只，红石与墓灵傀儡各一只，巨兽每人一只全服四只，高阶仪式请去下界或镇外。"
+      ],
+      "tasks": [
+        {
+          "id": "106000000000010F",
+          "type": "checkmark",
+          "title": "确认联机防拆家与上限规则"
+        }
+      ],
+      "dependencies": [
+        "106000000000000E"
+      ]
+    },
+    {
+      "id": "1060000000000008",
+      "title": "15 · 准备黑暗卷轴",
+      "subtitle": "制作黑暗卷轴，前往林地府邸开启首领战",
+      "icon": "goety:dark_scroll",
+      "x": -3.5,
+      "y": 1.0,
+      "description": [
+        "合成黑暗卷轴并用探险家指南针定位林地府邸。黑暗卷轴只能在林地府邸内右键使用，用于召唤首领维齐尔。"
+      ],
+      "tasks": [
+        {
+          "id": "1060000000000108",
+          "type": "item",
+          "item": "goety:dark_scroll",
+          "consume_items": false
+        }
+      ],
+      "dependencies": [
+        "1060000000000004"
+      ]
+    },
+    {
+      "id": "1060000000000010",
+      "title": "16 · 迎战袭击大臣",
+      "subtitle": "高阶袭击末波现身，击败掉落不祥核心",
+      "icon": "goety:ominous_orb",
+      "x": -5.5,
+      "y": 3.0,
+      "description": [
+        "在村庄触发高阶不祥之兆袭击迎战大臣。留意其手杖格挡与群体强化，击败掉落不祥核心用于打造不祥之杖。"
+      ],
+      "tasks": [
+        {
+          "id": "1060000000000110",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:kills/minister",
+          "title": "击败大臣"
+        }
+      ],
+      "dependencies": [
+        "1060000000000008"
+      ]
+    },
+    {
+      "id": "1060000000000011",
+      "title": "17 · 林地讨伐维齐尔",
+      "subtitle": "在林地府邸使用黑暗卷轴，先清怒鬼防回血",
+      "icon": "goety:soul_ruby",
+      "x": -3.5,
+      "y": 3.0,
+      "description": [
+        "在林地府邸右键黑暗卷轴召唤维齐尔。躲避皇家尖刺并及时清理其召唤的怒鬼防止吸血回复，击败掉落灵魂红宝石与劫掠卷轴。"
+      ],
+      "tasks": [
+        {
+          "id": "1060000000000111",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:kills/vizier",
+          "title": "击败维齐尔"
+        }
+      ],
+      "dependencies": [
+        "1060000000000008"
+      ]
+    },
+    {
+      "id": "1060000000000012",
+      "title": "18 · 下界安息仪式伐使徒",
+      "subtitle": "务必在下界举行安息仪式，迎战使徒取不洁之血",
+      "icon": "goety:unholy_blood",
+      "x": -1.5,
+      "y": 3.0,
+      "description": [
+        "在下界以哭泣黑曜石、黑曜石与灵魂火布置安息仪式召唤使徒。备齐防火、附魔甲与回复品应对半血狂暴，击败掉落不洁之血。"
+      ],
+      "tasks": [
+        {
+          "id": "1060000000000112",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:kills/apostle",
+          "title": "击败使徒"
+        }
+      ],
+      "dependencies": [
+        "1060000000000011"
+      ]
+    },
+    {
+      "id": "1060000000000013",
+      "title": "19 · 巫妖化权衡与万灵药",
+      "subtitle": "客观权衡亡灵化增益与阳光限制，自由决定",
+      "icon": "goety:undeath_potion",
+      "x": -1.5,
+      "y": 1.0,
+      "description": [
+        "研读禁书卷轴并炼制万灵药可化身巫妖，大幅强化亡灵亲和与灵魂续航，但会畏惧阳光且改用灵魂回复而非进食，可按喜好自选是否转化。"
+      ],
+      "tasks": [
+        {
+          "id": "1060000000000113",
+          "type": "checkmark",
+          "title": "确认巫妖化机制说明"
+        }
+      ],
+      "dependencies": [
+        "1060000000000012"
+      ]
+    },
+    {
+      "id": "1060000000000014",
+      "title": "20 · 终局 · 敌对红石巨兽",
+      "subtitle": "击败敌对红石巨兽，友方构装不计入讨伐",
+      "icon": "goety:monstrous_core",
+      "x": 0.5,
+      "y": 3.0,
+      "description": [
+        "避开重锤震地与熔岩喷射击败敌对红石巨兽。玩家以终结卷轴与巨兽核心亲手建造的友方红石巨兽不计入本项讨伐进度。"
+      ],
+      "tasks": [
+        {
+          "id": "1060000000000114",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:kills/hostile_redstone_monstrosity",
+          "title": "击败敌对红石巨兽"
+        }
+      ],
+      "dependencies": [
+        "1060000000000012"
+      ]
+    },
+    {
+      "id": "1060000000000015",
+      "title": "21 · 终局 · 末影守望者",
+      "subtitle": "末地虚空神龛放虚空碎片开战，回总览领奖",
+      "icon": "goety:void_echo",
+      "x": 2.5,
+      "y": 3.0,
+      "description": [
+        "在末地虚空神龛放入虚空碎片唤醒末影守望者。善用位移法术拉扯并慎召仆从防其吸血爆发，掉落虚空回响反哺虚空法器，完成后可点击右上角回首领总览领奖。"
+      ],
+      "tasks": [
+        {
+          "id": "1060000000000115",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:kills/ender_keeper",
+          "title": "击败末影守望者"
+        }
+      ],
+      "dependencies": [
+        "1060000000000014"
+      ]
+    }
+  ],
+  "quest_links": [
+    {
+      "id": "106000000000F100",
+      "linked_quest": "3000000000000001",
+      "x": 6.5,
+      "y": -3.5
+    },
+    {
+      "id": "106000000000F101",
+      "linked_quest": "6000000000000001",
+      "x": 6.5,
+      "y": -2.0
+    }
+  ],
+  "tags": [
+    "wintertown_quest_art"
+  ],
+  "images": [
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 22.0,
+      "height": 12.375,
+      "rotation": 0.0,
+      "image": "wintertown:textures/quests/bg/bg_a06_goety.png",
+      "alpha": 125,
+      "order": -10
+    }
+  ]
+}

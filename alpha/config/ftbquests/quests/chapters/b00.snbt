@@ -2,24 +2,25 @@
   "id": "3000000000000000",
   "filename": "b00",
   "group": "7000000000000001",
-  "title": "首领总览 · 十六位实装首领",
+  "title": "首领总览 · 四星六线讨伐录",
   "icon": "twilightforest:lich_trophy",
   "order_index": 0,
   "subtitle": [
-    "四列对应四个冒险维度，每列按讨伐顺序连线，背包持有对应战利品即点亮，不消耗。"
+    "横向按四星难度分层，纵向按六大冒险线推进，顶端图标直达分章。"
   ],
   "quests": [
     {
       "id": "3000000000000001",
       "title": "首领讨伐总览",
-      "subtitle": "四界共 16 位实装首领，四列互不锁定前置",
+      "subtitle": "横看四星难度，竖看六大冒险线",
       "icon": "minecraft:nether_star",
       "shape": "hexagon",
       "size": 1.5,
-      "x": 0.0,
-      "y": -3.6,
+      "x": -11.5,
+      "y": -6.5,
       "description": [
-        "下方四列从左到右依次为永恒星光 4 位、天境 3 位、深暗之园 1 位、暮色森林 8 位首领。四列互不影响，全部节点均以背包持有战利品判定且不消耗；请勿破坏星光刷怪笼，并保留至少 1 枚暮色奖杯。"
+        "从左到右依次为永恒星光、天境、深暗之园、暮色森林、末地锚点、灾变与诡厄巫法，各线互不锁定。",
+        "既有首领按背包持有物品判定且不消耗，新增首领按击杀进度记录，讨伐节点可按人手动领一次补给奖。"
       ],
       "tasks": [
         {
@@ -34,8 +35,8 @@
       "title": "星光 1 · 守门人",
       "subtitle": "主世界星光遗迹切磋，掉落先知球体与漠光石板",
       "icon": "eternal_starlight:orb_of_prophecy",
-      "x": -6.0,
-      "y": -1.8,
+      "x": -8.5,
+      "y": -4.5,
       "description": [
         "右键星光遗迹中的守门人开始切磋，躲开冲锋与锤击后反击，切磋不会致命。获胜掉落先知球体与漠光石板，结束后不要选择请他离开。"
       ],
@@ -46,6 +47,16 @@
           "item": "eternal_starlight:orb_of_prophecy",
           "consume_items": false
         }
+      ],
+      "rewards": [
+        {
+          "id": "3000000000001002",
+          "type": "item",
+          "item": "minecraft:compass",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
       ]
     },
     {
@@ -53,8 +64,8 @@
       "title": "星光 2 · 星光傀儡",
       "subtitle": "傀儡锻造厂，充能时熄灭四周全部能量方块破防",
       "icon": "eternal_starlight:oxidized_golem_steel_ingot",
-      "x": -7.0,
-      "y": 0.0,
+      "x": -8.5,
+      "y": -1.5,
       "dependencies": [
         "3000000000000002"
       ],
@@ -68,6 +79,16 @@
           "item": "eternal_starlight:oxidized_golem_steel_ingot",
           "consume_items": false
         }
+      ],
+      "rewards": [
+        {
+          "id": "3000000000001003",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
       ]
     },
     {
@@ -75,8 +96,8 @@
       "title": "星光 3 · 月藤巨物",
       "subtitle": "诅咒花园，打火石点火破减伤，撕咬前兆举盾反震",
       "icon": "eternal_starlight:moonring_bow",
-      "x": -7.0,
-      "y": 1.8,
+      "x": -8.5,
+      "y": 1.5,
       "dependencies": [
         "3000000000000003"
       ],
@@ -90,6 +111,16 @@
           "item": "eternal_starlight:moonring_bow",
           "consume_items": false
         }
+      ],
+      "rewards": [
+        {
+          "id": "3000000000001004",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 2,
+          "team_reward": false,
+          "auto": "disabled"
+        }
       ]
     },
     {
@@ -97,8 +128,8 @@
       "title": "星光 4 · 永冻",
       "subtitle": "傀儡锻造厂寒霜支线首领，掉落霜截棍与负温试管",
       "icon": "eternal_starlight:coldsnap",
-      "x": -5.0,
-      "y": 0.0,
+      "x": -7.0,
+      "y": -1.5,
       "dependencies": [
         "3000000000000002"
       ],
@@ -112,6 +143,16 @@
           "item": "eternal_starlight:coldsnap",
           "consume_items": false
         }
+      ],
+      "rewards": [
+        {
+          "id": "3000000000001005",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
       ]
     },
     {
@@ -119,8 +160,8 @@
       "title": "天境 1 · 滑行魔石",
       "subtitle": "青铜地牢，免疫剑弓只吃镐类伤害",
       "icon": "aether:bronze_dungeon_key",
-      "x": -3.0,
-      "y": -1.8,
+      "x": -4.5,
+      "y": -4.5,
       "description": [
         "在大型浮岛侧壁找雕纹石入口进入青铜地牢，用镐敲醒。躲避六向直线冲撞，趁撞墙停顿用镐攻击，低血量加速时注意避让；击败掉落青铜钥匙。"
       ],
@@ -131,6 +172,16 @@
           "item": "aether:bronze_dungeon_key",
           "consume_items": false
         }
+      ],
+      "rewards": [
+        {
+          "id": "3000000000001006",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
       ]
     },
     {
@@ -138,8 +189,8 @@
       "title": "天境 2 · 武神女王",
       "subtitle": "白银地牢，持 10 枚胜利奖牌对话开战",
       "icon": "aether:silver_dungeon_key",
-      "x": -3.0,
-      "y": 0.0,
+      "x": -4.5,
+      "y": -1.5,
       "dependencies": [
         "3000000000000006"
       ],
@@ -153,6 +204,16 @@
           "item": "aether:silver_dungeon_key",
           "consume_items": false
         }
+      ],
+      "rewards": [
+        {
+          "id": "3000000000001007",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
       ]
     },
     {
@@ -160,8 +221,8 @@
       "title": "天境 3 · 烈阳巨灵",
       "subtitle": "黄金地牢，免疫直砍，反弹第 5 发冰结球破防",
       "icon": "aether:gold_dungeon_key",
-      "x": -3.0,
-      "y": 1.8,
+      "x": -4.5,
+      "y": 1.5,
       "dependencies": [
         "3000000000000007"
       ],
@@ -175,6 +236,16 @@
           "item": "aether:gold_dungeon_key",
           "consume_items": false
         }
+      ],
+      "rewards": [
+        {
+          "id": "3000000000001008",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 2,
+          "team_reward": false,
+          "auto": "disabled"
+        }
       ]
     },
     {
@@ -182,8 +253,8 @@
       "title": "深暗 1 · 开启深暗之园",
       "subtitle": "石砖 4×5 门框配深园催化石进入",
       "icon": "undergarden:catalyst",
-      "x": -0.5,
-      "y": -1.8,
+      "x": -2.0,
+      "y": -4.5,
       "description": [
         "用石砖搭 4×5 门框，以 4 金锭、4 铁锭和 1 钻石合成深园催化石右键点亮。入界后先采扼塞矿、霜钢与御腐水晶备战下僻巢穴。"
       ],
@@ -201,8 +272,8 @@
       "title": "深暗 2 · 遗忆守卫",
       "subtitle": "下僻巢穴深处，免疫远程，背靠墙近战击杀",
       "icon": "undergarden:forgotten_nugget",
-      "x": -0.5,
-      "y": 0.0,
+      "x": -2.0,
+      "y": -1.5,
       "dependencies": [
         "3000000000000009"
       ],
@@ -216,6 +287,16 @@
           "item": "undergarden:forgotten_nugget",
           "consume_items": false
         }
+      ],
+      "rewards": [
+        {
+          "id": "300000000000100A",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
       ]
     },
     {
@@ -223,8 +304,8 @@
       "title": "暮色 1 · 娜迦",
       "subtitle": "娜迦庭院，正面举盾撞晕输出",
       "icon": "twilightforest:naga_trophy",
-      "x": 4.0,
-      "y": -1.8,
+      "x": 2.8,
+      "y": -5.0,
       "description": [
         "在娜迦庭院迎战娜迦，蓄力直冲时正面举盾将其撞晕后猛攻。掉落娜迦奖杯与娜迦鳞片，解锁巫妖高塔结界。"
       ],
@@ -235,6 +316,16 @@
           "item": "twilightforest:naga_trophy",
           "consume_items": false
         }
+      ],
+      "rewards": [
+        {
+          "id": "300000000000100B",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
       ]
     },
     {
@@ -242,8 +333,8 @@
       "title": "暮色 2 · 巫妖",
       "subtitle": "巫妖高塔顶层，反弹青绿能量球破 5 面护盾",
       "icon": "twilightforest:lich_trophy",
-      "x": 4.0,
-      "y": 0.0,
+      "x": 2.8,
+      "y": -3.8,
       "dependencies": [
         "300000000000000B"
       ],
@@ -257,6 +348,16 @@
           "item": "twilightforest:lich_trophy",
           "consume_items": false
         }
+      ],
+      "rewards": [
+        {
+          "id": "300000000000100C",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
       ]
     },
     {
@@ -264,8 +365,8 @@
       "title": "暮色 3A · 米诺菇",
       "subtitle": "牛头人迷宫底层，击败后必须吃牛头人沙拉酱肉",
       "icon": "twilightforest:minoshroom_trophy",
-      "x": 2.0,
-      "y": 1.8,
+      "x": 1.0,
+      "y": -2.1,
       "dependencies": [
         "300000000000000C"
       ],
@@ -279,6 +380,16 @@
           "item": "twilightforest:minoshroom_trophy",
           "consume_items": false
         }
+      ],
+      "rewards": [
+        {
+          "id": "300000000000100D",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
       ]
     },
     {
@@ -286,8 +397,8 @@
       "title": "暮色 4A · 九头蛇",
       "subtitle": "火焰沼泽空心土丘，攻口腔并反弹火焰弹",
       "icon": "twilightforest:hydra_trophy",
-      "x": 2.0,
-      "y": 3.6,
+      "x": 1.0,
+      "y": -0.9,
       "dependencies": [
         "300000000000000D"
       ],
@@ -301,6 +412,16 @@
           "item": "twilightforest:hydra_trophy",
           "consume_items": false
         }
+      ],
+      "rewards": [
+        {
+          "id": "300000000000100E",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 2,
+          "team_reward": false,
+          "auto": "disabled"
+        }
       ]
     },
     {
@@ -308,8 +429,8 @@
       "title": "暮色 3B · 幻影骑士",
       "subtitle": "哥布林骑士要塞，放任意奖杯上基座开门",
       "icon": "twilightforest:knight_phantom_trophy",
-      "x": 4.0,
-      "y": 1.8,
+      "x": 2.8,
+      "y": -2.1,
       "dependencies": [
         "300000000000000C"
       ],
@@ -323,6 +444,16 @@
           "item": "twilightforest:knight_phantom_trophy",
           "consume_items": false
         }
+      ],
+      "rewards": [
+        {
+          "id": "300000000000100F",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
       ]
     },
     {
@@ -330,8 +461,8 @@
       "title": "暮色 4B · 暮初恶魂",
       "subtitle": "幽冥高塔顶层，给恶魂陷阱充能拉下本体",
       "icon": "twilightforest:ur_ghast_trophy",
-      "x": 4.0,
-      "y": 3.6,
+      "x": 2.8,
+      "y": -0.9,
       "dependencies": [
         "300000000000000F"
       ],
@@ -345,6 +476,16 @@
           "item": "twilightforest:ur_ghast_trophy",
           "consume_items": false
         }
+      ],
+      "rewards": [
+        {
+          "id": "3000000000001010",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 2,
+          "team_reward": false,
+          "auto": "disabled"
+        }
       ]
     },
     {
@@ -352,8 +493,8 @@
       "title": "暮色 3C · 雪怪首领",
       "subtitle": "雪怪巢穴，等其跺脚震晕疲惫后输出",
       "icon": "twilightforest:alpha_yeti_trophy",
-      "x": 6.0,
-      "y": 1.8,
+      "x": 4.6,
+      "y": -1.5,
       "dependencies": [
         "300000000000000C"
       ],
@@ -367,6 +508,16 @@
           "item": "twilightforest:alpha_yeti_trophy",
           "consume_items": false
         }
+      ],
+      "rewards": [
+        {
+          "id": "3000000000001011",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
       ]
     },
     {
@@ -374,8 +525,8 @@
       "title": "暮色 4C · 冰雪女王",
       "subtitle": "极光宫殿顶层，避开浮冰盾打击上半身",
       "icon": "twilightforest:snow_queen_trophy",
-      "x": 6.0,
-      "y": 3.6,
+      "x": 4.6,
+      "y": 1.5,
       "dependencies": [
         "3000000000000011"
       ],
@@ -389,7 +540,542 @@
           "item": "twilightforest:snow_queen_trophy",
           "consume_items": false
         }
+      ],
+      "rewards": [
+        {
+          "id": "3000000000001012",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 2,
+          "team_reward": false,
+          "auto": "disabled"
+        }
       ]
+    },
+    {
+      "id": "3000000000000013",
+      "title": "暮色 5 · 暮色王冠",
+      "subtitle": "最终城堡屋顶祭坛击败暮色残响",
+      "icon": "minecraft:golden_helmet",
+      "x": 2.8,
+      "y": 1.5,
+      "description": [
+        "击败九头蛇、暮初恶魂与冰雪女王后，带巨人镐和余烬之灯登顶最终城堡，在紫色力场旁一至四格放金块，站上去输入 /trigger wt_crown 开战并开启独立王座箱。"
+      ],
+      "tasks": [
+        {
+          "id": "3000000000000113",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:twilight_crown",
+          "title": "获得暮色王冠进度"
+        }
+      ],
+      "dependencies": [
+        "300000000000000E",
+        "3000000000000010",
+        "3000000000000012"
+      ],
+      "rewards": [
+        {
+          "id": "3000000000001013",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 2,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "3000000000000014",
+      "title": "末地 · 末影龙",
+      "subtitle": "末地主岛钟楼决战，四颗水晶可复召",
+      "icon": "minecraft:dragon_head",
+      "x": 6.5,
+      "y": 1.5,
+      "description": [
+        "进入重制后的末地主岛，先摧毁黑曜石柱顶末地水晶，再集火击败末影龙。使用四颗末地水晶摆回传送门边缘可随时重新召唤。"
+      ],
+      "tasks": [
+        {
+          "id": "3000000000000114",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:kills/ender_dragon",
+          "title": "击败末影龙"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3000000000001014",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 2,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "3000000000000020",
+      "title": "灾变 1 · 末影守卫",
+      "subtitle": "末地废弃堡垒，虚空之眼定位",
+      "icon": "cataclysm:gauntlet_of_guard",
+      "x": 8.8,
+      "y": 0.9,
+      "description": [
+        "用虚空之眼定位末地外岛废弃堡垒，躲避重力砸击与虚空符文并将其击败。掉落守卫者护手，可在场地用重生笼复战。"
+      ],
+      "tasks": [
+        {
+          "id": "3000000000000120",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:kills/ender_guardian",
+          "title": "击败末影守卫"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3000000000001020",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 2,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "3000000000000021",
+      "title": "灾变 2 · 下界合金巨兽",
+      "subtitle": "下界灵魂锻造厂，巨兽之眼定位",
+      "icon": "cataclysm:infernal_forge",
+      "x": 10.600000000000001,
+      "y": 0.9,
+      "description": [
+        "用巨兽之眼定位下界灵魂锻造厂，避开岩浆喷射与重锤震地并击杀。掉落炼狱锻锤、恶兽犄角与熔岩动力电池，支持重生笼复战。"
+      ],
+      "tasks": [
+        {
+          "id": "3000000000000121",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:kills/netherite_monstrosity",
+          "title": "击败下界合金巨兽"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3000000000001021",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 2,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "3000000000000022",
+      "title": "灾变 3 · 远古遗魂",
+      "subtitle": "沙漠诅咒金字塔，沙漠项链唤醒",
+      "icon": "cataclysm:remnant_skull",
+      "x": 8.8,
+      "y": 2.1,
+      "description": [
+        "用沙漠之眼找到诅咒金字塔，刷扫可疑沙子得沙漠项链唤醒沉睡的远古遗魂。避开沙暴与震地踩踏，击败掉落瓶中沙暴与遗魂头骨。"
+      ],
+      "tasks": [
+        {
+          "id": "3000000000000122",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:kills/ancient_remnant",
+          "title": "击败远古遗魂"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3000000000001022",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 2,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "3000000000000023",
+      "title": "灾变 4 · 先驱者",
+      "subtitle": "地下古代工厂，下界之星唤醒",
+      "icon": "cataclysm:witherite_ingot",
+      "x": 10.600000000000001,
+      "y": 2.1,
+      "description": [
+        "用机械之眼定位地下古代工厂，持下界之星唤醒先驱者。注意躲避死亡激光与凋灵导弹，击败掉落凋灵合金块用于合成机械融合砧与兵器。"
+      ],
+      "tasks": [
+        {
+          "id": "3000000000000123",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:kills/the_harbinger",
+          "title": "击败先驱者"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3000000000001023",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 2,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "3000000000000024",
+      "title": "灾变 5 · 烈焰魔",
+      "subtitle": "下界烈焰竞技场，投入炽燃余烬召唤",
+      "icon": "cataclysm:ignitium_ingot",
+      "x": 8.8,
+      "y": 3.9,
+      "description": [
+        "用烈焰之眼找到烈焰竞技场，向烈焰祭坛投入炽燃余烬召唤烈焰魔。举盾防炽热烙印与高伤斩击，击败掉落腾炎锭，祭坛可反复重召。"
+      ],
+      "tasks": [
+        {
+          "id": "3000000000000124",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:kills/ignis",
+          "title": "击败烈焰魔"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3000000000001024",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 2,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "3000000000000025",
+      "title": "灾变 6 · 利维坦",
+      "subtitle": "深海沉没之城，投入深渊祭品召唤",
+      "icon": "cataclysm:tidal_claws",
+      "x": 10.600000000000001,
+      "y": 3.9,
+      "description": [
+        "用深渊之眼定位沉没之城，向深渊祭坛投入深渊祭品召唤利维坦。首领离开水域会免疫伤害，请全程水下作战并避开深渊射线，掉落潮汐利爪。"
+      ],
+      "tasks": [
+        {
+          "id": "3000000000000125",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:kills/the_leviathan",
+          "title": "击败利维坦"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3000000000001025",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 2,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "3000000000000026",
+      "title": "灾变 7 · 咒翼灵骸",
+      "subtitle": "雪原霜冻监狱，怪奇之钥开启封印",
+      "icon": "cataclysm:cursium_ingot",
+      "x": 8.8,
+      "y": 5.1,
+      "description": [
+        "用诅咒之眼定位霜冻监狱，击杀武弁取得怪奇之钥打开封印之门迎战咒翼灵骸。躲避幻影戟与飞行砸击，击败掉落咒魂锭。"
+      ],
+      "tasks": [
+        {
+          "id": "3000000000000126",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:kills/maledictus",
+          "title": "击败咒翼灵骸"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3000000000001026",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 2,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "3000000000000027",
+      "title": "灾变 8 · 斯库拉",
+      "subtitle": "暖海上空卫城，风暴之眼定位",
+      "icon": "cataclysm:essence_of_the_storm",
+      "x": 10.600000000000001,
+      "y": 5.1,
+      "description": [
+        "用风暴之眼定位暖海上空的卫城迎战斯库拉。应对多阶段风暴雷击、长矛突刺与船锚横扫，击败掉落风暴精华，支持重生笼复战。"
+      ],
+      "tasks": [
+        {
+          "id": "3000000000000127",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:kills/scylla",
+          "title": "击败斯库拉"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3000000000001027",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 2,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "3000000000000030",
+      "title": "诡厄 1 · 大臣",
+      "subtitle": "高阶袭击首领，掉落不祥核心",
+      "icon": "goety:ominous_orb",
+      "x": 13.2,
+      "y": -2.1,
+      "description": [
+        "在村庄触发高阶不祥之兆袭击并迎战末波登场的大臣。留意其手杖格挡与增益号令，击败掉落不祥核心用于合成不祥之杖。"
+      ],
+      "tasks": [
+        {
+          "id": "3000000000000130",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:kills/minister",
+          "title": "击败大臣"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3000000000001030",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "3000000000000031",
+      "title": "诡厄 2 · 维齐尔",
+      "subtitle": "林地府邸用黑暗卷轴召唤",
+      "icon": "goety:dark_scroll",
+      "x": 13.2,
+      "y": -0.9,
+      "description": [
+        "前往林地府邸右键使用黑暗卷轴召唤维齐尔。清理其唤出的怒鬼防止吸血回血，击败掉落灵魂红宝石与劫掠卷轴。"
+      ],
+      "tasks": [
+        {
+          "id": "3000000000000131",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:kills/vizier",
+          "title": "击败维齐尔"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "3000000000001031",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "3000000000000032",
+      "title": "诡厄 3 · 使徒",
+      "subtitle": "下界安息仪式召唤，掉落不洁之血",
+      "icon": "goety:unholy_hat",
+      "x": 13.2,
+      "y": 1.5,
+      "description": [
+        "务必在下界搭建安息仪式祭坛召唤使徒，避免干扰主世界。应对弓箭、狱火与半血狂暴阶段，击败掉落不洁之血解锁高阶法器。"
+      ],
+      "tasks": [
+        {
+          "id": "3000000000000132",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:kills/apostle",
+          "title": "击败使徒"
+        }
+      ],
+      "dependencies": [
+        "3000000000000031"
+      ],
+      "rewards": [
+        {
+          "id": "3000000000001032",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 2,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "3000000000000033",
+      "title": "诡厄 4 · 红石巨兽",
+      "subtitle": "击败敌对红石巨兽，友方构装不计",
+      "icon": "goety:monstrous_core",
+      "x": 13.2,
+      "y": 3.9,
+      "description": [
+        "迎战敌对的红石巨兽并躲避重锤震地与熔岩喷射。玩家亲手唤醒的友方构装不计入本项讨伐进度。"
+      ],
+      "tasks": [
+        {
+          "id": "3000000000000133",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:kills/hostile_redstone_monstrosity",
+          "title": "击败红石巨兽"
+        }
+      ],
+      "dependencies": [
+        "3000000000000032"
+      ],
+      "rewards": [
+        {
+          "id": "3000000000001033",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 2,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "3000000000000034",
+      "title": "诡厄 5 · 末影守望者",
+      "subtitle": "末地虚空神龛投放虚空碎片召唤",
+      "icon": "goety:void_echo",
+      "x": 13.2,
+      "y": 5.1,
+      "description": [
+        "在末地虚空神龛放入虚空碎片迎战末影守望者。善用位移法术拉扯并慎用仆从防其吸血爆发，击败掉落虚空回响。"
+      ],
+      "tasks": [
+        {
+          "id": "3000000000000134",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:kills/ender_keeper",
+          "title": "击败末影守望者"
+        }
+      ],
+      "dependencies": [
+        "3000000000000032"
+      ],
+      "rewards": [
+        {
+          "id": "3000000000001034",
+          "type": "item",
+          "item": "numismatics:spur",
+          "count": 2,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "3000000000000041",
+      "title": "★ 启程阶",
+      "subtitle": "铁钻起步、盾牌必备，单人轻松开荒",
+      "icon": "minecraft:iron_chestplate",
+      "x": -11.5,
+      "y": -4.5,
+      "description": [
+        "推荐铁套至钻石套、基础匠魂武器、盾牌与农夫热汤，适合单人熟悉各维度入门机制。"
+      ],
+      "tasks": [
+        {
+          "id": "3000000000000141",
+          "type": "checkmark",
+          "title": "确认★ 启程阶装备参考"
+        }
+      ],
+      "shape": "hexagon"
+    },
+    {
+      "id": "3000000000000042",
+      "title": "★★ 开拓阶",
+      "subtitle": "附魔钻套、抗火与多槽遗物，一至两人稳过",
+      "icon": "minecraft:diamond_chestplate",
+      "x": -11.5,
+      "y": -1.5,
+      "description": [
+        "推荐附魔钻石甲或匠魂钴级武器、三四件升级遗物与酿酒料理，带齐传送卷轴一至两人同行。"
+      ],
+      "tasks": [
+        {
+          "id": "3000000000000142",
+          "type": "checkmark",
+          "title": "确认★★ 开拓阶装备参考"
+        }
+      ],
+      "shape": "hexagon"
+    },
+    {
+      "id": "3000000000000043",
+      "title": "★★★ 远征阶",
+      "subtitle": "下界合金、满编饰品与盛宴，建议两三人协作",
+      "icon": "minecraft:netherite_chestplate",
+      "x": -11.5,
+      "y": 1.5,
+      "description": [
+        "推荐下界合金或高阶匠魂装、满槽饰品与整盘盛宴，两三人分工坦伤、输出与法术辅助更稳妥。"
+      ],
+      "tasks": [
+        {
+          "id": "3000000000000143",
+          "type": "checkmark",
+          "title": "确认★★★ 远征阶装备参考"
+        }
+      ],
+      "shape": "hexagon"
+    },
+    {
+      "id": "3000000000000044",
+      "title": "★★★★ 终局阶",
+      "subtitle": "顶配附魔、不死图腾与盛宴，建议三至五人团建",
+      "icon": "cataclysm:ignitium_chestplate",
+      "x": -11.5,
+      "y": 4.5,
+      "description": [
+        "面向灾变终局四天王与诡厄双终局，备齐顶配护甲、图腾、药水与足量灵魂能量，三至五人结伴远征。"
+      ],
+      "tasks": [
+        {
+          "id": "3000000000000144",
+          "type": "checkmark",
+          "title": "确认★★★★ 终局阶装备参考"
+        }
+      ],
+      "shape": "hexagon"
     }
   ],
   "tags": [
@@ -397,14 +1083,52 @@
   ],
   "images": [
     {
-      "x": 0.0,
-      "y": 0.0,
-      "width": 24.0,
-      "height": 13.5,
+      "x": 0.85,
+      "y": -0.7,
+      "width": 36.0,
+      "height": 20.25,
       "rotation": 0.0,
       "image": "wintertown:textures/quests/bg/bg_b00_boss_hall.png",
       "alpha": 125,
       "order": -10
+    }
+  ],
+  "quest_links": [
+    {
+      "id": "3000000000000201",
+      "linked_quest": "1010000000000001",
+      "x": -8.5,
+      "y": -6.5
+    },
+    {
+      "id": "3000000000000202",
+      "linked_quest": "1020000000000001",
+      "x": -4.5,
+      "y": -6.5
+    },
+    {
+      "id": "3000000000000203",
+      "linked_quest": "1030000000000001",
+      "x": -2.0,
+      "y": -6.5
+    },
+    {
+      "id": "3000000000000204",
+      "linked_quest": "1040000000000001",
+      "x": 1.0,
+      "y": -6.5
+    },
+    {
+      "id": "3000000000000205",
+      "linked_quest": "1050000000000001",
+      "x": 8.8,
+      "y": -6.5
+    },
+    {
+      "id": "3000000000000206",
+      "linked_quest": "1060000000000001",
+      "x": 13.2,
+      "y": -6.5
     }
   ]
 }

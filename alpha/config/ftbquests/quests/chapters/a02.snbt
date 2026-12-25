@@ -45,6 +45,9 @@
           "type": "dimension",
           "dimension": "aether:the_aether"
         }
+      ],
+      "dependencies": [
+        "1020000000000001"
       ]
     },
     {
@@ -64,6 +67,9 @@
           "item": "aether:skyroot_log",
           "consume_items": false
         }
+      ],
+      "dependencies": [
+        "1020000000000002"
       ]
     },
     {
@@ -82,6 +88,9 @@
           "item": "aether:holystone_pickaxe",
           "consume_items": false
         }
+      ],
+      "dependencies": [
+        "1020000000000003"
       ]
     },
     {
@@ -100,6 +109,9 @@
           "type": "checkmark",
           "title": "确认滑行魔石打法或已击败"
         }
+      ],
+      "dependencies": [
+        "1020000000000004"
       ]
     },
     {
@@ -118,6 +130,9 @@
           "item": "aether:ambrosium_shard",
           "consume_items": false
         }
+      ],
+      "dependencies": [
+        "1020000000000004"
       ]
     },
     {
@@ -136,6 +151,9 @@
           "item": "aether:zanite_gemstone",
           "consume_items": false
         }
+      ],
+      "dependencies": [
+        "1020000000000005"
       ]
     },
     {
@@ -154,6 +172,9 @@
           "item": "aether:altar",
           "consume_items": false
         }
+      ],
+      "dependencies": [
+        "1020000000000006"
       ]
     },
     {
@@ -172,6 +193,9 @@
           "item": "aether:victory_medal",
           "consume_items": false
         }
+      ],
+      "dependencies": [
+        "1020000000000007"
       ]
     },
     {
@@ -190,6 +214,9 @@
           "type": "checkmark",
           "title": "确认武神女王打法或已击败"
         }
+      ],
+      "dependencies": [
+        "1020000000000008"
       ]
     },
     {
@@ -208,6 +235,9 @@
           "type": "checkmark",
           "title": "确认烈阳巨灵打法或已击败"
         }
+      ],
+      "dependencies": [
+        "1020000000000009"
       ]
     }
   ],
@@ -224,6 +254,20 @@
       "image": "wintertown:textures/quests/bg/bg_a02_aether.png",
       "alpha": 125,
       "order": -10
+    }
+  ],
+  "quest_links": [
+    {
+      "id": "102000000000F100",
+      "linked_quest": "3000000000000001",
+      "x": 6.5,
+      "y": -3.5
+    },
+    {
+      "id": "102000000000F101",
+      "linked_quest": "6000000000000001",
+      "x": 6.5,
+      "y": -2.0
     }
   ]
 }
