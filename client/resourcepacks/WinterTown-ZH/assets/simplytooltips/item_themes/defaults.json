@@ -1,0 +1,1031 @@
+{
+  "items": {
+    "minecraft:wooden_sword": {
+      "theme": "wood",
+      "badges": [
+        "剑",
+        "木"
+      ]
+    },
+    "minecraft:wooden_axe": {
+      "theme": "wood",
+      "badges": [
+        "斧",
+        "木"
+      ]
+    },
+    "minecraft:wooden_pickaxe": {
+      "theme": "wood",
+      "badges": [
+        "镐",
+        "木"
+      ]
+    },
+    "minecraft:wooden_shovel": {
+      "theme": "wood",
+      "badges": [
+        "锹",
+        "木"
+      ]
+    },
+    "minecraft:wooden_hoe": {
+      "theme": "wood",
+      "badges": [
+        "锄",
+        "木"
+      ]
+    },
+    "minecraft:stone_sword": {
+      "theme": "stone",
+      "badges": [
+        "剑",
+        "石"
+      ]
+    },
+    "minecraft:stone_axe": {
+      "theme": "stone",
+      "badges": [
+        "斧",
+        "石"
+      ]
+    },
+    "minecraft:stone_pickaxe": {
+      "theme": "stone",
+      "badges": [
+        "镐",
+        "石"
+      ]
+    },
+    "minecraft:stone_shovel": {
+      "theme": "stone",
+      "badges": [
+        "锹",
+        "石"
+      ]
+    },
+    "minecraft:stone_hoe": {
+      "theme": "stone",
+      "badges": [
+        "锄",
+        "石"
+      ]
+    },
+    "minecraft:iron_sword": {
+      "theme": "iron",
+      "badges": [
+        "剑",
+        "铁"
+      ]
+    },
+    "minecraft:iron_axe": {
+      "theme": "iron",
+      "badges": [
+        "斧",
+        "铁"
+      ]
+    },
+    "minecraft:iron_pickaxe": {
+      "theme": "iron",
+      "badges": [
+        "镐",
+        "铁"
+      ]
+    },
+    "minecraft:iron_shovel": {
+      "theme": "iron",
+      "badges": [
+        "锹",
+        "铁"
+      ]
+    },
+    "minecraft:iron_hoe": {
+      "theme": "iron",
+      "badges": [
+        "锄",
+        "铁"
+      ]
+    },
+    "minecraft:golden_sword": {
+      "theme": "gold",
+      "badges": [
+        "剑",
+        "金"
+      ]
+    },
+    "minecraft:golden_axe": {
+      "theme": "gold",
+      "badges": [
+        "斧",
+        "金"
+      ]
+    },
+    "minecraft:golden_pickaxe": {
+      "theme": "gold",
+      "badges": [
+        "镐",
+        "金"
+      ]
+    },
+    "minecraft:golden_shovel": {
+      "theme": "gold",
+      "badges": [
+        "锹",
+        "金"
+      ]
+    },
+    "minecraft:golden_hoe": {
+      "theme": "gold",
+      "badges": [
+        "锄",
+        "金"
+      ]
+    },
+    "minecraft:diamond_sword": {
+      "theme": "diamond",
+      "badges": [
+        "剑",
+        "钻石"
+      ]
+    },
+    "minecraft:diamond_axe": {
+      "theme": "diamond",
+      "badges": [
+        "斧",
+        "钻石"
+      ]
+    },
+    "minecraft:diamond_pickaxe": {
+      "theme": "diamond",
+      "badges": [
+        "镐",
+        "钻石"
+      ]
+    },
+    "minecraft:diamond_shovel": {
+      "theme": "diamond",
+      "badges": [
+        "锹",
+        "钻石"
+      ]
+    },
+    "minecraft:diamond_hoe": {
+      "theme": "diamond",
+      "badges": [
+        "锄",
+        "钻石"
+      ]
+    },
+    "minecraft:netherite_sword": {
+      "theme": "netherite",
+      "badges": [
+        "剑",
+        "下界合金"
+      ]
+    },
+    "minecraft:netherite_axe": {
+      "theme": "netherite",
+      "badges": [
+        "斧",
+        "下界合金"
+      ]
+    },
+    "minecraft:netherite_pickaxe": {
+      "theme": "netherite",
+      "badges": [
+        "镐",
+        "下界合金"
+      ]
+    },
+    "minecraft:netherite_shovel": {
+      "theme": "netherite",
+      "badges": [
+        "锹",
+        "下界合金"
+      ]
+    },
+    "minecraft:netherite_hoe": {
+      "theme": "netherite",
+      "badges": [
+        "锄",
+        "下界合金"
+      ]
+    },
+    "minecraft:iron_helmet": {
+      "theme": "iron",
+      "badges": [
+        "护甲",
+        "铁"
+      ]
+    },
+    "minecraft:iron_chestplate": {
+      "theme": "iron",
+      "badges": [
+        "护甲",
+        "铁"
+      ]
+    },
+    "minecraft:iron_leggings": {
+      "theme": "iron",
+      "badges": [
+        "护甲",
+        "铁"
+      ]
+    },
+    "minecraft:iron_boots": {
+      "theme": "iron",
+      "badges": [
+        "护甲",
+        "铁"
+      ]
+    },
+    "minecraft:golden_helmet": {
+      "theme": "gold",
+      "badges": [
+        "护甲",
+        "金"
+      ]
+    },
+    "minecraft:golden_chestplate": {
+      "theme": "gold",
+      "badges": [
+        "护甲",
+        "金"
+      ]
+    },
+    "minecraft:golden_leggings": {
+      "theme": "gold",
+      "badges": [
+        "护甲",
+        "金"
+      ]
+    },
+    "minecraft:golden_boots": {
+      "theme": "gold",
+      "badges": [
+        "护甲",
+        "金"
+      ]
+    },
+    "minecraft:diamond_helmet": {
+      "theme": "diamond",
+      "badges": [
+        "护甲",
+        "钻石"
+      ]
+    },
+    "minecraft:diamond_chestplate": {
+      "theme": "diamond",
+      "badges": [
+        "护甲",
+        "钻石"
+      ]
+    },
+    "minecraft:diamond_leggings": {
+      "theme": "diamond",
+      "badges": [
+        "护甲",
+        "钻石"
+      ]
+    },
+    "minecraft:diamond_boots": {
+      "theme": "diamond",
+      "badges": [
+        "护甲",
+        "钻石"
+      ]
+    },
+    "minecraft:netherite_helmet": {
+      "theme": "netherite",
+      "badges": [
+        "护甲",
+        "下界合金"
+      ]
+    },
+    "minecraft:netherite_chestplate": {
+      "theme": "netherite",
+      "badges": [
+        "护甲",
+        "下界合金"
+      ]
+    },
+    "minecraft:netherite_leggings": {
+      "theme": "netherite",
+      "badges": [
+        "护甲",
+        "下界合金"
+      ]
+    },
+    "minecraft:netherite_boots": {
+      "theme": "netherite",
+      "badges": [
+        "护甲",
+        "下界合金"
+      ]
+    },
+    "minecraft:enchanted_book": {
+      "theme": "enchanted",
+      "badges": [
+        "附魔"
+      ]
+    },
+    "simplyswords:watcher_claymore": {
+      "theme": "echo",
+      "badges": [
+        "独特",
+        "大剑"
+      ]
+    },
+    "simplyswords:brimstone_claymore": {
+      "theme": "ember",
+      "badges": [
+        "独特",
+        "大剑"
+      ]
+    },
+    "simplyswords:storms_edge": {
+      "theme": "lightning",
+      "badges": [
+        "独特",
+        "双刃剑"
+      ]
+    },
+    "simplyswords:stormbringer": {
+      "theme": "lightning",
+      "badges": [
+        "独特",
+        "长剑"
+      ]
+    },
+    "simplyswords:bramblethorn": {
+      "theme": "autumn",
+      "badges": [
+        "独特",
+        "细剑"
+      ]
+    },
+    "simplyswords:watching_warglaive": {
+      "theme": "echo",
+      "badges": [
+        "独特",
+        "战刃"
+      ]
+    },
+    "simplyswords:toxic_longsword": {
+      "theme": "poison",
+      "badges": [
+        "独特",
+        "长剑"
+      ]
+    },
+    "simplyswords:emberblade": {
+      "theme": "ember",
+      "badges": [
+        "独特",
+        "长剑"
+      ]
+    },
+    "simplyswords:frostfall": {
+      "theme": "ice",
+      "badges": [
+        "独特",
+        "战锤"
+      ]
+    },
+    "simplyswords:soulpyre": {
+      "theme": "soul",
+      "badges": [
+        "独特",
+        "巨斧"
+      ]
+    },
+    "simplyswords:molten_edge": {
+      "theme": "ember",
+      "badges": [
+        "独特",
+        "斧"
+      ]
+    },
+    "simplyswords:livyatan": {
+      "theme": "bubble",
+      "badges": [
+        "独特",
+        "斧"
+      ]
+    },
+    "simplyswords:icewhisper": {
+      "theme": "ice",
+      "badges": [
+        "独特",
+        "战戟"
+      ]
+    },
+    "simplyswords:arcanethyst": {
+      "theme": "amethyst",
+      "badges": [
+        "独特",
+        "战戟"
+      ]
+    },
+    "simplyswords:thunderbrand": {
+      "theme": "lightning",
+      "badges": [
+        "独特",
+        "战戟"
+      ]
+    },
+    "simplyswords:hearthflame": {
+      "theme": "ember",
+      "badges": [
+        "独特",
+        "重锤"
+      ]
+    },
+    "simplyswords:twisted_blade": {
+      "theme": "echo",
+      "badges": [
+        "独特",
+        "大剑"
+      ]
+    },
+    "simplyswords:soulrender": {
+      "theme": "echo",
+      "badges": [
+        "独特",
+        "镰刀"
+      ]
+    },
+    "simplyswords:soulkeeper": {
+      "theme": "soul",
+      "badges": [
+        "独特",
+        "重锤"
+      ]
+    },
+    "simplyswords:soulstealer": {
+      "theme": "soul",
+      "badges": [
+        "独特",
+        "匕首"
+      ]
+    },
+    "simplyswords:mjolnir": {
+      "theme": "lightning",
+      "badges": [
+        "独特",
+        "战锤"
+      ]
+    },
+    "simplyswords:slumbering_lichblade": {
+      "theme": "echo",
+      "badges": [
+        "独特",
+        "大剑"
+      ]
+    },
+    "simplyswords:waking_lichblade": {
+      "theme": "echo",
+      "badges": [
+        "独特",
+        "大剑"
+      ]
+    },
+    "simplyswords:awakened_lichblade": {
+      "theme": "echo",
+      "badges": [
+        "独特",
+        "大剑"
+      ]
+    },
+    "simplyswords:shadowsting": {
+      "theme": "echo",
+      "badges": [
+        "独特",
+        "细剑"
+      ]
+    },
+    "simplyswords:dormant_relic": {
+      "theme": "earth",
+      "badges": [
+        "独特",
+        "长剑"
+      ]
+    },
+    "simplyswords:tainted_relic": {
+      "theme": "earth",
+      "badges": [
+        "独特",
+        "长剑"
+      ]
+    },
+    "simplyswords:righteous_relic": {
+      "theme": "earth",
+      "badges": [
+        "独特",
+        "长剑"
+      ]
+    },
+    "simplyswords:sunfire": {
+      "theme": "ember",
+      "badges": [
+        "独特",
+        "长剑"
+      ]
+    },
+    "simplyswords:harbinger": {
+      "theme": "echo",
+      "badges": [
+        "独特",
+        "长剑"
+      ]
+    },
+    "simplyswords:whisperwind": {
+      "theme": "blossom",
+      "badges": [
+        "独特",
+        "武士刀"
+      ]
+    },
+    "simplyswords:emberlash": {
+      "theme": "ember",
+      "badges": [
+        "独特",
+        "匕首"
+      ]
+    },
+    "simplyswords:waxweaver": {
+      "theme": "candle",
+      "badges": [
+        "独特",
+        "巨剑"
+      ]
+    },
+    "simplyswords:hiveheart": {
+      "theme": "honey",
+      "badges": [
+        "独特",
+        "重锤"
+      ]
+    },
+    "simplyswords:stars_edge": {
+      "theme": "cosmic",
+      "badges": [
+        "独特",
+        "双刃剑"
+      ]
+    },
+    "simplyswords:sword_on_a_stick": {
+      "theme": "unstable",
+      "badges": [
+        "极稀有",
+        "长矛"
+      ]
+    },
+    "simplyswords:wickpiercer": {
+      "theme": "candle",
+      "badges": [
+        "独特",
+        "长矛"
+      ]
+    },
+    "simplyswords:tempest": {
+      "theme": "lightning",
+      "badges": [
+        "独特",
+        "环刃"
+      ]
+    },
+    "simplyswords:flamewind": {
+      "theme": "earth",
+      "badges": [
+        "独特",
+        "长刀"
+      ]
+    },
+    "simplyswords:ribboncleaver": {
+      "theme": "autumn",
+      "badges": [
+        "独特",
+        "大剑"
+      ]
+    },
+    "simplyswords:decaying_relic": {
+      "theme": "deepdark",
+      "badges": [
+        "独特",
+        "未知"
+      ]
+    },
+    "simplyswords:magiscythe": {
+      "theme": "deepdark",
+      "badges": [
+        "独特",
+        "镰刀"
+      ]
+    },
+    "simplyswords:magiblade": {
+      "theme": "deepdark",
+      "badges": [
+        "独特",
+        "双刃剑"
+      ]
+    },
+    "simplyswords:magispear": {
+      "theme": "deepdark",
+      "badges": [
+        "独特",
+        "长矛"
+      ]
+    },
+    "simplyswords:enigma": {
+      "theme": "jade",
+      "badges": [
+        "独特",
+        "大剑"
+      ]
+    },
+    "simplyswords:caelestis": {
+      "theme": "cosmic",
+      "badges": [
+        "独特",
+        "大剑"
+      ]
+    },
+    "simplyswords:wraithfang": {
+      "theme": "echo",
+      "badges": [
+        "独特",
+        "弯刀"
+      ]
+    },
+    "simplyswords:chompolotl": {
+      "theme": "bubble",
+      "badges": [
+        "独特",
+        "环刃"
+      ]
+    },
+    "simplyswords:dreadtide": {
+      "theme": "bubble",
+      "badges": [
+        "独特",
+        "双刃剑"
+      ]
+    },
+    "simplyswords:stormscale": {
+      "theme": "lightning",
+      "badges": [
+        "独特",
+        "长刀"
+      ]
+    },
+    "simplyswords:ionbound_stormscale": {
+      "theme": "lightning",
+      "badges": [
+        "独特",
+        "长刀"
+      ]
+    },
+    "simplyswords:bloodwake": {
+      "theme": "blood",
+      "badges": [
+        "独特",
+        "弯刀"
+      ]
+    },
+    "simplyswords:riftmane": {
+      "theme": "spectral",
+      "badges": [
+        "独特",
+        "大剑"
+      ]
+    },
+    "simplyswords:dawnquiver": {
+      "theme": "radiant",
+      "badges": [
+        "独特",
+        "大剑"
+      ]
+    },
+    "simplyswords:the_devourer": {
+      "theme": "corrupted_eye",
+      "badges": [
+        "独特",
+        "大剑"
+      ]
+    },
+    "simplyswords:wraithmaw": {
+      "theme": "corrupted_eye",
+      "badges": [
+        "独特",
+        "弯刀"
+      ]
+    },
+    "simplyswords:soulstalker": {
+      "theme": "corrupted_eye",
+      "badges": [
+        "独特",
+        "镰刀"
+      ]
+    },
+    "simplyswords:gloampiercer": {
+      "theme": "corrupted_eye",
+      "badges": [
+        "独特",
+        "长矛"
+      ]
+    },
+    "simplyswords:dreadwhisper": {
+      "theme": "corrupted_eye",
+      "badges": [
+        "独特",
+        "武士刀"
+      ]
+    },
+    "simplyswords:contained_remnant": {
+      "theme": "autumn",
+      "badges": [
+        "升级"
+      ]
+    },
+    "simplyswords:tampered_remnant": {
+      "theme": "obfuscated",
+      "badges": [
+        "升级"
+      ]
+    },
+    "simplyswords:empowered_remnant": {
+      "theme": "autumn",
+      "badges": [
+        "升级"
+      ]
+    },
+    "simplyswords:netherfused_gem": {
+      "theme": "ember",
+      "badges": [
+        "升级"
+      ]
+    },
+    "simplyswords:runefused_gem": {
+      "theme": "runic",
+      "badges": [
+        "升级"
+      ]
+    },
+    "simplyswords:runic_tablet": {
+      "theme": "runic",
+      "badges": [
+        "升级"
+      ]
+    },
+    "simplyswords:runic_forge": {
+      "theme": "runic",
+      "badges": [
+        "工作台"
+      ]
+    },
+    "simplybows:upgrades/rune_etching_grace": {
+      "theme": "autumn",
+      "badges": [
+        "升级"
+      ]
+    },
+    "simplybows:upgrades/rune_etching_pain": {
+      "theme": "autumn",
+      "badges": [
+        "升级"
+      ]
+    },
+    "simplybows:upgrades/rune_etching_chaos": {
+      "theme": "autumn",
+      "badges": [
+        "升级"
+      ]
+    },
+    "simplybows:upgrades/rune_etching_bounty": {
+      "theme": "autumn",
+      "badges": [
+        "升级"
+      ]
+    },
+    "simplybows:upgrades/reinforced_bow_frame": {
+      "theme": "autumn",
+      "badges": [
+        "升级"
+      ]
+    },
+    "simplybows:upgrades/enchanted_bow_string": {
+      "theme": "autumn",
+      "badges": [
+        "升级"
+      ]
+    }
+  },
+  "components": [
+    {
+      "component": "apotheosis:rarity=apotheosis:common",
+      "border": "rarity_common",
+      "badges": [
+        "普通"
+      ]
+    },
+    {
+      "component": "apotheosis:rarity=apotheosis:uncommon",
+      "border": "rarity_uncommon",
+      "badges": [
+        "罕见"
+      ]
+    },
+    {
+      "component": "apotheosis:rarity=apotheosis:rare",
+      "border": "rarity_rare",
+      "badges": [
+        "稀有"
+      ]
+    },
+    {
+      "component": "apotheosis:rarity=apotheosis:epic",
+      "border": "rarity_epic",
+      "badges": [
+        "史诗"
+      ]
+    },
+    {
+      "component": "apotheosis:rarity=apotheosis:mythic",
+      "border": "rarity_mythic",
+      "badges": [
+        "神话"
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "tag": "minecraft:swords",
+      "badges": [
+        "剑"
+      ]
+    },
+    {
+      "tag": "minecraft:axes",
+      "badges": [
+        "斧"
+      ]
+    },
+    {
+      "tag": "minecraft:pickaxes",
+      "badges": [
+        "镐"
+      ]
+    },
+    {
+      "tag": "minecraft:shovels",
+      "badges": [
+        "锹"
+      ]
+    },
+    {
+      "tag": "minecraft:arrows",
+      "badges": [
+        "箭矢"
+      ]
+    },
+    {
+      "tag": "minecraft:hoes",
+      "badges": [
+        "锄"
+      ]
+    },
+    {
+      "tag": "minecraft:tridents",
+      "theme": "bubble",
+      "badges": [
+        "三叉戟"
+      ]
+    },
+    {
+      "tag": "c:arrows",
+      "badges": [
+        "箭矢"
+      ]
+    },
+    {
+      "tag": "c:armors",
+      "badges": [
+        "护甲"
+      ]
+    },
+    {
+      "tag": "c:dyes",
+      "badges": [
+        "染料"
+      ]
+    },
+    {
+      "tag": "c:foods",
+      "badges": [
+        "食物"
+      ]
+    },
+    {
+      "tag": "c:ingots",
+      "badges": [
+        "锭"
+      ]
+    },
+    {
+      "tag": "c:nuggets",
+      "badges": [
+        "粒"
+      ]
+    },
+    {
+      "tag": "c:music_discs",
+      "badges": [
+        "唱片"
+      ]
+    },
+    {
+      "tag": "c:ores",
+      "badges": [
+        "矿石"
+      ]
+    },
+    {
+      "tag": "c:potions",
+      "badges": [
+        "药水"
+      ]
+    },
+    {
+      "tag": "c:seeds",
+      "badges": [
+        "种子"
+      ]
+    },
+    {
+      "tag": "c:storage_blocks",
+      "badges": [
+        "储物块"
+      ]
+    },
+    {
+      "tag": "c:tools",
+      "badges": [
+        "工具"
+      ]
+    },
+    {
+      "tag": "c:tools/ranged_weapon",
+      "badges": [
+        "远程"
+      ]
+    },
+    {
+      "tag": "c:tools/melee_weapon",
+      "badges": [
+        "近战"
+      ]
+    },
+    {
+      "tag": "simplyswords:uniques",
+      "theme": "rarity_rare",
+      "badges": [
+        "独特"
+      ]
+    },
+    {
+      "tag": "simplyswords:iron_gear",
+      "theme": "iron",
+      "badges": [
+        "铁"
+      ]
+    },
+    {
+      "tag": "simplyswords:gold_gear",
+      "theme": "gold",
+      "badges": [
+        "金"
+      ]
+    },
+    {
+      "tag": "simplyswords:diamond_gear",
+      "theme": "diamond",
+      "badges": [
+        "钻石"
+      ]
+    },
+    {
+      "tag": "simplyswords:netherite_gear",
+      "theme": "netherite",
+      "badges": [
+        "下界合金"
+      ]
+    },
+    {
+      "tag": "simplyswords:runic_gear",
+      "theme": "runic",
+      "badges": [
+        "符文"
+      ]
+    }
+  ]
+}

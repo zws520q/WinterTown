@@ -1,0 +1,7 @@
+{
+  "block.create.railway_casing.tooltip.summary": "按住_打开转向架菜单_键，默认为 _Alt_ 键，以选择要放置的_转向架样式_。",
+  "block.railways.generic_radial.tooltip.summary": "按住_打开轮盘菜单_键，默认为 _Alt_ 键，以选择该方块的各种样式。",
+  "block.railways.headstock.tooltip.summary": "按住_打开轮盘菜单_键，默认为 _Alt_ 键，以选择该方块的各种样式。用染料_右击_可以染色。",
+  "block.railways.headstock_wood.tooltip.summary": "按住_打开轮盘菜单_键，默认为 _Alt_ 键，以选择该方块的各种样式。用染料_右击_可以染色。用木板_右击_可以更换木质背板。",
+  "block.railways.smokestack.tooltip.summary": "按住_打开轮盘菜单_键，默认为 _Alt_ 键，以选择该方块的各种样式。"
+}

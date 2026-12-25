@@ -1,0 +1,14 @@
+{
+  "itemGroup.comforts": "舒适用品",
+  "itemGroup.comforts.general": "舒适用品",
+  "comforts.skipping_day": "正在睡过今天",
+  "item.comforts.sleeping_bag.auto_use.tooltip": "使用时自动尝试入睡。\n潜行使用可将其放置。",
+  "item.comforts.hammock.placement.tooltip": "需要 %s 才能放置。",
+  "item.comforts.rope_and_nail.placement.tooltip": "用于悬挂吊床。",
+  "block.comforts.no_sleep": "这是装饰品，不能在这里睡觉",
+  "block.comforts.hammock.no_sleep.2": "你只能在白天、夜晚或雷暴时睡觉",
+  "block.comforts.hammock.no_rope": "必须将吊床悬挂在一对绳与钉之间",
+  "block.comforts.hammock.no_space": "没有足够的空间来放置吊床",
+  "block.comforts.hammock.missing_rope": "另一端也必须有绳与钉才能悬挂吊床",
+  "block.comforts.sleeping_bag.broke": "睡袋损坏了"
+}

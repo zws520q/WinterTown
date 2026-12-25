@@ -3,8 +3,8 @@
     "icon": {
       "item": "undergarden:catalyst"
     },
-    "title": "步入深暗之园",
-    "description": "用石砖搭起传送门并以催化剂点燃，探索独立于主世界的幽暗地底维度。",
+    "title": "进入深暗之园",
+    "description": "用石砖搭 4×5 门框，持深园催化石右键激活后进入深暗之园，奖励 35 经验。",
     "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,

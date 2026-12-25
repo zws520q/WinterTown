@@ -1,0 +1,7 @@
+{
+  "gui.curios.toggle.cosmetics": "切换装饰品显示",
+  "gui.curios.page": "第 %d / %d 页",
+  "commands.curios.drop.success": "已掉落 %2$s 在 %1$s 槽位中的物品",
+  "commands.curios.dropAll.success": "已掉落 %s 全部饰品槽位中的物品",
+  "commands.curios.replace.success": "已将 %2$s 的 %1$s 槽位物品替换为 %3$s"
+}

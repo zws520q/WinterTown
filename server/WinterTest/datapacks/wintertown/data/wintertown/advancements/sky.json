@@ -3,8 +3,8 @@
     "icon": {
       "item": "minecraft:glowstone"
     },
-    "title": "云上的初遇",
-    "description": "用萤石围成传送门框，在框内放水，进入天境。先找好落脚点。",
+    "title": "进入天境",
+    "description": "用萤石搭 4×5 门框并在框底倒水激活后进入天境，奖励 30 经验。",
     "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,

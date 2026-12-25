@@ -3,8 +3,8 @@
     "icon": {
       "item": "farmersdelight:cooking_pot"
     },
-    "title": "开间小食堂",
-    "description": "备一口厨锅，架在营火上方。试试用碗盛出第一锅汤。",
+    "title": "厨锅炖汤",
+    "description": "合成厨锅并架在营火或炉灶上方，放入食材和空碗即可炖汤，奖励 20 经验。",
     "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,

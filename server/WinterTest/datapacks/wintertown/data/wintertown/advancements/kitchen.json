@@ -3,8 +3,8 @@
     "icon": {
       "item": "farmersdelight:iron_knife"
     },
-    "title": "今晚谁做饭？",
-    "description": "用铁锭做一把铁刀。把食材放上砧板，拿刀右键切配。",
+    "title": "铁刀备菜",
+    "description": "合成铁刀，将食材放上砧板后持刀右键切配，奖励 10 经验。",
     "frame": "task",
     "show_toast": true,
     "announce_to_chat": false,

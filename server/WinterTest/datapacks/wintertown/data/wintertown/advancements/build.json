@@ -3,8 +3,8 @@
     "icon": {
       "item": "minecraft:stonecutter"
     },
-    "title": "第一间工坊",
-    "description": "准备一个切石机，给工坊铺一条小路。",
+    "title": "切石机",
+    "description": "合成切石机，用于批量切割石材和铺路方块，奖励 10 经验。",
     "frame": "task",
     "show_toast": true,
     "announce_to_chat": false,

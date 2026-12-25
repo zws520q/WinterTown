@@ -1,0 +1,9 @@
+{
+  "createaddition.ponder.electric_motor.text_3": "电动马达需要能源输入",
+  "createaddition.ponder.alternator.text_2": "它能将旋转动力转化为电能",
+  "createaddition.ponder.cc_electric_motor.text_2": "通过电脑外设连接接口连接至电动马达",
+  "attack.death.createaddition.barbed_wire": "%1$s 试图越过铁丝网",
+  "attack.death.createaddition.barbed_wire.player": "%1$s 在与 %2$s 战斗时试图越过铁丝网",
+  "attack.death.createaddition.tesla_coil": "%1$s 受到致命电击",
+  "attack.death.createaddition.tesla_coil.player": "%1$s 在与 %2$s 战斗时受到致命电击"
+}

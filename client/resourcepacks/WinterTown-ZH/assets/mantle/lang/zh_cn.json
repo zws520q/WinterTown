@@ -1,0 +1,15 @@
+{
+  "book.mantle.section_list": "章节目录",
+  "block.mantle.retextured.id": "材质编号：%s",
+  "command.mantle.book.export.html.success": "已将书籍图片导出至“%s”，网页导出至“%s”",
+  "command.mantle.hunger.set.single": "已将 %s 的饥饿值设为 %d",
+  "command.mantle.hunger.set.multiple": "已将 %d 名玩家的饥饿值设为 %d",
+  "command.mantle.hunger.add.single": "已为 %s 增加 %d 点饥饿值",
+  "command.mantle.hunger.add.multiple": "已为 %d 名玩家增加 %d 点饥饿值",
+  "command.mantle.hunger.subtract.single": "已为 %s 减少 %d 点饥饿值",
+  "command.mantle.hunger.subtract.multiple": "已为 %d 名玩家减少 %d 点饥饿值",
+  "command.mantle.remove.failed_save": "无法保存文件“%s”。",
+  "command.mantle.key.wrong_registry": "资源键“%s”不属于注册表“%s”。",
+  "command.mantle.remove_data.structure.success": "已在 %s 秒内清空结构集“%s”，执行 /reload 以启用位于 %s 的数据包",
+  "command.mantle.remove_data.biome_modifier.success": "已在 %s 秒内移除群系修改器“%s”，执行 /reload 以启用位于 %s 的数据包"
+}

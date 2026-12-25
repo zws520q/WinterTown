@@ -3,8 +3,8 @@
     "icon": {
       "item": "aether:skyroot_log"
     },
-    "title": "天境纪念品",
-    "description": "带上一段天根原木，给镇上的旅行陈列室留个纪念。",
+    "title": "天根原木",
+    "description": "在天境砍伐天根树获取天根原木，用于制作天境基础工具，奖励 20 经验。",
     "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,

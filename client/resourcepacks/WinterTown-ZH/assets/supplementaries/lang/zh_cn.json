@@ -1,0 +1,8 @@
+{
+  "block.supplementaries.pancake.desc": "赫兹夫斯 - 松饼音乐",
+  "gui.supplementaries.amendments.message": "自 2.8.0 版本起，锦致装饰中的部分微调功能已迁移至独立模组“装饰修补”。\n\n这两个模组可以分别独立运行，但如果希望保留旧存档中已有的相关方块，必须安装“装饰修补”。\n\n迁移的功能包括：墙面灯笼、头颅蜡烛、吊顶花盆、吊顶旗帜与头颅堆。\n\n请注意，若未安装该模组直接继续，已存在的上述方块将会全部消失。",
+  "item.supplementaries.music_disc_heave_ho.desc": "赫兹夫斯 - 嘿哟！",
+  "painting.supplementaries.bombs.author": "植物杀手",
+  "painting.supplementaries.bombs.title": "炸弹",
+  "supplementaries.gui.controls": "锦致装饰"
+}

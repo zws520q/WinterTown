@@ -4,7 +4,7 @@
       "item": "minecraft:campfire"
     },
     "title": "冬日小镇",
-    "description": "按 L 查看四条路线。先做哪件事都行，连线只作引导。",
+    "description": "按 L 查看入门进度，按 K 打开任务书，各路线可按任意顺序游玩。",
     "frame": "task",
     "show_toast": false,
     "announce_to_chat": false,

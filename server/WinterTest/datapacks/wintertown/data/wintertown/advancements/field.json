@@ -3,8 +3,8 @@
     "icon": {
       "item": "minecraft:compass"
     },
-    "title": "出发前的准备",
-    "description": "带上指南针。用地图给家和队友的据点做标记。",
+    "title": "指南针与标记",
+    "description": "准备指南针，按 M 查看大地图、按 N 新建路径点，奖励 10 经验。",
     "frame": "task",
     "show_toast": true,
     "announce_to_chat": false,

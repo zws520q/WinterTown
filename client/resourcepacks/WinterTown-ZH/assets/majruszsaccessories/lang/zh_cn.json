@@ -1,0 +1,14 @@
+{
+  "itemGroup.majruszsaccessories.primary": "麦鲁兹的饰品",
+  "item.majruszsaccessories.gambling_card": "赌运卡",
+  "item.majruszsaccessories.removal_card": "拆卸卡",
+  "item.majruszsaccessories.reverse_card": "反转卡",
+  "majruszsaccessories.bonuses.extra_fishing_treasure": "钓鱼时有%1$s概率获得额外宝藏",
+  "majruszsaccessories.bonuses.potion_duration": "减少酿造药水%1$s的持续时间",
+  "majruszsaccessories.bonuses.more_chest_loot": "箱子战利品每远离出生点1格增加%1$s，最高%2$s，当前总计%3$s",
+  "majruszsaccessories.cards.redraw": "重新随机效果加成",
+  "majruszsaccessories.cards.remove": "取下并返还已安装的饰品配件",
+  "majruszsaccessories.cards.negate": "反转效果加成的正负值",
+  "advancements.majruszsaccessories.booster_nice.title": "妙啊",
+  "advancements.majruszsaccessories.booster_nice.description": "使任意饰品的效果加成达到69%"
+}

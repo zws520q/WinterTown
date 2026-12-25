@@ -3,8 +3,8 @@
     "icon": {
       "item": "create:water_wheel"
     },
-    "title": "河边的动力站",
-    "description": "做出水车，摆在流动的水旁，接上传动杆。",
+    "title": "水车供能",
+    "description": "合成水车摆在流动水旁并接入传动杆输出旋转动力，奖励 20 经验。",
     "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,

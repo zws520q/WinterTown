@@ -3,8 +3,8 @@
     "icon": {
       "item": "farmersdelight:roast_chicken_block"
     },
-    "title": "小镇第一顿聚餐",
-    "description": "在地上摆出一份可共享的大餐（烤鸡、填馅南瓜、蜜汁火腿、牧羊人派、寿司拼盘或闪亮沙拉任一），让队友拿碗一起来盛。",
+    "title": "小镇聚餐",
+    "description": "在地面摆放烤鸡、填馅南瓜、蜜汁火腿、牧羊人派、寿司拼盘或闪亮沙拉任一，队友持空碗右键可分食，奖励 30 经验。",
     "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,

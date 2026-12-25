@@ -3,8 +3,8 @@
     "icon": {
       "item": "minecraft:item_frame"
     },
-    "title": "仓库有了门牌",
-    "description": "准备物品展示框，用它给仓库分区。",
+    "title": "仓库标记",
+    "description": "合成物品展示框，挂在箱子或墙面标记物资分类，奖励 20 经验。",
     "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,

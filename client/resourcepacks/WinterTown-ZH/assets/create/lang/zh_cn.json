@@ -1,0 +1,10 @@
+{
+  "advancement.create.extendo_grip": "伸缩自如！",
+  "create.display_source.kinetic_speed": "每分钟转速",
+  "create.display_source.kinetic_stress.current": "应力数值",
+  "create.generic.unit.ticks": "刻",
+  "create.gui.address_box.clipboard_tip_4": "例如：#仓库、#工厂",
+  "create.potato_cannon.ammo.reload_ticks": "%1$s 刻装弹时间",
+  "create.track_signal.mode_controlled_by_computer": "信号模式由电脑控制",
+  "tag.item.create.casing": "机壳"
+}

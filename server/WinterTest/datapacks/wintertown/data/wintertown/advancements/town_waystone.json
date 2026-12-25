@@ -3,8 +3,8 @@
     "icon": {
       "item": "waystones:waystone"
     },
-    "title": "小镇的第一座路标",
-    "description": "准备一块传送碑。与队友商量选址，建立连接小镇中心与工坊的公共路标。",
+    "title": "传送碑",
+    "description": "制作或获取传送碑，右键可在已激活的石碑间消耗经验传送，奖励 30 经验。",
     "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,

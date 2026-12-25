@@ -3,8 +3,8 @@
     "icon": {
       "item": "naturescompass:naturescompass"
     },
-    "title": "勘探小镇新址",
-    "description": "制作自然指南针，在广阔群系中寻找适合建城、修铁路或建农场的平原与河谷。",
+    "title": "自然指南针",
+    "description": "合成自然指南针并右键搜索目标群系，定位平原与河谷，奖励 15 经验。",
     "frame": "task",
     "show_toast": true,
     "announce_to_chat": false,

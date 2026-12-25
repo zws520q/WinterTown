@@ -1,0 +1,15 @@
+{
+  "block.mynethersdelight.blazier.too_cold": "火力不够强。",
+  "block.mynethersdelight.blazier.too_hot": "火力过强。",
+  "block.mynethersdelight.blazier_block": "烈焰火盆",
+  "block.mynethersdelight.golden_trophy": "黄金头颅挂饰",
+  "item.miners_delight.egg_soup_cup": "蛋汤杯",
+  "item.mynethersdelight.pepper_powder": "爆弹椒粉",
+  "mynethersdelight.itemGroup.main": "我的下界乐事",
+  "tooltip.mynethersdelight.blazier.heat": "热量：%s",
+  "tooltip.mynethersdelight.blazier.heat.baking": "烈焰",
+  "tooltip.mynethersdelight.blazier.heat.campfire": "明火",
+  "tooltip.mynethersdelight.blazier.heat.extinguished": "火盆底座",
+  "tooltip.mynethersdelight.blazier.heat.smelting": "白炽",
+  "tooltip.mynethersdelight.blazier.heat.smoking": "余烬"
+}

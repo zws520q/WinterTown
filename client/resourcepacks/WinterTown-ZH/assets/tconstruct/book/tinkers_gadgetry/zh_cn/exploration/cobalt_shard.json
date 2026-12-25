@@ -1,0 +1,10 @@
+{
+  "title": "钴碎片",
+  "item": "tconstruct:cobalt_shard",
+  "text": [
+    {
+      "text": "钴碎片不会从史莱姆身上掉落，仅产自灵液晶洞，主要作为钴矿石的替代获取途径。",
+      "paragraph": true
+    }
+  ]
+}

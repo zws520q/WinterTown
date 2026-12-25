@@ -1,0 +1,8 @@
+{
+  "sliceanddice.ponder.sprinkler/intro.header": "使用洒水器",
+  "sliceanddice.ponder.sprinkler/intro.text_1": "将洒水器放置在管道下方",
+  "sliceanddice.ponder.sprinkler/uses.header": "不同流体的洒水效果",
+  "sliceanddice.ponder.sprinkler/uses.text_1": "不同流体也会对实体产生不同效果",
+  "sliceanddice.recipe.assembly.slicer": "使用切割器切割",
+  "sliceanddice.recipe.slicer": "切割器"
+}

@@ -3,8 +3,8 @@
     "icon": {
       "item": "create:shaft"
     },
-    "title": "转动第一根轴",
-    "description": "制作传动杆。把鼠标移到机械动力物品上，按住 W 看演示。",
+    "title": "传动杆",
+    "description": "合成传动杆传递旋转动力，鼠标悬停在机械动力物品上按住 W 可看演示，奖励 10 经验。",
     "frame": "task",
     "show_toast": true,
     "announce_to_chat": false,

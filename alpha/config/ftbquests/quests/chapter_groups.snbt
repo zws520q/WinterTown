@@ -2,17 +2,17 @@
   "chapter_groups": [
     {
       "id": "7000000000000001",
-      "title": "雪线之外 · 冒险",
+      "title": "冒险维度与首领",
       "icon": "minecraft:compass"
     },
     {
       "id": "7000000000000002",
-      "title": "炉火之畔 · 生活",
+      "title": "农事工业与生活",
       "icon": "minecraft:campfire"
     },
     {
       "id": "7000000000000003",
-      "title": "图鉴殿堂 · 收藏",
+      "title": "饰品与武器图鉴",
       "icon": "relics:magic_mirror"
     }
   ]

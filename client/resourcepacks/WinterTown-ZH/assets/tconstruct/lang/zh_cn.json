@@ -1,0 +1,10 @@
+{
+  "block.tconstruct.cinderslime_block.tooltip": "可用于建造信标基座",
+  "block.tconstruct.slimesteel_block.tooltip": "可用于建造信标基座",
+  "block.tconstruct.steel_block.tooltip": "可用于建造信标基座",
+  "modifier.tconstruct.blast_protection.flavor": "噢不！",
+  "modifier.tconstruct.headlight": "头灯",
+  "modifier.tconstruct.the_one_probe": "信息探测",
+  "item.tconstruct.efln_ball": "安全爆破球",
+  "entity.tconstruct.efln_ball": "安全爆破球"
+}

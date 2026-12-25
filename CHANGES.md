@@ -72,3 +72,10 @@
 - 快进至 `11f4e80`，保留任务书和美术原稿。校验 13 章 433 题、907 个唯一 ID、149 个旧 ID 及其归属、12 个首页链接和 13 个背景文件。只有 B00 可声明依赖。新增客户端构建自动复制并启用 WinterTown-Quests-Art，保留既有目录拒绝覆盖检查。
 - 23 项基础测试、6 项 v0.4 测试、两套锁表检查与 13 张图的静态检查通过。新建隔离客户端核验了 92 个 JAR、任务书和资源包。未启动客户端，背景可见性、连线效果和交互仍待游戏内验证。
 - `s3` 新服使用 Forge 47.4.32 和 88 个 JAR，Done (106.664s) 后读到 13 章 433 题。FTB 日志的 4 组包含默认组与 3 个自定义组。运行时逐项核对 13 条 B00 依赖和 13 个背景定义，停服保存后退出 0。未发现任务书解析错误，原有模组告警仍在。证据见本机 `WinterTownLab/v04-gate/phase3/report.md`。
+
+## 2026-12-25　0.4.0 全面中文化与任务描述精简重写
+
+- 逐个核查 0.4.0 全部 95 个锁定模组 JAR 的官方语言文件，在 `WinterTown-ZH` 中新增并补齐 39 个游戏内容命名空间（不改动系统菜单与按键类词条），总计由 11 个文件 630 条扩至 49 个文件 4,732 条，覆盖 `simplyswords`、`cluttered`、`createdeco`、`rarcompat`、`brewinandchewin`、`eternal_starlight`、`numismatics`、`create_central_kitchen`、`handcrafted`、`mcwfurnitures`、`relics` 等全部游戏内物品、方块、饰品与武器技能提示，并修复上游 206 条 `simplyswords` 截断错位提示、44 条 `relics` 误翻及 `majruszsaccessories` 药水时长误翻。
+- 按平淡直白、无括号英文、无多重括号、无比喻类比的标准重写全部 13 章 433 条任务书及 18 条数据包进度（保留全部 907 个 ID、149 个历史 ID 归属、坐标与依赖）；125 条引导任务精简为 1～2 句主题说明加明确完成条件与奖励，306 条 `C01` 饰品与 `C02` 武器图鉴逐条补齐真实技能效果、用法与获取来源并对齐游戏内中文译名。
+- 全部 23 项基础测试、6 项 v0.4 测试、13 张任务背景校验、双锁表检查与 `pack.py build` 均通过；全量语言文件格式占位符、颜色代码与换行符与原 JAR 100% 匹配。游戏内实际界面显示待客户端实机核验。
+- 二轮实机体验优化：去除全部 433 条任务书和 18 条进度中显而易见的“完成条件/奖励：无/效果：/获取：”等套模板句式，仅保留非显性经验奖励说明与必要技能用法；补齐匠魂宝典（`mighty_smelting` 3 页与 `language.lang`、`tinkers_gadgetry` 2 页、2 条防具强化英文页及 `mantle` 目录标题 `Section List`）、`simplytooltips` 全部 119 件物品及标签徽章汉化，以及 `farmersdelight`/`ftbteams`/`ftbquests`/`ftblibrary`/`waystones`/`curios`/`jei`/`numismatics`/`moonlight`/`supplementaries` 等剩余缺失词条（资源包总计 5,020 条翻译）。全部回归测试与打包检查再次通过。

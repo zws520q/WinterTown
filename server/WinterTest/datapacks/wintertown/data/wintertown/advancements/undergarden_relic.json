@@ -3,8 +3,8 @@
     "icon": {
       "item": "undergarden:cloggrum_ingot"
     },
-    "title": "地底异界的馈赠",
-    "description": "带回一块扼塞锭，为冬日小镇的旅行陈列室添上来自深暗之园的新展品。",
+    "title": "扼塞锭",
+    "description": "在深暗之园开采扼塞矿并烧炼出扼塞锭，用于制作深暗装备，奖励 25 经验。",
     "frame": "goal",
     "show_toast": true,
     "announce_to_chat": false,
