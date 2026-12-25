@@ -78,3 +78,9 @@
 |[Noisium](https://modrinth.com/mod/noisium/version/gbYUKrDP)|2.3.0+mc1.20-1.20.1|双端|未检出|
 |[Radium](https://modrinth.com/mod/radium/version/n947JjJH)|0.12.4|双端|未检出|
 |[Alternate Current](https://modrinth.com/mod/alternate-current/version/kC6SY4Zp)|forge-mc1.20-1.7.0|双端|未检出|
+
+## 0.5.0 冒险增量
+
+独立本地叠加层使用 [精确版本、发行链接、许可和散列](v05/versions.lock.json)。双端新增末地主岛 2.0.6、Extras 4.0.3、Paxi 4.0、灾变 3.31、Lionfish API 3.0、诡厄 2.5.62.2 和 Patchouli 85，复用 YUNG’s API 4.0.6 与 Curios 5.14.1。客户端另装 Loot Beams Refork 3.4.7、Nirvana Lib 2.2.0、Common Networking 1.0.6 和 Enhanced Boss Bars 1.1.3，配套血条资源包 1.6 单计。共 106 个独立 JAR，客户端 103，服务端 95。
+
+Twilight Endgame 1.0.0 专用服试启缺 GeckoLib，已剔除。暮色王冠使用现有实体和 Lootr。仅在隔离新档使用，移除会丢失新增注册内容和进度，回退用升级前备份。详见[隔离验收与缺测](docs/wintertown/v05-gate.md)。
