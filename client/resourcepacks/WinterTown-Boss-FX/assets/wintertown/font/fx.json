@@ -1,0 +1,40 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "wintertown:font/warn.png",
+      "height": 18,
+      "ascent": 18,
+      "chars": [
+        "\ue001"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "wintertown:font/guard_break.png",
+      "height": 18,
+      "ascent": 18,
+      "chars": [
+        "\ue002"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "wintertown:font/boss_slain.png",
+      "height": 18,
+      "ascent": 18,
+      "chars": [
+        "\ue003"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "wintertown:font/player_death.png",
+      "height": 18,
+      "ascent": 18,
+      "chars": [
+        "\ue004"
+      ]
+    }
+  ]
+}

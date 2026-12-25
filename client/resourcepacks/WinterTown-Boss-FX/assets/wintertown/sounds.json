@@ -1,0 +1,27 @@
+{
+  "fx.warn": {
+    "sounds": [
+      "wintertown:fx/warn"
+    ]
+  },
+  "fx.guard_break": {
+    "sounds": [
+      "wintertown:fx/guard_break"
+    ]
+  },
+  "fx.boss_slain": {
+    "sounds": [
+      "wintertown:fx/boss_slain"
+    ]
+  },
+  "fx.player_death": {
+    "sounds": [
+      "wintertown:fx/player_death"
+    ]
+  },
+  "fx.chest_gather": {
+    "sounds": [
+      "wintertown:fx/chest_gather"
+    ]
+  }
+}
