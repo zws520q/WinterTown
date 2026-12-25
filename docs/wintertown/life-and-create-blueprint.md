@@ -66,15 +66,15 @@ flowchart LR
 
 ### 1.1 已安装生活、机械、锻造与建筑模组精准台账
 
-准确盘点包内已有资产是严禁重复推荐与避免冲突的前提——尤其是 **`Brewin' And Chewin' 3.2.1` 与 13 款 Create 6.0.8 生态模组已经实装在包内**：
+准确盘点包内已有资产是严禁重复推荐与避免冲突的前提——尤其是 **`Brewin' And Chewin' 3.2.1` 与 14 款 Create 6.0.8 生态模组（本体 + 13 款拓展）已经实装在包内**：
 
 | 领域分类 | 已安装模组与精确版本 | 现状备注与仓库依据 |
 |---|---|---|
-| **机械动力本体与核心拓展（13 款）** | `Create mc1.20.1-6.0.8`、`Create: Steam 'n' Rails 1.7.4+forge-mc1.20.1`、`Create Crafts & Additions forge-1.20.1-1.3.3`、`Create Slice & Dice 3.6.0`、`Create: Central Kitchen 1.5.1`、`Create: Connected 1.2.4-mc1.20.1`、`Create: Copycats+ 3.0.10+mc.1.20.1-forge`、`Create: Interiors 1.20.1-forge-0.6.0`、`Create Deco 2.0.3-1.20.1-forge`、`Create: Diesel Generators 1.20.1-1.3.12`、`Create: Enchantment Industry 2.5.4c`（beta）+ `Create: Dragons Plus 1.11.9`（beta）、`Create: Numismatics 1.1.0+forge-mc1.20.1`、`Create: Trading Floor 2.0.5` | 全部锁定 Create `6.0.8` 适配版（`v04/versions.lock.json`）；唯一货币为 `Numismatics` 六档硬币（铜 1 / 锌 8 / 铁 16 / 黄铜 64 / 金 512 / 下界合金 4096）；`Crafts & Additions` 当前用于交流发电给 `Building Gadgets 2` 充电（`l03.snbt` 第 8 题）；`Enchantment Industry` 与 `Dragons Plus` 为上游 beta，服务端冷启已过、机器运转【待客户端实测】 |
+| **机械动力本体与核心拓展（14 款：本体 + 13 款拓展）** | `Create mc1.20.1-6.0.8`、`Create: Steam 'n' Rails 1.7.4+forge-mc1.20.1`、`Create Crafts & Additions forge-1.20.1-1.3.3`、`Create Slice & Dice 3.6.0`、`Create: Central Kitchen 1.5.1`、`Create: Connected 1.2.4-mc1.20.1`、`Create: Copycats+ 3.0.10+mc.1.20.1-forge`、`Create: Interiors 1.20.1-forge-0.6.0`、`Create Deco 2.0.3-1.20.1-forge`、`Create: Diesel Generators 1.20.1-1.3.12`、`Create: Enchantment Industry 2.5.4c`（beta）+ `Create: Dragons Plus 1.11.9`（beta）、`Create: Numismatics 1.1.0+forge-mc1.20.1`、`Create: Trading Floor 2.0.5` | 全部锁定 Create `6.0.8` 适配版（`versions.lock.json` 与 `v04/versions.lock.json`）；唯一货币为 `Numismatics` 六档硬币（铜 1 / 锌 8 / 铁 16 / 黄铜 64 / 金 512 / 下界合金 4096）；`Crafts & Additions` 当前用于交流发电给 `Building Gadgets 2` 充电（`l03.snbt` 第 8 题）；`Enchantment Industry` 与 `Dragons Plus` 为上游 beta，服务端冷启已过、机器运转【待客户端实测】 |
 | **农耕、烹饪与轻四季（6 款）** | `Farmer's Delight 1.20.1-1.3.4`、**`Brewin' And Chewin' 1.20.1-3.2.1`**、`Ocean's Delight 1.0.2-1.20`、`My Nether's Delight 1.20.1-1.10.4-backport.1`、`Tinkers' Delight 2.0.3`、`Ecliptic Seasons 0.15.6.2` | `Brewin' And Chewin'` 已由 `WinterTown-ZH` 补齐 129 条全简中（含 18 种发酵饮品、亚麻/绯红奶酪与炽烈芝士火锅）；`Cultural Delights 0.16.7` 因空白汤配方与未知战利品表已剔除（`v04-gate.md`）；`Ecliptic Seasons` 经 `server/config/eclipticseasons-common.toml` 与 `wintertown` 数据包 15 套曲线锁死全年保底 `>= 1.0x` 不枯萎、应季 1.35x～1.50x 加速、关闭体温与湿度停种、`SimpleGreenHouseMode = true`、`GreenHouseCheckMode = "TOP_ONLY"`、`EnableSeasonalFishing = false` |
 | **匠魂锻造体系（4 款）** | `Tinkers' Construct 3.11.2.166`、`Mantle 1.11.128`、`Tinkers' Things 1.3.2`、`Json Things 0.9.9` | 已由纯数据包 `v04/wintertown_create` 打通 Create 粉碎铁矿在 800°C / 3 秒熔为 90 mB 熔铁（零 Mixin 风险，继续禁用高危 `TCIntegrations`）；`WinterTown-ZH` 已补齐匠魂宝典汉化页 |
 | **仓储、搬运与随身装备（4 款）** | `Storage Drawers 1.20.1-12.15.1`、`Sophisticated Backpacks 1.20.1-3.26.27.2293`、`Sophisticated Core 1.20.1-1.5.50.2543`、`Carry On 2.1.6` | 已形成“背包 + 徒手搬箱 + 抽屉墙”前中期底座，尚未接入 Create 6.0.8 原生仓储物流指引 |
-| **建筑、家具与灯饰（8 款）** | `Handcrafted 3.0.6`（+ `Resourceful Lib 2.1.29`）、`Supplementaries 1.20-3.1.45-forge`（+ `Moonlight Lib 1.20-2.16.40-forge`）、`Night Lights 1.1`、`Macaw's Furniture 3.4.1`、`Cluttered 3.0.3-1.20.1`、`Construction Wand 1.20.1-2.11`、`Building Gadgets 2 1.0.8`、`Comforts 6.4.0+1.20.1` | 覆盖精细家具、桌面摆件、彩灯路标与批量建造工具；`v04/wintertown_create/pack.mcmeta` 当前过滤了 `buildinggadgets2` 缺失 Patchouli 时的手册配方（待冒险 v2 引入 Patchouli 时同步复核） |
+| **建筑、家具与灯饰（8 款功能模组，另含 2 依赖库）** | `Handcrafted 3.0.6`（+ `Resourceful Lib 2.1.29`）、`Supplementaries 1.20-3.1.45-forge`（+ `Moonlight Lib 1.20-2.16.40-forge`）、`Night Lights 1.1`、`Macaw's Furniture 3.4.1`、`Cluttered 3.0.3-1.20.1`、`Construction Wand 1.20.1-2.11`、`Building Gadgets 2 1.0.8`、`Comforts 6.4.0+1.20.1` | 覆盖精细家具、桌面摆件、彩灯路标与批量建造工具；`v04/wintertown_create/pack.mcmeta` 当前过滤了 `buildinggadgets2` 缺失 Patchouli 时的手册配方（待冒险 v2 引入 Patchouli 时同步复核） |
 | **信息、性能与开发工具链** | `JEI 15.56.0.205`、`AppleSkin 2.5.1+mc1.20.1`、`Jade 11.13.4+forge`、`Embeddium 0.3.31+mc1.20.1`、`Entity Culling 1.12.3`、`ModernFix 5.29.1`、`FerriteCore 6.0.1`、`Noisium 2.3.0`、`Radium 0.12.4`、`Alternate Current 1.7.0`、`spark 1.10.53`、`Chunky 1.3.146`、`Ready Player Fun 3.0.1.2` | 无 `KubeJS` / `CraftTweaker`，坚持纯数据包 + 受管配置 + Python 脚本校验（`tools/pack.py`、`tools/alpha.py`、`tools/v04.py`、`tools/extract_catalog.py`）；`WinterTown-ZH` 现有 49 文件 5,020 条补译 |
 
 ### 1.2 现有生活任务书与工具链能力核查【仓库实证】
@@ -138,7 +138,7 @@ flowchart LR
    - **`create:factory_gauge`**（工厂仪表）：贴于墙面监控全网任意物品库存，低于阈值时自动向物流网络发起配方原料下单或补货请求；
    - **`create:redstone_requester`**（红石请求器）与 **邮箱（`*_postbox`）**：前者按红石脉冲定时下单标准料包，后者对接 `Steam 'n' Rails` / 原生火车站点，列车停靠瞬间自动把车厢包裹收进站内物流网。
 2. **附属兼容边界（`Create 6.0.8` + Flywheel 1.0）**：
-   - 包内已有 12 款 Create 拓展均已在 `v04/versions.lock.json` 锁定 `6.0.8` 适配版本（【仓库实证】）；
+   - 包内已有 13 款 Create 拓展均已在 `versions.lock.json` 与 `v04/versions.lock.json` 锁定 `6.0.8` 适配版本（【仓库实证】）；
    - **`Create 6.0.8` 与 `Storage Drawers 12.15.1` 实查关键踩坑【联网查证】**：打包机 + 仓储链接站可直接贴 `Drawer Controller`（抽屉管理器）向外读库存并打包出货；**但在包裹回库方向，若混装包裹内含抽屉墙尚未锁定/未分配槽位的物品，打包机与青蛙港极易卡死停摆**！因此第 4 章大仓库标准拓扑强制采用**「中转保险库先解包 → 过滤分流进锁定抽屉墙」**的两级回库方案。
 3. **`schematics/` 单人 vs 多人服务端分发机制【联网查证】**：
    - Create 的蓝图（`.nbt`）默认从**客户端实例目录下的 `schematics/`** 读取；在多人联机时，玩家把空蓝图放进**蓝图桌（Schematic Table）**选定客户端本地的 `.nbt` 后，Create 会自动通过内置网络协议把文件上传到服务端 `schematics/uploaded/<玩家名>/` 并写入蓝图物品，随后放进**蓝图大炮（Schematicannon）**即可全自动建造（无需服主手工拷贝到服务端）；
@@ -549,7 +549,7 @@ flowchart TD
 | 图鉴章 | 定位与预计规模 | 分区设计 | 脚本自动提取与过滤规则（扩展 `tools/extract_catalog.py`） | 白名单奖励 |
 |---|---|---|---|---|
 | **图鉴三 `C03` · 美食与菜品全收集**（`4030000000000000`） | 配合《生活调味料：胡萝卜版》加血，预计收录 **160～210 道** 优质料理与茶酒 | 6 大网格区：① 农夫热汤与主菜；② 整盘共享盛宴；③ 发酵佳酿与奶酪；④ 草药热茶与咖啡；⑤ 水产与海洋海鲜；⑥ 下界异界与机械甜点 | ① 数据源：冷启 `level.dat` `item` 注册表 + 模组 JAR 烹饪/发酵/切菜配方输出表（`recipes/cooking`、`fermenting`、`cutting` 等）；② 过滤：严格对齐 `solcarrot-server.toml` 有效口径，排除 `blacklist`、生肉生鱼种子、不可直接食用的半成品面团与占位物品；③ 强校：每条必过注册表存在性与简中译名存在性检查 | 单菜零奖励；仅 25% / 50% / 75% / 100% 四档总里程碑发放纪念装饰或少量硬币 |
-| **图鉴四 `C04` · 机械动力核心模块速查**（`4040000000000000`） | 解决新手“忘了某个组件叫啥名干嘛用”，精选 **80～95 个** 高频核心功能组件 | 7 大功能速查区：① 动力与传动；② 基础单机加工；③ 流体与蒸汽锅炉；④ 自动农场与中央厨房；⑤ 仓储发报与蛙港物流；⑥ 蒸汽列车与轨道；⑦ 货币商店与附魔工业 | ① 数据源：冷启 `level.dat` 中 `create` 及 12 款已装 Create 拓展命名空间；② 过滤：通过功能白名单标签 + 正则剔除纯建筑装饰色块、楼梯台阶、栅栏门、染色变体与 `incomplete_*` 过渡半成品，只保留核心功能部件；③ 强校：每条 1 句 PR #19 直白用途 + 提示悬停按住 W 看思索 | 单件零奖励；总收集达 50% / 100% 发放荣誉徽章纪念奖 |
+| **图鉴四 `C04` · 机械动力核心模块速查**（`4040000000000000`） | 解决新手“忘了某个组件叫啥名干嘛用”，精选 **80～95 个** 高频核心功能组件 | 7 大功能速查区：① 动力与传动；② 基础单机加工；③ 流体与蒸汽锅炉；④ 自动农场与中央厨房；⑤ 仓储发报与蛙港物流；⑥ 蒸汽列车与轨道；⑦ 货币商店与附魔工业 | ① 数据源：冷启 `level.dat` 中 `create` 及 13 款已装 Create 拓展命名空间；② 过滤：通过功能白名单标签 + 正则剔除纯建筑装饰色块、楼梯台阶、栅栏门、染色变体与 `incomplete_*` 过渡半成品，只保留核心功能部件；③ 强校：每条 1 句 PR #19 直白用途 + 提示悬停按住 W 看思索 | 单件零奖励；总收集达 50% / 100% 发放荣誉徽章纪念奖 |
 
 ### 6.5 PR #19（`12d8203`）唯一中文宪法与可执行验收正则
 
@@ -606,7 +606,7 @@ MAX_DESC_LEN = 160
 
 | 维度 | v0.4.0 现状【仓库实证】 | 叠加冒险 v2（v0.5.0）【估算】 | 再叠加本篇生活慢生活【估算】 | 告警与止损红线【待客户端实测】 |
 |---|---|---|---|---|
-| **总独立模组数** | 95（客 92 / 服 88） | ~103～105（客 100～102 / 服 94～96） | **~108～111**（方案 A +6 JAR / 方案 B +5 JAR；客 105～108 / 服 100～103） | 总数严控 ≤ 115，绝不引入多余重型前置库 |
+| **总独立模组数** | 95（客 92 / 服 88） | ~103～105（客 100～102 / 服 94～96） | **~108～111**（方案 A +6 JAR / 方案 B +5 JAR；客 105～108 / 服 99～102） | 总数严控 ≤ 115，绝不引入多余重型前置库 |
 | **服务端 JVM 堆内存增量** | 空载 ~530 MB（v0.2 实测）；v0.4 冷启通过 | 空载预计 ≤ 1.5 GB，3 人常驻 ~2.8～3.8 GB | 新增生活模组静态增量 **【估算】+120～200 MB**；全包 3～5 人常驻预计 ~3.0～4.2 GB（离 6 GB 上限留足 ≥ 1.8 GB 余量） | 常驻堆持续 > 5.2 GB 时触发 `spark` 内存快照排查 |
 | **客户端内存与 FPS 影响** | 16 GB / 4060 基线，含 `Embeddium 0.3.31` | 镇内 ≥ 90 FPS，Boss 演出 1% Low 降幅 ≤ 5% | 新增生活模组静态增量 **【估算】+150～240 MB**，无重型着色器与常驻粒子，帧率影响几乎为零（【估算】< 1%）；**真正影响客户端帧率的是大型 Create 动体工厂密度** | 工业区 1% Low FPS 跌破 45 FPS 时开启 Flywheel 实例化诊断并分流厂区 |
 | **服务端 MSPT 增量** | v0.2 空载 3.0 ms | 3 人探索 + 工厂预期 ≤ 25 ms | 新增生活模组事件驱动常驻开销 **【估算】< 0.5 ms**；全包常规运行目标仍锁定 **≤ 25 ms** | 连续 60 秒 MSPT > 40 ms 触发止损排查 |
