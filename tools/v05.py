@@ -1,6 +1,7 @@
 """Local-only 1.20.1 overlay. Never start Java, accept terms or edit an existing game."""
 import argparse
 import hashlib
+import io
 import json
 import re
 import shutil
@@ -63,18 +64,34 @@ def inventory(side):
     return rows
 
 
+def manifests(archive, name):
+    if "META-INF/mods.toml" in archive.NameToInfo:
+        yield name, tomllib.loads(archive.read("META-INF/mods.toml").decode("utf-8-sig"))
+    metadata = "META-INF/jarjar/metadata.json"
+    if metadata in archive.NameToInfo:
+        for child in json.loads(archive.read(metadata))["jars"]:
+            entry = child["path"]
+            with zipfile.ZipFile(io.BytesIO(archive.read(entry))) as nested:
+                yield from manifests(nested, name + "!" + entry)
+
+
 def verify_folder(side, folder):
     rows = inventory(side)
     require({p.name for p in folder.glob("*.jar")} == rows.keys(), "JAR set mismatch")
     owners = {"minecraft": "1.20.1", "forge": "47.4.32"}
+    edges = []
     for name, (sha, size) in rows.items():
         verify(folder / name, "sha512", sha, size)
         with zipfile.ZipFile(folder / name) as z:
-            if "META-INF/mods.toml" not in z.namelist():
-                continue
-            info = tomllib.loads(z.read("META-INF/mods.toml").decode("utf-8-sig"))
-            for mod in info["mods"]:
-                owners[mod["modId"]] = name
+            for source, info in manifests(z, name):
+                for mod in info["mods"]:
+                    owners[mod["modId"]] = source
+                for group in info.get("dependencies", {}).values():
+                    for dep in group:
+                        if dep.get("mandatory") and dep.get("side", "BOTH") in ("BOTH", side.upper()):
+                            edges.append((source, dep["modId"], dep.get("versionRange", "")))
+    missing = {key for _, key, _ in edges} - owners.keys()
+    require(not missing, f"Missing mandatory providers: {missing}")
     for m in read_json(LOCK)["mods"]:
         if side not in m["sides"]:
             continue
@@ -83,7 +100,7 @@ def verify_folder(side, folder):
             if dep["side"] in ("BOTH", side.upper()):
                 require(dep["id"] in owners, dep["id"])
     require(owners["yungsapi"] == "YungsApi-1.20-Forge-4.0.6.jar", "Review YUNG API")
-    return {"sha512": {k: v[0] for k, v in rows.items()}, "providers": owners}
+    return {"sha512": {k: v[0] for k, v in rows.items()}, "providers": owners, "edges": edges}
 
 
 def inject(folder, pack):
@@ -170,6 +187,22 @@ def check():
         read_json(path)
     for path in BASE.rglob("*.toml"):
         tomllib.loads(path.read_text("utf8"))
+    tables = read_json(BASE / "tables.json")
+    require(len(tables) == 74 and set(tables.values()) == {1, 2, 3, 4}, "Loot tier drift")
+    root = PACK / "data/wintertown_adventure"
+    for slot in read_json(BASE / "slots.json"):
+        if "advancement" in slot:
+            path = slot["advancement"].partition(":")[2]
+            require((root / f"advancements/{path}.json").is_file(), path)
+    functions = root / "functions"
+    for path in functions.rglob("*.mcfunction"):
+        code = path.read_text("utf8")
+        for link in re.findall(r"function wintertown_adventure:([a-z0-9_/]+)", code):
+            require((functions / (link + ".mcfunction")).is_file(), link)
+    for path in (root / "advancements").rglob("*.json"):
+        fn = read_json(path).get("rewards", {}).get("function")
+        if fn:
+            require((functions / (fn.split(":")[1] + ".mcfunction")).is_file(), fn)
     for tier in TIERS:
         pools = read_json(PACK / f"data/wintertown_adventure/loot_tables/inject/{tier}.json")["pools"]
         require(len(pools) == 2 and all(p["rolls"] == 1 and p["entries"] for p in pools)
