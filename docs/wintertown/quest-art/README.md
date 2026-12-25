@@ -1,8 +1,30 @@
-# WinterTown 0.4 任务书背景挂接
+# WinterTown 0.5.0 任务书背景与首领演出
 
-[13 章片段](images.json) · [验证记录](CHECKS.md) · [资源包及逐图许可](../../../client/resourcepacks/WinterTown-Quests-Art/CREDITS.md)
+[18 章片段](images.json) · [验证记录](CHECKS.md) · [插画来源](../../../client/resourcepacks/WinterTown-Quests-Art/CREDITS.md) · [字形与音效来源](../../../client/resourcepacks/WinterTown-Boss-FX/CREDITS.md)
 
-适配 Minecraft Java 1.20.1、Forge 47.4.32、FTB Quests 2001.4.18 和 FTB Library 2001.2.9。按[新版方案](../v0.4-expansion-plan.md)第 1、2、6、7 节和本轮清单命名。旧[导航](../guide/CHAPTERS.md)中的 Animyth 和附加包标题不沿用。L05 暂作匠魂资源索引，各章索引均不分配游戏 ID。
+目标环境为 Minecraft Java 1.20.1、Forge 47.4.32、FTB Quests 2001.4.18 和 FTB Library 2001.2.9。保留 0.4 的 13 张原图和索引，按[冒险规划](../adventure-system-blueprint-v2.md)与[生活规划](../life-and-create-blueprint.md)新增五张。章节索引不分配游戏 ID。新增条目是待挂接的资源，未写入任务定义。
+
+## 首领演出
+
+单独启用 [WinterTown-Boss-FX](../../../client/resourcepacks/WinterTown-Boss-FX/)，文件夹模式选项值为 `file/WinterTown-Boss-FX`。字体使用 `wintertown:fx`，四张透明 PNG 各自对应一个码位，双字也只发送一个码位。调用时保持白色以保留原色，避免粗体、斜体和额外换行。蓝图第 6 章的示例 ID 请换成下表的实际 ID。
+
+| 标题 | 码位 | 声音事件 |
+|---|---|---|
+| 危 | U+E001 | `wintertown:fx.warn` |
+| 破盾 | U+E002 | `wintertown:fx.guard_break` |
+| 讨伐 | U+E003 | `wintertown:fx.boss_slain` |
+| 死 | U+E004 | `wintertown:fx.player_death` |
+| 聚箱 | 仅音效 | `wintertown:fx.chest_gather` |
+
+下列命令供隔离测试世界内的玩家本人试播。资源包不包含触发逻辑。对照[熔岩模拟](previews/fx_dark.png)与[雪地模拟](previews/fx_light.png)，按从左至右、从上至下的顺序检查四个码位。
+
+```mcfunction
+/title @s times 2 12 4
+/title @s title {"text":"\uE001","font":"wintertown:fx","color":"white"}
+/playsound wintertown:fx.warn master @s ~ ~ ~ 1 1
+```
+
+两个资源包均需由集成端收录、启用。基线的忽略规则会排除首领资源包中的新文件，后续增加素材时要检查 Git 清单。验证依赖 Python 3、Pillow、NumPy、FFmpeg（含 ebur128 滤镜）及 ffprobe，在仓库根执行 `py -3 docs/wintertown/quest-art/verify.py`。
 
 ## 接入步骤
 
@@ -30,6 +52,9 @@
 | [A02](previews/a02.png) | 普通天境 | `bg_a02_aether.png` | 22 × 12.375 |
 | [A03](previews/a03.png) | 深暗之园 | `bg_a03_undergarden.png` | 22 × 12.375 |
 | [A04](previews/a04.png) | 暮色森林 | `bg_a04_twilight.png` | 22 × 12.375 |
+| [A05](previews/a05.png) | 灾变 | `bg_a05_cataclysm.png` | 22 × 12.375 |
+| [A06](previews/a06.png) | 诡厄巫法 | `bg_a06_goety.png` | 22 × 12.375 |
+| [L00](previews/l00.png) | 生活与机械总览 | `bg_l00_town_life.png` | 22 × 12.375 |
 | [L01](previews/l01.png) | 农夫乐事 | `bg_l01_farm.png` | 22 × 12.375 |
 | [L02](previews/l02.png) | 机械动力与货币商店 | `bg_l02_market.png` | 22 × 12.375 |
 | [L03](previews/l03.png) | 建筑与家具 | `bg_l03_furniture.png` | 22 × 12.375 |
@@ -37,6 +62,8 @@
 | [L05](previews/l05.png) | 匠魂锻造与平地工具 | `bg_l05_forge.png` | 22 × 12.375 |
 | [C01](previews/c01.png) | 饰品全收集 | `bg_c01_relics.png` | 22 × 12.375 |
 | [C02](previews/c02.png) | 武器全收集 | `bg_c02_armory.png` | 22 × 12.375 |
+| [C03](previews/c03.png) | 美食与菜品全收集 | `bg_c03_cuisine.png` | 22 × 12.375 |
+| [C04](previews/c04.png) | 机械动力核心模块速查 | `bg_c04_machinery.png` | 22 × 12.375 |
 
 ## 坐标与绘制
 
