@@ -173,6 +173,8 @@ def stage(side, dest):
     filters[:] = [x for x in filters if "buildinggadgets2" not in x["namespace"]]
     dump(create / "pack.mcmeta", meta)
     shutil.copytree(PACK, packs / PACK.name)
+    for path, entry in v05_book.collection_entries(dest / "config/ftbquests/quests", packs / PACK.name):
+        dump(path, entry)
     report["loot"] = inject(dest / "mods", packs / PACK.name)
     dump(packs.parent / "datapack_load_order.json",
          {"loadOrder": ["wintertown", create.name, PACK.name]})
@@ -190,6 +192,8 @@ def check():
     tables = read_json(BASE / "tables.json")
     require(len(tables) == 74 and set(tables.values()) == {1, 2, 3, 4}, "Loot tier drift")
     root = PACK / "data/wintertown_adventure"
+    v05_book.overlay(alpha.BOOK)
+    require(len(dict(v05_book.collection_entries(alpha.BOOK, PACK))) == 397, "Collection IDs")
     for slot in read_json(BASE / "slots.json"):
         if "advancement" in slot:
             path = slot["advancement"].partition(":")[2]

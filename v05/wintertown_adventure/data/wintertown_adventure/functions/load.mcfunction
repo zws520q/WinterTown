@@ -1,3 +1,5 @@
+scoreboard objectives add wt_c01 dummy
+scoreboard objectives add wt_c02 dummy
 scoreboard objectives add wt_fx_toggle trigger
 scoreboard objectives add wt_mode dummy
 scoreboard objectives add wt_dead deathCount
