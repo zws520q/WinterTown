@@ -146,6 +146,15 @@ class Adventure(unittest.TestCase):
         self.assertEqual(limits["monstrosityPlayerLimit"], 1)
         self.assertLessEqual(max(limits.values()), 8)
 
+    def test_launcher_rejects_bom_and_duplicate_keys(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "options.txt"
+            source = (alpha.ALPHA / path.name).read_bytes()
+            for content in (b"\xef\xbb\xbf" + source, source.rstrip() + b"\nresourcePacks:[]\n"):
+                path.write_bytes(content)
+                with self.assertRaises(ValueError):
+                    v05.verify_client(path.parent, read_json(v05.LOCK))
+
     def test_resources(self):
         v05.check()
 

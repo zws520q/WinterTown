@@ -133,6 +133,83 @@ def inject(folder, pack):
     return matched
 
 
+FX = alpha.ART.with_name("WinterTown-Boss-FX")
+RESOURCE_DIRS = (alpha.LANG, alpha.ART, FX)
+
+
+def client_options(dest, lock):
+    """Retain launcher/keybind lines and extend the inherited resource list once."""
+    shutil.copytree(FX, dest / "resourcepacks" / FX.name)
+    path = dest / "options.txt"
+    lines = path.read_text("utf-8-sig").splitlines()
+    keys = [i for i, line in enumerate(lines) if line.startswith("resourcePacks:")]
+    require(len(keys) == 1, "Expected one resourcePacks setting")
+    index = keys[0]
+    enabled = json.loads(lines[index].partition(":")[2])
+    required = ["file/" + src.name for src in RESOURCE_DIRS]
+    required.extend("file/" + m["filename"] for m in lock["resourcepacks"])
+    for pack in required:
+        if pack not in enabled:
+            enabled.append(pack)
+    require(len(enabled) == len(set(enabled)), "Duplicate resource pack")
+    lines[index] = "resourcePacks:" + json.dumps(enabled, separators=(",", ":"))
+    pending = path.with_suffix(".new")
+    with pending.open("x", encoding="utf8") as stream:
+        stream.write("\n".join(lines) + "\n")
+    pending.replace(path)
+    return verify_client(dest, lock)
+
+
+def verify_client(dest, lock):
+    options = (dest / "options.txt").read_bytes()
+    require(not options.startswith(b"\xef\xbb\xbf"), "BOM in options.txt")
+    lines = options.decode("utf8").splitlines()
+    other = [line for line in lines if not line.startswith("resourcePacks:")]
+    source = (alpha.ALPHA / "options.txt").read_text("utf-8-sig").splitlines()
+    require(other == [line for line in source if not line.startswith("resourcePacks:")],
+            "Changed launcher options")
+    settings = [line for line in lines if line.startswith("resourcePacks:")]
+    require(len(settings) == 1, "Expected one resourcePacks setting")
+    enabled = json.loads(settings[0].partition(":")[2])
+    require(enabled[:2] == ["vanilla", "mod_resources"] and len(set(enabled)) == len(enabled),
+            "Invalid resource order")
+    resources = dest / "resourcepacks"
+    hashes = {}
+    for src in RESOURCE_DIRS:
+        require("file/" + src.name in enabled, src.name)
+        target = resources / src.name
+        require(read_json(target / "pack.mcmeta")["pack"]["pack_format"] == 15, src.name)
+        for path in src.rglob("*"):
+            if path.is_file():
+                rel = path.relative_to(src.parent)
+                data = (resources / rel).read_bytes()
+                require(data == path.read_bytes(), str(rel))
+                hashes[rel.as_posix()] = hashlib.sha512(data).hexdigest()
+    for m in lock["resourcepacks"]:
+        require("file/" + m["filename"] in enabled, m["filename"])
+        verify(resources / m["filename"], "sha512", m["sha512"], m["fileSize"])
+    art = resources / alpha.ART.name / "assets/wintertown/textures/quests/bg"
+    fx = resources / FX.name / "assets/wintertown"
+    providers = read_json(fx / "font/fx.json")["providers"]
+    events = read_json(fx / "sounds.json")
+    names = ("warn", "guard_break", "boss_slain", "player_death", "chest_gather")
+    require(len(list(art.glob("*.png"))) == 18 and len(providers) == 4 and len(events) == 5,
+            "Unexpected art or FX count")
+    for i, name in enumerate(names):
+        if i < 4:
+            provider = providers[i]
+            require(provider["type"] == "bitmap" and provider["chars"] == [chr(0xE001 + i)]
+                    and provider["file"] == f"wintertown:font/{name}.png"
+                    and (fx / f"textures/font/{name}.png").is_file(), name)
+        require(events["fx." + name]["sounds"] == ["wintertown:fx/" + name]
+                and (fx / f"sounds/fx/{name}.ogg").read_bytes().startswith(b"OggS"), name)
+    book = dest / "config/ftbquests/quests"
+    v05_book.overlay(book)
+    return dict(enabled=enabled, bom=False, backgrounds=18, glyphs=4, sounds=5,
+                options_sha512=hashlib.sha512(options).hexdigest(), assets=hashes,
+                chapters=len(list((book / "chapters").glob("*.snbt"))), quests=alpha.check_book(book))
+
+
 def stage(side, dest):
     isolated(dest)
     require(not dest.exists(), "Use an unused lab directory")
@@ -151,14 +228,7 @@ def stage(side, dest):
     shutil.copytree(BASE / "config", dest / "config", dirs_exist_ok=True)
     if side == "client":
         shutil.copytree(BASE / "client", dest / "config", dirs_exist_ok=True)
-        options = dest / "options.txt"
-        lines = options.read_text("utf8").splitlines()
-        for i, line in enumerate(lines):
-            if line.startswith("resourcePacks:"):
-                packs = json.loads(line.partition(":")[2])
-                packs.extend("file/" + m["filename"] for m in lock["resourcepacks"])
-                lines[i] = "resourcePacks:" + json.dumps(packs)
-        options.write_text("\n".join(lines) + "\n", "utf8")
+        report["client"] = client_options(dest, lock)
     packs = dest / "config/paxi/datapacks"
     packs.mkdir(parents=True)
     staged = dest / ("WinterTownTrial/datapacks" if side == "server" else "datapacks")
