@@ -17,7 +17,10 @@ def overlay(book):
     rows = {q["id"]: q["y"] for q in ch["quests"]}
     require(len(rows) == 37 and tuple(rows.get(f"300000000000004{i}") for i in range(1, 5))
             == ROWS, "B00 stars")
-    require(sorted(link["x"] for link in ch["quest_links"]) == list(COLUMNS), "B00 columns")
+    routes = {(link["x"], link["y"]): link["linked_quest"] for link in ch["quest_links"]}
+    for i, x in enumerate(COLUMNS, 1):
+        target = read_json(book / f"chapters/a0{i}.snbt")["quests"][0]["id"]
+        require(routes.get((x, -6.5)) == target, f"B00 column a0{i}")
 
 
 def collection_entries(book, pack):

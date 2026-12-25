@@ -45,7 +45,7 @@ def check_quest(chapter, quest, register):
     if len(quest["subtitle"]) > 36 or len(description) > 160:
         warnings.warn(f"建议拆分长文案 {key}", stacklevel=2)
     require(not {"can_repeat", "repeatable", "repeat_delay", "autoclaim_rewards",
-                 "team_reward", "auto_claim"}.intersection(quest), f"Unsafe flags: {key}")
+                 "team_reward", "auto_claim", "auto", "consume_items"}.intersection(quest), f"Unsafe flags: {key}")
     if "rewards" not in quest:
         return
     allowed = GRANTS.get(chapter, {}).get(key)

@@ -9,8 +9,19 @@
 ```powershell
 py -3 -B tools/v05.py check
 py -3 -B tools/v05_gate.py regress review-tests
-py -3 -B tools/v05_gate.py audit review-audit --client client2 --server final2
+py -3 -B tools/v05_gate.py audit review-audit --client client-v05-rc --server s4
 ```
+
+## 第三阶段联调
+
+证据根下的 `stage3` 保存计划、六项回归日志、验收脚本及工程增量清单。`head-audit/audit.json` 是先前隔离门禁的基线，复核会比对两端每个模组的 SHA-512。以下命令及实测均限隔离实验室。不要向旧档安装或在已用目录重复暂存。
+
+- `client-v05-rc/verification.json` 记录 103 个锁定模组和 15 章 594 题。配置保留原键位、原版与模组资源、独立血条，默认启用中文、任务插画和首领演出包。`options.txt` 使用无 BOM 的 UTF-8。未开启图形客户端。
+- `stage3/s4.py` 使用原隔离 EULA、Forge 库和 95 个锁定模组。`stage3/RegistryProbe.java` 只通过 Java 17 的 premain 接口取得已加载类，收到 Done 后读取当前服的 ServerAdvancementManager。它没有字节码转换器，不增加服务端模组。`runs/s4/runtime-advancements.txt` 是同次运行导出的进度列表，`console.log` 记录 FTB Quests 的 15 章 594 题、八个里程碑、Paxi 三包、81.706 秒 Done 和完整保存。`process.json` 记录 stop 及退出码 0。客户端 Screen、Json Things 标记缺失和两个 Majrusz 版本查询失败另见原日志。
+- 暂存时按 C01、C02 实际物品任务生成 397 个隐藏进度。每个玩家首次在物品栏变动中检测到该种物品时加一，进度不撤销，丢弃不扣分。每档取总种类数的百分比并向上取整，饰品为 44、87、131、174，武器为 56、112、168、223。数据包不发物品，八个可引用进度由 FTB 任务关联个人手领取奖。未实测真人拾取、组队和领取，未回填旧记录。
+- 独立复核时另选未使用的报告输出目录，运行上面两条 `v05_gate.py` 命令。服务端和客户端可直接只读复核。初期的客户端与专用服证据保留在下节，原阶段的审计逻辑见工程提交 `e5886b6`。
+
+## 第一阶段历史记录
 
 - `plan.txt` 记录开工标准。`raw` 保存 Modrinth 项目、发行记录、下载件和 mods.toml。按 1.20.1 及 Forge 筛选，下载后对照发布方 SHA-512。策划的血条链接失效，改用同作者 [Naku 的项目](https://modrinth.com/mod/enhanced-boss-bars-mod/version/FsQhL7Dx)。Goety 首次超时、第二次 TLS 中断，第三次用 curl 从同一 CDN 成功，见 lock1.log、lock2.log、goety3.log、lock3.log。Goety 在 JAR 的 Forge 和游戏版本范围留下占位符，按发布元数据和实际启动核实。
 - `trial.json` 对应 [Twilight Endgame 1.0.0](https://modrinth.com/mod/twilight-endgame)，发行标明暮色，JAR 将 GeckoLib 标为非必需。以 88 个原服文件加候选试启，`runs/trial/console.log` 报缺 software/bernie/geckolib/animatable/GeoItem，无 Done，Java 退出 0 仍判失败。按批准改用保底。候选只留在实验材料中。没有新增服务端演出模组。

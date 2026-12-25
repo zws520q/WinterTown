@@ -76,7 +76,8 @@ class Adventure(unittest.TestCase):
         for chapter in ("g00", "a01", "l01", "c02"):
             with self.assertRaises(ValueError):
                 policy.check_quest(chapter, q, id)
-        for change in ({"rewards": [reward, reward]}, {"can_repeat": True}, {"id": "3000000000000001"}):
+        for change in ({"rewards": [reward, reward]}, {"can_repeat": True}, {"auto": "enabled"},
+                       {"consume_items": True}, {"team_reward": True}, {"id": "3000000000000001"}):
             with self.assertRaises(ValueError):
                 policy.check_quest("b00", q | change, id)
 
