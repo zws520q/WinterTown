@@ -8,10 +8,24 @@ from pack import read_json, require
 
 GRANTS = read_json(Path(__file__).with_name("reward_whitelist.json"))
 TERMS = {"Shift", "II", "III", "IV", "mB", "RPM", "FE"}
+CAPS = {"b00": {"numismatics:spur": 2, "minecraft:compass": 1},
+        "c01": {"minecraft:flower_pot": 1}, "c02": {"minecraft:flower_pot": 1}}
 FORBIDDEN = re.compile(
     r"[（(][^）)]*[A-Za-zＡ-Ｚａ-ｚ]|[（(][^）)]*[（(]|(?:[（(][^）)]*[）)]\s*){3}"
     r"|【(?:背景|提示|剧情|完成条件|奖励|效果|获取)】|(?:完成条件|效果|获取|奖励)\s*[:：]"
 )
+
+
+def check_grants(grants):
+    bosses = [*range(2, 9), *range(10, 21), *range(32, 40), *range(48, 53)]
+    valid = {"b00": {f"30000000000000{i:02X}" for i in bosses},
+             **{f"c0{n}": {f"40{n}000000000F00{i}" for i in range(1, 5)} for n in (1, 2)}}
+    require(grants.keys() == valid.keys(), "Unexpected reward chapter")
+    for chapter, rows in grants.items():
+        require(rows.keys() <= valid[chapter], "Unauthorized quest ID")
+        for allowed in rows.values():
+            require(allowed and all(type(n) is int and 1 <= n <= CAPS[chapter].get(key, 0)
+                                    for key, n in allowed.items()), "Unauthorized item or cap")
 
 
 def copy_check(text):
@@ -39,7 +53,7 @@ def check_quest(chapter, quest, register):
     require(allowed and isinstance(rewards, list) and len(rewards) == 1, f"Not granted: {key}")
     if chapter in {"c01", "c02"}:
         percent = 25 * int(key[-1])
-        require(f"{percent}%" in quest["title"] and all(
+        require(re.search(rf"(?<!\d){percent}%", quest["title"]) and all(
             t["type"] != "item" for t in quest["tasks"]), f"Expected collection milestone: {key}")
     require(all(t["type"] != "checkmark" for t in quest["tasks"]), f"Manual proof: {key}")
     reward = rewards[0]

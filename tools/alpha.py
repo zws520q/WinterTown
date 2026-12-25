@@ -2,7 +2,7 @@
 import argparse
 import re
 import shutil
-from quest_policy import check_quest, graph_check, copy_check
+from quest_policy import GRANTS, check_grants, check_quest, graph_check, copy_check
 from pathlib import Path
 
 from pack import DATA, LANG, ROOT, SHARED_CONFIGS, read_json, require, validate_lock
@@ -23,6 +23,7 @@ ADDONS = {"ftb-library-forge-2001.2.9.jar", "ftb-teams-forge-2001.3.2.jar",
 def check_book(book=BOOK, *, adventure=False):
     """Keep a JSON-compatible SNBT subset so CI can check the graph without a game."""
     data = read_json(book / "data.snbt")
+    check_grants(GRANTS)
     require(data["version"] == 13 and data["default_consume_items"] is False
             and data["default_autoclaim_rewards"] == "disabled"
             and data["default_reward_team"] is False, "Unsafe defaults")

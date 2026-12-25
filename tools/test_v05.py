@@ -77,6 +77,11 @@ class Adventure(unittest.TestCase):
             with self.assertRaises(ValueError):
                 policy.check_quest("b00", q | change, id)
 
+    def test_policy_file_cannot_authorize_equipment(self):
+        for bad in ({"cataclysm:infernal_forge": 1}, {"numismatics:spur": 3}):
+            with self.assertRaises(ValueError):
+                policy.check_grants(policy.GRANTS | {"b00": {"300000000000000B": bad}})
+
     def test_milestones(self):
         for chapter in ("c01", "c02"):
             for key in policy.GRANTS[chapter]:
