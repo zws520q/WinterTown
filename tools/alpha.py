@@ -2,7 +2,7 @@
 import argparse
 import re
 import shutil
-from graphlib import TopologicalSorter
+from quest_policy import check_quest, graph_check, copy_check
 from pathlib import Path
 
 from pack import DATA, LANG, ROOT, SHARED_CONFIGS, read_json, require, validate_lock
@@ -20,11 +20,12 @@ ADDONS = {"ftb-library-forge-2001.2.9.jar", "ftb-teams-forge-2001.3.2.jar",
           "ftb-quests-forge-2001.4.18.jar", "EternalStarlight-0.9.2.jar"}
 
 
-def check_book(book=BOOK):
+def check_book(book=BOOK, *, adventure=False):
     """Keep a JSON-compatible SNBT subset so CI can check the graph without a game."""
     data = read_json(book / "data.snbt")
     require(data["version"] == 13 and data["default_consume_items"] is False
-            and data["default_autoclaim_rewards"] == "disabled", "Unsafe defaults")
+            and data["default_autoclaim_rewards"] == "disabled"
+            and data["default_reward_team"] is False, "Unsafe defaults")
     ids = set()
 
     def register(obj):
@@ -36,16 +37,23 @@ def check_book(book=BOOK):
 
     groups = read_json(book / "chapter_groups.snbt")["chapter_groups"]
     require(len(groups) == 3, "Expected three custom groups")
-    adventure, life, collection = map(register, groups)
-    group_for = {"a": adventure, "b": adventure, "l": life, "c": collection, "g": ""}
+    exploration, life, collection = map(register, groups)
+    group_for = {"a": exploration, "b": exploration, "l": life, "c": collection, "g": ""}
     files = sorted((book / "chapters").glob("*.snbt"))
-    require({p.stem for p in files} == CHAPTERS, "Unexpected chapter files")
+    names = {p.stem for p in files}
+    require(CHAPTERS <= names <= (CHAPTERS | ({"a05", "a06"} if adventure else set())),
+            "Unexpected chapter files")
+    chapters = {}
     entries, links = set(), []
     count = 0
     for path in files:
         ch = read_json(path)
         register(ch)
         name = path.stem
+        chapters[name] = ch
+        copy_check(ch["title"])
+        for line in ch.get("subtitle", []):
+            copy_check(line)
         require(ch["filename"] == name, f"Filename drift: {name}")
         require(ch["group"] == group_for[name[0]], name)
         images = ch.get("images", [])
@@ -54,13 +62,9 @@ def check_book(book=BOOK):
         require(re.fullmatch(rf"wintertown:textures/quests/bg/bg_{name}_[a-z0-9_]+\.png", image)
                 and (ART / "assets" / image.replace(":", "/")).is_file(),
                 f"Invalid background: {image}")
-        if name == "b00":
-            graph = {q["id"]: q.get("dependencies", []) for q in ch["quests"]}
-            for key, parents in graph.items():
-                require(isinstance(parents, list) and set(parents) <= graph.keys()
-                        and len(set(parents)) == len(parents), f"Invalid B00 dependencies: {key}")
-            TopologicalSorter(graph).prepare()  # CycleError is a ValueError.
-            require(sum(map(len, graph.values())) == 13, "Expected 13 B00 dependencies")
+        if name == "b00" and not adventure:
+            require(sum(len(q.get("dependencies", [])) for q in ch["quests"]) == 13,
+                    "Expected 13 B00 dependencies")
         positions = set()
         if name == "g00":
             for link in ch["quest_links"]:
@@ -71,6 +75,8 @@ def check_book(book=BOOK):
                 positions.add(xy)
         else:
             entries.add(ch["quests"][0]["id"])
+            for link in ch.get("quest_links", []):
+                register(link)
         for q in ch["quests"]:
             key = register(q)
             count += 1
@@ -78,20 +84,26 @@ def check_book(book=BOOK):
             require(xy not in positions and q["tasks"] and q["description"]
                     and re.search("[\u4e00-\u9fff]", q["title"]), f"Invalid quest: {key}")
             positions.add(xy)
-            require(name == "b00" or "dependencies" not in q, f"Unexpected dependencies: {key}")
-            require("rewards" not in q and "can_repeat" not in q,
-                    f"Unexpected gate or reward: {key}")
+            require(adventure or name == "b00" or "dependencies" not in q,
+                    f"Unexpected dependencies: {key}")
+            require(adventure or "rewards" not in q, f"Unexpected reward: {key}")
+            check_quest(name, q, register)
             for task in q["tasks"]:
                 register(task)
                 kind = task["type"]
+                if adventure and kind == "advancement":
+                    require(re.fullmatch(r"[a-z0-9_]+:[a-z0-9_/]+", task[kind]), key)
+                    continue
                 require(kind in {"item", "dimension", "checkmark"}, key)
                 if kind == "dimension":
                     require(name in DIMENSIONS and task[kind] == DIMENSIONS[name], key)
                 if kind == "item":
                     require(task["consume_items"] is False and task["item"] != "minecraft:boat"
                             and re.fullmatch(r"[a-z0-9_]+:[a-z0-9_]+", task["item"]), key)
-    require(len(links) == len(entries) == 12 and set(links) == entries, "Broken G00 navigation")
-    require(count == 433 and len(ids) == 907, "Unexpected quest or ID count")
+    graph_check(chapters)
+    require(len(links) == len(entries) and set(links) == entries, "Broken G00 navigation")
+    if not adventure:
+        require(count == 433 and len(ids) == 907, "Unexpected quest or ID count")
     return count
 
 

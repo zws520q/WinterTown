@@ -1,0 +1,156 @@
+{
+  "b00": {
+    "3000000000000002": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "3000000000000003": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "3000000000000004": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "3000000000000005": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "3000000000000006": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "3000000000000007": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "3000000000000008": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "300000000000000A": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "300000000000000B": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "300000000000000C": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "300000000000000D": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "300000000000000E": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "300000000000000F": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "3000000000000010": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "3000000000000011": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "3000000000000012": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "3000000000000013": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "3000000000000014": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "3000000000000020": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "3000000000000021": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "3000000000000022": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "3000000000000023": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "3000000000000024": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "3000000000000025": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "3000000000000026": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "3000000000000027": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "3000000000000030": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "3000000000000031": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "3000000000000032": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "3000000000000033": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    },
+    "3000000000000034": {
+      "numismatics:spur": 2,
+      "minecraft:compass": 1
+    }
+  },
+  "c01": {
+    "401000000000F001": {
+      "minecraft:flower_pot": 1
+    },
+    "401000000000F002": {
+      "minecraft:flower_pot": 1
+    },
+    "401000000000F003": {
+      "minecraft:flower_pot": 1
+    },
+    "401000000000F004": {
+      "minecraft:flower_pot": 1
+    }
+  },
+  "c02": {
+    "402000000000F001": {
+      "minecraft:flower_pot": 1
+    },
+    "402000000000F002": {
+      "minecraft:flower_pot": 1
+    },
+    "402000000000F003": {
+      "minecraft:flower_pot": 1
+    },
+    "402000000000F004": {
+      "minecraft:flower_pot": 1
+    }
+  }
+}

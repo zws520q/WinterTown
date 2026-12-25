@@ -1,0 +1,12 @@
+{
+  "criteria": {
+    "win": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "goety:hostile_redstone_monstrosity"
+        }
+      }
+    }
+  }
+}

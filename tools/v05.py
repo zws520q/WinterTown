@@ -9,6 +9,7 @@ from pathlib import Path
 
 import alpha
 import v04
+import v05_book
 from pack import ROOT, read_json, require
 from prepare import verify
 
@@ -121,6 +122,7 @@ def stage(side, dest):
             shutil.copyfile(src, target)
             verify(target, "sha512", m["sha512"], m["fileSize"])
     report = verify_folder(side, dest / "mods")
+    v05_book.overlay(dest / "config/ftbquests/quests")
     shutil.copytree(BASE / "config", dest / "config", dirs_exist_ok=True)
     if side == "client":
         shutil.copytree(BASE / "client", dest / "config", dirs_exist_ok=True)

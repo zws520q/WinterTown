@@ -138,6 +138,9 @@ class PackTests(unittest.TestCase):
 
 class AlphaTests(unittest.TestCase):
     def test_book_and_both_inventories(self):
+        with patch.object(alpha, "copy_check", wraps=alpha.copy_check) as checked:
+            alpha.check_book()
+            self.assertGreaterEqual(checked.call_count, len(alpha.CHAPTERS))
         self.assertEqual(alpha.check_book(), 433)
         for side, size in (("client", 56), ("server", 53)):
             mods = alpha.inventory(side)
