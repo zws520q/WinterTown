@@ -1,4 +1,4 @@
-"""Record the five offline regressions or audit an already stopped isolated pair."""
+"""Record the six offline regressions or audit an already stopped isolated pair."""
 import argparse
 import hashlib
 import os
@@ -17,8 +17,9 @@ def regress(out):
     results = {}
     for name, args, minimum in [("test_pack", ["-v"], 23), ("test_v04", ["-v"], 6),
                                 ("test_v05", ["-v"], 12), ("pack", ["check"], 0),
-                                ("v05", ["check"], 0)]:
-        cmd = ["py", "-3", "-B", f"tools/{name}.py", *args]
+                                ("v05", ["check"], 0), ("art", [], 0)]:
+        script = "docs/wintertown/quest-art/verify.py" if name == "art" else f"tools/{name}.py"
+        cmd = ["py", "-3", "-B", script, *args]
         env = dict(os.environ, TMP=str(out), TEMP=str(out), PYTHONIOENCODING="utf-8")
         log = out / f"{name}.log"
         with log.open("xb") as stream:

@@ -46,9 +46,12 @@ class Adventure(unittest.TestCase):
             v05_book.overlay(book)
             ch = read_json(book / "chapters/b00.snbt")
             self.assertEqual(len(ch["quests"]), 37)
-            self.assertEqual(len(ch["quest_links"]), 4)
+            self.assertEqual(len(ch["quest_links"]), 6)
             self.assertEqual(len(v05_book.COLUMNS), 6)
-            self.assertEqual([q["y"] for q in ch["quests"][-4:]], list(v05_book.ROWS))
+            self.assertEqual((book / "chapters/b00.snbt").read_bytes(),
+                             (alpha.BOOK / "chapters/b00.snbt").read_bytes())
+            stars = {q["id"]: q["y"] for q in ch["quests"]}
+            self.assertEqual([stars[f"300000000000004{i}"] for i in range(1, 5)], list(v05_book.ROWS))
             self.assertEqual(len({q["id"] for q in ch["quests"]} & policy.GRANTS["b00"].keys()), 31)
 
     def test_graph(self):
@@ -86,12 +89,37 @@ class Adventure(unittest.TestCase):
         for chapter in ("c01", "c02"):
             for key in policy.GRANTS[chapter]:
                 q = dict(id=key, title=f"收藏达到{25*int(key[-1])}%", subtitle="领取纪念品",
-                         description=["记录收藏进度。"], tasks=[dict(type="advancement")],
+                         description=["记录收藏进度。"], tasks=[dict(
+                             type="advancement",
+                             advancement=f"wintertown_adventure:collection/{chapter}_{25*int(key[-1])}")],
                          rewards=[dict(id="7000000000000100", type="item", item="minecraft:flower_pot",
                                        count=1, team_reward=False, auto="disabled")])
                 policy.check_quest(chapter, q, id)
                 with self.assertRaises(ValueError):
                     policy.check_quest(chapter, q | {"tasks": [dict(type="item")]}, id)
+
+                q["tasks"][0]["advancement"] = "wintertown_adventure:collection/wrong"
+                with self.assertRaises(ValueError):
+                    policy.check_quest(chapter, q, id)
+
+    def test_unique_inventory_and_thresholds(self):
+        generated = dict(v05_book.collection_entries(alpha.BOOK, v05.PACK))
+        root = v05.PACK / "data/wintertown_adventure"
+        for name, limits in (("c01", [44, 87, 131, 174]), ("c02", [56, 112, 168, 223])):
+            items = set()
+            for path, data in generated.items():
+                if path.parent.name == name:
+                    trigger = data["criteria"]["found"]
+                    self.assertEqual(trigger["trigger"], "minecraft:inventory_changed")
+                    items.add(trigger["conditions"]["items"][0]["items"][0])
+                    self.assertEqual(data["rewards"]["function"], "wintertown_adventure:collection/" + name)
+            self.assertEqual(len(items), limits[-1])
+            self.assertEqual((root / f"functions/collection/{name}.mcfunction").read_text().strip(),
+                             f"scoreboard players add @s wt_{name} 1")
+            for n, minimum in enumerate(limits, 1):
+                path = root / f"advancements/collection/{name}_{25*n}.json"
+                pred = read_json(path)["criteria"]["collected"]["conditions"]["player"][0]
+                self.assertEqual(pred["scores"], {"wt_" + name: {"min": minimum}})
 
     def test_fx_contract(self):
         folder = v05.PACK / "data/wintertown_adventure/functions"

@@ -15,7 +15,7 @@ DIMENSIONS = {
     "a01": "eternal_starlight:starlight", "a02": "aether:the_aether",
     "a03": "undergarden:undergarden", "a04": "twilightforest:twilight_forest",
 }
-CHAPTERS = {*DIMENSIONS, "g00", "b00", "c01", "c02", "l01", "l02", "l03", "l04", "l05"}
+CHAPTERS = {*DIMENSIONS, "a05", "a06", "g00", "b00", "c01", "c02", "l01", "l02", "l03", "l04", "l05"}
 ADDONS = {"ftb-library-forge-2001.2.9.jar", "ftb-teams-forge-2001.3.2.jar",
           "ftb-quests-forge-2001.4.18.jar", "EternalStarlight-0.9.2.jar"}
 
@@ -42,8 +42,8 @@ def check_book(book=BOOK, *, adventure=False):
     group_for = {"a": exploration, "b": exploration, "l": life, "c": collection, "g": ""}
     files = sorted((book / "chapters").glob("*.snbt"))
     names = {p.stem for p in files}
-    require(CHAPTERS <= names <= (CHAPTERS | ({"a05", "a06"} if adventure else set())),
-            "Unexpected chapter files")
+    require(names == CHAPTERS, "Unexpected chapter files")
+    granted = set()
     chapters = {}
     entries, links = set(), []
     count = 0
@@ -63,9 +63,6 @@ def check_book(book=BOOK, *, adventure=False):
         require(re.fullmatch(rf"wintertown:textures/quests/bg/bg_{name}_[a-z0-9_]+\.png", image)
                 and (ART / "assets" / image.replace(":", "/")).is_file(),
                 f"Invalid background: {image}")
-        if name == "b00" and not adventure:
-            require(sum(len(q.get("dependencies", [])) for q in ch["quests"]) == 13,
-                    "Expected 13 B00 dependencies")
         positions = set()
         if name == "g00":
             for link in ch["quest_links"]:
@@ -85,15 +82,19 @@ def check_book(book=BOOK, *, adventure=False):
             require(xy not in positions and q["tasks"] and q["description"]
                     and re.search("[\u4e00-\u9fff]", q["title"]), f"Invalid quest: {key}")
             positions.add(xy)
-            require(adventure or name == "b00" or "dependencies" not in q,
-                    f"Unexpected dependencies: {key}")
-            require(adventure or "rewards" not in q, f"Unexpected reward: {key}")
+            if "rewards" in q:
+                granted.add((name, key))
             check_quest(name, q, register)
             for task in q["tasks"]:
                 register(task)
                 kind = task["type"]
-                if adventure and kind == "advancement":
-                    require(re.fullmatch(r"[a-z0-9_]+:[a-z0-9_/]+", task[kind]), key)
+                require(task.get("consume_items", False) is False, f"Consumes items: {key}")
+                if kind == "advancement":
+                    ns, _, path_id = task[kind].partition(":")
+                    require(ns == "wintertown_adventure" and re.fullmatch("[a-z0-9_/]+", path_id)
+                            and not path_id.startswith("/") and
+                            (ROOT / f"v05/{ns}/data/{ns}/advancements/{path_id}.json").is_file(),
+                            f"Missing advancement: {key}")
                     continue
                 require(kind in {"item", "dimension", "checkmark"}, key)
                 if kind == "dimension":
@@ -103,8 +104,12 @@ def check_book(book=BOOK, *, adventure=False):
                             and re.fullmatch(r"[a-z0-9_]+:[a-z0-9_]+", task["item"]), key)
     graph_check(chapters)
     require(len(links) == len(entries) and set(links) == entries, "Broken G00 navigation")
-    if not adventure:
-        require(count == 433 and len(ids) == 907, "Unexpected quest or ID count")
+    routes = [l["linked_quest"] for l in chapters["b00"]["quest_links"]]
+    expected = {chapters[f"a0{i}"]["quests"][0]["id"] for i in range(1, 7)}
+    require(len(routes) == 6 and set(routes) == expected, "Broken B00 navigation")
+    require(len(granted) == 39 and granted == {(c, q) for c in GRANTS for q in GRANTS[c]},
+            "Missing approved manual rewards")
+    require(count == 594 and len(ids) == 1290, "Unexpected quest or ID count")
     return count
 
 

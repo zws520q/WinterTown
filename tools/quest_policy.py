@@ -53,8 +53,11 @@ def check_quest(chapter, quest, register):
     require(allowed and isinstance(rewards, list) and len(rewards) == 1, f"Not granted: {key}")
     if chapter in {"c01", "c02"}:
         percent = 25 * int(key[-1])
-        require(re.search(rf"(?<!\d){percent}%", quest["title"]) and all(
-            t["type"] != "item" for t in quest["tasks"]), f"Expected collection milestone: {key}")
+        tasks = quest["tasks"]
+        require(re.search(rf"(?<!\d){percent}%", quest["title"]) and len(tasks) == 1
+                and tasks[0]["type"] == "advancement"
+                and tasks[0].get("advancement") == f"wintertown_adventure:collection/{chapter}_{percent}",
+                f"Expected collection milestone: {key}")
     require(all(t["type"] != "checkmark" for t in quest["tasks"]), f"Manual proof: {key}")
     reward = rewards[0]
     require(set(reward) == {"id", "type", "item", "count", "team_reward", "auto"}
