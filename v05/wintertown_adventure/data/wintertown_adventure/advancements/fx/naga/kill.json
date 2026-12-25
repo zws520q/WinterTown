@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "event": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "twilightforest:naga"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "wintertown_adventure:fx/naga/kill"
+  }
+}

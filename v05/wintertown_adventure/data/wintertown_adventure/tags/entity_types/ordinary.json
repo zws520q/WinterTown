@@ -1,0 +1,30 @@
+{
+  "values": [
+    "twilightforest:lich",
+    "twilightforest:minoshroom",
+    "twilightforest:knight_phantom",
+    "twilightforest:alpha_yeti",
+    "twilightforest:hydra",
+    "twilightforest:ur_ghast",
+    "twilightforest:snow_queen",
+    "eternal_starlight:the_gatekeeper",
+    "eternal_starlight:permafrost",
+    "eternal_starlight:lunar_monstrosity",
+    "aether:slider",
+    "aether:valkyrie_queen",
+    "aether:sun_spirit",
+    "undergarden:forgotten_guardian",
+    "cataclysm:ender_guardian",
+    "cataclysm:netherite_monstrosity",
+    "cataclysm:ancient_remnant",
+    "cataclysm:the_harbinger",
+    "cataclysm:the_leviathan",
+    "cataclysm:maledictus",
+    "cataclysm:scylla",
+    "goety:minister",
+    "goety:vizier",
+    "goety:hostile_redstone_monstrosity",
+    "goety:ender_keeper",
+    "minecraft:ender_dragon"
+  ]
+}

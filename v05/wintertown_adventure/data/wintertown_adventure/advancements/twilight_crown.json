@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "crown": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "item": "minecraft:golden_helmet"
+    },
+    "title": {
+      "text": "暮色王冠"
+    },
+    "description": {
+      "text": "在最终城堡屋顶击败暮色残响。"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "show_toast": true,
+    "announce_to_chat": false
+  }
+}

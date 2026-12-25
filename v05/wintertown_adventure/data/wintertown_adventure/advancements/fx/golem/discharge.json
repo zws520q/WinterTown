@@ -1,0 +1,11 @@
+{
+  "criteria": {
+    "event": {
+      "trigger": "eternal_starlight:deactivate_energy_block",
+      "conditions": {}
+    }
+  },
+  "rewards": {
+    "function": "wintertown_adventure:fx/golem/discharge"
+  }
+}

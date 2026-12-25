@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "event": {
+      "trigger": "minecraft:summoned_entity",
+      "conditions": {
+        "entity": {
+          "type": "goety:summon_apostle"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "wintertown_adventure:fx/apostle/ritual"
+  }
+}

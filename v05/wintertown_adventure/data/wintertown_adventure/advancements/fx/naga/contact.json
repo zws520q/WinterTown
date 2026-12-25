@@ -1,0 +1,18 @@
+{
+  "criteria": {
+    "event": {
+      "trigger": "minecraft:item_durability_changed",
+      "conditions": {
+        "delta": -5,
+        "player": {
+          "flags": {
+            "is_using_item": true
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "wintertown_adventure:fx/naga/contact"
+  }
+}
