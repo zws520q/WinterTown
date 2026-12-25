@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_helmet",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{WinterTownCrown:1b}"
+            },
+            {
+              "function": "minecraft:set_name",
+              "name": {
+                "text": "暮色王冠",
+                "color": "gold",
+                "italic": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "wintertown_adventure:inject/tier_4_endgame"
+        }
+      ]
+    }
+  ]
+}

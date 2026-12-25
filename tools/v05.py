@@ -1,0 +1,179 @@
+"""Local-only 1.20.1 overlay. Never start Java, accept terms or edit an existing game."""
+import argparse
+import json
+import re
+import shutil
+import tomllib
+import zipfile
+from pathlib import Path
+
+import alpha
+import v04
+from pack import ROOT, read_json, require
+from prepare import verify
+
+BASE = ROOT / "v05"
+GATE = Path(r"C:\Users\hp\WinterTownLab\v05-gate")
+LOCK = BASE / "versions.lock.json"
+PACK = BASE / "wintertown_adventure"
+SIDES = ["client", "server"]
+BOTH = set("betterendisland yungsextras paxi cataclysm lionfishapi goety patchouli".split())
+CLIENT = set("lootbeams enhanced_boss_bars nirvana_lib commonnetworking".split())
+TIERS = ["tier_1_overworld", "tier_2_expedition", "tier_3_frontier", "tier_4_endgame"]
+
+
+def dump(path, obj):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", "utf8")
+
+
+def isolated(path):
+    require(GATE.is_absolute() and GATE.resolve() == GATE and path.resolve() == path
+            and path.is_relative_to(GATE) and path != GATE, f"Outside lab: {path}")
+    return path
+
+
+def inventory(side):
+    require(side in SIDES, side)
+    rows = v04.inventory(side)
+    lock = read_json(LOCK)
+    require(lock["version"] == "0.5.0" and lock["dependencies"] ==
+            {"forge": "47.4.32", "minecraft": "1.20.1"}, "Wrong release")
+    prior = [m for root in (ROOT, v04.V04) for m in read_json(root / LOCK.name)["mods"]]
+    projects = {m["project"] for m in prior + lock["mods"] if side in m["sides"]}
+    added = set()
+    for m in lock["mods"] + lock["resourcepacks"]:
+        name = m["filename"]
+        require(re.fullmatch(r"[\w. +\[\]-]+\.(jar|zip)", name) and m["fileSize"] > 0
+                and re.fullmatch("[a-f0-9]{128}", m["sha512"]) and m["license"]
+                and m["download"].startswith(f"https://cdn.modrinth.com/data/{m['project']}/versions/")
+                and m["source"].endswith("/version/" + m["download"].split("/")[-2]), name)
+        if name.endswith(".zip"):
+            require(m in lock["resourcepacks"] and m["sides"] == ["client"], name)
+            continue
+        key, = m["ids"]
+        require(key not in added and m["sides"] == (SIDES if key in BOTH else ["client"]), key)
+        added.add(key)
+        if side in m["sides"]:
+            require(name not in rows and set(m["required"]) <= projects, name)
+            rows[name] = m["sha512"], m["fileSize"]
+    require(added == BOTH | CLIENT and len(lock["resourcepacks"]) == 1, "Unexpected delta")
+    return rows
+
+
+def verify_folder(side, folder):
+    rows = inventory(side)
+    require({p.name for p in folder.glob("*.jar")} == rows.keys(), "JAR set mismatch")
+    owners = {"minecraft": "1.20.1", "forge": "47.4.32"}
+    for name, (sha, size) in rows.items():
+        verify(folder / name, "sha512", sha, size)
+        with zipfile.ZipFile(folder / name) as z:
+            if "META-INF/mods.toml" not in z.namelist():
+                continue
+            info = tomllib.loads(z.read("META-INF/mods.toml").decode("utf-8-sig"))
+            for mod in info["mods"]:
+                owners[mod["modId"]] = name
+    for m in read_json(LOCK)["mods"]:
+        if side not in m["sides"]:
+            continue
+        require(owners[m["ids"][0]] == m["filename"], m["filename"])
+        for dep in m["dependencies"]:
+            if dep["side"] in ("BOTH", side.upper()):
+                require(dep["id"] in owners, dep["id"])
+    require(owners["yungsapi"] == "YungsApi-1.20-Forge-4.0.6.jar", "Review YUNG API")
+    return {"sha512": {k: v[0] for k, v in rows.items()}, "providers": owners}
+
+
+def inject(folder, pack):
+    """Append one pool to each original table in the private copy. Never ship upstream JSON."""
+    targets = read_json(BASE / "tables.json")
+    matched = {}
+    for path in folder.glob("*.jar"):
+        with zipfile.ZipFile(path) as z:
+            for key, tier in targets.items():
+                ns, name = key.split(":")
+                entry = f"data/{ns}/loot_tables/{name}.json"
+                if entry not in z.NameToInfo:
+                    continue
+                require(key not in matched and ".." not in entry, key)
+                obj = json.loads(z.read(entry))
+                obj.setdefault("pools", []).append({
+                    "name": "wintertown_adventure", "rolls": 1, "entries": [{
+                        "type": "minecraft:loot_table",
+                        "name": "wintertown_adventure:inject/" + TIERS[tier-1]}]})
+                dump(pack / entry, obj)
+                matched[key] = {"source": path.name, "tier": tier}
+    require(matched.keys() == targets.keys(), str(targets.keys() - matched.keys()))
+    return matched
+
+
+def stage(side, dest):
+    isolated(dest)
+    require(not dest.exists(), "Use an unused lab directory")
+    cache = isolated(GATE / "jars")
+    lock = read_json(LOCK)
+    v04.stage(side, GATE.parent / "v04-gate/jars", dest)
+    for m in lock["mods"] + lock["resourcepacks"]:
+        if side in m["sides"]:
+            src = isolated(cache / m["filename"])
+            verify(src, "sha512", m["sha512"], m["fileSize"])
+            target = dest / ("mods" if src.suffix == ".jar" else "resourcepacks") / src.name
+            shutil.copyfile(src, target)
+            verify(target, "sha512", m["sha512"], m["fileSize"])
+    report = verify_folder(side, dest / "mods")
+    shutil.copytree(BASE / "config", dest / "config", dirs_exist_ok=True)
+    if side == "client":
+        shutil.copytree(BASE / "client", dest / "config", dirs_exist_ok=True)
+        options = dest / "options.txt"
+        lines = options.read_text("utf8").splitlines()
+        for i, line in enumerate(lines):
+            if line.startswith("resourcePacks:"):
+                packs = json.loads(line.partition(":")[2])
+                packs.extend("file/" + m["filename"] for m in lock["resourcepacks"])
+                lines[i] = "resourcePacks:" + json.dumps(packs)
+        options.write_text("\n".join(lines) + "\n", "utf8")
+    packs = dest / "config/paxi/datapacks"
+    packs.mkdir(parents=True)
+    staged = dest / ("WinterTownTrial/datapacks" if side == "server" else "datapacks")
+    if side == "server":
+        (staged / "wintertown").rename(packs / "wintertown")
+    else:
+        shutil.copytree(alpha.DATA, packs / "wintertown")
+    create = packs / "wintertown_create"
+    (staged / create.name).rename(create)
+    meta = read_json(create / "pack.mcmeta")
+    filters = meta["filter"]["block"]
+    filters[:] = [x for x in filters if "buildinggadgets2" not in x["namespace"]]
+    dump(create / "pack.mcmeta", meta)
+    shutil.copytree(PACK, packs / PACK.name)
+    report["loot"] = inject(dest / "mods", packs / PACK.name)
+    dump(packs.parent / "datapack_load_order.json",
+         {"loadOrder": ["wintertown", create.name, PACK.name]})
+    dump(dest / "sha512.json", report["sha512"])
+    dump(dest / "verification.json", report)
+
+
+def check():
+    for side in SIDES:
+        print(side, len(inventory(side)))
+    for path in PACK.rglob("*.json"):
+        read_json(path)
+    for path in BASE.rglob("*.toml"):
+        tomllib.loads(path.read_text("utf8"))
+    for tier in TIERS:
+        pools = read_json(PACK / f"data/wintertown_adventure/loot_tables/inject/{tier}.json")["pools"]
+        require(len(pools) == 2 and all(p["rolls"] == 1 and p["entries"] for p in pools)
+                and len(pools[1]["entries"]) > 1, tier)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=["check", "catalog", *SIDES])
+    parser.add_argument("path", nargs="?", type=Path)
+    args = parser.parse_args()
+    check()
+    if args.action == "catalog":
+        from v05_catalog import export
+        export(isolated(args.path))
+    elif args.action in SIDES:
+        stage(args.action, args.path)
