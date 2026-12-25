@@ -4,11 +4,7 @@
       "trigger": "minecraft:item_durability_changed",
       "conditions": {
         "delta": -5,
-        "player": {
-          "flags": {
-            "is_using_item": true
-          }
-        }
+        "item": {"tag": "forge:tools/shields"}
       }
     }
   },

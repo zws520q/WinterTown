@@ -1,5 +1,6 @@
 """Local-only 1.20.1 overlay. Never start Java, accept terms or edit an existing game."""
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -89,7 +90,9 @@ def inject(folder, pack):
     """Append one pool to each original table in the private copy. Never ship upstream JSON."""
     targets = read_json(BASE / "tables.json")
     matched = {}
-    for path in folder.glob("*.jar"):
+    vanilla = (GATE.parent / "v04-gate/forge/libraries/net/minecraft/server/"
+               "1.20.1-20230612.114412/server-1.20.1-20230612.114412-extra.jar")
+    for path in [*folder.glob("*.jar"), vanilla]:
         with zipfile.ZipFile(path) as z:
             for key, tier in targets.items():
                 ns, name = key.split(":")
@@ -97,7 +100,12 @@ def inject(folder, pack):
                 if entry not in z.NameToInfo:
                     continue
                 require(key not in matched and ".." not in entry, key)
-                obj = json.loads(z.read(entry))
+                raw = z.read(entry)
+                if path == vanilla:
+                    require(hashlib.sha512(raw).hexdigest() ==
+                            "577499752c3f0d131e859f1cc450e4133b20ef72a873d9747565f6bb81f07104"
+                            "f98ebe01789f94a1fd511ea92a7b834b8860e955eca12703b54f19dd61e2ccff", key)
+                obj = json.loads(raw)
                 obj.setdefault("pools", []).append({
                     "name": "wintertown_adventure", "rolls": 1, "entries": [{
                         "type": "minecraft:loot_table",

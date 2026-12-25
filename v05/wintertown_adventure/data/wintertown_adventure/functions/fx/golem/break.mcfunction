@@ -1,3 +1,4 @@
+scoreboard players add #guard wt_seen 1
 title @a[distance=..48,tag=!wt_quiet] times 2 10 4
 title @a[distance=..48,tag=!wt_quiet] title {"font": "wintertown:fx", "text": "\ue002"}
 playsound wintertown:fx.guard_break master @a[distance=..48,tag=!wt_mute] ~ ~ ~ 1 1 0.65
