@@ -263,13 +263,13 @@
     },
     {
       "id": "101000000000000D",
-      "title": "5 · 开采深银与绯夜脂",
-      "subtitle": "下矿收集深银锭、绯夜脂与星钻过渡",
+      "title": "5 · 采深银与榧木取脂",
+      "subtitle": "下矿采深银星钻，用斧右键榧木去皮取脂",
       "icon": "eternal_starlight:deepsilver_ingot",
       "x": 2.5,
       "y": -3.0,
       "description": [
-        "在星光地下开采深银矿、星钻与绯夜脂，烧炼深银锭打造过渡武器与防具，为挑战首领补足面板。"
+        "在星光地下开采深银矿与星钻并烧炼深银锭过渡；绯夜脂则需用斧右键给榧树原木去皮取脂，有几率掉落粗绯夜脂，备齐装备再挑战首领。"
       ],
       "tasks": [
         {
@@ -330,8 +330,8 @@
     {
       "id": "1010000000000010",
       "title": "16 · 合金炉熔炼虚素锭",
-      "subtitle": "混合灵魂露珠、深银与傀儡钢炼制虚素",
-      "icon": "eternal_starlight:aethersent_ingot",
+      "subtitle": "混合灵魂露珠、深银、瘴紫石与傀儡钢炼虚素",
+      "icon": "eternal_starlight:unrealium_ingot",
       "x": 4.5,
       "y": 1.0,
       "description": [
@@ -341,7 +341,7 @@
         {
           "id": "1010000000000110",
           "type": "item",
-          "item": "eternal_starlight:aethersent_ingot",
+          "item": "eternal_starlight:unrealium_ingot",
           "consume_items": false
         }
       ],
@@ -353,12 +353,12 @@
     {
       "id": "1010000000000011",
       "title": "17 · 星光成果反哺小镇",
-      "subtitle": "战利品回流锻炉，回首领总览领补给奖",
+      "subtitle": "虚素装与战利品回流锻炉，回总览领奖",
       "icon": "eternal_starlight:alloy_furnace",
       "x": 4.5,
       "y": 3.0,
       "description": [
-        "星光地牢与首领附带锻造模具、钴材料与货币，带回镇上强化匠魂装备与饰品，并点击右上角图标回首领总览领取奖励。"
+        "带回合金炉熔炼出的虚素装备，连同星光地牢与首领产出的锻造模具、钴材料与货币反哺小镇匠魂锻炉与饰品升星，并点击右上角图标回首领总览领取奖励。"
       ],
       "tasks": [
         {
