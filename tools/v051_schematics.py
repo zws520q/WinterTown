@@ -138,8 +138,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["generate", "check", "stage"])
     parser.add_argument("--server", default="s6")
+    parser.add_argument("--v06", action="store_true", help="Check the full 0.6 server against the original states")
     args = parser.parse_args()
-    server = isolated(GATE / args.server)
+    gate = GATE
+    if args.v06:
+        import v06
+        require(args.action == "check", "0.6 supports read-only verification")
+        gate = v06.GATE
+        server = isolated(gate / "s7", gate)
+    else:
+        server = isolated(GATE / args.server)
     if args.action == "generate":
         snapshot = extract(server)
         target = isolated(GATE / "evidence/prototype")
@@ -149,9 +157,17 @@ if __name__ == "__main__":
         SRC.mkdir(parents=True, exist_ok=True)
         for name in [*(layout.name for layout in layouts()), MANIFEST]:
             (SRC / name).write_bytes((target / name).read_bytes())
-    report = check(server)
+    if args.v06:
+        ref = read_json(STATES)
+        live = extract(server)
+        require(live["server_jars"] == {k: v[0] for k, v in v06.inventory("server").items()}
+                and ref["server_jars"].items() <= live["server_jars"].items()
+                and live["blocks"] == ref["blocks"], "0.6 installed block state or JAR drift")
+        report = templates(live, SRC)
+    else:
+        report = check(server)
     if args.action == "stage":
         report = stage(isolated(GATE / "client"))
-    dump(GATE / "evidence/schematics.json", report)
+    dump(gate / "evidence/schematics.json", report)
     for name, row in report.items():
         print(name, row["valid"], "/", row["palette"], row["blocks"])
