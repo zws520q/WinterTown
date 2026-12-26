@@ -90,6 +90,8 @@ if __name__ == "__main__":
     parser.add_argument("--name")
     args = parser.parse_args()
     if args.side == "check":
+        import v051_book
+        print("quests", v051_book.check())
         for side in TOTAL:
             print(side, len(inventory(side)))
     else:

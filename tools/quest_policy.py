@@ -7,6 +7,28 @@ from pathlib import Path
 from pack import read_json, require
 
 GRANTS = read_json(Path(__file__).with_name("reward_whitelist.json"))
+LIFE = read_json(Path(__file__).parents[1] / "v051/reward_whitelist.json")
+LIFE_CAPS = {
+    "0201": dict(shaft=16, cogwheel=8, large_cogwheel=4),
+    "0601": dict(andesite_alloy=12, vertical_gearbox=2),
+    "1401": dict(fluid_pipe=16, mechanical_pump=2),
+    "0701": dict(belt_connector=4, andesite_funnel=4, chute=4),
+    "0801": dict(andesite_casing=8, iron_sheet=8),
+    "0A01": dict(copper_casing=6, brass_casing=4),
+    "1501": dict(cardboard=16, packager=2),
+    "1801": dict(chain_conveyor=2, chain=16),
+}
+
+
+def check_life(grants):
+    expected = {"202000000000" + suffix: {
+        ("minecraft:" if k == "chain" else "create:") + k: n for k, n in row.items()
+    } for suffix, row in LIFE_CAPS.items()}
+    require(grants == {"l00": {}, "l02": expected}
+            and all(type(n) is int for row in grants["l02"].values() for n in row.values()),
+            "Unexpected life allowance")
+
+
 TERMS = {"Shift", "II", "III", "IV", "mB", "RPM", "FE"}
 CAPS = {"b00": {"numismatics:spur": 2, "minecraft:compass": 1},
         "c01": {"minecraft:flower_pot": 1}, "c02": {"minecraft:flower_pot": 1}}
@@ -36,7 +58,7 @@ def copy_check(text):
     ), f"PR #19: {text[:55]}")
 
 
-def check_quest(chapter, quest, register):
+def check_quest(chapter, quest, register, *, life=False):
     key = quest["id"]
     description = "".join(quest["description"])
     for text in (quest["title"], quest["subtitle"], description,
@@ -48,9 +70,15 @@ def check_quest(chapter, quest, register):
                  "team_reward", "auto_claim", "auto", "consume_items"}.intersection(quest), f"Unsafe flags: {key}")
     if "rewards" not in quest:
         return
-    allowed = GRANTS.get(chapter, {}).get(key)
+    if life:
+        check_life(LIFE)
+    allowed = (LIFE if life and chapter in LIFE else GRANTS).get(chapter, {}).get(key)
     rewards = quest["rewards"]
-    require(allowed and isinstance(rewards, list) and len(rewards) == 1, f"Not granted: {key}")
+    require(allowed and isinstance(rewards, list) and 1 <= len(rewards) <=
+            (len(allowed) if chapter == "l02" else 1), f"Not granted: {key}")
+    if chapter == "l02":
+        require(quest["tasks"] and all(t["type"] == "item" and t.get("consume_items") is False
+                for t in quest["tasks"]), "Expected non-consuming machine tasks")
     if chapter in {"c01", "c02"}:
         percent = 25 * int(key[-1])
         tasks = quest["tasks"]
@@ -59,13 +87,20 @@ def check_quest(chapter, quest, register):
                 and tasks[0].get("advancement") == f"wintertown_adventure:collection/{chapter}_{percent}",
                 f"Expected collection milestone: {key}")
     require(all(t["type"] != "checkmark" for t in quest["tasks"]), f"Manual proof: {key}")
-    reward = rewards[0]
+    seen = set()
+    for reward in rewards:
+        check_reward(reward, key, allowed)
+        require(reward["item"] not in seen, f"Repeated reward: {key}")
+        seen.add(reward["item"])
+        register(reward)
+
+
+def check_reward(reward, key, allowed):
     require(set(reward) == {"id", "type", "item", "count", "team_reward", "auto"}
             and reward["type"] == "item" and isinstance(reward["item"], str)
             and reward["team_reward"] is False and reward["auto"] == "disabled"
             and type(reward["count"]) is int
             and 1 <= reward["count"] <= allowed.get(reward["item"], 0), f"Unsafe reward: {key}")
-    register(reward)
 
 
 def graph_check(chapters):
