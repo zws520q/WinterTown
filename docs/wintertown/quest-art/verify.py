@@ -61,7 +61,8 @@ def check_fx():
     sounds = read_json(assets / "sounds.json")
     credits = (FX / "CREDITS.md").read_text("utf-8")
     assert len(font["providers"]) == len(list(FX.rglob("*.png"))) == 4
-    assert len(sounds) == len(list(FX.rglob("*.ogg"))) == 5
+    assert len(sounds) == len(list(FX.rglob("*.ogg"))) >= 5
+    assert set("fx." + name for name in EVENTS) <= sounds.keys()
     glyphs = set()
     for code, (name, provider) in enumerate(zip(EVENTS, font["providers"]), 0xE001):
         assert provider == dict(type="bitmap", file=f"wintertown:font/{name}.png",
@@ -77,7 +78,7 @@ def check_fx():
             glyphs.add(im.tobytes())
             print(f"U+{code:04X} {path.name} {im.width}x{im.height} {path.stat().st_size} B")
     assert len(glyphs) == 4
-    for name in EVENTS:
+    for name in (event.removeprefix("fx.") for event in sounds):
         assert sounds[f"fx.{name}"] == {"sounds": [f"wintertown:fx/{name}"]}
         path = assets / "sounds/fx" / f"{name}.ogg"
         assert path.name in credits

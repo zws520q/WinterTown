@@ -1,0 +1,314 @@
+"""Static contracts for WinterTown FX. Read only the installed 0.5.2 mods and base JAR."""
+import hashlib
+import json
+import os
+import re
+import subprocess
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+import numpy as np
+
+from extract_catalog import registry
+from v06_vfx import DATA, NS, BOSSES, PALETTE, GATES, Pack, BUDGET, AETHER
+from v06_sound import ASSETS, CUES
+
+CLIENT = Path(os.getenv("WT_VFX_CLIENT", Path.home() / "Saved Games/.minecraft/versions/WinterTown-0.5.2"))
+MODS = CLIENT / "mods"
+LEVEL = Path.home() / "WinterTownLab/v052-gate/s6/WinterTownTrial/level.dat"
+OLD = DATA / "wintertown_adventure"
+NEW = DATA / NS
+LEGACY = "warn guard_break boss_slain player_death chest_gather".split()
+JARS = {"twilightforest": ("twilightforest-", "TFEntities"),
+        "cataclysm": ("L_Enders_Cataclysm-", "ModEntities"),
+        "goety": ("goety-", "ModEntityType"),
+        "undergarden": ("The_Undergarden-", "UGEntityTypes"),
+        "aether": ("aether-", "AetherEntityTypes")}
+FUNCTIONS = {p.relative_to(DATA).parts[0] + ":" +
+             p.relative_to(DATA).with_suffix("").as_posix().split("/", 2)[2]: p.read_text("utf8")
+             for p in DATA.glob("*/functions/**/*.mcfunction")}
+
+
+def read(path):
+    return json.loads(path.read_text("utf8"))
+
+
+def has_entry(jar, lang, key):
+    with zipfile.ZipFile(jar) as z:
+        return lang in z.namelist() and key in json.loads(z.read(lang).decode("utf-8-sig"))
+
+
+def fn(key):
+    return FUNCTIONS[NS+":"+key]
+
+
+def positions(key):
+    """Read actual spawn centers, including auxiliary particle commands."""
+    return np.array([[float(c.removeprefix("~") or 0) for c in line.split()[-10:-7]]
+                     for line in fn(key).splitlines() if line.startswith("particle ")])
+
+
+def radii(points):
+    return np.hypot(points[:, 0], points[:, 2])
+
+
+def particles(line):
+    parts = line.split("particle ")[-1].split()
+    name = parts.pop(0).removeprefix("minecraft:")
+    n = {"dust_color_transition": 7, "dust": 4}.get(name, 0)
+    if n:
+        values = list(map(float, parts[:n]))
+        scale = values.pop(3)
+        if not 0 < scale <= 4 or not all(0 <= v <= 1 for v in values):
+            raise ValueError(line)
+    x, y, z, dx, dy, dz, speed, count, mode, viewer = parts[n:]
+    if sum(c.startswith("^") for c in (x, y, z)) not in (0, 3):
+        raise ValueError(line)
+    for coord in (x, y, z):
+        float(coord.lstrip("~^") or 0)
+    if not (all(float(v) >= 0 for v in (dx, dy, dz, speed)) and 0 < int(count) <= 64
+            and mode == "normal" and "tag=!wt_quiet" in viewer):
+        raise ValueError(line)
+    return name, int(count)
+
+
+class Vfx(unittest.TestCase):
+    def test_brigadier(self):
+        jar = Path(os.getenv("WT_VFX_SERVER", LEVEL.parents[1] /
+                             "libraries/net/minecraft/server/1.20.1/server-1.20.1.jar"))
+        self.assertEqual(hashlib.sha256(jar.read_bytes()).hexdigest(),
+                         "3af73a9dc5a102e38147946360dd27d4d70bae7055bf91cf2151cd5d121b79e0")
+        java = Path(os.getenv("WT_VFX_JAVA", "C:/Program Files/Java/jdk-17/bin/java.exe"))
+        probe = Path(__file__).resolve().parent / "v06/VfxSyntax.java"
+        with tempfile.TemporaryDirectory() as tmp, zipfile.ZipFile(jar) as z:
+            for item in z.namelist():
+                if item.endswith(".jar"):
+                    (Path(tmp)/Path(item).name).write_bytes(z.read(item))
+            result = subprocess.run([str(java), "-Xmx300m", "-XX:ActiveProcessorCount=2",
+                                     "-cp", str(Path(tmp)/"*"), str(probe), str(DATA)],
+                                    cwd=tmp, capture_output=True, timeout=120)
+            self.assertEqual(result.returncode, 0, (result.stdout+result.stderr)[-2400:])
+            self.assertIn(f"Parsed {len(FUNCTIONS)} functions".encode(), result.stdout)
+
+    def test_compiler_and_hooks(self):
+        files = Pack().compile()
+        self.assertEqual(set(files), {p.relative_to(NEW).as_posix() for p in NEW.rglob("*") if p.is_file()})
+        for path, expected in files.items():
+            self.assertEqual((NEW/path).read_text("utf8"), expected, path)
+        for entry in ("load", "tick"):
+            self.assertEqual(read(DATA/f"minecraft/tags/functions/{entry}.json")["values"],
+                             ["wintertown_adventure:"+entry, NS+":"+entry])
+        self.assertNotRegex(fn("load"), "wt_|@a")
+        self.assertIn("unless dimension eternal_starlight:starlight", fn("tick"))
+        for file in DATA.glob("*/advancements/**/*.json"):
+            target = read(file).get("rewards", {}).get("function")
+            if target:
+                self.assertIn(target, FUNCTIONS)
+
+    def test_installed_ids(self):
+        ids = {namespace+":"+name for namespace, mobs in BOSSES.items() for name in mobs}
+        tracked = set(read(NEW/"tags/entity_types/tracked_bosses.json")["values"])
+        self.assertIn(AETHER, tracked)
+        tracked.remove(AETHER)
+        sky = read(NEW/"tags/entity_types/aether_bosses.json")["values"]
+        self.assertEqual(len(sky), len(set(sky)))
+        tracked.update(sky)
+        self.assertTrue(ids <= tracked | {"minecraft:wither_skeleton"})
+        self.assertEqual(tracked - ids, set(sky) - ids)
+        self.assertEqual(len(ids), 26)
+        used = set(re.findall(r"\btype=!?([\w:]+)", "\n".join(FUNCTIONS.values())))
+        used = {x if ":" in x else "minecraft:"+x for x in used}
+        for path in DATA.glob("*/tags/entity_types/*.json"):
+            used.update(v for v in read(path)["values"] if isinstance(v, str) and not v.startswith("#"))
+        if LEVEL.exists():
+            self.assertFalse((used - (tracked - ids)) - registry(LEVEL)["entity_type"])
+        for extra in tracked - ids:
+            ns, name = extra.split(":")
+            self.assertTrue(any(has_entry(jar, f"assets/{ns}/lang/en_us.json", f"entity.{ns}.{name}")
+                                for jar in MODS.glob("*.jar")), extra)
+        for ns, (prefix, registrar) in JARS.items():
+            jar, = MODS.glob(prefix+"*.jar")
+            with zipfile.ZipFile(jar) as z:
+                path, = [k for k in z.namelist() if k.endswith("/"+registrar+".class")]
+                cls = z.read(path)
+                lang = json.loads(z.read(f"assets/{ns}/lang/en_us.json").decode("utf-8-sig"))
+                for name in BOSSES[ns]:
+                    key = name.upper() if ns == "twilightforest" else name
+                    self.assertIn(b"\x01\x00"+bytes([len(key)])+key.encode(), cls, key)
+                    self.assertIn(f"entity.{ns}.{name}", lang)
+                for dim, *_ in GATES.values():
+                    if dim.startswith(ns+":"):
+                        self.assertIn(f"data/{ns}/dimension/{dim.split(':')[1]}.json", z.namelist())
+        with zipfile.ZipFile(next(MODS.glob("EternalStarlight-*.jar"))) as z:
+            self.assertIn("data/eternal_starlight/dimension/starlight.json", z.namelist())
+            self.assertIn("lit=false", json.loads(z.read(
+                "assets/eternal_starlight/blockstates/energy_block.json"))["variants"])
+        with zipfile.ZipFile(CLIENT/(CLIENT.name+".jar")) as z:
+            self.assertIn("data/minecraft/loot_tables/entities/wither_skeleton.json", z.namelist())
+            for dim in ("the_nether", "the_end"):
+                self.assertIn(f"data/minecraft/dimension_type/{dim}.json", z.namelist())
+            self.assertIn("assets/minecraft/textures/particle/flash.png", z.namelist())
+            sprites = {p.split("/")[-1][:-5] for p in z.namelist() if p.startswith("assets/minecraft/particles/")}
+            self.assertFalse({particles(l)[0] for code in FUNCTIONS.values() for l in code.splitlines()
+                              if "particle " in l} - sprites)
+        legacy = set(read(OLD/"tags/entity_types/legacy_slain.json")["values"])
+        self.assertFalse(legacy & ids)
+        self.assertFalse(set(read(OLD/"tags/entity_types/ordinary.json")["values"]) - ids - legacy)
+
+    def test_commands_and_call_graph(self):
+        sizes = {"scoreboard": (5, 6, 8), "time": (3,), "data": (5, 6, 10), "tp": (5, 7),
+                 "effect": (7,), "schedule": (5,), "tag": (4,), "advancement": (5,), "playsound": (10,),
+                 "summon": (6,), "loot": (5,), "attribute": (5,), "kill": (2,), "function": (2,)}
+        edges = {}
+        events = read(ASSETS/"sounds.json")
+        for path, body in FUNCTIONS.items():
+            edges[path] = []
+            for line in body.splitlines():
+                if not line or line.startswith("#"):
+                    continue
+                self.assertFalse(line.startswith("/"), line)
+                self.assertEqual(line.count("["), line.count("]"), line)
+                self.assertEqual(line.count("{"), line.count("}"), line)
+                if line.startswith("execute "):
+                    self.assertIn(" run ", line)
+                cmd = line.split(" run ")[-1]
+                op, *args = cmd.split()
+                if op in sizes:
+                    self.assertIn(len(args)+1, sizes[op], line)
+                elif op not in ("particle", "title", "tellraw", "setblock"):
+                    self.fail(line)
+                if op == "function":
+                    edges[path].append(args[0])
+                elif op == "schedule":
+                    self.assertIn(args[1], FUNCTIONS)
+                    self.assertRegex(args[2], r"^[1-9]\d*t$")
+                elif op == "particle":
+                    particles(cmd)
+                    if path.startswith(NS+":"):
+                        self.assertTrue(cmd.endswith("normal @s[tag=!wt_quiet]"))
+                elif op == "playsound":
+                    self.assertIn(args[0].removeprefix("wintertown:"), events)
+                    self.assertIn("tag=!wt_mute", args[2])
+                    self.assertTrue(0 < float(args[-2]) <= 2)
+                elif op == "title":
+                    self.assertIn("tag=!wt_quiet", args[0])
+                    if args[1] != "times":
+                        json.loads(cmd.split(" ", 3)[3])
+        visited = set()
+
+        def visit(name, stack):
+            self.assertNotIn(name, stack)
+            if name not in visited:
+                for child in edges[name]:
+                    visit(child, stack | {name})
+                visited.add(name)
+        for path in edges:
+            visit(path, set())
+        for bad in ("particle dust 2 0 0 1 ~ ~ ~ 0 0 0 0 1 normal @s[tag=!wt_quiet]",
+                    "particle flash ~ ~ ~ 1 0 0 1 normal @s[tag=!wt_quiet]"):
+            with self.assertRaises(ValueError):
+                particles(bad)
+
+    def test_budgets(self):
+        self.assertIn("matches 6..", fn("tick"))
+        self.assertIn("distance=..48", fn("tick"))
+        self.assertIn("distance=..36", fn("watch"))
+        self.assertIn("unless score @s wf_seen = #now wf_time", fn("visit"))
+        self.assertEqual(BUDGET, 104)
+        code = "\n".join(FUNCTIONS.values())
+        for key, body in FUNCTIONS.items():
+            if not key.startswith(NS+":"):
+                continue
+            count = sum(particles(l)[1] for l in body.splitlines() if "particle " in l)
+            if not count:
+                continue
+            if ":draw/" in key:
+                self.assertLessEqual(count, 62)
+                self.assertTrue(body.startswith(f"scoreboard players remove @s wf_budget {count}\n"))
+                refs = [l for l in code.splitlines() if l.endswith("function "+key)]
+                self.assertTrue(refs)
+                for ref in refs:
+                    self.assertIn(f"distance=..48,tag=!wt_quiet,scores={{wf_budget={count}..}}", ref)
+            else:
+                self.assertIn(":gate/", key)
+                self.assertLessEqual(count, 24)
+        for gate in GATES:
+            step = fn(f"gate/{gate}/step")
+            self.assertIn("matches 41 if score #beat wf_time matches 0", step)
+            self.assertEqual(particles(next(l for l in step.splitlines() if "particle " in l))[1], 1)
+            self.assertEqual([int(k) for k in re.findall(r"matches (\d+)", fn(f"gate/{gate}/animate"))],
+                             list(range(0, 41, 4)))
+        for gate, clearance in (("halo", 1.35), ("orbit", 2.32)):
+            for i in range(11):
+                xyz = positions(f"gate/{gate}/f{i}")
+                self.assertEqual(len(xyz), 18)
+                self.assertGreaterEqual(radii(xyz).min(), clearance)
+                self.assertGreater(np.hypot(xyz[:, 0], .5*xyz[:, 2]-.866*(xyz[:, 1]-1.25)).min(), .9)
+        for style in PALETTE:
+            self.assertEqual(fn(style+"/live").count("#beat wf_time matches 0"), 3)
+            base = f"draw/{style}/"
+            for i in range(3):
+                self.assertEqual(fn(f"draw/{style}/intro{i}").count("dust_color_transition"), 24)
+                self.assertLessEqual(fn(f"draw/{style}/orbit{i}").count("particle "), 5)
+                intro = positions(base+f"intro{i}")
+                self.assertAlmostEqual(radii(intro[:24]).max(), 1.6+.7*i, delta=.001)
+                np.testing.assert_allclose(intro[24:28, ::2], -intro[28:, ::2], atol=.001)
+                arc = positions(base+f"orbit{i}")
+                angles = np.arctan2(arc[:, 2], arc[:, 0])
+                self.assertTrue(np.all(np.diff(angles[:3]) > 0) and angles[3] > angles[4])
+                wave = radii(positions(base+f"wave{i}"))
+                np.testing.assert_allclose(wave[:24], 3.6+2.4*i, atol=.001)
+                np.testing.assert_allclose(wave[24:48], 2.7+1.8*i, atol=.001)
+            rays = radii(positions(base+"hit")[:36]).reshape(6, 6)
+            self.assertTrue((np.diff(rays, axis=1) > .4).all())
+            shell = positions(base+"end8")[:56] - [0, 5, 0]
+            np.testing.assert_allclose(np.linalg.norm(shell, axis=1), 4.75, atol=.001)
+            self.assertEqual(positions(base+"end16")[:, 1].max(), 12)
+            self.assertEqual(fn(f"draw/{style}/end8").count("dust_color_transition"), 56)
+            for age in (0, 4, 8, 16):
+                self.assertIn(f"wf_age matches {age} run", fn(style+"/end"))
+
+    def test_lifetimes_and_phases(self):
+        code = "\n".join(v for k, v in FUNCTIONS.items() if k.startswith(NS+":"))
+        self.assertNotIn("area_effect_cloud", code)
+        self.assertEqual(code.count("summon "), 1)
+        self.assertIn("summon minecraft:marker run function wintertown_fx:pin", fn("follow"))
+        self.assertIn("tag @s add wf_pin", fn("pin"))
+        self.assertIn("tag @s remove wf_pin\ntag @s add wf_burst", fn("finish"))
+        self.assertTrue(fn("tick").endswith("function wintertown_fx:cleanup\n"))
+        self.assertIn("wf_pin] unless score @s wf_stamp = #now wf_time run kill @s", fn("cleanup"))
+        self.assertIn("wf_burst] at @s run function wintertown_fx:age", fn("cleanup"))
+        self.assertIn("unless score @s wf_age matches 0..15 run kill @s", fn("age"))
+        for n in (66, 33):
+            self.assertIn(f"unless entity @s[tag=wf_{n}] if score #hp wf_math <=", fn("thresholds"))
+            self.assertEqual(code.count(f"tag @s add wf_{n}\n"), 1)
+        self.assertIn("wf_queue matches 1 if score @s wf_wave matches 5", fn("combat"))
+        self.assertIn("generic.max_health get 1000", fn("sample"))
+        self.assertIn("Health 1000", fn("sample"))
+        self.assertIn("if score #loss wf_math >= #line", fn("thresholds"))
+        self.assertIn("unless score @s wf_seen = #last wf_time run scoreboard players reset @s wf_prev", fn("watch"))
+        toggle = FUNCTIONS["wintertown_adventure:fx/toggle"]
+        self.assertIn("wt_mode=1..}] add wt_quiet", toggle)
+        self.assertIn("wt_mode=2}] add wt_mute", toggle)
+
+    def test_audio_and_legacy_hashes(self):
+        old = sorted(p for p in ASSETS.rglob("*") if p.is_file() and
+                     (p.name == "fx.json" or p.stem in LEGACY))
+        self.assertEqual(hashlib.sha256(b"".join(p.read_bytes() for p in old)).hexdigest(),
+                         "3d7cd107693ebbc94ecab9ea02f528be7fd18b861c0586a15c582af500439aac")
+        events = read(ASSETS/"sounds.json")
+        self.assertEqual(events, {"fx."+s: {"sounds": ["wintertown:fx/"+s]} for s in [*LEGACY, *CUES]})
+        for name in CUES:
+            path = ASSETS/f"sounds/fx/{name}.ogg"
+            self.assertTrue(10240 <= path.stat().st_size <= 35000)
+            self.assertTrue(path.read_bytes().startswith(b"OggS"))
+            pcm = subprocess.check_output(["ffmpeg", "-loglevel", "error", "-xerror", "-i", str(path),
+                                           "-f", "f32le", "-"])
+            samples = np.frombuffer(pcm, "<f4")
+            self.assertTrue(len(samples) > 44100 and .05 < abs(samples).max() < 1, name)
+
+
+if __name__ == "__main__":
+    unittest.main()

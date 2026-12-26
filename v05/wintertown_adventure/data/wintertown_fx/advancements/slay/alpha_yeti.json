@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "twilightforest:alpha_yeti"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "wintertown_fx:slay/alpha_yeti"
+  }
+}

@@ -1,0 +1,11 @@
+execute if score @s wf_entry matches 0 run function wintertown_fx:gate/halo/f0
+execute if score @s wf_entry matches 4 run function wintertown_fx:gate/halo/f1
+execute if score @s wf_entry matches 8 run function wintertown_fx:gate/halo/f2
+execute if score @s wf_entry matches 12 run function wintertown_fx:gate/halo/f3
+execute if score @s wf_entry matches 16 run function wintertown_fx:gate/halo/f4
+execute if score @s wf_entry matches 20 run function wintertown_fx:gate/halo/f5
+execute if score @s wf_entry matches 24 run function wintertown_fx:gate/halo/f6
+execute if score @s wf_entry matches 28 run function wintertown_fx:gate/halo/f7
+execute if score @s wf_entry matches 32 run function wintertown_fx:gate/halo/f8
+execute if score @s wf_entry matches 36 run function wintertown_fx:gate/halo/f9
+execute if score @s wf_entry matches 40 run function wintertown_fx:gate/halo/f10
