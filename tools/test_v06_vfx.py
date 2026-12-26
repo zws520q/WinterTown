@@ -1,4 +1,4 @@
-"""Static contracts for WinterTown FX. Read only the installed 0.5.2 mods and base JAR."""
+"""Static contracts for WinterTown FX, with isolated Forge and vanilla checks."""
 import hashlib
 import json
 import os
@@ -15,9 +15,12 @@ from extract_catalog import registry
 from v06_vfx import DATA, NS, BOSSES, PALETTE, GATES, Pack, BUDGET, AETHER
 from v06_sound import ASSETS, CUES
 
-CLIENT = Path(os.getenv("WT_VFX_CLIENT", Path.home() / "Saved Games/.minecraft/versions/WinterTown-0.5.2"))
+LAB = Path.home() / "WinterTownLab/v06-gate"
+CLIENT = Path(os.getenv("WT_VFX_CLIENT", LAB / "client"))
 MODS = CLIENT / "mods"
-LEVEL = Path.home() / "WinterTownLab/v052-gate/s6/WinterTownTrial/level.dat"
+LEVEL = LAB / "s7/WinterTownTrial/level.dat"
+ADDONS = {"ancient_aether:mutated_aechor_plant", "deep_aether:eots_controller",
+          "lost_aether_content:aerwhale_king"}
 OLD = DATA / "wintertown_adventure"
 NEW = DATA / NS
 LEGACY = "warn guard_break boss_slain player_death chest_gather".split()
@@ -25,7 +28,7 @@ JARS = {"twilightforest": ("twilightforest-", "TFEntities"),
         "cataclysm": ("L_Enders_Cataclysm-", "ModEntities"),
         "goety": ("goety-", "ModEntityType"),
         "undergarden": ("The_Undergarden-", "UGEntityTypes"),
-        "aether": ("aether-", "AetherEntityTypes")}
+        "aether": ("aether-1.20.1-", "AetherEntityTypes")}
 FUNCTIONS = {p.relative_to(DATA).parts[0] + ":" +
              p.relative_to(DATA).with_suffix("").as_posix().split("/", 2)[2]: p.read_text("utf8")
              for p in DATA.glob("*/functions/**/*.mcfunction")}
@@ -80,7 +83,7 @@ class Vfx(unittest.TestCase):
                              "libraries/net/minecraft/server/1.20.1/server-1.20.1.jar"))
         self.assertEqual(hashlib.sha256(jar.read_bytes()).hexdigest(),
                          "3af73a9dc5a102e38147946360dd27d4d70bae7055bf91cf2151cd5d121b79e0")
-        java = Path(os.getenv("WT_VFX_JAVA", "C:/Program Files/Java/jdk-17/bin/java.exe"))
+        java = Path(os.getenv("WT_VFX_JAVA", "java"))
         probe = Path(__file__).resolve().parent / "v06/VfxSyntax.java"
         with tempfile.TemporaryDirectory() as tmp, zipfile.ZipFile(jar) as z:
             for item in z.namelist():
@@ -107,6 +110,34 @@ class Vfx(unittest.TestCase):
             if target:
                 self.assertIn(target, FUNCTIONS)
 
+    def test_sky_dispatch(self):
+        sky = read(NEW / "tags/entity_types/aether_bosses.json")["values"]
+        base = {"aether:slider", "aether:sun_spirit", "aether:valkyrie_queen"}
+        self.assertCountEqual(sky, base | ADDONS)
+        tracked = read(NEW / "tags/entity_types/tracked_bosses.json")["values"]
+        self.assertEqual(len(tracked), len(set(tracked)))
+        self.assertEqual(tracked.count(AETHER), 1)
+        self.assertFalse(set(sky) & set(tracked))
+        self.assertIn("type=#wintertown_fx:tracked_bosses", fn("tick"))
+        self.assertEqual(sum(k.startswith(NS + ":") for k in FUNCTIONS), 291)
+        slay = read(NEW / "advancements/slay/sky.json")
+        self.assertEqual(slay["criteria"]["kill"]["conditions"]["entity"], {"type": AETHER})
+        self.assertEqual(slay["rewards"]["function"], NS + ":slay/sky")
+        kind = re.search(r"type=#wintertown_fx:aether_bosses\] run scoreboard players set @s wf_kind (\d+)",
+                         fn("identify"))[1]
+        self.assertIn("wf_kind=" + kind + "}", fn("slay/sky"))
+        style = list(PALETTE).index("halo") + 1
+        for boss in sky:
+            with self.subTest(boss=boss):
+                routes = [line for line in fn("identify").splitlines() if "wf_style" in line and
+                          any(f"type={t}]" in line for t in (boss, AETHER))]
+                self.assertEqual(routes, [f"execute if entity @s[type={AETHER}] run "
+                                          f"scoreboard players set @s wf_style {style}"])
+                for stage in ("wake", "live", "phase", "hit", "end"):
+                    command = f"execute if score @s wf_style matches {style} run function {NS}:halo/{stage}"
+                    self.assertEqual(fn("combat" if stage == "live" else stage).splitlines().count(command), 1)
+                    self.assertTrue(fn("halo/" + stage).strip())
+
     def test_installed_ids(self):
         ids = {namespace+":"+name for namespace, mobs in BOSSES.items() for name in mobs}
         tracked = set(read(NEW/"tags/entity_types/tracked_bosses.json")["values"])
@@ -122,8 +153,13 @@ class Vfx(unittest.TestCase):
         used = {x if ":" in x else "minecraft:"+x for x in used}
         for path in DATA.glob("*/tags/entity_types/*.json"):
             used.update(v for v in read(path)["values"] if isinstance(v, str) and not v.startswith("#"))
-        if LEVEL.exists():
-            self.assertFalse((used - (tracked - ids)) - registry(LEVEL)["entity_type"])
+        self.assertEqual(set(read(LAB / "v06_catalog.json")["bosses"]), ADDONS)
+        world = (LAB / "s7/world.tsv").read_bytes()
+        self.assertEqual(hashlib.sha512(world).hexdigest(),
+                         read(DATA.parents[2]/"v06/registry.json")["probe_sha512"]["world.tsv"])
+        entities = {row.split("\t")[1] for row in world.decode().splitlines() if row.startswith("entity\t")}
+        self.assertFalse(used - entities)
+        self.assertFalse(used - registry(LEVEL)["entity_type"])
         for extra in tracked - ids:
             ns, name = extra.split(":")
             self.assertTrue(any(has_entry(jar, f"assets/{ns}/lang/en_us.json", f"entity.{ns}.{name}")
@@ -145,7 +181,9 @@ class Vfx(unittest.TestCase):
             self.assertIn("data/eternal_starlight/dimension/starlight.json", z.namelist())
             self.assertIn("lit=false", json.loads(z.read(
                 "assets/eternal_starlight/blockstates/energy_block.json"))["variants"])
-        with zipfile.ZipFile(CLIENT/(CLIENT.name+".jar")) as z:
+        vanilla = Path(os.getenv("WT_VFX_VANILLA", LAB / "wave2a/client.jar"))
+        self.assertEqual(hashlib.sha1(vanilla.read_bytes()).hexdigest(), "0c3ec587af28e5a785c0b4a7b8a30f9a8f78f838")
+        with zipfile.ZipFile(vanilla) as z:
             self.assertIn("data/minecraft/loot_tables/entities/wither_skeleton.json", z.namelist())
             for dim in ("the_nether", "the_end"):
                 self.assertIn(f"data/minecraft/dimension_type/{dim}.json", z.namelist())
