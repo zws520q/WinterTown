@@ -16,9 +16,10 @@ A01 永冻 eternal_starlight:permafrost eternal_starlight:golem_forge 同址触�
 A02 滑行魔石 aether:slider aether:bronze_dungeon 唤醒
 A02 武神女王 aether:valkyrie_queen aether:silver_dungeon 奖牌挑战
 A02 烈阳巨灵 aether:sun_spirit aether:gold_dungeon 对话挑战
-A02 黄铜地牢 deep_aether:eots_controller deep_aether:brass_dungeon 附属场地
-A02 铂金地牢 lost_aether_content:aerwhale_king lost_aether_content:platinum_dungeon 附属场地
-A02 远古地牢 ancient_aether:mutated_aechor_plant ancient_aether:ancient_dungeon 附属场地
+A02 狂瞳龙卷 deep_aether:eots_controller deep_aether:brass_dungeon 黄铜地牢
+A02 帝王云鲸 lost_aether_content:aerwhale_king lost_aether_content:platinum_dungeon 铂金地牢
+A02 远古地牢 - ancient_aether:ancient_dungeon 流程地点
+A02 变异箭毒花 ancient_aether:mutated_aechor_plant ancient_aether:sentry_laboratory 哨兵实验室
 A03 遗忆守卫 undergarden:forgotten_guardian undergarden:catacombs 墓穴
 A04 娜迦 twilightforest:naga twilightforest:naga_courtyard 场地战
 A04 巫妖 twilightforest:lich twilightforest:lich_tower 场地战
@@ -60,7 +61,7 @@ def build(out):
         ch, title, entity, key, method = line.split()
         require(entity == "-" or entity in entities, entity)
         tasks = [{"chapter": k, "title": q["title"], "id": q["id"]} for k in (ch.lower(), "b00")
-                 for q in books.get(k, []) if (q["title"].endswith("· " + title) if k == "b00" else
+                 for q in books.get(k, []) if (q["title"].endswith("· " + title) if k == "b00" and ch != "MC" else
                  title in q["title"] or title in "".join(q["description"]))]
         for variant in (["cold","common","desert","forest","jungle"] if "{}" in key else [""]):
             site = key.format(variant)

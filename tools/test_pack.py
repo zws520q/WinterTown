@@ -191,6 +191,9 @@ class AlphaTests(unittest.TestCase):
                 for reward in quest.get("rewards", []):
                     current[reward["id"]] = "reward:" + quest["id"]
         self.assertEqual(len(current), 2243)
+        baseline = pack.read_json(Path(__file__).with_name("v052_quest_ids.json"))
+        self.assertEqual(len(baseline), 2243)
+        self.assertTrue(baseline.items() <= current.items())
         frozen = pack.read_json(Path(__file__).with_name("v051_quest_ids.json"))
         self.assertEqual(len(frozen), 1365)
         self.assertTrue(frozen.items() <= current.items())

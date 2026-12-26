@@ -114,7 +114,7 @@ class TrackOne(unittest.TestCase):
                 v06.inventory("server", data)
 
     def test_compass(self):
-        self.assertEqual(len(policy.COMPASS), 37)
+        self.assertEqual(len(policy.COMPASS), 38)
         for key, keyword in policy.COMPASS.items():
             self.assertRegex(key, r"^[a-z0-9_]+:[a-z0-9_/]+$")
             policy.copy_check(f"在结构指南针搜索「{keyword}」。", "a02")
@@ -129,6 +129,20 @@ class TrackOne(unittest.TestCase):
                     policy.copy_check(text, "a02")
             with self.assertRaises(ValueError):
                 policy.copy_check("结构指南针搜索「"+name+"」", "l02")
+
+    def test_managed_filenames(self):
+        for chapter, folder in (("l02", "wintertown_create"), ("l03", "wintertown_arch")):
+            names = read_json(blueprints.ROOT / folder / "manifest.json")
+            self.assertCountEqual(policy.MANAGED_FILES[chapter], names)
+            for name in names:
+                policy.copy_check("预置 " + name + "。", chapter)
+                for other in ("a02", "g00", "l03" if chapter == "l02" else "l02"):
+                    with self.assertRaises(ValueError):
+                        policy.copy_check(name, other)
+                for bad in ("wt_c99_bad.nbt", "wt_a99_bad.nbt", name.upper(), name + ".exe",
+                            "x" + name, "../" + name, "（" + name + "）", name + " English"):
+                    with self.assertRaises(ValueError, msg=bad):
+                        policy.copy_check(bad, chapter)
 
     def test_existing_copy(self):
         for text in ("(Boss)", "Iron Ingot", "wt_01_bad.nbt", "结构指南针搜索「Iron Ingot」",

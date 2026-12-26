@@ -58,6 +58,41 @@ BLUEPRINT = re.compile(
     r"(?![A-Za-z0-9_./\\-])"
 )
 
+MANAGED_FILES = {
+    "l02": (
+        "wt_c01_waterwheel_tower.nbt",
+        "wt_c02_4in1_workshop.nbt",
+        "wt_c03_cobble_iron_mill.nbt",
+        "wt_c04_wheat_flour_bakery.nbt",
+        "wt_c05_tree_charcoal_farm.nbt",
+        "wt_c06_andesite_alloy_line.nbt",
+        "wt_c07_crushing_crafter_station.nbt",
+        "wt_c08_brass_blaze_foundry.nbt",
+        "wt_c09_frogport_depot.nbt",
+        "wt_c10_vault_stock_center.nbt",
+        "wt_c11_steam_boiler_t4.nbt",
+        "wt_c12_steam_powerhouse_t9.nbt",
+    ),
+    "l03": (
+        "wt_a01_nordic_cabin.nbt",
+        "wt_a02_winter_greenhouse.nbt",
+        "wt_a03_tavern_kitchen.nbt",
+        "wt_a04_steampunk_workshop.nbt",
+        "wt_a05_clock_train_station.nbt",
+        "wt_a06_tinkers_smithy.nbt",
+        "wt_a07_starlight_magic_tower.nbt",
+        "wt_a08_central_warehouse.nbt",
+        "wt_a09_lakeside_fishing_pier.nbt",
+        "wt_a10_town_plaza_fountain.nbt",
+    ),
+}
+MANAGED = {
+    chapter: re.compile(
+        r"(?<![A-Za-z0-9_./\\-])(?:" + "|".join(map(re.escape, files)) + r")(?![A-Za-z0-9_./\\-])"
+    )
+    for chapter, files in MANAGED_FILES.items()
+}
+
 COMPASS = read_json(Path(__file__).parents[1] / "v06/compass.json")
 # Explorer's Compass filters the displayed name. The registry key is provenance,
 # not an alias. Require a complete, quoted search instruction in route copy.
@@ -68,6 +103,8 @@ def copy_check(text, chapter=None):
     text = re.sub(r"/trigger wt_(?:crown|fx_toggle)(?![A-Za-z_])", "", text)
     # Test parentheses against the original copy even for approved L02 tokens.
     prose = BLUEPRINT.sub(" ", text) if chapter == "l02" else text
+    if chapter in MANAGED:
+        prose = MANAGED[chapter].sub(" ", prose)
     if "结构指南针搜索「" in prose:
         require(chapter in {"a01", "a02", "a03", "a04", "a05", "a06", "b00"},
                 "Compass search outside adventure copy")
