@@ -68,6 +68,7 @@ def build(server, client):
     mods = read_json(v051.LOCK)["mods"]
     spaces = {ns for m in mods for ns in m["providers"]}
     lang, sources, original, fish = translations(server, client, mods)
+    suggestions = read_json(v051.BASE / "catalog_labels.json")
     config, records, items, counts = {}, [], set(), Counter()
     raw = (server / "registry.tsv").read_bytes()
     fish.update(line.split("\t")[1].removesuffix("_bucket") for line in raw.decode().splitlines()
@@ -81,6 +82,16 @@ def build(server, client):
         groups = []
         row = dict(id=key, kind=kind, key=label, zh_cn=lang.get(label),
                    source=sources.get(label), categories=groups)
+        if not row["zh_cn"]:
+            if ns == "herbalbrews":
+                stem = key.partition(":")[2].removesuffix("_block")
+                for prefix in ("item", "block"):
+                    alias = f"{prefix}.{ns}.{stem}"
+                    if alias in lang:
+                        row.update(alias_key=alias, reference=lang[alias], source=sources[alias])
+                        break
+            if "reference" not in row:
+                row["reference"] = suggestions.get(re.sub(r"(fish_roll_medley)_\d+$", r"\1", key))
         if ns in spaces:
             groups.append("新增模组")
             counts[ns + "/" + kind] += 1
@@ -132,6 +143,8 @@ def markdown(data):
              "物品和方块分列。营养按默认物品栈读取，单位为半格鸡腿。计心直接调用模组判定。",
              "仅有进食或饮用动作的条目包括药水和工具，单独标为待核。特殊标签、玩家状态、"
              "交互式整盘料理、实际可获得性和食用效果仍需实测。译名取自服务端同版模组与客户端汉化包。",
+             "标有“异键”的名称取自同包另一语言键。“参考”是图鉴暂译，两者均缺少直接匹配的简中键，"
+             "不代表游戏内显示。水产乐事本版没有内置简中，原版客户端语言资产未参与提取。",
              "", "|新增模组|物品|方块|", "|---|---:|---:|"]
     for key, counts in data["added"].items():
         lines.append(f"|{key}|{counts['item']}|{counts['block']}|")
@@ -144,7 +157,10 @@ def markdown(data):
             kind = "物品" if row["kind"] == "item" else "方块"
             n = row.get("nutrition")
             counted = "—" if kind == "方块" else ("是" if row["counts"] else "否")
-            lines.append(f"|{cell(row['zh_cn'] or '缺译')}|{kind}|{row['id']}|{row['key']}|"
+            name = row["zh_cn"] or (row.get("reference") or "缺译") + (
+                "〔异键〕" if "alias_key" in row else "〔参考〕")
+            key = row["key"] + (" → " + row["alias_key"] if "alias_key" in row else "")
+            lines.append(f"|{cell(name)}|{kind}|{row['id']}|{key}|"
                          f"{n if n is not None else '—'}|{counted}|")
     for source, entries in data["languages"].items():
         lines.extend(["", "## " + source, "", "|原始键|简中值|", "|---|---|"])
