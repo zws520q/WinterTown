@@ -127,8 +127,9 @@ def audit(server):
     for k in observed:
         require(ids[k] == observed[k], f"Registry mismatch {k} {len(ids[k] ^ observed[k])}")
     errors = [line for line in text.splitlines() if "/ERROR]" in line or "/FATAL]" in line]
-    dump(server / "audit.json", dict(record=record, counts={k: len(v) for k, v in observed.items()},
-                                     quests=quests, milestones=milestones, errors=errors))
+    if server != v051.GATE / "final":
+        dump(server / "audit.json", dict(record=record, counts={k: len(v) for k, v in observed.items()},
+                                         quests=quests, milestones=milestones, errors=errors))
     require(not re.search(r"/FATAL]|Parsing error loading|Couldn't parse loot table|Failed to load function"
                           r"|/ERROR].*(recipe|mixin)", text, re.I), "Inspect server errors")
 
