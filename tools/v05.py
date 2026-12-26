@@ -194,8 +194,14 @@ def verify_client(dest, lock):
     providers = read_json(fx / "font/fx.json")["providers"]
     events = read_json(fx / "sounds.json")
     names = ("warn", "guard_break", "boss_slain", "player_death", "chest_gather")
-    require(len(list(art.glob("*.png"))) == 18 and len(providers) == 4 and len(events) == 5,
+    require(len(list(art.glob("*.png"))) == 18 and len(providers) == 4
+            and len(events) == len(list((fx / "sounds/fx").glob("*.ogg"))) >= 5,
             "Unexpected art or FX count")
+    for event, spec in events.items():
+        stem = event.removeprefix("fx.")
+        require(event == "fx." + stem and re.fullmatch("[a-z_]+", stem)
+                and spec == {"sounds": ["wintertown:fx/" + stem]}
+                and (fx / f"sounds/fx/{stem}.ogg").read_bytes().startswith(b"OggS"), event)
     for i, name in enumerate(names):
         if i < 4:
             provider = providers[i]
@@ -206,7 +212,7 @@ def verify_client(dest, lock):
                 and (fx / f"sounds/fx/{name}.ogg").read_bytes().startswith(b"OggS"), name)
     book = dest / "config/ftbquests/quests"
     v05_book.overlay(book)
-    return dict(enabled=enabled, bom=False, backgrounds=18, glyphs=4, sounds=5,
+    return dict(enabled=enabled, bom=False, backgrounds=18, glyphs=4, sounds=len(events),
                 options_sha512=hashlib.sha512(options).hexdigest(), assets=hashes,
                 chapters=len(list((book / "chapters").glob("*.snbt"))), quests=alpha.check_book(book))
 
