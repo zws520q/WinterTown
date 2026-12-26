@@ -1,0 +1,68 @@
+{
+  "wt_01_waterwheel_tower.nbt": {
+    "size": [
+      7,
+      9,
+      7
+    ],
+    "blocks": 87,
+    "valid": 10,
+    "palette": 10,
+    "sha512": "0e9ddccf4f403265c4a3599ce0cb9286c108db25af1eebb16f40ccc966b6cc66a51f9b734e278c083a506b7ac9d18035fc26d737dc2ba367ce05c1a23b406e61"
+  },
+  "wt_02_4in1_workshop.nbt": {
+    "size": [
+      9,
+      4,
+      7
+    ],
+    "blocks": 88,
+    "valid": 16,
+    "palette": 16,
+    "sha512": "2401bec3fc546eb1682353cc5439f3f501e5194adc53d5a6aff898a516ad3047da51f4044f5a0fd8e5bbca73dad14b0a2e9a5272c99b2bc02a595c2a0be48263"
+  },
+  "wt_03_cobble_iron_mill.nbt": {
+    "size": [
+      12,
+      7,
+      7
+    ],
+    "blocks": 138,
+    "valid": 29,
+    "palette": 29,
+    "sha512": "8a0cade30ccfa289bce7026e2b769a38bd9495d008be660ea9d0bdd6e9b71911bfacb743d1b63ac8756f08af315b6a9f6e16803f92e7c69a7b81b471aea68036"
+  },
+  "wt_04_wheat_flour_bakery.nbt": {
+    "size": [
+      15,
+      6,
+      11
+    ],
+    "blocks": 285,
+    "valid": 31,
+    "palette": 31,
+    "sha512": "6e948e2c83c17baeb4b07b0101ce6914ea6e60ecff65cf5e81baafa02ddabfe41ed3e6377228981070aaad6a4491362bb784056f6ea832b5b56571d5bf2c4992"
+  },
+  "wt_05_frogport_depot.nbt": {
+    "size": [
+      9,
+      6,
+      7
+    ],
+    "blocks": 89,
+    "valid": 14,
+    "palette": 14,
+    "sha512": "e4ad53e68fdec9ab0ef7f1f6badf18c730338f97bc21aac42b4a03efc37f84965a4b1d2e47fa91a93ca95f70a893b8177179e25ea07b245c6393ae14347dbfb2"
+  },
+  "wt_06_starter_steam_boiler.nbt": {
+    "size": [
+      11,
+      5,
+      9
+    ],
+    "blocks": 138,
+    "valid": 14,
+    "palette": 14,
+    "sha512": "3d59d2e280228f004d6fab559ac2f1d8666fd805c2abf81b73c910603aa1271738e2fbbcca540234e6223bbd1eb58a2fedd002c391a51b9243e13e5ee3a65b07"
+  }
+}

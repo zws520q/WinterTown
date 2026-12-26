@@ -77,6 +77,9 @@ def stage(side, dest):
         cache = GATE.parent / "v04-gate"
         shutil.copytree(cache / "forge/libraries", dest / "libraries")
         shutil.copyfile(cache / "eula.txt", dest / "eula.txt")
+    else:
+        from v051_schematics import stage as install_templates
+        install_templates(dest)
     report = audit(side, dest)
     report["loot"] = read_json(dest / "verification.json")["loot"]
     v05.dump(dest / "verification.json", report)
