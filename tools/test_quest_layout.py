@@ -54,7 +54,17 @@ class BookTest(unittest.TestCase):
         self.assertTrue(limits.keys() <= files.keys())
         for name, path in files.items():
             with self.subTest(chapter=name):
-                r = audit(json.loads(path.read_bytes()))
+                chapter = json.loads(path.read_bytes())
+                r = audit(chapter)
+                [frame] = chapter["images"]
+                nodes = chapter["quests"] + chapter.get("quest_links", [])
+                for node in nodes:
+                    for axis, extent in (("x", "width"), ("y", "height")):
+                        gap = frame[extent] / 2 - abs(node[axis] - frame[axis])
+                        self.assertGreaterEqual(gap, node.get("size", 1) / 2, node["id"])
+                if name == "l01":
+                    bottom = frame["y"] + frame["height"] / 2
+                    self.assertGreaterEqual(bottom - max(q["y"] for q in nodes), 1.75)
                 details = r["details"]
                 self.assertEqual(r["strict_crossings"], 0, details["crossings"])
                 self.assertEqual(r["node_overlaps"], 0, details["close"])

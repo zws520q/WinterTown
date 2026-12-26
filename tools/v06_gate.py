@@ -8,6 +8,7 @@ import re
 import tomllib
 import zipfile
 
+import alpha
 import v05
 import v06
 from pack import read_json, require
@@ -53,6 +54,27 @@ def client_static(client):
                 for a, b in combinations(classes, 2)}, limits="静态类名与 Mixin 声明核对，未运行客户端注入、渲染或热键。")
 
 
+def verify_kills(server):
+    registered = set((server / "runtime-advancements.txt").read_text("utf8").splitlines())
+    expected = {"ancient_aether": "mutated_aechor_plant", "deep_aether": "eots_controller",
+                "lost_aether_content": "aerwhale_king"}
+    kills = {}
+    for key in alpha.AETHER_KILLS:
+        namespace, path = key.split(":")
+        [jar] = (server / "mods").glob(namespace + "-*.jar")
+        with zipfile.ZipFile(jar) as z:
+            data = json.loads(z.read(f"data/{namespace}/advancements/{path}.json"))
+        [criterion] = data["criteria"].values()
+        entity = namespace + ":" + expected[namespace]
+        require(key in registered and criterion == {
+            "trigger": "minecraft:player_killed_entity",
+            "conditions": {"entity": [{"condition": "minecraft:entity_properties",
+                                       "entity": "this", "predicate": {"type": entity}}]},
+        }, key)
+        kills[key] = entity
+    return kills
+
+
 def audit(gate, report_path=None):
     server, client = gate / "s7", gate / "client"
     evidence = gate / "evidence"
@@ -74,6 +96,10 @@ def audit(gate, report_path=None):
         require(actual_recipes == expected, f"{side} cookery overrides")
     for file, expected in snapshot["probe_sha512"].items():
         require(hashlib.sha512((server / file).read_bytes()).hexdigest() == expected, file)
+    summary["kill_advancements"] = verify_kills(server)
+    summary["source_quests"] = alpha.check_book()
+    # The stopped s7 log captures the pre-expansion 1042-quest snapshot.
+    # It proves registry loading only, not in-game acceptance of today's book.
     for run, log in (("process.json", "console.log"), ("final-process.json", "final.log")):
         report = read_json(server / run)
         text = (server / log).read_text("utf8", errors="replace")

@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import tempfile
 
+import alpha
 import pack
 import v06_templates as blueprints
 import v051_schematics as starter
@@ -143,6 +144,36 @@ class TrackOne(unittest.TestCase):
                             "x" + name, "../" + name, "（" + name + "）", name + " English"):
                     with self.assertRaises(ValueError, msg=bad):
                         policy.copy_check(bad, chapter)
+
+    def test_shipped_routes(self):
+        chapters = {p.stem: read_json(p)["quests"] for p in (alpha.BOOK / "chapters").glob("*.snbt")}
+        old = read_json(Path(__file__).with_name("v052_quest_ids.json"))
+        new = {n: [q for q in rows if q["id"] not in old] for n, rows in chapters.items()}
+        self.assertEqual({n: len(q) for n, q in new.items() if q},
+                         dict(a02=11, b00=3, l01=6, l02=7, l03=5))
+        for n, names in policy.MANAGED_FILES.items():
+            text = "".join(line for q in new[n] for line in q["description"])
+            self.assertCountEqual(policy.MANAGED[n].findall(text), names)
+        for q in new["l01"]:
+            [task] = q["tasks"]
+            self.assertEqual(task["type"], "item")
+            self.assertTrue(task["item"].startswith("kaleidoscope_cookery:"))
+        for n in ("a02", "b00"):
+            self.assertEqual({q["tasks"][0].get("advancement") for q in new[n]
+                              if q["tasks"][0]["type"] == "advancement"}, set(alpha.AETHER_KILLS))
+        for q in new["b00"]:
+            [reward] = q["rewards"]
+            self.assertEqual((reward["item"], reward["count"]), ("numismatics:spur", 1))
+        for q in chapters["b00"]:
+            if "rewards" in q:
+                text = "".join(q["description"])
+                if q["id"][-2:] in {"14", "30", "32", "33"}:
+                    self.assertIn("无需结构指南针", text)
+                else:
+                    self.assertRegex(text, policy.SEARCH)
+        terms = {term for rows in chapters.values() for q in rows
+                 for term in policy.SEARCH.findall("".join(q["description"]))}
+        self.assertEqual(terms, set(policy.COMPASS.values()))
 
     def test_existing_copy(self):
         for text in ("(Boss)", "Iron Ingot", "wt_01_bad.nbt", "结构指南针搜索「Iron Ingot」",
