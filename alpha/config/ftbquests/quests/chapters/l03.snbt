@@ -217,8 +217,8 @@
       "title": "大投影 · 从选图到落地",
       "subtitle": "在按键设置里找到投影主菜单，先检查按键冲突",
       "icon": "minecraft:spyglass",
-      "x": -7,
-      "y": 1.5,
+      "x": 0,
+      "y": 3.5,
       "description": [
         "22 套蓝图已放在蓝图根目录，机械动力蓝图桌和大投影都能直接选，无需手动复制。",
         "打开投影主菜单，点「加载原理图」，按下列文件名选图，勾选「创建放置」后加载。对齐地面和入口，照虚影从底层往上搭。重进世界若投影消失，重新加载即可。"
@@ -231,7 +231,7 @@
         }
       ],
       "dependencies": [
-        "2030000000000801"
+        "2030000000000501"
       ]
     },
     {
@@ -239,8 +239,8 @@
       "title": "居家 · 林间与水岸",
       "subtitle": "把入户石阶接上村道，栈桥朝向湖面",
       "icon": "minecraft:spruce_log",
-      "x": -7,
-      "y": -0.5,
+      "x": -2.5,
+      "y": 3.5,
       "description": [
         "北欧原木暖冬木屋，石基陡顶，双人安家。 wt_a01_nordic_cabin.nbt",
         "湖畔高脚钓鱼小屋与栈桥，木桩架高，垂钓歇脚。 wt_a09_lakeside_fishing_pier.nbt"
@@ -261,8 +261,8 @@
       "title": "生产 · 农床与灶火",
       "subtitle": "让暖房和酒馆共用一条送菜小径",
       "icon": "minecraft:campfire",
-      "x": -9,
-      "y": 1.5,
+      "x": -5.0,
+      "y": 3.5,
       "description": [
         "拱顶冬日玻璃暖房，云杉拱肋，双排育苗。 wt_a02_winter_greenhouse.nbt",
         "小镇暖冬酒馆与厨房，半木白墙，围桌聚餐。 wt_a03_tavern_kitchen.nbt"
@@ -275,7 +275,7 @@
         }
       ],
       "dependencies": [
-        "2030000000000C01"
+        "2030000000000D01"
       ]
     },
     {
@@ -283,7 +283,7 @@
       "title": "生产 · 工匠街",
       "subtitle": "先留检修通道，再把工坊和货廊连起来",
       "icon": "minecraft:anvil",
-      "x": -7,
+      "x": 2.5,
       "y": 3.5,
       "description": [
         "红砖蒸汽机械工坊，锯齿铜顶，安放产线。 wt_a04_steampunk_workshop.nbt",
@@ -306,7 +306,7 @@
       "title": "地标 · 从站台到广场",
       "subtitle": "站台迎客，广场集合，塔尖指路",
       "icon": "minecraft:bell",
-      "x": -5,
+      "x": 5.0,
       "y": 3.5,
       "description": [
         "冬日时钟列车站台，铜钟雨棚，候车换乘。 wt_a05_clock_train_station.nbt",
@@ -321,7 +321,7 @@
         }
       ],
       "dependencies": [
-        "2030000000000C01"
+        "2030000000000F01"
       ]
     }
   ],
