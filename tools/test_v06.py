@@ -13,6 +13,7 @@ import v06_templates as blueprints
 import v051_schematics as starter
 import quest_policy as policy
 import v06
+import v06_boss as boss
 import v051
 from pack import read_json
 
@@ -114,6 +115,27 @@ class TrackOne(unittest.TestCase):
             with self.assertRaises(ValueError):
                 v06.inventory("server", data)
 
+    def test_yung_sites(self):
+        rows = [line.split() for line in boss.ROUTES.strip().splitlines()]
+        boss.check_sites(row[3] for row in rows)
+        routes = {row[1]: row[3] for row in rows if row[0] == "MC"}
+        boss.check_sites(policy.COMPASS)
+        book = read_json(alpha.BOOK / "chapters/b00.snbt")["quests"]
+        for title, site, word in (("下界要塞", "betterfortresses:fortress", "Fortress"),
+                                  ("要塞", "betterstrongholds:stronghold", "Stronghold")):
+            self.assertEqual(routes[title], site)
+            self.assertEqual(policy.COMPASS[site], word)
+            [description] = [line for q in book for line in q["description"]
+                             if word in policy.SEARCH.findall(line)]
+            if word == "Stronghold":
+                self.assertIn("末影之眼", description)
+        for name in ("fortress", "stronghold", "desert_pyramid", "jungle_pyramid",
+                     "mineshaft", "mineshaft_mesa", "monument", "swamp_hut"):
+            with self.subTest(site=name), self.assertRaisesRegex(ValueError, "Disabled YUNG"):
+                boss.check_sites([*policy.COMPASS, "minecraft:" + name])
+        self.assertEqual(policy.COMPASS["minecraft:bastion_remnant"], "堡垒遗迹")
+        self.assertEqual(policy.COMPASS["minecraft:mansion"], "林地府邸")
+
     def test_compass(self):
         self.assertEqual(len(policy.COMPASS), 38)
         for key, keyword in policy.COMPASS.items():
@@ -121,7 +143,8 @@ class TrackOne(unittest.TestCase):
             policy.copy_check(f"在结构指南针搜索「{keyword}」。", "a02")
             with self.assertRaises(ValueError):
                 policy.copy_check(f"结构指南针搜索「{key}」", "a02")
-        for name in ("Brass Dungeon", "Platinum Dungeon", "Ancient Dungeon", "Catacombs"):
+        for name in ("Brass Dungeon", "Platinum Dungeon", "Ancient Dungeon", "Catacombs",
+                     "Fortress", "Stronghold"):
             self.assertIn(name, policy.COMPASS.values())
             for text in (name, "结构指南针「"+name+"」", "结构指南针搜索「"+name+"s」",
                          "结构指南针搜索「"+name+"」.x", "结构指南针搜索「"+name.lower()+"」",

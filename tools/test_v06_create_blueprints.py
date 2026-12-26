@@ -100,6 +100,31 @@ class Create(unittest.TestCase):
         self.alter(7, (8, 2, 3), "Crafter route", pointing="up")
         self.alter(7, (1, 3, 5), "Chain coupling", part="end")
 
+    def test_burner_access(self):
+        obj = self.objects[7]
+        cells = {tuple(b["pos"]): b["state"] for b in obj["blocks"]}
+        names = {p: obj["palette"][idx]["Name"] for p, idx in cells.items()}
+        self.assertEqual(names[3, 1, 2], "create:blaze_burner")
+        for z in (0, 1):
+            self.assertNotIn((3, 1, z), names)
+        for p in ((2, 1, 1), (2, 2, 1), (2, 3, 1), (3, 3, 1)):
+            self.assertEqual(names[p], "create:andesite_casing")
+        self.assertEqual(names[3, 4, 1], "create:cogwheel")
+        self.assertEqual(names[3, 2, 2], "create:basin")
+        self.assertEqual(names[3, 4, 2], "create:mechanical_mixer")
+
+        def block_port(z):
+            return lambda obj: obj["blocks"].append({"pos": [3, 1, z], "state": cells[2, 1, 1]})
+
+        self.reject(8, block_port(1), "No horizontal burner access")
+        self.reject(8, block_port(0), "Blocked north fuel port")
+
+        def close_hatch(obj):
+            floor = next(b for b in obj["blocks"] if b["pos"] == [9, 0, 6])
+            obj["blocks"].append({"pos": [10, 0, 6], "state": floor["state"]})
+
+        self.reject(12, close_hatch, "Closed burner hatch")
+
     def test_assembly(self):
         self.alter(8, (17, 3, 6), "Assembly head", facing="up")
         self.alter(8, (9, 3, 6), "Disconnected", axis_along_first="false")

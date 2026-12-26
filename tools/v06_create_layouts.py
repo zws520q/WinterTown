@@ -186,7 +186,9 @@ def foundry():
     b(3, 1, 3, "minecraft:barrel", facing="south")
     b(3, 4, 2, "mechanical_mixer")
     b(3, 4, 1, "cogwheel")
-    pillar(b, 3, 3, 1)
+    # Carry the gear on the west jamb and lintel, clear of the north fuel port.
+    pillar(b, 2, 3, 1)
+    b(3, 3, 1, "andesite_casing")
     for x, face in ((2, "east"), (4, "west")):
         b(x, 2, 2, "minecraft:hopper", facing=face)
         b(x, 3, 2, "minecraft:barrel", facing="up")

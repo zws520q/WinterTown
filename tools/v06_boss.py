@@ -44,14 +44,30 @@ A06 维齐尔 goety:vizier minecraft:mansion 前置地点，林地府邸用黑�
 A06 使徒 goety:apostle - 下界安息仪式，无固定首领建筑
 A06 红石巨兽 goety:redstone_monstrosity - 友方构装，任务禁用敌对袭击生成
 A06 末影守望者 goety:ender_keeper goety:final_terminal 前置地点，虚空神龛投入虚空碎片
-MC 下界要塞 - minecraft:fortress 流程地点
+MC 下界要塞 - betterfortresses:fortress 流程地点
 MC 堡垒遗迹 - minecraft:bastion_remnant 流程地点
-MC 要塞 - minecraft:stronghold 末地传送门前置
+MC 要塞 - betterstrongholds:stronghold 末地传送门前置
 MC 末影龙 minecraft:ender_dragon - 末地主岛，无对应自然结构
 """
 
 
+# The locked YUNG configs disable these sites. Strongholds are disabled
+# directly by DisableVanillaStrongholdsMixin, without a TOML switch.
+DISABLED_SITES = {
+    "minecraft:" + name for name in (
+        "fortress", "stronghold", "desert_pyramid", "jungle_pyramid", "mineshaft",
+        "mineshaft_mesa", "monument", "swamp_hut",
+    )
+}
+
+
+def check_sites(sites):
+    blocked = DISABLED_SITES.intersection(sites)
+    require(not blocked, f"Disabled YUNG sites: {sorted(blocked)}")
+
+
 def build(out):
+    check_sites(line.split()[3] for line in ROUTES.strip().splitlines())
     structs = read_json(out / "evidence/structures.json")
     entities = set(read_json(out / "evidence/entities.json"))
     route_rows = []
@@ -60,9 +76,11 @@ def build(out):
     for line in ROUTES.strip().splitlines():
         ch, title, entity, key, method = line.split()
         require(entity == "-" or entity in entities, entity)
+        # 要塞 alone also matches the Nether and Twilight Forest descriptions.
+        term = f"结构指南针搜索「{structs[key]['keyword']}」" if ch == "MC" and key != "-" else title
         tasks = [{"chapter": k, "title": q["title"], "id": q["id"]} for k in (ch.lower(), "b00")
                  for q in books.get(k, []) if (q["title"].endswith("· " + title) if k == "b00" and ch != "MC" else
-                 title in q["title"] or title in "".join(q["description"]))]
+                 term in q["title"] or term in "".join(q["description"]))]
         for variant in (["cold","common","desert","forest","jungle"] if "{}" in key else [""]):
             site = key.format(variant)
             rec = structs[site] if site != "-" else {}
@@ -83,6 +101,7 @@ def build(out):
                            "s7/mods", "client/resourcepacks", "alpha/config/ftbquests/quests/chapters"],
                   statuses=dict(Counter(r["status"] for r in route_rows)), keywords=keywords,
                   verification="s7 服务端注册与指南针允许列表实测，按客户端默认翻译和字节码推导关键词。未点选 GUI，未保证搜索半径内命中。结构 ID 用于核验，不代表可用作检索词。")
+    check_sites(r["structure_id"] for r in route_rows)
     dump(out / "boss_structures.json", report)
     catalogue = read_json(out / "v06_catalog.json")
     server = out / "s7"

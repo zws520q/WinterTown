@@ -191,6 +191,16 @@ def boiler(level, blocks, props, speed, group):
 def logistics(i, blocks, props):
     for p, k in blocks.items():
         a = props[p]
+        if k == "blaze_burner":
+            # C12's central burner in the 3x3 array has a dedicated floor hatch.
+            if i == 12 and p == (10, 1, 6):
+                require(step(p, "down") not in blocks, "Closed burner hatch")
+            else:
+                require(any(step(p, d) not in blocks for d in ("north", "south", "east", "west")),
+                        f"No horizontal burner access at {p}")
+            if i == 8:
+                require(all(step(p, "north", n) not in blocks for n in range(1, p[2]+1)),
+                        "Blocked north fuel port")
         if k == "belt":
             left, right = (blocks.get(step(p, d)) == k for d in ("west", "east"))
             require(a["slope"] == "horizontal" and a["facing"] == "east" and
