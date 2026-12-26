@@ -20,7 +20,9 @@ COLORS = {
     "b1b7b9": "polished_andesite smooth_stone grindstone",
     "656878": "cobblestone furnace blast_furnace smoker",
     "344255": "deepslate_bricks anvil",
-    "293046": "deepslate_tiles deepslate_tile_stairs",
+    "293046": "deepslate_tiles deepslate_tile_stairs deepslate_tile_slab",
+    "d7c498": "smooth_sandstone smooth_sandstone_slab",
+    "f7efcf": "oxeye_daisy",
     "282332": "black_wool coal_block chain iron_bars",
     "b8e7ee": "glass glass_pane",
     "d186ef": "purple_stained_glass amethyst_block",
@@ -94,7 +96,10 @@ def shape(block, p):
         yield bar(0.33, y + 0.62, 0.33, 0.67, y + 0.79, 0.67, "chain")
     elif block in ("chain", "lightning_rod"):
         yield bar(0.44, 0, 0.44, 0.56, 1, 0.56)
-    elif block in ("wheat", "poppy", "cornflower"):
+    elif block == "oxeye_daisy":
+        yield bar(0.45, 0, 0.45, 0.55, 0.54, 0.55, "spruce_leaves")
+        yield bar(0.29, 0.52, 0.29, 0.71, 0.74, 0.71)
+    elif block == "wheat":
         yield bar(0.1, 0, 0.1, 0.9, 0.6, 0.9)
     elif block == "red_bed":
         yield bar(0, 0, 0, 1, 0.52, 1, "white_wool" if p["part"] == "head" else block)
@@ -146,6 +151,13 @@ def view(c, angle, w, h):
             line(0.05, 0.08, 0.94, 0.08, 1.22, 2)
             line(0.15, 0.5, 0.5, 0.15, 1.3, 2)
             line(0.34, 0.56, 0.56, 0.34, 1.3)
+        elif b == "water" and props.get("level") in ("1", "8"):
+            if side:
+                line(0.2, 0, 0.2, 1, 1.38, 3)
+                line(0.64, 0.12, 0.64, 0.82, 1.22, 2)
+                line(0.85, 0.36, 0.85, 0.94, 0.85, 2)
+            else:
+                line(0.15, 0.25, 0.75, 0.25, 1.32, 2)
         elif b in (bp.S, bp.B, bp.D, bp.T):
             line(0, 0.5, 1, 0.5)
             line(0.25, 0, 0.25, 0.5)
@@ -227,9 +239,8 @@ def card(p, obj, n, path):
     for block in obj["blocks"]:
         item = obj["palette"][block["state"]]
         c[tuple(block["pos"])] = (item["Name"].split(":")[1], item.get("Properties", {}))
-    for idx, (angle, title) in enumerate(
-        ((-1, "西北  ·  正面"), (1, "东南  ·  背面"), (0, "首层剖视  ·  上北下南"))
-    ):
+    section = "观星露台  ·  上北下南" if n == 7 else "首层剖视  ·  上北下南"
+    for idx, (angle, title) in enumerate(((-1, "西北  ·  正面"), (1, "东南  ·  背面"), (0, section))):
         x = 38 + idx * 986
         d.rounded_rectangle((x, 216, x + 950, 1246), radius=22, fill="#e5eeeb" if idx != 1 else "#eee7da")
         label(x + 28, 266, f"0{idx + 1}     {title}", 33, TEAL, True)
@@ -238,6 +249,8 @@ def card(p, obj, n, path):
             if angle
             else {pos: v for pos, v in c.items() if pos[1] <= p.entry[1] + 1 and v[0] != "chain"}
         )
+        if not angle and n == 7:
+            subset = {pos: v for pos, v in c.items() if 17 <= pos[1] <= 22}
         img = view(subset, angle, 1860, 1820).resize((930, 910), Image.Resampling.LANCZOS)
         shadow = img.getchannel("A").filter(ImageFilter.GaussianBlur(13)).point(lambda k: k // 5)
         im.paste(INK, (x + 14, 327, x + 944, 1237), shadow)
@@ -265,7 +278,7 @@ def render(folder, out):
             for k, v in list(row["生存材料"].items())[:8]
         )
         sections.append(f"""<article id="a{n}"><a href="{file}"><img src="{file}"
-          alt="{p.title}的正面、背面与首层剖视图" width="3000" height="1440"></a>
+          alt="{p.title}的正面、背面与{'观星露台俯视图' if n == 7 else '首层剖视图'}" width="3000" height="1440"></a>
           <section><div><h2>{n:02}　{p.title}</h2><code>{p.name}</code>
           <p>{dims} 格（宽 × 高 × 深） · {len(obj["blocks"])} 方块</p>
           <p>{p.style}</p><p>{p.use}</p><a href="#top">返回目录 ↑</a></div>

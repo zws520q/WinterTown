@@ -147,11 +147,7 @@
       "default": {},
       "domains": {}
     },
-    "minecraft:poppy": {
-      "default": {},
-      "domains": {}
-    },
-    "minecraft:cornflower": {
+    "minecraft:oxeye_daisy": {
       "default": {},
       "domains": {}
     },
@@ -528,6 +524,10 @@
       "default": {},
       "domains": {}
     },
+    "minecraft:smooth_sandstone": {
+      "default": {},
+      "domains": {}
+    },
     "minecraft:spruce_fence": {
       "default": {
         "east": "false",
@@ -587,6 +587,23 @@
           "true"
         ],
         "powered": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "minecraft:smooth_sandstone_slab": {
+      "default": {
+        "type": "bottom",
+        "waterlogged": "false"
+      },
+      "domains": {
+        "type": [
+          "bottom",
+          "double",
+          "top"
+        ],
+        "waterlogged": [
           "false",
           "true"
         ]
@@ -893,6 +910,23 @@
           "outer_left",
           "outer_right",
           "straight"
+        ],
+        "waterlogged": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "minecraft:deepslate_tile_slab": {
+      "default": {
+        "type": "bottom",
+        "waterlogged": "false"
+      },
+      "domains": {
+        "type": [
+          "bottom",
+          "double",
+          "top"
         ],
         "waterlogged": [
           "false",

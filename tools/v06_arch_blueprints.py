@@ -73,8 +73,10 @@ NAMES.update(
         white_wool="白色羊毛",
         polished_andesite="磨制安山岩",
         grass_block="草方块",
-        poppy="虞美人",
-        cornflower="矢车菊",
+        smooth_sandstone="平滑砂岩",
+        smooth_sandstone_slab="平滑砂岩台阶",
+        deepslate_tile_slab="深板岩瓦台阶",
+        oxeye_daisy="滨菊",
         lectern="讲台",
         cartography_table="制图台",
         stone_brick_slab="石砖台阶",
@@ -296,7 +298,7 @@ def tavern():
     p = Plan(
         "a03_tavern_kitchen",
         "小镇暖冬酒馆与厨房",
-        "半木白墙、双层挑廊与红砖烟囱",
+        "半木白墙、双层挑廊与嵌窗瓦顶",
         "联机聚餐。东侧直梯通二层包厢与临街阳台。",
         (8, 1, 3),
         5,
@@ -345,17 +347,31 @@ def tavern():
         for x in (6, 10):
             p.hang(x, z, 10, 9)
             p.hang(x, z, 5, 4)
-    # Paired cross-gabled dormers on both pitches.
-    for x, step in ((2, 1), (14, -1)):
-        for z in (7, 12):
-            inner = x + 3 * step
-            p.gable(min(x, inner), z - 1, max(x, inner), z + 1, 13, along=True)
-            for k in (-1, 0, 1):
-                for n in range(3):
-                    a = x + n * step
-                    p.box(a, 11 + n, z + k, a, 13, z + k, L if k else None)
-            p.box(x, 11, z, x, 13, z, G)
-            p.put(x - step, 10, z, SLAB, type="top")
+    # One inset dormer per pitch. Each cheek stops at the original tile line.
+    for x, step in ((3, 1), (13, -1)):
+        for dz in (-1, 1):
+            p.box(x, 12, 9 + dz, x, 13, 9 + dz, L)
+            p.box(x - step, 11, 9 + dz, x - step, 13, 9 + dz, L)
+            p.put(x + step, 13, 9 + dz, "white_terracotta")
+            for i in (-1, 0, 1):
+                p.put(x + i * step, 14, 9 + dz, ROOF, facing="south" if dz < 0 else "north")
+        p.box(x, 12, 9, x, 13, 9, None)
+        p.box(x - step, 12, 9, x - step, 13, 9, G)
+        p.put(x + step, 13, 9, None)
+        p.put(x - step, 11, 9, L, axis="z")
+        p.put(x - 2 * step, 11, 9, SLAB, type="top")
+        for i in (-1, 0, 1, 2):
+            p.put(x + i * step, 14, 9, "white_terracotta" if i == -1 else T)
+            p.put(x + i * step, 15, 9, "deepslate_tile_slab")
+    # Keep the fascia thin at the two gables and cap the ridge in matching tile.
+    for z in range(3, 17):
+        if z != 14:
+            p.put(8, 17, z, "deepslate_tile_slab")
+    for z in (3, 16):
+        for x in (2, 14):
+            p.put(x, 10, z, STAIRS, half="top", facing="east" if x == 2 else "west")
+        for x in (5, 11):
+            p.hang(x, z, 13, 11)
     p.box(3, 6, 9, 6, 7, 9, "bookshelf")
     p.hang(8, 3, 5, 4)
     return p
@@ -486,7 +502,7 @@ def smithy():
     p = Plan(
         "a06_tinkers_smithy",
         "匠魂红砖铁匠锻造铺",
-        "敞口木棚、砖烟道与石砌工具房",
+        "连坡瓦棚、砖烟道与石砌工具房",
         "西侧五格方台供冶炼炉，先留检修通道，东侧水槽淬火。",
         (7, 1, 1),
         5,
@@ -498,20 +514,37 @@ def smithy():
     for x in (4, 10):
         p.box(x, 2, 10, x + 1, 3, 10, G)
         p.box(x, 2, 15, x + 1, 3, 15, G)
+    # Extend a lean-to directly into the north pitch. Each raised course has
+    # a solid underlap, including the gable ends. No second eave in the valley.
+    for x in range(1, 15):
+        for z in range(9, 13):
+            p.box(x, 5, z, x, 8, z, None)
+        if 2 <= x <= 13:
+            p.put(x, 5, 10, W, axis="x")
     for x in (2, 13):
         for z in (2, 8):
             p.box(x, 1, z, x, 2, z, B)
             p.box(x, 3, z, x, 6, z, W)
             p.hang(x, z + 1, 6, 4)
         p.box(x, 6, 2, x, 6, 10, W, axis="z")
-    for z in range(1, 10):
-        h = 6 + (z - 1) // 3
-        p.box(1, h, z, 14, h, z, T)
-        if z in (1, 4, 7):
-            p.box(1, h, z, 14, h, z, ROOF, facing="south")
-        if z in (2, 5, 8):
-            p.box(2, 6, z, 13, h, z, L, axis="x")
-            p.hang(9, z, 6, 4)
+        p.box(x, 6, 10, x, 7, 12, B)
+        p.box(x, 5, 11, x, 5, 12, B)
+    for z in (2, 6, 9):
+        p.box(2, 6, z, 13, 6, z, L, axis="x")
+        p.hang(9, z, 6, 4)
+    for z in range(1, 13):
+        h = 6 if z <= 5 else 7 if z <= 10 else 8
+        for x in range(1, 15):
+            edge = x in (1, 14)
+            if z in (6, 11):
+                p.put(x, h - 1, z, W if edge else T)
+            if z in (1, 6, 11):
+                p.put(x, h, z, STAIRS if edge else ROOF, facing="south")
+            else:
+                p.put(x, h, z, W if edge else T, **({"axis": "z"} if edge else {}))
+    for x in (1, 14):
+        p.box(x, 7, 11, x, 7, 12, W, axis="z")
+    p.box(2, 6, 10, 13, 6, 10, W, axis="x")
     p.box(4, 0, 3, 8, 0, 7, S)
     p.reserve["冶炼炉"] = [4, 1, 3, 8, 5, 7]
     for z, b in enumerate(
@@ -531,71 +564,117 @@ def tower():
     p = Plan(
         "a07_starlight_magic_tower",
         "星穹尖顶魔法塔",
-        "八角石塔、紫晶尖顶与青焰观星台",
+        "高窗石塔、紫晶细尖顶与环形观星台",
         "沿西侧内墙旋梯登顶，外圈无顶观星，中央附魔。",
         (9, 1, 2),
         5,
     )
 
-    # Chamfered rings. A wider deck at level ten leaves a clear sky at the rim.
+    # Two tall reading rooms share a continuous clockwise stair. A narrow
+    # lantern roof shades the altar only, leaving the observation ring open.
     def inside(a, b, r):
         return max(abs(a), abs(b)) <= r and abs(a) + abs(b) <= r + r // 2
 
-    for x in range(19):
-        for z in range(19):
-            a, b = x - 9, z - 9
-            for y, r in ((0, 7), (5, 6), (10, 9)):
-                if inside(a, b, r):
-                    edge = not inside(a, b, r - 1)
-                    p.put(x, y, z, D if edge else (S if y == 0 else P))
-                    if edge and y == 10:
-                        p.put(x, 11, z, "amethyst_block" if (x + z) % 4 == 0 else D)
-            if inside(a, b, 6) and not inside(a, b, 5):
-                for y in range(1, 10):
-                    window = (a == 0 or b == 0 or abs(a) == abs(b)) and y % 5 in (2, 3, 4)
-                    p.put(x, y, z, "purple_stained_glass" if window else D if y in (1, 5, 9) else S)
-            for y, r in enumerate((6, 5, 5, 4, 4, 3, 3, 2, 2, 1, 1, 0), 15):
-                if inside(a, b, r) and (not r or not inside(a, b, r - 1)):
-                    p.put(x, y, z, "amethyst_block" if y in (16, 21, 26) else T)
-                    if r and y % 2:
-                        p.put(x, y + 1, z, T)
+    def inward(a, b):
+        if abs(a) > abs(b):
+            return "west" if a > 0 else "east"
+        return "north" if b > 0 else "south"
+
+    profile = {
+        (4, 2): (26, 26),
+        (4, 1): (26, 26),
+        (4, 0): (26, 26),
+        (3, 3): (26, 26),
+        (3, 2): (26, 27),
+        (3, 1): (26, 28),
+        (3, 0): (26, 28),
+        (2, 2): (27, 29),
+        (2, 1): (28, 30),
+        (2, 0): (28, 30),
+        (1, 1): (30, 32),
+        (1, 0): (30, 33),
+    }
+    for x, z in itertools.product(range(19), repeat=2):
+        a, b = x - 9, z - 9
+        far, near = sorted((abs(a), abs(b)), reverse=True)
+        for y, r in ((0, 7), (10, 6), (20, 9)):
+            if inside(a, b, r):
+                edge = not inside(a, b, r - 1)
+                p.put(x, y, z, D if edge else S if y == 0 else P)
+                if y == 20 and (far == 9 or far + near >= 12):
+                    p.put(x, 21, z, F)
+        if inside(a, b, 6) and not inside(a, b, 5):
+            for y in range(1, 20):
+                course = y % 10
+                window = (near == 0 and 2 <= course <= 8) or (near == 1 and 3 <= course <= 6)
+                block = D if course == 0 or y in (1, 19) else S
+                if window:
+                    block = "purple_stained_glass" if near == 0 else G
+                elif near == 3:
+                    block = "polished_andesite"
+                p.put(x, y, z, block)
+        # An eight-point compass in the deck, clear of the stair opening.
+        if (far + near == 5 and near <= 2) or (near == 0 and 1 <= far <= 4):
+            p.put(x, 20, z, "polished_andesite")
+        elif (far, near) in ((6, 0), (4, 4), (1, 1)):
+            p.put(x, 20, z, "amethyst_block")
+        # Vertical buttresses with narrow stepped corbels below the gallery.
+        if (far, near) in ((7, 2), (5, 5)):
+            p.box(x, 1, z, x, 18, z, "polished_andesite")
+            for y in (1, 2, 10, 18, 19):
+                p.put(x, y, z, D)
+            p.put(x, 11, z, "amethyst_block")
+        if (far, near) == (8, 2):
+            p.put(x, 19, z, "stone_brick_stairs", half="top", facing=inward(a, b))
+        if (far, near) in ((9, 3), (7, 6)):
+            p.put(x, 21, z, S)
+            p.put(x, 22, z, "soul_lantern")
+        # Overlapping courses follow a curved profile. Stair caps soften each
+        # change in diameter without stacking horizontal bands of full cubes.
+        if (far, near) in profile:
+            low, high = profile[far, near]
+            if low < high:
+                p.box(x, low, z, x, high - 1, z, T)
+            p.put(x, high, z, ROOF, facing=inward(a, b))
     p.door(9, 3)
     for x, z in ((2, 9), (16, 9), (6, 2), (12, 2), (9, 16)):
         p.post(x, z)
-    for x, z in ((5, 6), (5, 12), (13, 6), (13, 12), (6, 5), (12, 5), (6, 13), (12, 13)):
-        p.box(x, 11, z, x, 15, z, D)
-        p.put(x, 14, z, "amethyst_block")
-    for x, z in ((2, 6), (2, 12), (16, 6), (16, 12), (6, 2), (12, 2), (6, 16), (12, 16)):
-        p.put(x, 11, z, S)
-        p.put(x, 12, z, "soul_lantern")
-    # Four runs around a central shaft with full, level turning landings.
-    for x, z, y, n, f in (
-        (6, 8, 1, 3, "south"),
-        (7, 11, 4, 2, "east"),
-        (10, 11, 6, 2, "east"),
-        (12, 10, 8, 3, "north"),
+    for x, z in itertools.product((7, 11), repeat=2):
+        p.put(x, 21, z, D)
+        p.box(x, 22, z, x, 24, z, F)
+        p.put(x, 25, z, "amethyst_block")
+        p.put(x, 26, z, T)
+    for dx, dz in DIR.values():
+        for k in range(4):
+            p.put(9 + dx * k, 26, 9 + dz * k, D)
+        p.hang(9 + dx * 3, 9 + dz * 3, 26, 23, "soul_lantern")
+        p.hang(9 + dx * 8, 9 + dz * 8, 20, 17)
+    p.box(9, 32, 9, 9, 35, 9, T)
+    p.put(9, 36, 9, "amethyst_block")
+    p.box(9, 37, 9, 9, 38, 9, "iron_bars")
+    p.put(9, 39, 9, "lightning_rod", facing="up")
+    for x, z, y, f in (
+        (6, 7, 1, "south"),
+        (7, 12, 6, "east"),
+        (12, 11, 11, "north"),
+        (11, 6, 16, "west"),
     ):
         dx, dz = DIR[f]
-        for i in range(n):
-            a, b, j = x + dx * i, z + dz * i, y + i
-            p.box(a, j, b, a, j + 3, b, None)
-            p.box(a, 1 if j <= 5 else 6, b, a, j, b, S)
-            p.put(a, j, b, "stone_brick_stairs", facing=f)
-    for x, y, z in ((6, 3, 11), (12, 7, 11)):
-        p.box(x, 1 if y == 3 else 6, z, x, y, z, S)
-        p.box(x, y + 1, z, x, y + 3, z, None)
-    for y in (1, 6):
+        base = 0 if y <= 10 else 10
+        for i in range(6):
+            a, b, j = x + dx * i, z + dz * i, y + min(i, 4)
+            p.box(a, j + 1, b, a, j + 3, b, None)
+            p.box(a, base + 1, b, a, j, b, S)
+            if i < 5:
+                p.put(a, j, b, "stone_brick_stairs", facing=f)
+    for y in (1, 11):
         p.box(8, y, 14, 10, y + 1, 14, "bookshelf")
         p.put(9, y, 8, "lectern")
         for x in (7, 11):
-            p.hang(x, 7, y + 4, y + 3)
-    for x, z in ((4, 9), (14, 9), (9, 4), (9, 14)):
-        p.put(x, 15, z, D)
-        p.hang(x, z, 15, 13, "soul_lantern")
-    p.put(9, 11, 9, "enchanting_table")
-    p.box(3, 15, 9, 15, 15, 9, D)
-    p.hang(9, 9, 15, 14)
-    p.put(9, 27, 9, "lightning_rod", facing="up")
+            for z in (8, 10):
+                p.hang(x, z, y + 9, y + 4)
+    p.put(9, 21, 9, "enchanting_table")
+    p.hang(9, 9, 26, 24)
     return p
 
 
@@ -713,8 +792,8 @@ def plaza():
     p = Plan(
         "a10_town_plaza_fountain",
         "冬日小镇中心广场与钟楼喷泉",
-        "十字石道、四角园圃与铜顶报时亭",
-        "四向集会。中心石台可换传送石碑，南侧钟亭设公告讲台。",
+        "八角叠泉、雪松花坛与铜顶报时亭",
+        "四向集会。先砌池沿，再注满两层水池，最后在柱顶放水。",
         (12, 1, 0),
         5,
     )
@@ -733,25 +812,77 @@ def plaza():
                     if (x + z) % 2
                     else "smooth_stone",
                 )
-            if max(a, b) <= 4 and a + b <= 6:
-                edge = max(a, b) == 4 or a + b == 6
-                p.put(x, 0, z, S)
-                p.put(x, 1, z, "chiseled_stone_bricks" if edge else "water")
-    p.box(11, 1, 11, 13, 2, 13, S)
-    for x, z in ((11, 11), (11, 13), (13, 11), (13, 13)):
-        p.put(x, 3, z, H)
-    p.box(12, 3, 12, 12, 5, 12, "chiseled_stone_bricks")
-    p.put(12, 5, 12, "glowstone")
-    p.put(12, 6, 12, "water")
+            # Full perimeter retains the lower pool. The smaller upper bowl
+            # spills only through its four lips, well inside the outer wall.
+            if max(a, b) <= 5 and a + b <= 7:
+                edge = max(a, b) == 5 or a + b == 7
+                p.put(x, 0, z, "smooth_sandstone")
+                p.put(
+                    x,
+                    1,
+                    z,
+                    "chiseled_stone_bricks" if edge and min(a, b) == 2 else S if edge else "water",
+                )
+                if max(a, b) == 5 and min(a, b) == 2:
+                    p.put(x, 2, z, "smooth_sandstone")
+                    p.put(x, 3, z, H)
+            if max(a, b) <= 2 and a + b <= 3:
+                p.put(x, 4, z, "smooth_sandstone" if a + b == 3 else S)
+                p.put(x, 5, z, "chiseled_stone_bricks" if a + b == 3 else "water")
+                if a + b == 3:
+                    p.put(x, 6, z, "smooth_sandstone_slab")
+            if max(a, b) == 1:
+                p.put(x, 1, z, S)
+                p.put(x, 2, z, "chiseled_stone_bricks" if a == b else "smooth_sandstone")
+                p.put(
+                    x,
+                    3,
+                    z,
+                    "stone_brick_stairs",
+                    half="top",
+                    facing=("east" if x < 12 else "west") if a else ("south" if z < 12 else "north"),
+                )
+    p.box(12, 1, 12, 12, 8, 12, "chiseled_stone_bricks")
+    for y in (5, 8):
+        p.put(12, y, 12, "glowstone")
+    p.put(12, 9, 12, "water")
+    for dx, dz in DIR.values():
+        for r, y, base in ((1, 9, 6), (3, 5, 2)):
+            x, z = 12 + r * dx, 12 + r * dz
+            p.put(x, y, z, "water", level="1")
+            p.box(x, base, z, x, y - 1, z, "water", level="8")
     for x, z in itertools.product((4, 20), repeat=2):
-        p.deck(x - 2, z - 2, x + 2, z + 2, "grass_block", S, 1)
-        for i, k in itertools.product((-1, 0, 1), repeat=2):
-            p.put(x + i, 2, z + k, "poppy" if (i + k) % 2 else "cornflower")
-        p.post(x, z, 1, 4)
-        for dx, dz in DIR.values():
-            p.put(x + 2 * dx, 2, z + 2 * dz, "spruce_leaves")
-            p.put(x + dx, 5, z + dz, W, axis="x" if dx else "z")
-            p.hang(x + dx, z + dz, 5, 4)
+        # Mirror the planters, offsetting the cedar away from the central paths.
+        sx, sz = 1 if x < 12 else -1, 1 if z < 12 else -1
+        for a, b in itertools.product(range(-2, 3), repeat=2):
+            if abs(a) + abs(b) > 3:
+                continue
+            i, k = x + a * sx, z + b * sz
+            if max(abs(a), abs(b)) == 2:
+                p.put(i, 1, k, "smooth_sandstone_slab")
+            else:
+                p.put(i, 1, k, "grass_block")
+                if a + b >= 0:
+                    p.put(i, 2, k, "oxeye_daisy" if (a, b) in ((1, 0), (-1, 1)) else "spruce_leaves")
+        tx, tz = x - sx, z - sz
+        p.box(tx, 2, tz, tx, 6, tz, W)
+        for y, r in ((3, 2), (4, 1), (5, 1), (6, 0)):
+            for a, b in itertools.product(range(-r, r + 1), repeat=2):
+                if (a or b) and abs(a) + abs(b) <= r and (y != 4 or abs(a) == 1):
+                    p.put(tx + a, y, tz + b, "spruce_leaves")
+        p.put(tx, 6, tz, "spruce_leaves")
+        p.put(tx, 7, tz, "spruce_leaves")
+        p.put(x + sx, 1, z + 3 * sz, B)
+        p.box(x + sx, 2, z + 3 * sz, x + sx, 4, z + 3 * sz, F)
+        p.put(x + sx, 5, z + 3 * sz, W)
+        p.put(x + 2 * sx, 5, z + 3 * sz, W, axis="x")
+        p.hang(x + 2 * sx, z + 3 * sz, 5, 4)
+        for j in (-1, 0, 1):
+            p.put(x + 3 * sx, 1, z + j, STAIRS, facing="west" if sx > 0 else "east")
+        for j in (-2, 2):
+            p.put(
+                x + 3 * sx, 1, z + j, "spruce_trapdoor", open="true", facing="south" if j < 0 else "north"
+            )
     for x in (2, 22):
         for z in (8, 16):
             p.post(x, z)
@@ -821,6 +952,8 @@ def expand(ref):
 def catalog(p, obj, data):
     materials = Counter()
     for key, props in p.cells.values():
+        if key == "minecraft:water" and props.get("level", "0") != "0":
+            continue
         if props.get("half") != "upper" and props.get("part") != "head":
             materials[NAMES[key.split(":")[1]]] += 1
     return {

@@ -127,3 +127,8 @@
 - 在 `client/schematics/wintertown_arch/` 新增十套原版 Java 1.20.1 结构与中文材料目录，共 11862 个方块。以北为入口，先整平用地，桩基按湖床高度放置。空位不含清场指令，水和作物建议最后补放。
 - `py -3 tools/v06_arch_blueprints.py generate` 可按离线状态表重建。换用 `preview` 可生成两张等轴测视图与首层剖视图拼成的预览卡、材料表和 HTML 索引，需要 Pillow 与微软雅黑。
 - `py -3 -B tools/test_v06_arch_blueprints.py -v` 和原九项静态回归均退出 0。对照 0.5.2 隔离服 s6 注册表校验 64 种方块、283 个调色板条目，检查支撑、门床配对、通行、设备净空与主要楼面模拟光照。命令与日志见本机 `C:\Users\hp\WinterTownLab\v06-blueprints\tests.json`，预览见同级 `arch-previews/index.html`。打包接入、Forgematica 投影、Create 蓝图桌与加农炮打印均待验。
+
+## 2026-12-26　0.6.0 建筑蓝图首轮视觉返修
+
+- A03 酒馆改为双坡各一扇嵌窗，A06 锻造棚与主屋改用连续搭接瓦面。A07 魔法塔升至 40 格，四段旋梯通往带吊灯的八角露台，第三视图改为露台俯视。A10 广场改用两级四向叠水、砂岩花坛、雪松和木长椅，材料表仅统计水源。
+- 十栋合计 12573 个方块。其余六栋的 NBT、预览图、清单条目与 HTML 区段均未变化。原九项和建筑测试全部退出 0，新增屋面搭接、观星净空及水帘落点检查。证据见本机 `C:\Users\hp\WinterTownLab\v06-blueprints\terra-r1\` 下的 `tests.json` 和 `file-hashes.json`。Terra 复审、游戏内水流、投影及打印待验。

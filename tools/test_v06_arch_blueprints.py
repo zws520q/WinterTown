@@ -19,13 +19,13 @@ GOALS = [
     [(9, 1, 19)],
     [(4, 1, 6), (12, 1, 16)],
     [(7, 1, 12)],
-    [(9, 6, 10), (10, 11, 9), (9, 11, 2)],
+    [(9, 11, 10), (10, 21, 9), (9, 21, 2), (9, 21, 16), (2, 21, 9), (16, 21, 9)],
     [(10, 1, 19)],
     [(7, 4, 9), (7, 4, 26)],
     [(12, 1, 20)],
 ]
 # Main public areas, in addition to clear machine volumes.
-FLOORS = [{0}, {0}, {0, 5}, {0}, {0, 5}, {0}, {0, 5, 10}, {0}, {3}, {0}]
+FLOORS = [{0}, {0}, {0, 5}, {0}, {0, 5}, {0}, {0, 10, 20}, {0}, {3}, {0}]
 
 
 def nearby(pos, steps=NEAR):
@@ -88,6 +88,7 @@ def walk(c, start):
                         arch.L,
                         "cobblestone",
                         "polished_andesite",
+                        "amethyst_block",
                         "grass_block",
                         "smooth_stone",
                     )
@@ -139,6 +140,52 @@ class Architecture(unittest.TestCase):
             self.assertEqual(arch.extract(path), json.loads(arch.REF.read_bytes()))
         self.assertEqual(set(self.states), {k for p in self.plans for k, _ in p.cells.values()})
 
+    def test_roof_transitions(self):
+        def blocks(i):
+            return {pos: key.split(":")[1] for pos, (key, _) in self.plans[i].cells.items()}
+
+        inn = blocks(2)
+        for z in range(4, 16):
+            if z != 14:
+                self.assertEqual(inn[8, 17, z], "deepslate_tile_slab")
+            for x in range(1, 16):
+                if x == 8 or (8 <= z <= 10 and (x <= 5 or x >= 11)):
+                    continue
+                self.assertEqual(inn[x, 17 - abs(8 - x), z], arch.ROOF)
+        for x in (2, 14):
+            for y in (12, 13):
+                self.assertEqual(inn[x, y, 9], arch.G)
+
+        smithy = blocks(5)
+        for x in range(1, 15):
+            for z in range(1, 13):
+                y = 6 if z <= 5 else 7 if z <= 10 else 8
+                self.assertIn(smithy[x, y, z], (arch.T, arch.ROOF, arch.STAIRS, arch.W, arch.B))
+                if z in (6, 11):
+                    self.assertIn(smithy[x, y - 1, z], (arch.W, arch.T))
+
+    def test_observatory_and_fountain(self):
+        tower = self.plans[6].cells
+        open_tiles = {
+            (x, z) for x, y, z in tower if y == 20 and not any((x, k, z) in tower for k in range(21, 40))
+        }
+        self.assertGreaterEqual(len(open_tiles), 100)
+        self.assertGreaterEqual(
+            sum(y == 21 and b == "minecraft:spruce_fence" for (_, y, _), (b, _) in tower.items()), 36
+        )
+        plaza = self.plans[9].cells
+        for dx, dz in arch.DIR.values():
+            for r, y, base in ((1, 9, 6), (3, 5, 2)):
+                x, z = 12 + r * dx, 12 + r * dz
+                for j in range(base - 1, y + 1):
+                    block, props = plaza[x, j, z]
+                    self.assertEqual(block, "minecraft:water")
+                    self.assertEqual(props.get("level", "0"), "1" if j == y else "0" if j < base else "8")
+        for (x, y, z), (key, _) in plaza.items():
+            if y == 1 and key == "minecraft:water":
+                for n in nearby((x, y, z), SIDES):
+                    self.assertIn(n, plaza, "uncontained fountain edge")
+
     def test_structures(self):
         for i, p in enumerate(self.plans):
             with self.subTest(plan=p.name):
@@ -187,7 +234,7 @@ class Architecture(unittest.TestCase):
             if b in ("chain", "lantern", "soul_lantern"):
                 support = above if b == "chain" or val.get("hanging") == "true" else below
                 self.assertIn(support, solid, pos)
-            if b in ("bell", "anvil", "campfire", "lightning_rod", "grindstone", "poppy", "cornflower"):
+            if b in ("bell", "anvil", "campfire", "lightning_rod", "grindstone", "oxeye_daisy"):
                 self.assertIn(below, solid, pos)
             if b == "wheat":
                 self.assertEqual(c.get(below), "farmland")
@@ -198,10 +245,10 @@ class Architecture(unittest.TestCase):
         runs = {
             2: [(x, 1, 9, 5, "south") for x in (12, 13)],
             6: [
-                (6, 1, 8, 3, "south"),
-                (7, 4, 11, 2, "east"),
-                (10, 6, 11, 2, "east"),
-                (12, 8, 10, 3, "north"),
+                (6, 1, 7, 5, "south"),
+                (7, 6, 12, 5, "east"),
+                (12, 11, 11, 5, "north"),
+                (11, 16, 6, 5, "west"),
             ],
         }
         for a, j, b, count, direction in runs.get(i, []):
@@ -266,6 +313,7 @@ class Architecture(unittest.TestCase):
                 arch.D,
                 "smooth_stone",
                 "polished_andesite",
+                "amethyst_block",
                 "cobblestone",
                 "grass_block",
             )
