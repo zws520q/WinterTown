@@ -13,6 +13,7 @@ import alpha
 import quest_policy as policy
 import v051
 import v051_book
+import v051_gate
 import v051_schematics as bp
 from pack import read_json
 
@@ -82,8 +83,44 @@ class Release(unittest.TestCase):
         self.assertEqual(config["miscellaneous"], dict(resetOnDeath=False, limitProgressionToSurvival=True))
 
     def test_history(self):
-        self.assertEqual(v051_book.check(), 594)
-        self.assertEqual(len(v051_book.history(alpha.BOOK)), 1290)
+        self.assertEqual(v051_book.check(), 614)
+        self.assertEqual(len(v051_book.history(alpha.BOOK)), 1365)
+
+    def test_l02_copy_scope(self):
+        for token in ["schematics/wintertown_starter/", "schematics/", ".nbt",
+                      *(layout.name for layout in bp.layouts())]:
+            policy.copy_check("预置蓝图 " + token + "。", "l02")
+            for other in alpha.CHAPTERS - {"l02"}:
+                with self.assertRaises(ValueError):
+                    policy.copy_check(token, other)
+            with self.assertRaises(ValueError):
+                policy.copy_check("（" + token + "）", "l02")
+        for text in ("蓝图 wt_07_bad.nbt", "wt_01_bad.nbt.exe", "foo.nbt", "schematics/../",
+                     "wt_01_NAME.nbt", "schematics/ English", "wt_01_a.nbt（Ignis）"):
+            with self.assertRaises(ValueError, msg=text):
+                policy.copy_check(text, "l02")
+
+    def test_ftb_log(self):
+        line = "[Server thread/INFO] [FTB Quests/]: Loaded 4 chapter groups, 16 chapters, 614 quests, 0 reward tables"
+        self.assertEqual(v051_gate.quest_log(line)["snbt_errors"], 0)
+        for invalid in (line.replace("614", "594"), line.replace("16 chapters", "15 chapters"),
+                        line.replace("FTB Quests", "Other"), line + "\nSNBTParseException",
+                        line + "\n[Server thread/ERROR] [FTB Quests/]: Failed to load l02.snbt"):
+            with self.assertRaises(ValueError):
+                v051_gate.quest_log(invalid)
+
+    def test_authored_grants(self):
+        ch = read_json(alpha.BOOK / "chapters/l02.snbt")
+        grants = {q["id"]: {r["item"]: r["count"] for r in q["rewards"]}
+                  for q in ch["quests"] if "rewards" in q}
+        self.assertEqual(grants, policy.LIFE["l02"])
+        self.assertEqual(sum(map(len, grants.values())), 18)
+        for q in ch["quests"]:
+            if "rewards" in q:
+                clone = copy.deepcopy(q)
+                clone["tasks"][0]["consume_items"] = True
+                with self.assertRaises(ValueError):
+                    policy.check_quest("l02", clone, id, life=True)
 
     def test_changed_parent(self):
         with tempfile.TemporaryDirectory() as tmp:

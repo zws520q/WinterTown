@@ -17,13 +17,13 @@ class Overlay(unittest.TestCase):
             dest = Path(tmp) / "rc"
             v04.stage("client", Path(tmp), dest)
             book = dest / "config/ftbquests/quests"
-            self.assertEqual(len(list((book / "chapters").glob("*.snbt"))), 15)
+            self.assertEqual(len(list((book / "chapters").glob("*.snbt"))), 16)
             art = dest / "resourcepacks" / alpha.ART.name
             for src in alpha.ART.rglob("*"):
                 if src.is_file():
                     self.assertEqual(src.read_bytes(), (art / src.relative_to(alpha.ART)).read_bytes())
             with patch.object(alpha, "ART", art):
-                self.assertEqual(alpha.check_book(book), 594)
+                self.assertEqual(alpha.check_book(book), 614)
             options = (dest / "options.txt").read_text("utf8").splitlines()
             packs, = [json.loads(line.partition(":")[2]) for line in options
                       if line.startswith("resourcePacks:")]

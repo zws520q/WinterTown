@@ -141,7 +141,7 @@ class AlphaTests(unittest.TestCase):
         with patch.object(alpha, "copy_check", wraps=alpha.copy_check) as checked:
             alpha.check_book()
             self.assertGreaterEqual(checked.call_count, len(alpha.CHAPTERS))
-        self.assertEqual(alpha.check_book(), 594)
+        self.assertEqual(alpha.check_book(), 614)
         for side, size in (("client", 56), ("server", 53)):
             mods = alpha.inventory(side)
             self.assertEqual(len(mods), size)
@@ -149,7 +149,8 @@ class AlphaTests(unittest.TestCase):
 
     def test_source_chapters_and_quest_layout(self):
         chapters = sorted((alpha.BOOK / "chapters").glob("*.snbt"))
-        self.assertEqual(len(chapters), 15)
+        self.assertEqual(len(chapters), 16)
+        self.assertEqual(sum(map(len, alpha.GRANTS.values())), 47)
         for path in chapters:
             chapter = pack.read_json(path)
             positions = set()
@@ -185,7 +186,10 @@ class AlphaTests(unittest.TestCase):
                     current[task["id"]] = "task:" + quest["id"]
                 for reward in quest.get("rewards", []):
                     current[reward["id"]] = "reward:" + quest["id"]
-        self.assertEqual(len(current), 1290)
+        self.assertEqual(len(current), 1365)
+        previous = pack.read_json(Path(__file__).with_name("v05_quest_ids.json"))
+        self.assertEqual(len(previous), 1290)
+        self.assertEqual(previous, {key: current.get(key) for key in previous})
         # Frozen from e5886b6 before the v0.5 quest merge.
         old = pack.read_json(Path(__file__).with_name("v04_quest_ids.json"))
         self.assertEqual(len(old), 907)

@@ -46,7 +46,10 @@ class Adventure(unittest.TestCase):
             v05_book.overlay(book)
             ch = read_json(book / "chapters/b00.snbt")
             self.assertEqual(len(ch["quests"]), 37)
-            self.assertEqual(len(ch["quest_links"]), 6)
+            self.assertEqual(len(ch["quest_links"]), 7)
+            hub = read_json(book / "chapters/l00.snbt")
+            self.assertEqual([link["linked_quest"] for link in ch["quest_links"]
+                              if (link["x"], link["y"]) == (-11.5, 6.5)], [hub["quests"][0]["id"]])
             self.assertEqual(len(v05_book.COLUMNS), 6)
             self.assertEqual((book / "chapters/b00.snbt").read_bytes(),
                              (alpha.BOOK / "chapters/b00.snbt").read_bytes())
