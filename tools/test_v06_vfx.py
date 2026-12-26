@@ -4,6 +4,7 @@ import json
 import os
 import re
 import subprocess
+import tempfile
 import unittest
 import zipfile
 from pathlib import Path
@@ -59,6 +60,23 @@ def particles(line):
 
 
 class Vfx(unittest.TestCase):
+    def test_brigadier(self):
+        jar = Path(os.getenv("WT_VFX_SERVER", LEVEL.parents[1] /
+                             "libraries/net/minecraft/server/1.20.1/server-1.20.1.jar"))
+        self.assertEqual(hashlib.sha256(jar.read_bytes()).hexdigest(),
+                         "3af73a9dc5a102e38147946360dd27d4d70bae7055bf91cf2151cd5d121b79e0")
+        java = Path(os.getenv("WT_VFX_JAVA", "C:/Program Files/Java/jdk-17/bin/java.exe"))
+        probe = Path(__file__).resolve().parent / "v06/VfxSyntax.java"
+        with tempfile.TemporaryDirectory() as tmp, zipfile.ZipFile(jar) as z:
+            for item in z.namelist():
+                if item.endswith(".jar"):
+                    (Path(tmp)/Path(item).name).write_bytes(z.read(item))
+            result = subprocess.run([str(java), "-Xmx300m", "-XX:ActiveProcessorCount=2",
+                                     "-cp", str(Path(tmp)/"*"), str(probe), str(DATA)],
+                                    cwd=tmp, capture_output=True, timeout=120)
+            self.assertEqual(result.returncode, 0, (result.stdout+result.stderr)[-2400:])
+            self.assertIn(f"Parsed {len(FUNCTIONS)} functions".encode(), result.stdout)
+
     def test_compiler_and_hooks(self):
         files = Pack().compile()
         self.assertEqual(set(files), {p.relative_to(NEW).as_posix() for p in NEW.rglob("*") if p.is_file()})
