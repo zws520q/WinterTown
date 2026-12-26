@@ -3,11 +3,68 @@ import unittest
 import io
 import json
 import zipfile
+from pathlib import Path
+import shutil
+import tempfile
 
+import pack
+import v06_templates as blueprints
+import v051_schematics as starter
 import quest_policy as policy
 import v06
 import v051
 from pack import read_json
+
+
+class ClientStructures(unittest.TestCase):
+    def test_archive_and_staging(self):
+        sources = list(blueprints.ROOT.glob("wintertown_create/*.nbt"))
+        sources += list(blueprints.ROOT.glob("wintertown_arch/*.nbt"))
+        expected = {p.name: p.read_bytes() for p in sources}
+        self.assertEqual(len({name.casefold() for name in expected}), 22)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            starter.stage(root)
+            blueprints.stage(root)
+            blueprints.stage(root)
+            self.assertEqual(len(list((root / starter.REL).glob("*.nbt"))), 6)
+            self.assertEqual({p.name: p.read_bytes() for p in (root / "schematics").glob("*.nbt")}, expected)
+            archive = pack.build(read_json(pack.ROOT / "versions.lock.json"), "0.6.0-test", root)
+            with zipfile.ZipFile(archive) as z:
+                entries = [p for p in z.namelist() if p.casefold().endswith(".nbt")]
+                self.assertCountEqual(entries, ["overrides/schematics/" + name for name in expected])
+                for name, data in expected.items():
+                    self.assertEqual(z.read("overrides/schematics/" + name), data)
+
+    def test_cross_library_collisions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            for library in ("wintertown_create", "wintertown_arch"):
+                shutil.copytree(blueprints.ROOT / library, root / library)
+            arch = root / "wintertown_arch"
+            manifest = read_json(arch / "manifest.json")
+            old = next(iter(manifest))
+            duplicate = next((root / "wintertown_create").glob("*.nbt")).name.upper().replace(".NBT", ".nbt")
+            (arch / old).rename(arch / duplicate)
+            manifest[duplicate] = manifest.pop(old)
+            (arch / "manifest.json").write_text(json.dumps(manifest), "utf8")
+            with self.assertRaisesRegex(ValueError, "Duplicate blueprint"):
+                blueprints.stage(root / "dest", root)
+            self.assertFalse((root / "dest").exists())
+
+    def test_player_files(self):
+        last = list(blueprints.files())[-1]
+        for name in (last, last.upper()):
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp).resolve()
+                folder = root / "schematics"
+                folder.mkdir()
+                (folder / "mine.nbt").write_bytes(b"keep")
+                (folder / name).write_bytes(b"custom")
+                with self.assertRaisesRegex(ValueError, "collision"):
+                    blueprints.stage(root)
+                self.assertEqual({p.name: p.read_bytes() for p in folder.iterdir()},
+                                 {"mine.nbt": b"keep", name: b"custom"})
 
 
 class TrackOne(unittest.TestCase):

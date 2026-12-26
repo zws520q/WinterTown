@@ -10,6 +10,7 @@ from urllib.parse import unquote
 
 import v05
 import v051
+import v06_templates
 from pack import ROOT, read_json, require
 from prepare import verify
 
@@ -113,6 +114,8 @@ def stage(side, dest):
                     and info.get("dependencies", {}) == m["dependencies"], name)
     [redux] = [m for m in read_json(LOCK)["mods"] if m["id"] == "aether_redux"]
     compat(dest, dest / "mods" / redux["filename"])
+    if side == "client":
+        v06_templates.stage(dest)
     report = v05.verify_folder(side, dest / "mods", rows=rows)
     report["loot"] = read_json(dest / "verification.json")["loot"]
     v05.dump(dest / "verification.json", report)
