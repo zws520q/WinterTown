@@ -75,8 +75,9 @@ def manifests(archive, name):
                 yield from manifests(nested, name + "!" + entry)
 
 
-def verify_folder(side, folder):
-    rows = inventory(side)
+def verify_folder(side, folder, *, rows=None):
+    if rows is None:
+        rows = inventory(side)
     require({p.name for p in folder.glob("*.jar")} == rows.keys(), "JAR set mismatch")
     owners = {"minecraft": "1.20.1", "forge": "47.4.32"}
     edges = []
@@ -212,6 +213,11 @@ def verify_client(dest, lock):
 
 def stage(side, dest):
     isolated(dest)
+    _stage_base(side, dest)
+
+
+def _stage_base(side, dest):
+    """Caller validates the isolated release root before staging."""
     require(not dest.exists(), "Use an unused lab directory")
     cache = isolated(GATE / "jars")
     lock = read_json(LOCK)

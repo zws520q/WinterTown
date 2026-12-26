@@ -1,0 +1,17 @@
+[milestones]
+baseHearts = 10
+heartsPerMilestone = 1
+milestones = [6, 12, 20, 30, 42, 56, 72, 90, 110, 135]
+
+[filtering]
+blacklist = [
+  "minecraft:rotten_flesh", "minecraft:spider_eye", "minecraft:poisonous_potato",
+  "minecraft:pufferfish", "minecraft:dried_kelp", "minecraft:sweet_berries",
+  "minecraft:glow_berries", "minecraft:melon_slice"
+]
+whitelist = []
+minimumFoodValue = 4
+
+[miscellaneous]
+resetOnDeath = false
+limitProgressionToSurvival = true
