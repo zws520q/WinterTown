@@ -35,6 +35,11 @@ def read(path):
     return json.loads(path.read_text("utf8"))
 
 
+def has_entry(jar, lang, key):
+    with zipfile.ZipFile(jar) as z:
+        return lang in z.namelist() and key in json.loads(z.read(lang).decode("utf-8-sig"))
+
+
 def fn(key):
     return FUNCTIONS[NS+":"+key]
 
@@ -97,11 +102,22 @@ class Vfx(unittest.TestCase):
         tracked = set(read(NEW/"tags/entity_types/tracked_bosses.json")["values"])
         self.assertIn(AETHER, tracked)
         tracked.remove(AETHER)
-        tracked.update(read(NEW/"tags/entity_types/aether_bosses.json")["values"])
-        self.assertEqual(tracked | {"minecraft:wither_skeleton"}, ids)
+        sky = read(NEW/"tags/entity_types/aether_bosses.json")["values"]
+        self.assertEqual(len(sky), len(set(sky)))
+        tracked.update(sky)
+        self.assertTrue(ids <= tracked | {"minecraft:wither_skeleton"})
+        self.assertEqual(tracked - ids, set(sky) - ids)
         self.assertEqual(len(ids), 26)
+        used = set(re.findall(r"\btype=!?([\w:]+)", "\n".join(FUNCTIONS.values())))
+        used = {x if ":" in x else "minecraft:"+x for x in used}
+        for path in DATA.glob("*/tags/entity_types/*.json"):
+            used.update(v for v in read(path)["values"] if isinstance(v, str) and not v.startswith("#"))
         if LEVEL.exists():
-            self.assertFalse(ids - registry(LEVEL)["entity_type"])
+            self.assertFalse((used - (tracked - ids)) - registry(LEVEL)["entity_type"])
+        for extra in tracked - ids:
+            ns, name = extra.split(":")
+            self.assertTrue(any(has_entry(jar, f"assets/{ns}/lang/en_us.json", f"entity.{ns}.{name}")
+                                for jar in MODS.glob("*.jar")), extra)
         for ns, (prefix, registrar) in JARS.items():
             jar, = MODS.glob(prefix+"*.jar")
             with zipfile.ZipFile(jar) as z:
@@ -117,6 +133,8 @@ class Vfx(unittest.TestCase):
                         self.assertIn(f"data/{ns}/dimension/{dim.split(':')[1]}.json", z.namelist())
         with zipfile.ZipFile(next(MODS.glob("EternalStarlight-*.jar"))) as z:
             self.assertIn("data/eternal_starlight/dimension/starlight.json", z.namelist())
+            self.assertIn("lit=false", json.loads(z.read(
+                "assets/eternal_starlight/blockstates/energy_block.json"))["variants"])
         with zipfile.ZipFile(CLIENT/(CLIENT.name+".jar")) as z:
             self.assertIn("data/minecraft/loot_tables/entities/wither_skeleton.json", z.namelist())
             for dim in ("the_nether", "the_end"):
@@ -239,6 +257,7 @@ class Vfx(unittest.TestCase):
         self.assertIn("generic.max_health get 1000", fn("sample"))
         self.assertIn("Health 1000", fn("sample"))
         self.assertIn("if score #loss wf_math >= #line", fn("thresholds"))
+        self.assertIn("unless score @s wf_seen = #last wf_time run scoreboard players reset @s wf_prev", fn("watch"))
         toggle = FUNCTIONS["wintertown_adventure:fx/toggle"]
         self.assertIn("wt_mode=1..}] add wt_quiet", toggle)
         self.assertIn("wt_mode=2}] add wt_mute", toggle)

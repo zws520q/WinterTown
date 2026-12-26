@@ -1,3 +1,4 @@
+execute unless score @s wf_seen = #last wf_time run scoreboard players reset @s wf_prev
 scoreboard players operation @s wf_seen = #now wf_time
 execute unless score @s wf_id matches 1.. run function wintertown_fx:identify
 function wintertown_fx:follow

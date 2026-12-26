@@ -249,7 +249,9 @@ class Pack:
                 for idx, s in enumerate(PALETTE, 1)]
 
     def roster(self):
-        self.obj("tags/entity_types/aether_bosses", {"values": ["aether:"+k for k in BOSSES["aether"]]})
+        # Hand-maintained extension point. Regeneration must not drop addon entries.
+        tag = "tags/entity_types/aether_bosses.json"
+        self.files[tag] = (DATA / NS / tag).read_text("utf8")
         tracked = [AETHER]
         init = [P+"add #next wf_id 1", P+"operation @s wf_id = #next wf_id"]
         for ns, members in BOSSES.items():
@@ -312,7 +314,9 @@ class Pack:
     def combat(self):
         # Forked execute selectors can resolve before any branch has updated wf_seen.
         self.fn("visit", "execute unless score @s wf_seen = #now wf_time run "+F+"watch")
-        self.fn("watch", P+"operation @s wf_seen = #now wf_time",
+        self.fn("watch",
+                "execute unless score @s wf_seen = #last wf_time run "+P+"reset @s wf_prev",
+                P+"operation @s wf_seen = #now wf_time",
                 "execute unless score @s wf_id matches 1.. run "+F+"identify",
                 F+"follow",
                 "execute unless entity @s[tag=wf_live] if entity @a[tag=!wt_mute,distance=..36] run "+F+"wake",
@@ -362,6 +366,7 @@ class Pack:
         self.fn("load", *(f"scoreboard objectives add wf_{k} dummy" for k in objectives),
                 *(P+f"set #{k} wf_math {k}" for k in (8, 33, 66, 100)))
         self.fn("tick",
+                P+"operation #last wf_time = #now wf_time",
                 "execute store result score #now wf_time run time query gametime",
                 P+"add #beat wf_time 1",
                 "execute if score #beat wf_time matches 6.. run "+P+"set #beat wf_time 0",

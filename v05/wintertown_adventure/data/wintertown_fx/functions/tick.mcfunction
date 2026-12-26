@@ -1,3 +1,4 @@
+scoreboard players operation #last wf_time = #now wf_time
 execute store result score #now wf_time run time query gametime
 scoreboard players add #beat wf_time 1
 execute if score #beat wf_time matches 6.. run scoreboard players set #beat wf_time 0
