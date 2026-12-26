@@ -1,5 +1,8 @@
 """Portable release and copy contracts. No network, server or local lab required."""
 import unittest
+import io
+import json
+import zipfile
 
 import quest_policy as policy
 import v06
@@ -8,6 +11,25 @@ from pack import read_json
 
 
 class TrackOne(unittest.TestCase):
+    def test_workbench(self):
+        cases = {
+            "table_dark_oak": (["SSS", "F F"], ["SSS", "   ", "F F"],
+                               {"S": "dark_oak_slab", "F": "dark_oak_fence"}),
+            "tea_banner": (["WWW", "WWW", "S  "], ["WW ", "WW ", "WWS"],
+                           {"W": "red_wool", "S": "stick"}),
+        }
+        expected = {}
+        jar = io.BytesIO()
+        with zipfile.ZipFile(jar, "w") as archive:
+            for name, (old, new, materials) in cases.items():
+                key = {k: {"item": "minecraft:" + v} for k, v in materials.items()}
+                data = dict(type="minecraft:crafting_shaped", pattern=old, key=key,
+                            result={"item": "kaleidoscope_cookery:" + name})
+                path = "data/kaleidoscope_cookery/recipes/" + name + ".json"
+                archive.writestr(path, json.dumps(data))
+                expected[path] = dict(data, pattern=new)
+        self.assertEqual(dict(v06.crafting_overrides(jar)), expected)
+
     def test_delta(self):
         for side, total in (("client", 120), ("server", 110)):
             rows = v06.inventory(side)

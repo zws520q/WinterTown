@@ -123,8 +123,13 @@ def build(server, client, out):
             with zipfile.ZipFile(server / "mods" / jar) as z:
                 typ = json.loads(z.read(path)).get("type", "unknown")
         if key.startswith(COOK+":") or result.startswith(COOK+":"):
-            menus.append(dict(id=key, type=typ, result=result, count=int(count), ingredients=inputs.split(","),
-                              files=recipes[key]))
+            menu = dict(id=key, type=typ, result=result, count=int(count), ingredients=inputs.split(","),
+                        files=recipes[key])
+            namespace, path = key.split(":", 1)
+            override = server / v06.COMPAT / "data" / namespace / "recipes" / (path + ".json")
+            if override.is_file():
+                menu.update(override=override.relative_to(server).as_posix(), effective_recipe=read_json(override))
+            menus.append(menu)
         if inputs.strip(",") and typ not in ("null", "unknown"):
             signatures[typ, inputs].append((key, result))
     for (typ, pattern), matches in signatures.items():

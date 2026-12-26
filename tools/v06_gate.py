@@ -64,6 +64,12 @@ def audit(gate):
         summary["inventories"][side] = actual
         require(read_json(dest / "config/paxi/datapack_load_order.json")["loadOrder"] ==
                 ["wintertown", "wintertown_create", "wintertown_adventure", "wintertown_aether_compat"], side)
+        [cookery] = [m for m in read_json(v06.LOCK)["mods"] if m["id"] == v06.COOKERY]
+        expected = dict(v06.crafting_overrides(dest / "mods" / cookery["filename"]))
+        pack = dest / v06.COMPAT
+        actual_recipes = {p.relative_to(pack).as_posix(): read_json(p)
+                          for p in (pack / "data" / v06.COOKERY / "recipes").rglob("*.json")}
+        require(actual_recipes == expected, f"{side} cookery overrides")
     for file, expected in snapshot["probe_sha512"].items():
         require(hashlib.sha512((server / file).read_bytes()).hexdigest() == expected, file)
     for run, log in (("process.json", "console.log"), ("final-process.json", "final.log")):

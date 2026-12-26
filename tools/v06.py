@@ -5,6 +5,7 @@ import re
 import shutil
 import tomllib
 import zipfile
+from collections import Counter
 from urllib.parse import unquote
 
 import v05
@@ -17,6 +18,25 @@ LOCK = ROOT / "v06/versions.lock.json"
 CLIENT_ONLY = {"forgematica", "mafglib"}
 SHARED = {"deep_aether", "lost_aether_content", "aether_redux", "ancient_aether",
           "structure_gel", "geckolib", "aeroblender", "terrablender", "kaleidoscope_cookery"}
+COMPAT = "config/paxi/datapacks/wintertown_aether_compat"
+COOKERY = "kaleidoscope_cookery"
+PATTERNS = {
+    "table_dark_oak": (["SSS", "F F"], ["SSS", "   ", "F F"]),
+    "tea_banner": (["WWW", "WWW", "S  "], ["WW ", "WW ", "WWS"]),
+}
+
+
+def crafting_overrides(cookery):
+    """Only move the two shaped recipes which mask Cluttered and Supplementaries."""
+    with zipfile.ZipFile(cookery) as jar:
+        for name, (original, replacement) in PATTERNS.items():
+            path = f"data/{COOKERY}/recipes/{name}.json"
+            recipe = json.loads(jar.read(path))
+            require(recipe["type"] == "minecraft:crafting_shaped" and recipe["pattern"] == original
+                    and recipe["result"] == {"item": f"{COOKERY}:{name}"}
+                    and Counter("".join(original).replace(" ", "")) ==
+                    Counter("".join(replacement).replace(" ", "")), path)
+            yield path, dict(recipe, pattern=replacement)
 
 
 def inventory(side, lock=None):
@@ -45,12 +65,12 @@ def inventory(side, lock=None):
 
 
 def compat(dest, redux):
-    """Add missing Forge conditions to optional Redux integrations without editing any JAR."""
+    """Stage the managed pack after the original three packs."""
     paxi = dest / "config/paxi"
     order = paxi / "datapack_load_order.json"
     packs = read_json(order)["loadOrder"]
     require(packs == ["wintertown", "wintertown_create", "wintertown_adventure"], "Paxi order")
-    folder = paxi / "datapacks/wintertown_aether_compat"
+    folder = dest / COMPAT
     v05.dump(folder / "pack.mcmeta", {"pack": {"pack_format": 15, "description": "Redux optional add-ons"}})
     with zipfile.ZipFile(redux) as z:
         tag = "data/aether_redux/tags/items/swet_jelly.json"
@@ -70,6 +90,9 @@ def compat(dest, redux):
             data.setdefault("conditions", []).append(
                 {"type": "forge:mod_loaded", "modid": "aether_treasure_reforging"})
             v05.dump(folder / path, data)
+    [cookery] = [m for m in read_json(LOCK)["mods"] if m["id"] == COOKERY]
+    for path, recipe in crafting_overrides(dest / "mods" / cookery["filename"]):
+        v05.dump(folder / path, recipe)
     v05.dump(order, {"loadOrder": packs + [folder.name]})
 
 
@@ -88,8 +111,8 @@ def stage(side, dest):
             info = tomllib.loads(z.read("META-INF/mods.toml").decode("utf-8-sig"))
             require(info["mods"][0]["modId"] == m["id"] and info["modLoader"] == m["loader"]
                     and info.get("dependencies", {}) == m["dependencies"], name)
-        if m["id"] == "aether_redux":
-            compat(dest, target)
+    [redux] = [m for m in read_json(LOCK)["mods"] if m["id"] == "aether_redux"]
+    compat(dest, dest / "mods" / redux["filename"])
     report = v05.verify_folder(side, dest / "mods", rows=rows)
     report["loot"] = read_json(dest / "verification.json")["loot"]
     v05.dump(dest / "verification.json", report)
