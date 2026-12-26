@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "found": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "create:white_table_cloth"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "function": "wintertown_adventure:collection/c04"
+  }
+}
