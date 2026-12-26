@@ -139,9 +139,14 @@ if __name__ == "__main__":
     parser.add_argument("action", choices=["generate", "check", "stage"])
     parser.add_argument("--server", default="s6")
     parser.add_argument("--v06", action="store_true", help="Check the full 0.6 server against the original states")
+    parser.add_argument("--offline", action="store_true", help="Check only the committed registry snapshot")
+    parser.add_argument("--report", type=Path)
     args = parser.parse_args()
     gate = GATE
-    if args.v06:
+    if args.offline:
+        require(args.action == "check" and not args.v06, "Offline checks use only the committed registry")
+        server = None
+    elif args.v06:
         import v06
         require(args.action == "check", "0.6 supports read-only verification")
         gate = v06.GATE
@@ -168,6 +173,9 @@ if __name__ == "__main__":
         report = check(server)
     if args.action == "stage":
         report = stage(isolated(GATE / "client"))
-    dump(gate / "evidence/schematics.json", report)
+    if args.report:
+        dump(args.report, report)
+    elif not args.offline:
+        dump(gate / "evidence/schematics.json", report)
     for name, row in report.items():
         print(name, row["valid"], "/", row["palette"], row["blocks"])

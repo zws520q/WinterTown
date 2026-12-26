@@ -1,5 +1,7 @@
 """Audit a stopped s7 server, staged client and their exported evidence without starting Minecraft."""
 import hashlib
+import argparse
+from pathlib import Path
 from itertools import combinations
 import json
 import re
@@ -51,7 +53,7 @@ def client_static(client):
                 for a, b in combinations(classes, 2)}, limits="静态类名与 Mixin 声明核对，未运行客户端注入、渲染或热键。")
 
 
-def audit(gate):
+def audit(gate, report_path=None):
     server, client = gate / "s7", gate / "client"
     evidence = gate / "evidence"
     snapshot = read_json(v06.LOCK.with_name("registry.json"))
@@ -90,10 +92,12 @@ def audit(gate):
         r["status"] == "minecraft:full" and re.fullmatch("[a-f0-9]{64}", r["sha256"]) for r in chunks), "Chunks")
     cfg = tomllib.loads((server / "config/explorerscompass-common.toml").read_text("utf8"))
     summary.update(samples=chunks, compass_config=cfg, dimensions=sorted(dims))
-    v05.dump(evidence / "audit.json", summary)
+    v05.dump(report_path or evidence / "audit.json", summary)
     print("Verified releases", len(summary["releases"]), "client/server",
           *(len(items) for items in summary["inventories"].values()), "dimensions", len(dims), "samples", len(chunks))
 
 
 if __name__ == "__main__":
-    audit(v06.GATE)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--report", type=Path)
+    audit(v06.GATE, parser.parse_args().report)
