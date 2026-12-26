@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "found": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "oceansdelight:cooked_guardian_tail"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "function": "wintertown_adventure:collection/c03"
+  }
+}

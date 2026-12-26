@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "found": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "farmersdelight:sweet_berry_cookie"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "function": "wintertown_adventure:collection/c03"
+  }
+}

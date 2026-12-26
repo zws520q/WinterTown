@@ -1,0 +1,39 @@
+{
+  "l00": {},
+  "l02": {
+    "2020000000001401": {
+      "create:fluid_pipe": 16,
+      "create:mechanical_pump": 2
+    },
+    "2020000000001501": {
+      "create:cardboard": 16,
+      "create:packager": 2
+    },
+    "2020000000001801": {
+      "create:chain_conveyor": 2,
+      "minecraft:chain": 16
+    },
+    "2020000000000201": {
+      "create:shaft": 16,
+      "create:cogwheel": 8,
+      "create:large_cogwheel": 4
+    },
+    "2020000000000601": {
+      "create:andesite_alloy": 12,
+      "create:vertical_gearbox": 2
+    },
+    "2020000000000701": {
+      "create:belt_connector": 4,
+      "create:andesite_funnel": 4,
+      "create:chute": 4
+    },
+    "2020000000000801": {
+      "create:andesite_casing": 8,
+      "create:iron_sheet": 8
+    },
+    "2020000000000A01": {
+      "create:copper_casing": 6,
+      "create:brass_casing": 4
+    }
+  }
+}

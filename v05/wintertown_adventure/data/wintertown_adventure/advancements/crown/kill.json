@@ -1,0 +1,16 @@
+{
+  "criteria": {
+    "event": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:wither_skeleton",
+          "nbt": "{Tags:[\"wt_echo\"]}"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "wintertown_adventure:crown/kill"
+  }
+}

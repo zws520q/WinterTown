@@ -1,0 +1,7 @@
+{
+  "condition": "minecraft:location_check",
+  "predicate": {
+    "dimension": "twilightforest:twilight_forest",
+    "structure": "twilightforest:final_castle"
+  }
+}

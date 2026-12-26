@@ -1,0 +1,347 @@
+{
+  "id": "1050000000000000",
+  "filename": "a05",
+  "group": "7000000000000001",
+  "title": "冒险五 · 灾变",
+  "icon": "cataclysm:flame_eye",
+  "order_index": 5,
+  "subtitle": [
+    "以八枚定位之眼寻访灾变遗迹，迎战远征与终局八位首领并融合神兵。"
+  ],
+  "quests": [
+    {
+      "id": "1050000000000001",
+      "title": "1 · 灾变指南与寻路之眼",
+      "subtitle": "八位首领分远征与终局，各凭专属之眼寻路",
+      "icon": "cataclysm:void_eye",
+      "x": -5.5,
+      "y": -3.0,
+      "description": [
+        "灾变八位首领分为远征四强与终局四天王，均带单次伤害上限与复战手段。合成对应之眼右键抛出即可定位首领建筑，建议穿下界合金以上装备结伴出行。"
+      ],
+      "tasks": [
+        {
+          "id": "1050000000000101",
+          "type": "checkmark",
+          "title": "确认灾变探险准备"
+        }
+      ]
+    },
+    {
+      "id": "1050000000000002",
+      "title": "2 · 远征 · 末影守卫",
+      "subtitle": "虚空之眼找末地废弃堡垒，防重力砸击",
+      "icon": "cataclysm:void_eye",
+      "x": -3.3,
+      "y": -3.0,
+      "description": [
+        "用虚空之眼定位末地外岛废弃堡垒。战斗中保持移动躲避重力砸击、冲拳与虚空符文，击败掉落守卫者护手，场地支持重生笼复战。"
+      ],
+      "tasks": [
+        {
+          "id": "1050000000000102",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:kills/ender_guardian",
+          "title": "击败末影守卫"
+        }
+      ],
+      "dependencies": [
+        "1050000000000001"
+      ]
+    },
+    {
+      "id": "1050000000000003",
+      "title": "3 · 远征 · 下界合金巨兽",
+      "subtitle": "巨兽之眼找灵魂锻造厂，避开岩浆震地",
+      "icon": "cataclysm:monstrous_eye",
+      "x": -1.1,
+      "y": -3.0,
+      "description": [
+        "用巨兽之眼定位下界灵魂锻造厂，注意躲避岩浆喷射与重锤震地并善用护盾格挡。击败掉落炼狱锻锤、恶兽犄角与熔岩动力电池。"
+      ],
+      "tasks": [
+        {
+          "id": "1050000000000103",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:kills/netherite_monstrosity",
+          "title": "击败下界合金巨兽"
+        }
+      ],
+      "dependencies": [
+        "1050000000000001"
+      ]
+    },
+    {
+      "id": "1050000000000004",
+      "title": "4 · 远征 · 远古遗魂",
+      "subtitle": "沙漠之眼找金字塔，刷沙取项链唤醒",
+      "icon": "cataclysm:desert_eye",
+      "x": 1.1,
+      "y": -3.0,
+      "description": [
+        "用沙漠之眼找到诅咒金字塔，带刷子清扫可疑沙子取得沙漠项链，右键唤醒遗魂。避开沙暴与震地踩踏，掉落瓶中沙暴与遗魂头骨。"
+      ],
+      "tasks": [
+        {
+          "id": "1050000000000104",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:kills/ancient_remnant",
+          "title": "击败远古遗魂"
+        }
+      ],
+      "dependencies": [
+        "1050000000000001"
+      ]
+    },
+    {
+      "id": "1050000000000005",
+      "title": "5 · 远征 · 先驱者",
+      "subtitle": "机械之眼找古代工厂，下界之星唤醒",
+      "icon": "cataclysm:mech_eye",
+      "x": 3.3,
+      "y": -3.0,
+      "description": [
+        "用机械之眼定位地下古代工厂，持下界之星右键唤醒先驱者。利用掩体躲避死亡激光与凋灵导弹，击败掉落凋灵合金块。"
+      ],
+      "tasks": [
+        {
+          "id": "1050000000000105",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:kills/the_harbinger",
+          "title": "击败先驱者"
+        }
+      ],
+      "dependencies": [
+        "1050000000000001"
+      ]
+    },
+    {
+      "id": "1050000000000006",
+      "title": "6 · 搭建机械融合砧",
+      "subtitle": "用凋灵合金合成融合砧，升阶首领兵器",
+      "icon": "cataclysm:mechanical_fusion_anvil",
+      "x": 3.3,
+      "y": -0.5,
+      "description": [
+        "使用先驱者掉落的凋灵合金合成机械融合砧，可将炼狱锻锤、守卫者护手、咒魂弓等兵器融合进阶为虚空锻锤、壁垒护手与沙暴之怒。"
+      ],
+      "tasks": [
+        {
+          "id": "1050000000000106",
+          "type": "item",
+          "item": "cataclysm:mechanical_fusion_anvil",
+          "consume_items": false
+        }
+      ],
+      "dependencies": [
+        "1050000000000005"
+      ]
+    },
+    {
+      "id": "1050000000000007",
+      "title": "7 · 备齐炽燃余烬与祭品",
+      "subtitle": "筹备烈焰与深渊召唤耗材及抗性补给",
+      "icon": "cataclysm:burning_ashes",
+      "x": -3.3,
+      "y": -0.5,
+      "description": [
+        "在烈焰竞技场击败炽燃遗魂获取炽燃余烬，并合成深渊祭品。迎战终局前备齐防火药水、水下呼吸与受祝福紫水晶蟹肉。"
+      ],
+      "tasks": [
+        {
+          "id": "1050000000000107",
+          "type": "item",
+          "item": "cataclysm:burning_ashes",
+          "consume_items": false
+        }
+      ],
+      "dependencies": [
+        "1050000000000001"
+      ]
+    },
+    {
+      "id": "105000000000000A",
+      "title": "8 · 夺取怪奇之钥",
+      "subtitle": "诅咒之眼找霜冻监狱，击败武弁拿钥匙",
+      "icon": "cataclysm:strange_key",
+      "x": 1.1,
+      "y": -0.5,
+      "description": [
+        "用诅咒之眼定位雪原霜冻监狱，探索大厅并击败精英守卫武弁获得怪奇之钥，用于开启深处封印之门迎战咒翼灵骸。"
+      ],
+      "tasks": [
+        {
+          "id": "105000000000010A",
+          "type": "item",
+          "item": "cataclysm:strange_key",
+          "consume_items": false
+        }
+      ],
+      "dependencies": [
+        "1050000000000001"
+      ]
+    },
+    {
+      "id": "105000000000000D",
+      "title": "9 · 灾变战利品与饰品反哺",
+      "subtitle": "箱子与首领产出饰品、钴材与遗物经验",
+      "icon": "cataclysm:blazing_grips",
+      "x": 5.2,
+      "y": -0.5,
+      "description": [
+        "灾变地牢箱与首领除专属神兵外，还会掉落不破之颅等饰品，而烈焰护手即炽热之握须用八块下界砖与一块腾炎锭合成获得；战利品叠加钴材料、货币与遗物经验反哺匠魂锻炉与饰品升星。"
+      ],
+      "tasks": [
+        {
+          "id": "105000000000010D",
+          "type": "checkmark",
+          "title": "确认战利品反哺路线"
+        }
+      ],
+      "dependencies": [
+        "1050000000000006"
+      ]
+    },
+    {
+      "id": "1050000000000008",
+      "title": "10 · 终局 · 烈焰魔",
+      "subtitle": "烈焰祭坛投炽燃余烬，反弹深渊火球破盾",
+      "icon": "cataclysm:flame_eye",
+      "x": -4.4,
+      "y": 2.2,
+      "description": [
+        "用烈焰之眼找到烈焰竞技场，向祭坛投入炽燃余烬召唤烈焰魔。战斗中击打反弹其深渊火球命中本体可损毁并击破盾牌，同时举盾减缓炽热烙印叠加，击败掉落腾炎锭可合炎葬与腾炎套。"
+      ],
+      "tasks": [
+        {
+          "id": "1050000000000108",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:kills/ignis",
+          "title": "击败烈焰魔"
+        }
+      ],
+      "dependencies": [
+        "1050000000000007"
+      ]
+    },
+    {
+      "id": "1050000000000009",
+      "title": "11 · 终局 · 利维坦",
+      "subtitle": "深渊祭坛投入深渊祭品，全程水下作战",
+      "icon": "cataclysm:abyss_eye",
+      "x": -2.0,
+      "y": 2.2,
+      "description": [
+        "用深渊之眼定位深海沉没之城，向深渊祭坛投入深渊祭品召唤。利维坦出水会免疫伤害，请全程水下避开深渊射线与裂隙，击败掉落潮汐利爪。"
+      ],
+      "tasks": [
+        {
+          "id": "1050000000000109",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:kills/the_leviathan",
+          "title": "击败利维坦"
+        }
+      ],
+      "dependencies": [
+        "1050000000000007"
+      ]
+    },
+    {
+      "id": "105000000000000B",
+      "title": "12 · 终局 · 咒翼灵骸",
+      "subtitle": "怪奇之钥解封，躲避幻影戟与飞行砸击",
+      "icon": "cataclysm:cursed_eye",
+      "x": 0.5,
+      "y": 2.2,
+      "description": [
+        "持怪奇之钥打开霜冻监狱封印之门迎战咒翼灵骸。持续机动躲避幻影戟齐射与高空砸击，击败后在首领出生点会留下诅咒墓碑，充能后回到该处右键即可再次召唤复战，掉落咒魂锭可打造断魂战戟与咒魂套。"
+      ],
+      "tasks": [
+        {
+          "id": "105000000000010B",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:kills/maledictus",
+          "title": "击败咒翼灵骸"
+        }
+      ],
+      "dependencies": [
+        "105000000000000A"
+      ]
+    },
+    {
+      "id": "105000000000000C",
+      "title": "13 · 终局 · 斯库拉",
+      "subtitle": "风暴之眼找暖海卫城，应对多阶段风暴战",
+      "icon": "cataclysm:storm_eye",
+      "x": 2.9,
+      "y": 2.2,
+      "description": [
+        "用风暴之眼定位暖海上空的卫城迎战斯库拉。留心雷暴落点、长矛突刺与船锚横扫，击败掉落风暴精华可合成霆浪锚戟与神怒长槊。"
+      ],
+      "tasks": [
+        {
+          "id": "105000000000010C",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:kills/scylla",
+          "title": "击败斯库拉"
+        }
+      ],
+      "dependencies": [
+        "1050000000000001"
+      ]
+    },
+    {
+      "id": "105000000000000E",
+      "title": "14 · 复战机制与总览领奖",
+      "subtitle": "祭坛、诅咒墓碑与重生笼复战，总览领奖",
+      "icon": "cataclysm:ignitium_ingot",
+      "x": 5.2,
+      "y": 2.2,
+      "description": [
+        "烈焰祭坛与深渊祭坛可无限投入祭品重召，击败咒翼灵骸后在首领出生点留下诅咒墓碑，充能后回到首领出生点右键诅咒墓碑即可再次召唤复战，其余首领支持重生笼复战。讨伐完成后回首领总览领奖。"
+      ],
+      "tasks": [
+        {
+          "id": "105000000000010E",
+          "type": "checkmark",
+          "title": "确认灾变复战与领奖方式"
+        }
+      ],
+      "dependencies": [
+        "1050000000000008",
+        "1050000000000009",
+        "105000000000000B",
+        "105000000000000C"
+      ]
+    }
+  ],
+  "quest_links": [
+    {
+      "id": "105000000000F100",
+      "linked_quest": "3000000000000001",
+      "x": 6.5,
+      "y": -3.5
+    },
+    {
+      "id": "105000000000F101",
+      "linked_quest": "6000000000000001",
+      "x": 6.5,
+      "y": -2.0
+    }
+  ],
+  "tags": [
+    "wintertown_quest_art"
+  ],
+  "images": [
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 22.0,
+      "height": 12.375,
+      "rotation": 0.0,
+      "image": "wintertown:textures/quests/bg/bg_a05_cataclysm.png",
+      "alpha": 125,
+      "order": -10
+    }
+  ]
+}

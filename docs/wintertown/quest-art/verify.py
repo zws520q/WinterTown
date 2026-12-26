@@ -1,5 +1,7 @@
 """Read-only checks for the WinterTown chapter art and synthetic PNG proofs."""
 import json
+import re
+import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -10,8 +12,80 @@ PACK = DOC.parents[2] / "client/resourcepacks/WinterTown-Quests-Art"
 ASSETS = PACK / "assets"
 THEME = ASSETS / "ftbquests/ftb_quests_theme.txt"
 TAG = "wintertown_quest_art"
-CODES = "g00 b00 a01 a02 a03 a04 l01 l02 l03 l04 l05 c01 c02".split()
+CODES = "g00 b00 a01 a02 a03 a04 l01 l02 l03 l04 l05 c01 c02 a05 a06 l00 c03 c04".split()
 BASE = np.array([26, 36, 49])
+FX = PACK.with_name("WinterTown-Boss-FX")
+EVENTS = ("warn", "guard_break", "boss_slain", "player_death", "chest_gather")
+
+
+def read_json(path):
+    def unique(pairs):
+        obj = dict(pairs)
+        assert len(obj) == len(pairs), f"Duplicate key in {path}"
+        return obj
+
+    def invalid(value):
+        raise ValueError(f"{path}: invalid JSON value {value}")
+
+    return json.loads(path.read_text("utf-8"), object_pairs_hook=unique, parse_constant=invalid)
+
+
+def check_sound(path):
+    info = subprocess.check_output([
+        "ffprobe", "-v", "error", "-show_entries",
+        "format=format_name,duration:stream=codec_name,channels,sample_rate",
+        "-of", "json", str(path),
+    ])
+    media = json.loads(info)
+    assert media["format"]["format_name"] == "ogg"
+    assert media["streams"] == [dict(codec_name="vorbis", channels=1, sample_rate="44100")]
+    size = path.stat().st_size
+    duration = float(media["format"]["duration"])
+    assert 0 < size <= 80000 and 0 < duration <= 2.5, path
+    decode = subprocess.run([
+        "ffmpeg", "-nostdin", "-hide_banner", "-xerror", "-i", str(path),
+        "-af", "ebur128=peak=true:framelog=verbose", "-f", "f32le", "-",
+    ], capture_output=True, check=True)
+    pcm = np.frombuffer(decode.stdout, dtype="<f4")
+    assert abs(len(pcm) / 44100 - duration) < .01 and np.isfinite(pcm).all(), path
+    report = decode.stderr.decode(errors="replace").rsplit("Summary:", 1)[-1]
+    loudness = float(re.search(r"I:\s+([-\d.]+) LUFS", report)[1])
+    peak = float(re.search(r"Peak:\s+([-\d.]+) dBFS", report)[1])
+    assert -23 <= loudness <= -19 and peak < -1, path
+    print(f"fx.{path.stem} {size} B {duration:.2f} s {loudness:.1f} LUFS {peak:.1f} dBTP")
+
+
+def check_fx():
+    assets = FX / "assets/wintertown"
+    font = read_json(assets / "font/fx.json")
+    sounds = read_json(assets / "sounds.json")
+    credits = (FX / "CREDITS.md").read_text("utf-8")
+    assert len(font["providers"]) == len(list(FX.rglob("*.png"))) == 4
+    assert len(sounds) == len(list(FX.rglob("*.ogg"))) == 5
+    glyphs = set()
+    for code, (name, provider) in enumerate(zip(EVENTS, font["providers"]), 0xE001):
+        assert provider == dict(type="bitmap", file=f"wintertown:font/{name}.png",
+                                height=18, ascent=18, chars=[chr(code)]), name
+        path = assets / "textures/font" / f"{name}.png"
+        assert path.name in credits and f"U+{code:04X}" in credits
+        with Image.open(path) as im:
+            assert im.format == "PNG" and im.mode == "RGBA"
+            assert im.size == (240 if code in (0xE002, 0xE003) else 128, 128)
+            alpha = np.asarray(im)[:, :, 3]
+            assert not alpha[[0, -1]].any() and not alpha[:, [0, -1]].any()
+            assert (alpha == 255).sum() > 1000, path
+            glyphs.add(im.tobytes())
+            print(f"U+{code:04X} {path.name} {im.width}x{im.height} {path.stat().st_size} B")
+    assert len(glyphs) == 4
+    for name in EVENTS:
+        assert sounds[f"fx.{name}"] == {"sounds": [f"wintertown:fx/{name}"]}
+        path = assets / "sounds/fx" / f"{name}.ogg"
+        assert path.name in credits
+        check_sound(path)
+    for scene in ("dark", "light"):
+        with Image.open(DOC / "previews" / f"fx_{scene}.png") as im:
+            assert im.size == (1280, 720) and im.mode == "RGB"
+            im.load()
 
 
 def luminance_offset(rgb):
@@ -38,6 +112,10 @@ def routes(code, width):
             connect((x, 0), (x, 2))
         for x in (2, 3, 4):
             connect((3, 0), (x, 2), (3, 4))
+    elif code == "l00":
+        for point in [(-3, -3.2), (3, -3.2), (-5, 0), (5, 0), (-4, 2.2), (0, 2.2),
+                      (4, 2.2), (-2.2, 4), (2.2, 4), (-2, -.85), (2, -.85), (0, -2)]:
+            connect((0, 0), point)
     elif code.startswith("c"):
         for y in (-2, 0, 2):
             connect(*[(x, y) for x in range(-6, 7, 2)])
@@ -85,21 +163,25 @@ def check(code, entry, credits):
             assert np.all(proof == color, axis=2).any()
     text = [luminance_offset(c)/light.max() for c in ([255]*3, [146, 255, 168])]
     lines = [(luminance_offset(c)/light)[mask].min() for c in (done, todo, control)]
-    assert min(text + lines[:2]) >= 4.5
+    assert text[0] >= 6.66 and min(text[1:] + lines[:2]) >= 4.5, code
     print(code, path.stat().st_size, *(f"{n:.2f}" for n in text + lines))
 
 
 def main():
     if not __debug__:
         raise RuntimeError("Run without -O to enable validation")
-    assert json.loads((PACK / "pack.mcmeta").read_text("utf-8"))["pack"]["pack_format"] == 15
+    for pack in (PACK, FX):
+        assert read_json(pack / "pack.mcmeta")["pack"]["pack_format"] == 15
+        for path in pack.rglob("*.json"):
+            read_json(path)
+    check_fx()
     assert THEME.read_text("utf-8").splitlines() == [
         f"[#{TAG}]",
         "dependency_line_completed_color: #95F7BC",
         "dependency_line_uncompleted_color: #E8CCB2",
     ]
     assert len(list(ASSETS.rglob("*.png"))) == len(CODES)
-    entries = json.loads((DOC / "images.json").read_text("utf-8"))
+    entries = read_json(DOC / "images.json")
     assert set(entries) == set(CODES)
     credits = (PACK / "CREDITS.md").read_text("utf-8")
     print("code bytes white check completed uncompleted default_uncompleted")

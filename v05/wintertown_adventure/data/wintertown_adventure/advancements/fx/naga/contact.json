@@ -1,0 +1,14 @@
+{
+  "criteria": {
+    "event": {
+      "trigger": "minecraft:item_durability_changed",
+      "conditions": {
+        "delta": -5,
+        "item": {"tag": "forge:tools/shields"}
+      }
+    }
+  },
+  "rewards": {
+    "function": "wintertown_adventure:fx/naga/contact"
+  }
+}

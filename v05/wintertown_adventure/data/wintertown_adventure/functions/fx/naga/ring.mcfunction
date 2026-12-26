@@ -1,0 +1,8 @@
+execute rotated as @s run particle end_rod ^1.000 ^3 ^0.000 0 0 0 0 1 normal @a[distance=..48,tag=!wt_quiet]
+execute rotated as @s run particle end_rod ^0.707 ^3 ^0.707 0 0 0 0 1 normal @a[distance=..48,tag=!wt_quiet]
+execute rotated as @s run particle end_rod ^0.000 ^3 ^1.000 0 0 0 0 1 normal @a[distance=..48,tag=!wt_quiet]
+execute rotated as @s run particle end_rod ^-0.707 ^3 ^0.707 0 0 0 0 1 normal @a[distance=..48,tag=!wt_quiet]
+execute rotated as @s run particle end_rod ^-1.000 ^3 ^0.000 0 0 0 0 1 normal @a[distance=..48,tag=!wt_quiet]
+execute rotated as @s run particle end_rod ^-0.707 ^3 ^-0.707 0 0 0 0 1 normal @a[distance=..48,tag=!wt_quiet]
+execute rotated as @s run particle end_rod ^-0.000 ^3 ^-1.000 0 0 0 0 1 normal @a[distance=..48,tag=!wt_quiet]
+execute rotated as @s run particle end_rod ^0.707 ^3 ^-0.707 0 0 0 0 1 normal @a[distance=..48,tag=!wt_quiet]

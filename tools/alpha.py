@@ -2,7 +2,7 @@
 import argparse
 import re
 import shutil
-from graphlib import TopologicalSorter
+from quest_policy import GRANTS as BASE_GRANTS, LIFE, check_grants, check_life, check_quest, graph_check, copy_check
 from pathlib import Path
 
 from pack import DATA, LANG, ROOT, SHARED_CONFIGS, read_json, require, validate_lock
@@ -15,16 +15,22 @@ DIMENSIONS = {
     "a01": "eternal_starlight:starlight", "a02": "aether:the_aether",
     "a03": "undergarden:undergarden", "a04": "twilightforest:twilight_forest",
 }
-CHAPTERS = {*DIMENSIONS, "g00", "b00", "c01", "c02", "l01", "l02", "l03", "l04", "l05"}
+CHAPTERS = {*DIMENSIONS, "a05", "a06", "g00", "b00", "c01", "c02", "c03", "c04",
+            "l00", "l01", "l02", "l03", "l04", "l05"}
+GRANTS = BASE_GRANTS | LIFE
 ADDONS = {"ftb-library-forge-2001.2.9.jar", "ftb-teams-forge-2001.3.2.jar",
           "ftb-quests-forge-2001.4.18.jar", "EternalStarlight-0.9.2.jar"}
 
 
-def check_book(book=BOOK):
+def check_book(book=BOOK, *, adventure=False):
     """Keep a JSON-compatible SNBT subset so CI can check the graph without a game."""
     data = read_json(book / "data.snbt")
+    from v051_book import history
+    check_grants(BASE_GRANTS)
+    check_life(LIFE)
     require(data["version"] == 13 and data["default_consume_items"] is False
-            and data["default_autoclaim_rewards"] == "disabled", "Unsafe defaults")
+            and data["default_autoclaim_rewards"] == "disabled"
+            and data["default_reward_team"] is False, "Unsafe defaults")
     ids = set()
 
     def register(obj):
@@ -36,16 +42,24 @@ def check_book(book=BOOK):
 
     groups = read_json(book / "chapter_groups.snbt")["chapter_groups"]
     require(len(groups) == 3, "Expected three custom groups")
-    adventure, life, collection = map(register, groups)
-    group_for = {"a": adventure, "b": adventure, "l": life, "c": collection, "g": ""}
+    exploration, life_group, collection = map(register, groups)
+    group_for = {"a": exploration, "b": exploration, "l": life_group, "c": collection, "g": ""}
     files = sorted((book / "chapters").glob("*.snbt"))
-    require({p.stem for p in files} == CHAPTERS, "Unexpected chapter files")
+    names = {p.stem for p in files}
+    require(names == CHAPTERS, "Unexpected chapter files")
+    history(book)
+    granted = set()
+    chapters = {}
     entries, links = set(), []
     count = 0
     for path in files:
         ch = read_json(path)
         register(ch)
         name = path.stem
+        chapters[name] = ch
+        copy_check(ch["title"], name)
+        for line in ch.get("subtitle", []):
+            copy_check(line, name)
         require(ch["filename"] == name, f"Filename drift: {name}")
         require(ch["group"] == group_for[name[0]], name)
         images = ch.get("images", [])
@@ -54,13 +68,6 @@ def check_book(book=BOOK):
         require(re.fullmatch(rf"wintertown:textures/quests/bg/bg_{name}_[a-z0-9_]+\.png", image)
                 and (ART / "assets" / image.replace(":", "/")).is_file(),
                 f"Invalid background: {image}")
-        if name == "b00":
-            graph = {q["id"]: q.get("dependencies", []) for q in ch["quests"]}
-            for key, parents in graph.items():
-                require(isinstance(parents, list) and set(parents) <= graph.keys()
-                        and len(set(parents)) == len(parents), f"Invalid B00 dependencies: {key}")
-            TopologicalSorter(graph).prepare()  # CycleError is a ValueError.
-            require(sum(map(len, graph.values())) == 13, "Expected 13 B00 dependencies")
         positions = set()
         if name == "g00":
             for link in ch["quest_links"]:
@@ -71,6 +78,8 @@ def check_book(book=BOOK):
                 positions.add(xy)
         else:
             entries.add(ch["quests"][0]["id"])
+            for link in ch.get("quest_links", []):
+                register(link)
         for q in ch["quests"]:
             key = register(q)
             count += 1
@@ -78,20 +87,43 @@ def check_book(book=BOOK):
             require(xy not in positions and q["tasks"] and q["description"]
                     and re.search("[\u4e00-\u9fff]", q["title"]), f"Invalid quest: {key}")
             positions.add(xy)
-            require(name == "b00" or "dependencies" not in q, f"Unexpected dependencies: {key}")
-            require("rewards" not in q and "can_repeat" not in q,
-                    f"Unexpected gate or reward: {key}")
+            if "rewards" in q:
+                granted.add((name, key))
+            check_quest(name, q, register, life=True)
             for task in q["tasks"]:
                 register(task)
                 kind = task["type"]
+                require(task.get("consume_items", False) is False, f"Consumes items: {key}")
+                if kind == "advancement":
+                    ns, _, path_id = task[kind].partition(":")
+                    require(ns == "wintertown_adventure" and re.fullmatch("[a-z0-9_/]+", path_id)
+                            and not path_id.startswith("/") and
+                            (ROOT / f"v05/{ns}/data/{ns}/advancements/{path_id}.json").is_file(),
+                            f"Missing advancement: {key}")
+                    continue
                 require(kind in {"item", "dimension", "checkmark"}, key)
                 if kind == "dimension":
                     require(name in DIMENSIONS and task[kind] == DIMENSIONS[name], key)
                 if kind == "item":
                     require(task["consume_items"] is False and task["item"] != "minecraft:boat"
                             and re.fullmatch(r"[a-z0-9_]+:[a-z0-9_]+", task["item"]), key)
-    require(len(links) == len(entries) == 12 and set(links) == entries, "Broken G00 navigation")
-    require(count == 433 and len(ids) == 907, "Unexpected quest or ID count")
+    graph_check(chapters)
+    require(len(links) == len(entries) and set(links) == entries, "Broken G00 navigation")
+    routes = [l["linked_quest"] for l in chapters["b00"]["quest_links"]]
+    expected = {chapters[f"a0{i}"]["quests"][0]["id"] for i in range(1, 7)}
+    approved = {(c, q) for c in GRANTS for q in GRANTS[c]}
+    rewards = sum(len(q.get("rewards", [])) for ch in chapters.values() for q in ch["quests"])
+    require(len(approved) == 55 and rewards == 65, "Expected 55 nodes and 65 manual rewards")
+    hub = chapters["l00"]
+    require(hub["id"] == "2000000000000000" and hub["order_index"] == 0, "L00 identity")
+    expected.add(hub["quests"][0]["id"])
+    targets = {chapters[k]["quests"][0]["id"]
+               for k in ("g00", "b00", "l01", "l02", "l03", "l04", "l05", "c03", "c04")}
+    require(len(hub["quest_links"]) == 9 and
+            targets == {link["linked_quest"] for link in hub["quest_links"]}, "L00 routes")
+    require(count == 1042 and len(ids) == 2243, "Unexpected quest or ID count")
+    require(len(routes) == len(expected) and set(routes) == expected, "Broken B00 navigation")
+    require(granted == approved, "Missing approved manual rewards")
     return count
 
 

@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "event": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "cataclysm:ignis"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "wintertown_adventure:fx/ignis/kill"
+  }
+}

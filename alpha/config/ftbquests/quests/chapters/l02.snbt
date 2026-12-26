@@ -2,20 +2,22 @@
   "id": "2020000000000000",
   "filename": "l02",
   "group": "7000000000000002",
-  "title": "生活二 · 机械工业与货币商店",
+  "title": "生活二 · 机械动力与货币商店",
   "icon": "create:water_wheel",
   "order_index": 2,
   "subtitle": [
-    "搭建机械动力产线、食品与附魔拓展，并使用硬币与售货机进行交易。"
+    "以安山工坊为中心，辐射动力蓝图、加工农场、原生仓储铁路与货币美学四星团。"
   ],
   "quests": [
     {
       "id": "2020000000000001",
-      "title": "1 · 准备工坊与安山合金",
+      "title": "准备工坊与安山合金",
       "subtitle": "放箱子分原料与成品，悬停机械部件按住 W 看演示",
       "icon": "create:andesite_alloy",
-      "x": -1.5,
-      "y": -5,
+      "shape": "hexagon",
+      "size": 1.5,
+      "x": 0.0,
+      "y": 0.0,
       "description": [
         "放置箱子分开存放原料与成品，用安山岩加铁粒或锌粒合成安山合金。在背包或配方栏将鼠标悬停在机械动力物品上按住 W，可打开思索动画查看搭建方法。",
         "合成传动杆可同时完成对应原版进度，获得 10 经验。"
@@ -35,55 +37,38 @@
       ]
     },
     {
-      "id": "2020000000000201",
-      "title": "3 · 动力源 · 水车",
-      "subtitle": "水流顺叶片输出旋转动力，理解应力与转速",
-      "icon": "create:water_wheel",
-      "x": -3.75,
-      "y": -2.5,
+      "id": "2020000000000D01",
+      "title": "自动产线串联总成",
+      "subtitle": "串起刷铁线与面包线，查看公共工坊防溢流停机思路",
+      "icon": "create:brass_ingot",
+      "shape": "hexagon",
+      "size": 1.25,
+      "x": -2.5,
+      "y": 5.5,
+      "dependencies": [
+        "2020000000000A01"
+      ],
       "description": [
-        "将水车或大型水车摆在流动水旁即可从中心轴输出动力。应力代表可承载的机器总负荷，转速决定加工速度；转速翻倍时应力消耗也翻倍，超负荷会过载停转，可并接更多水车或降速解决。",
-        "合成水车可同时完成对应原版进度，获得 20 经验。"
+        "刷铁线由钻头、石磨、水洗、筛燧石与压锭串联，面包线由收割机、滤种、石磨、水洗与烟熏串联；8 RPM 传送带过风区较快，建议用置物台或黄铜漏斗拦停至成品再放行，并务必配满仓比较器停机保护服务器。"
       ],
       "tasks": [
         {
-          "id": "2020000000000203",
+          "id": "2020000000000D02",
           "type": "checkmark",
-          "title": "确认已搭建或查看水车"
-        }
-      ]
-    },
-    {
-      "id": "2020000000000301",
-      "title": "7 · 石磨研磨小麦面粉",
-      "subtitle": "用侧面齿轮或底部传动杆驱动石磨，顶部投料",
-      "icon": "create:millstone",
-      "x": -3.75,
-      "y": 0,
-      "description": [
-        "石磨不可从侧面直接接传动杆，须在侧面用小齿轮啮合或从底部接传动杆供能。将小麦丢到顶部或用溜槽输入，磨完后空手右键取出小麦面粉；石磨也可将圆石磨为沙砾。"
-      ],
-      "tasks": [
-        {
-          "id": "2020000000000302",
-          "type": "item",
-          "item": "create:wheat_flour",
-          "consume_items": false
-        },
-        {
-          "id": "2020000000000303",
-          "type": "checkmark",
-          "title": "确认已掌握石磨接法"
+          "title": "确认产线串联与防溢流思路"
         }
       ]
     },
     {
       "id": "2020000000000401",
-      "title": "2 · 制作护目镜与扳手",
+      "title": "制作护目镜与扳手",
       "subtitle": "戴护目镜查看应力与转速，持扳手旋转或秒收机器",
       "icon": "create:goggles",
-      "x": 1.5,
-      "y": -5,
+      "x": 0.0,
+      "y": -2.0,
+      "dependencies": [
+        "2020000000000001"
+      ],
       "description": [
         "佩戴工程师护目镜后，准星对准机械方块可显示应力数值，对准转速表可看转速。持扳手右键可旋转机器朝向，Shift 加右键可直接将机械部件完整收回背包。"
       ],
@@ -103,13 +88,65 @@
       ]
     },
     {
-      "id": "2020000000000501",
-      "title": "4 · 动力源 · 风车轴承",
-      "subtitle": "连接至少 8 块风帆，免水流输出高应力",
-      "x": -1.25,
-      "y": -2.5,
+      "id": "2020000000000201",
+      "title": "动力源与双水车塔",
+      "subtitle": "水流顺叶片输出旋转动力，对应入门蓝图一双水车塔",
+      "icon": "create:water_wheel",
+      "x": -2.5,
+      "y": -1.5,
+      "dependencies": [
+        "2020000000000001"
+      ],
       "description": [
-        "在风车轴承正面连接至少 8 块风帆，空手右键轴承即可启动旋转。每增加 8 块风帆提升一档应力输出，无需引水即可稳定供能。"
+        "将水车或大型水车摆在流动水旁即可输出动力；转速翻倍时应力消耗也翻倍，过载时并接更多水车或降速即可。配套预置蓝图 wt_01_waterwheel_tower.nbt 为两轮同轴双档提速塔，搭好后在侧边布置同向水流即可开机。"
+      ],
+      "tasks": [
+        {
+          "id": "2020000000000203",
+          "type": "item",
+          "item": "create:water_wheel",
+          "consume_items": false
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2020000000002021",
+          "type": "item",
+          "item": "create:shaft",
+          "count": 16,
+          "team_reward": false,
+          "auto": "disabled"
+        },
+        {
+          "id": "2020000000002022",
+          "type": "item",
+          "item": "create:cogwheel",
+          "count": 8,
+          "team_reward": false,
+          "auto": "disabled"
+        },
+        {
+          "id": "2020000000002023",
+          "type": "item",
+          "item": "create:large_cogwheel",
+          "count": 4,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "2020000000000501",
+      "title": "动力源与风车轴承",
+      "subtitle": "连接至少 8 块风帆，免水流输出稳定高应力",
+      "icon": "create:windmill_bearing",
+      "x": -2.5,
+      "y": -3.5,
+      "dependencies": [
+        "2020000000000201"
+      ],
+      "description": [
+        "在风车轴承正面连接至少 8 块风帆，空手右键轴承即可启动旋转。每增加 8 块风帆提升一档应力输出，无需引水即可在雪原高塔稳定供能。"
       ],
       "tasks": [
         {
@@ -122,10 +159,14 @@
     },
     {
       "id": "2020000000000601",
-      "title": "5 · 齿轮变速与换向",
+      "title": "齿轮变速与换向",
       "subtitle": "大齿轮带小齿轮 2 倍加速，十字齿轮箱 90 度转向",
-      "x": 1.25,
-      "y": -2.5,
+      "icon": "create:large_cogwheel",
+      "x": -5.0,
+      "y": -1.5,
+      "dependencies": [
+        "2020000000000201"
+      ],
       "description": [
         "传动杆用于直线传递动力，大齿轮啮合斜对角小齿轮可将转速提升至 2 倍，同时应力消耗也加倍。十字齿轮箱和竖直十字齿轮箱用于水平或垂直 90 度改变轴向。"
       ],
@@ -136,14 +177,121 @@
           "item": "create:large_cogwheel",
           "consume_items": false
         }
+      ],
+      "rewards": [
+        {
+          "id": "2020000000002061",
+          "type": "item",
+          "item": "create:andesite_alloy",
+          "count": 12,
+          "team_reward": false,
+          "auto": "disabled"
+        },
+        {
+          "id": "2020000000002062",
+          "type": "item",
+          "item": "create:vertical_gearbox",
+          "count": 2,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "2020000000001301",
+      "title": "蓝图桌投影与蓝图加农炮",
+      "subtitle": "六套预置蓝图复制到根目录即可投影手搭或自动打印",
+      "icon": "create:schematic_table",
+      "x": -5.0,
+      "y": -3.5,
+      "dependencies": [
+        "2020000000000601"
+      ],
+      "description": [
+        "本包预置六套入门蓝图对应双水车、四合一工坊、刷铁机、面包坊、蛙港仓与蒸汽锅炉。将所需 .nbt 从 schematics/wintertown_starter/ 复制一份到 schematics/ 根目录即可在蓝图桌选中打印。",
+        "写入空白蓝图后右键地面摆放投影可照虚影手搭，放入蓝图加农炮配火药与原料箱可自动建造。"
+      ],
+      "tasks": [
+        {
+          "id": "2020000000001302",
+          "type": "item",
+          "item": "create:schematic_table",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "2020000000001401",
+      "title": "入门四级蒸汽锅炉",
+      "subtitle": "储罐配动力泵与热源产蒸汽，对应入门蓝图六蒸汽锅炉",
+      "icon": "create:fluid_tank",
+      "x": -7.5,
+      "y": -1.5,
+      "dependencies": [
+        "2020000000000601"
+      ],
+      "description": [
+        "四级蒸汽锅炉每刻需 40 毫桶供水，单泵 32 转速仅约 16 毫桶不够。蓝图 wt_06_starter_steam_boiler.nbt 采用双泵独立并联并三级增速至 64 转速，合计供水 64 毫桶每刻；打印后补好水源与落水，先补水再点火，换四个供热的烈焰人燃烧室即可冲四级。"
+      ],
+      "tasks": [
+        {
+          "id": "2020000000001402",
+          "type": "item",
+          "item": "create:fluid_tank",
+          "consume_items": false
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2020000000002141",
+          "type": "item",
+          "item": "create:fluid_pipe",
+          "count": 16,
+          "team_reward": false,
+          "auto": "disabled"
+        },
+        {
+          "id": "2020000000002142",
+          "type": "item",
+          "item": "create:mechanical_pump",
+          "count": 2,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "2020000000001101",
+      "title": "附魔工业与柴油发电",
+      "subtitle": "液态经验自动附魔，生物柴油与原油驱动高功率引擎",
+      "icon": "createdieselgenerators:diesel_engine",
+      "x": -7.5,
+      "y": -3.5,
+      "dependencies": [
+        "2020000000001401"
+      ],
+      "description": [
+        "附魔工业支持用经验舱口存取液态经验，通过烈焰人附魔室、锻造室和打印机自动附魔与复制附魔书。柴油发电可用发酵储罐酿生物柴油或用分馏塔精炼原油，通入柴油引擎输出高额应力。"
+      ],
+      "tasks": [
+        {
+          "id": "2020000000001102",
+          "type": "item",
+          "item": "createdieselgenerators:diesel_engine",
+          "consume_items": false
+        }
       ]
     },
     {
       "id": "2020000000000701",
-      "title": "6 · 传送带、溜槽与漏斗",
+      "title": "传送带、溜槽与漏斗",
       "subtitle": "连接各单机模块实现物品自动传输",
-      "x": 3.75,
-      "y": -2.5,
+      "icon": "create:belt_connector",
+      "x": -2.5,
+      "y": 1.5,
+      "dependencies": [
+        "2020000000000001"
+      ],
       "description": [
         "持传送带依次右键两根平行传动杆即可铺设，可同时传输物品和动力。溜槽放机器下方用于向下落料，安山漏斗贴箱子侧面收发物品，持扳手右键可切换进出方向。"
       ],
@@ -154,14 +302,71 @@
           "item": "create:belt_connector",
           "consume_items": false
         }
+      ],
+      "rewards": [
+        {
+          "id": "2020000000002071",
+          "type": "item",
+          "item": "create:belt_connector",
+          "count": 4,
+          "team_reward": false,
+          "auto": "disabled"
+        },
+        {
+          "id": "2020000000002072",
+          "type": "item",
+          "item": "create:andesite_funnel",
+          "count": 4,
+          "team_reward": false,
+          "auto": "disabled"
+        },
+        {
+          "id": "2020000000002073",
+          "type": "item",
+          "item": "create:chute",
+          "count": 4,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "2020000000000301",
+      "title": "石磨研磨小麦面粉",
+      "subtitle": "用侧面齿轮或底部传动杆驱动石磨，顶部投料",
+      "icon": "create:millstone",
+      "x": -5.0,
+      "y": 1.0,
+      "dependencies": [
+        "2020000000000701"
+      ],
+      "description": [
+        "石磨不可从侧面直接接传动杆，须在侧面用小齿轮啮合或从底部接传动杆供能。将小麦丢到顶部或用溜槽输入，磨完后空手右键取出小麦面粉；石磨也可将圆石磨为沙砾。"
+      ],
+      "tasks": [
+        {
+          "id": "2020000000000302",
+          "type": "item",
+          "item": "create:wheat_flour",
+          "consume_items": false
+        },
+        {
+          "id": "2020000000000303",
+          "type": "checkmark",
+          "title": "确认已掌握石磨接法"
+        }
       ]
     },
     {
       "id": "2020000000000801",
-      "title": "8 · 动力冲压机压板",
+      "title": "动力冲压机压板",
       "subtitle": "悬空 1 格置于置物台或传送带上方，压制金属板",
-      "x": -1.25,
-      "y": 0,
+      "icon": "create:mechanical_press",
+      "x": -5.0,
+      "y": 2.5,
+      "dependencies": [
+        "2020000000000701"
+      ],
       "description": [
         "在置物台或传送带正上方留空 1 格放置动力冲压机并侧面通轴，可将金属锭压成金属板。下方改放工作盆时，可将 9 个金属粒压成锭或将 9 个锭压成方块。"
       ],
@@ -172,14 +377,36 @@
           "item": "create:mechanical_press",
           "consume_items": false
         }
+      ],
+      "rewards": [
+        {
+          "id": "2020000000002081",
+          "type": "item",
+          "item": "create:andesite_casing",
+          "count": 8,
+          "team_reward": false,
+          "auto": "disabled"
+        },
+        {
+          "id": "2020000000002082",
+          "type": "item",
+          "item": "create:iron_sheet",
+          "count": 8,
+          "team_reward": false,
+          "auto": "disabled"
+        }
       ]
     },
     {
       "id": "2020000000000901",
-      "title": "9 · 鼓风机批量加工",
+      "title": "鼓风机批量加工",
       "subtitle": "出风口摆水、熔岩、营火或灵魂火，免燃料处理物品",
-      "x": 1.25,
-      "y": 0,
+      "icon": "create:encased_fan",
+      "x": -5.0,
+      "y": 4.0,
+      "dependencies": [
+        "2020000000000701"
+      ],
       "description": [
         "鼓风机后端通动力使风朝外吹，在出风口紧贴不同介质可批量免燃料加工：摆水洗涤沙砾出铁粒和将面粉洗成面团，摆熔岩熔炼粗矿，摆营火烟熏熟食和面包，摆灵魂火缠魂转化方块。"
       ],
@@ -194,13 +421,16 @@
     },
     {
       "id": "2020000000000A01",
-      "title": "10 · 动力搅拌器与烈焰人燃烧室",
-      "subtitle": "悬空 1 格架于工作盆上方，需 30 RPM 以上转速",
-      "x": 3.75,
-      "y": 0,
+      "title": "动力搅拌器与黄铜时代",
+      "subtitle": "悬空 1 格需 30 RPM，对应入门蓝图二四合一工坊",
+      "icon": "create:mechanical_mixer",
+      "x": -2.5,
+      "y": 3.5,
+      "dependencies": [
+        "2020000000000701"
+      ],
       "description": [
-        "动力搅拌器置于工作盆上方留空 1 格，需至少 30 RPM 转速才启动，常温可和面和省料合成安山合金。持空的烈焰人燃烧室在下界右键烈焰人或刷怪笼装入烈焰人，摆在工作盆下喂燃料即可加热熔炼黄铜锭。",
-        "对应原版进度奖励 30 经验。"
+        "搅拌器置于工作盆上方 1 格且需至少 30 RPM，下方摆装入烈焰人的燃烧室并喂燃料可熔炼黄铜。蓝图 wt_02_4in1_workshop.nbt 集成石磨、冲压、搅拌与双风口，给树叶含水可水洗，另一路营火烟熏。"
       ],
       "tasks": [
         {
@@ -209,16 +439,39 @@
           "item": "create:mechanical_mixer",
           "consume_items": false
         }
+      ],
+      "rewards": [
+        {
+          "id": "20200000000020A1",
+          "type": "item",
+          "item": "create:copper_casing",
+          "count": 6,
+          "team_reward": false,
+          "auto": "disabled"
+        },
+        {
+          "id": "20200000000020A2",
+          "type": "item",
+          "item": "create:brass_casing",
+          "count": 4,
+          "team_reward": false,
+          "auto": "disabled"
+        }
       ]
     },
     {
       "id": "2020000000000B01",
-      "title": "11 · 动力钻头与动力锯",
-      "subtitle": "自动破坏前方方块刷石，或从树底整棵伐木",
-      "x": -1.5,
-      "y": 2.5,
+      "title": "动力钻头、锯与刷铁线",
+      "subtitle": "自动刷石伐木，对应入门蓝图三自动刷石刷铁机",
+      "icon": "create:mechanical_drill",
+      "x": -7.5,
+      "y": 1.5,
+      "dependencies": [
+        "2020000000000301",
+        "2020000000000801"
+      ],
       "description": [
-        "动力钻头通动力后持续破坏正前方方块，配合水与熔岩可自动刷圆石。动力锯竖直摆放通动力后对准树干最底格，可一次放倒整棵树。"
+        "动力钻头配水与熔岩自动刷圆石，动力锯对树干底格可整棵伐木。蓝图 wt_03_cobble_iron_mill.nbt 先断开钻头离合、树叶含水后再放熔岩，侧漏斗筛燧石入锁定虚空抽屉，实测比较器满仓停机后再连跑。"
       ],
       "tasks": [
         {
@@ -231,12 +484,16 @@
     },
     {
       "id": "2020000000000C01",
-      "title": "12 · 动力收割机自动收田",
-      "subtitle": "只收成熟作物并自动补种，搭配动力轴承做旋转农场",
-      "x": 1.5,
-      "y": 2.5,
+      "title": "动力收割机与自动面包坊",
+      "subtitle": "旋转收割补种，对应入门蓝图四自动收麦磨面工坊",
+      "icon": "create:mechanical_harvester",
+      "x": -7.5,
+      "y": 3.5,
+      "dependencies": [
+        "2020000000000901"
+      ],
       "description": [
-        "动力收割机经过农田时自动收割成熟作物并原地补种，不破坏幼苗。配合向上的动力轴承、粘合横梁与附带箱子即可建成旋转自动农场。"
+        "动力收割机只收成熟作物并自动补种。蓝图 wt_04_wheat_flour_bakery.nbt 需用强力胶粘合底盘、收割机、木桶与移动接口，智能溜槽只放小麦、侧漏斗排种子进锁定虚空抽屉，比较器满仓停转。"
       ],
       "tasks": [
         {
@@ -248,70 +505,15 @@
       ]
     },
     {
-      "id": "2020000000000D01",
-      "title": "13 · 自动产线串联思路",
-      "subtitle": "用已有模块串联刷铁线与自动面包线",
-      "icon": "create:brass_ingot",
-      "shape": "hexagon",
-      "size": 1.25,
-      "x": 0,
-      "y": 5,
-      "description": [
-        "刷铁流程：钻头刷圆石进石磨出沙砾，水洗出铁粒后用黄铜漏斗或智能溜槽滤掉燧石，进工作盆压成铁锭。面包流程：收割机卸货滤出种子，石磨磨面粉后再滤副产种子，水洗成面团后烟熏成面包；8 RPM 传送带过风区较快，建议用置物台或黄铜漏斗拦停至成品再放行。"
-      ],
-      "tasks": [
-        {
-          "id": "2020000000000D02",
-          "type": "checkmark",
-          "title": "确认产线串联流程"
-        }
-      ]
-    },
-    {
-      "id": "2020000000000E01",
-      "title": "14 · 银行终端与六档硬币",
-      "subtitle": "存取硬币与兑换零钱，区分三类卡片用途",
-      "icon": "numismatics:bank_terminal",
-      "x": 6.25,
-      "y": -4.0,
-      "description": [
-        "全服统一货币共六档：铜 1、锌 8、铁 16、黄铜 64、金 512、下界合金 4096。右键银行终端管理个人账户；银行卡右键绑定本人账户，授权银行卡在终端子账户菜单绑定用于定额授权，身份卡右键绑定后放入信任菜单授权其他玩家访问方块。"
-      ],
-      "tasks": [
-        {
-          "id": "2020000000000E02",
-          "type": "item",
-          "item": "numismatics:bank_terminal",
-          "consume_items": false
-        }
-      ]
-    },
-    {
-      "id": "2020000000000F01",
-      "title": "15 · 售货机、烈焰银行家与交易台",
-      "subtitle": "设置无人商店离线交易，支持联名账户与村民自动交易",
-      "icon": "numismatics:vendor",
-      "x": 6.25,
-      "y": -2.0,
-      "description": [
-        "放置售货机后潜行右键设定买卖物品与单价，放满货物即可供队友全天自助买卖。用银行指南右键烈焰人燃烧室可变为烈焰银行家管理多人共享账户；交易置物台可接入传送带实现村民自动交易。"
-      ],
-      "tasks": [
-        {
-          "id": "2020000000000F02",
-          "type": "item",
-          "item": "numismatics:vendor",
-          "consume_items": false
-        }
-      ]
-    },
-    {
       "id": "2020000000001001",
-      "title": "16 · 切割器与中央厨房",
+      "title": "切割器与中央厨房",
       "subtitle": "自动切菜去皮与自动炖煮农夫乐事料理",
       "icon": "sliceanddice:slicer",
-      "x": 6.25,
-      "y": 0.0,
+      "x": -5.0,
+      "y": 5.5,
+      "dependencies": [
+        "2020000000000A01"
+      ],
       "description": [
         "切割器上方放入菜刀或斧头，通动力即可在置物台或传送带上自动切配食材与去皮，配套洒水器接入液体肥料可加速农田生长。给烈焰人燃烧室装备烹饪指南可自动按配方炖煮厨锅料理。"
       ],
@@ -325,33 +527,229 @@
       ]
     },
     {
-      "id": "2020000000001101",
-      "title": "17 · 附魔工业与柴油发电",
-      "subtitle": "液态经验自动附魔，生物柴油与原油驱动高功率引擎",
-      "icon": "createdieselgenerators:diesel_engine",
-      "x": 6.25,
-      "y": 2.0,
+      "id": "2020000000001501",
+      "title": "纸板与打包机起步",
+      "subtitle": "压制纸板合成打包机，开启机械动力原生包裹物流",
+      "icon": "create:packager",
+      "x": 2.5,
+      "y": -1.5,
+      "dependencies": [
+        "2020000000000001"
+      ],
       "description": [
-        "附魔工业支持用经验舱口存取液态经验，通过烈焰人附魔室、锻造室和打印机自动附魔与复制附魔书。柴油发电可用发酵储罐酿生物柴油或用分馏塔精炼原油，通入柴油引擎输出高额应力。"
+        "将纸浆压成纸板再合打包机并贴附在箱子或保险库侧面。给打包机通红石信号或发网络指令可将物品打成纸板包裹发出，断红石时接收包裹会自动解包入库；上方插告示牌可填默认目的地地址。"
       ],
       "tasks": [
         {
-          "id": "2020000000001102",
+          "id": "2020000000001502",
           "type": "item",
-          "item": "createdieselgenerators:diesel_engine",
+          "item": "create:packager",
+          "consume_items": false
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2020000000002151",
+          "type": "item",
+          "item": "create:cardboard",
+          "count": 16,
+          "team_reward": false,
+          "auto": "disabled"
+        },
+        {
+          "id": "2020000000002152",
+          "type": "item",
+          "item": "create:packager",
+          "count": 2,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "2020000000001601",
+      "title": "仓储链接站与两级回库",
+      "subtitle": "先解包进保险库再分流进锁定抽屉，彻底避免回库卡死",
+      "icon": "create:stock_link",
+      "x": 5.0,
+      "y": -1.5,
+      "dependencies": [
+        "2020000000001501"
+      ],
+      "description": [
+        "将仓储链接站贴在打包机上即可将物品保险库与储物抽屉管理器并入同一物流网络。外部混装包裹切勿直接投给抽屉管理器旁的打包机，务必先在中转保险库解包，再由智能溜槽过滤分流进已锁定抽屉墙。"
+      ],
+      "tasks": [
+        {
+          "id": "2020000000001602",
+          "type": "item",
+          "item": "create:stock_link",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "2020000000001701",
+      "title": "仓储发报机全库搜物下单",
+      "subtitle": "配座椅生物或相邻烈焰人燃烧室值守，全库中文搜物下单",
+      "icon": "create:stock_ticker",
+      "x": 7.5,
+      "y": -1.5,
+      "dependencies": [
+        "2020000000001601"
+      ],
+      "description": [
+        "将仓储发报机绑定到仓库物流网络，并在相邻位置配备坐在座椅上的生物或直接相邻摆放烈焰人燃烧室值守，即可担任仓库管理员。右键管理员可按中文搜索全库物品存量并一键下单出货，也可从配方栏直接点选原料整单采购。"
+      ],
+      "tasks": [
+        {
+          "id": "2020000000001702",
+          "type": "item",
+          "item": "create:stock_ticker",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "2020000000001801",
+      "title": "锁链传动轮与货物蛙港",
+      "subtitle": "空中铁链传动力兼送包裹，对应入门蓝图五蛙港仓储站",
+      "icon": "create:chain_conveyor",
+      "x": 2.5,
+      "y": -3.5,
+      "dependencies": [
+        "2020000000001501"
+      ],
+      "description": [
+        "用铁链连接多台锁链传动轮可同时传动力与空中包裹。绑定货物蛙港时须先手持蛙港右键选中链式传送带，再将蛙港放置到目标容器或位置完成绑定并填好地址。蓝图 wt_05_frogport_depot.nbt 已预留两级回库结构，建好后连链绑港并配值守员即可启用。"
+      ],
+      "tasks": [
+        {
+          "id": "2020000000001802",
+          "type": "item",
+          "item": "create:chain_conveyor",
+          "consume_items": false
+        }
+      ],
+      "rewards": [
+        {
+          "id": "2020000000002181",
+          "type": "item",
+          "item": "create:chain_conveyor",
+          "count": 2,
+          "team_reward": false,
+          "auto": "disabled"
+        },
+        {
+          "id": "2020000000002182",
+          "type": "item",
+          "item": "minecraft:chain",
+          "count": 16,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "2020000000001901",
+      "title": "工厂仪表自动补货",
+      "subtitle": "墙面监控全网库存，低于阈值自动发单补料或加工",
+      "icon": "create:factory_gauge",
+      "x": 5.0,
+      "y": -3.5,
+      "dependencies": [
+        "2020000000001801"
+      ],
+      "description": [
+        "将工厂仪表绑定仓储网络并贴在墙面，可实时监控指定物品的全库余量。当库存低于设定阈值时，仪表会自动向物流网络发出补货或合成原料订单，配合打包机与理包机实现全自动按需补产。"
+      ],
+      "tasks": [
+        {
+          "id": "2020000000001902",
+          "type": "item",
+          "item": "create:factory_gauge",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "2020000000001A01",
+      "title": "蒸汽列车铁路网与邮箱",
+      "subtitle": "铺设轨道组装蒸汽列车，用时刻表与邮箱跨区货运",
+      "icon": "create:track_station",
+      "x": 7.5,
+      "y": -3.5,
+      "dependencies": [
+        "2020000000001901"
+      ],
+      "description": [
+        "在列车轨道旁摆放列车站点组装带转向架与驾驶台的蒸汽列车，给列车员配列车时刻表即可自动往返雪镇与外圈前哨。站点旁设置邮箱连接物流网，列车停靠瞬间可自动收发整车包裹。"
+      ],
+      "tasks": [
+        {
+          "id": "2020000000001A02",
+          "type": "item",
+          "item": "create:track_station",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "2020000000000E01",
+      "title": "银行终端与六档硬币",
+      "subtitle": "存取硬币与兑换零钱，区分三类卡片用途",
+      "icon": "numismatics:bank_terminal",
+      "x": 2.5,
+      "y": 1.5,
+      "dependencies": [
+        "2020000000000001"
+      ],
+      "description": [
+        "全服统一货币共六档：铜 1、锌 8、铁 16、黄铜 64、金 512、下界合金 4096。右键银行终端管理个人账户；银行卡绑本人账户，授权银行卡用于子账户定额授权，身份卡放入信任菜单授权队友访问。"
+      ],
+      "tasks": [
+        {
+          "id": "2020000000000E02",
+          "type": "item",
+          "item": "numismatics:bank_terminal",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "2020000000000F01",
+      "title": "售货机、烈焰银行家与交易台",
+      "subtitle": "设置无人商店离线交易，支持联名账户与村民自动交易",
+      "icon": "numismatics:vendor",
+      "x": 5.0,
+      "y": 1.5,
+      "dependencies": [
+        "2020000000000E01"
+      ],
+      "description": [
+        "放置售货机后潜行右键设定买卖物品与单价，放满料理、渔获或精工件即可供队友全天自助买卖。用银行指南右键烈焰人燃烧室可变为烈焰银行家管理市政联名账户；交易置物台可接传送带自动与村民交易。"
+      ],
+      "tasks": [
+        {
+          "id": "2020000000000F02",
+          "type": "item",
+          "item": "numismatics:vendor",
           "consume_items": false
         }
       ]
     },
     {
       "id": "2020000000001201",
-      "title": "18 · 传动连接与工业装饰部件",
-      "subtitle": "动力电池、鼓风机触媒、伪装框架与工业建材",
+      "title": "传动连接、伪装方块与装饰",
+      "subtitle": "动力电池、鼓风机触媒、伪装框架与工业建材美化厂房",
       "icon": "copycats:copycat_block",
-      "x": 6.25,
-      "y": 4.0,
+      "x": 2.5,
+      "y": 3.5,
+      "dependencies": [
+        "2020000000000E01"
+      ],
       "description": [
-        "连接拓展提供动力电池蓄能、纵向物品保险库和免液体鼓风机触媒；伪装方块与斜坡可右键套用任意建筑方块外观；另有车厢内饰、猫道、铁艺栏杆和工业砖石用于厂房建造。"
+        "连接拓展提供动力电池蓄能、纵向物品保险库和免液体鼓风机触媒；伪装方块与斜坡可右键套用任意建筑方块外观，把裸露齿轮藏进暖木石墙；另有车厢内饰、猫道、铁艺栏杆和工业砖石装点雪镇厂房。"
       ],
       "tasks": [
         {
@@ -363,15 +761,35 @@
       ]
     }
   ],
+  "quest_links": [
+    {
+      "id": "2020000000001B01",
+      "linked_quest": "2000000000000001",
+      "x": -2.0,
+      "y": -5.0
+    },
+    {
+      "id": "2020000000001B02",
+      "linked_quest": "2050000000000001",
+      "x": 2.0,
+      "y": -5.0
+    },
+    {
+      "id": "2020000000001B03",
+      "linked_quest": "4040000000000001",
+      "x": 0.0,
+      "y": -5.0
+    }
+  ],
   "tags": [
     "wintertown_quest_art"
   ],
   "images": [
     {
-      "x": 1.25,
-      "y": 0.0,
-      "width": 27.0,
-      "height": 15.1875,
+      "x": 0.0,
+      "y": 0.25,
+      "width": 28.0,
+      "height": 15.75,
       "rotation": 0.0,
       "image": "wintertown:textures/quests/bg/bg_l02_market.png",
       "alpha": 125,

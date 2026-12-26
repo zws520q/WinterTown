@@ -1,4 +1,42 @@
-# 0.4 任务书插画验证记录
+# 0.5.0 客户端资源验证记录
+
+工作区 `C:\Users\hp\orca\workspaces\WinterTown\wt-05-visual`，分支 `zws520q/wt-05-visual`。基线 `zws520q/wt-life-plan` 和开工 HEAD 均为 `bbce083e2dd7a2c4dcadec1ab8f2656a0f1f3381`。验证脚本提交 `418692d`。仅检查客户端素材和合成预览，未启动游戏。
+
+### 复核命令与结果
+
+在仓库根以 PowerShell 执行。下面四条检查退出码依次为 **0、0、0、0**。Python 3.14、Pillow 12.3.0、NumPy 2.5.1、FFmpeg 与 ffprobe 8.1。完整数值见[校验输出](verify-output.txt)。
+
+```powershell
+$base='bbce083e2dd7a2c4dcadec1ab8f2656a0f1f3381'
+py -3 docs/wintertown/quest-art/verify.py
+git diff --exit-code --diff-filter=MD $base -- client/resourcepacks/WinterTown-Quests-Art/assets docs/wintertown/quest-art/previews
+git diff --exit-code $base -- tools alpha server 'docs/wintertown/*blueprint*.md'
+py -3 -c "import json,subprocess,sys;old=json.loads(subprocess.check_output(['git','show','$base'+':docs/wintertown/quest-art/images.json']));new=json.load(open(sys.argv[1]));assert len(old)==13 and len(new)==18 and all(new[k]==v for k,v in old.items())" docs/wintertown/quest-art/images.json
+```
+
+两包均为格式 15。检查所有 JSON 与元数据、重复键、4 个独立字形及透明外缘、5 个事件和音频路径。ffprobe 检查 Ogg Vorbis 单声道 44.1 kHz，FFmpeg 用 `-xerror` 解码至浮点 PCM，核对时长和有限样本，并用 `ebur128=peak=true:framelog=verbose` 测量综合响度与真峰值。五段均为 −21.0 LUFS，最高 −8.3 dBTP。未做游戏混音试听。
+
+18 个片段与 PNG 一一对应。新图按 512×288 网格原创绘制，等比最近邻放大 2 倍，四边羽化。新旧图均为 1024×576 RGBA。沿用下方 0.4 的底色、透明度和逐像素亮度算法，本次白字门槛提高到 6.66∶1，勾与两种主题线仍按 4.5∶1。表中为合成后的最小对比度。默认未完成线作为压力对照仍低于 4.5∶1，务必保留主题标签。
+
+| 预览 | PNG 字节 | 白字 | 勾 | 完成线 | 未完成线 | 默认未完成线 |
+|---|---:|---:|---:|---:|---:|---:|
+| [A05](previews/a05.png) | 24957 | 7.25 | 5.90 | 6.33 | 5.46 | 2.64 |
+| [A06](previews/a06.png) | 30110 | 7.25 | 5.90 | 6.32 | 5.46 | 2.66 |
+| [L00](previews/l00.png) | 29190 | 7.05 | 5.74 | 5.66 | 5.00 | 2.61 |
+| [C03](previews/c03.png) | 21762 | 7.13 | 5.80 | 6.02 | 5.33 | 2.70 |
+| [C04](previews/c04.png) | 29564 | 7.06 | 5.74 | 6.12 | 5.27 | 2.68 |
+
+### 目检与待验
+
+逐张查看了上表五张原尺寸合成图。A05 的火冠与日环分离，A06 缩小法阵以避开边缘，L00 用六边形中心与放射线，C03 移走标题后的灯绳，C04 调整齿轮位置让出节点。复看未见主图案或标题截断、非等比拉伸。微软雅黑粗体仅栅格化到预览中。节点为示意，图鉴只模拟三排七列，完整任务、跳转与滚动边界仍需联调。
+
+逐张查看[深色](previews/fx_dark.png)和[浅色](previews/fx_light.png)模拟图，每格 640×360，按 18×4 像素高绘制标题。初版暗红「死」在熔岩上不醒目，已减少墨点、加宽暖色边。复看四个提示可辨认，未挡示意准星、血条或快捷栏。「讨伐」印框可能遮挡目标头部。截图是程序绘制的模拟场景，未还原游戏字体阴影与取整。
+
+集成后在隔离客户端核对资源加载、事件触发、GUI 缩放与实际混音，重点检查小尺寸下的「破盾」笔画和「讨伐」遮挡。对照开关演出时的同场景 1% Low FPS，按蓝图 6.4 核验降幅不超过 5% 的目标。当前没有帧率实测结论。
+
+---
+
+# 0.4 任务书插画验证记录（历史）
 
 基线 `309dfe23ab9b81f7fc78f85d34206c55a22ef2d3`。验证范围为文件、版本代码、独立合成图。未启动 Minecraft，未读取现有章节做布局验收。原图及挂接清单见 [README](README.md)。
 

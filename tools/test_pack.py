@@ -138,7 +138,10 @@ class PackTests(unittest.TestCase):
 
 class AlphaTests(unittest.TestCase):
     def test_book_and_both_inventories(self):
-        self.assertEqual(alpha.check_book(), 433)
+        with patch.object(alpha, "copy_check", wraps=alpha.copy_check) as checked:
+            alpha.check_book()
+            self.assertGreaterEqual(checked.call_count, len(alpha.CHAPTERS))
+        self.assertEqual(alpha.check_book(), 1042)
         for side, size in (("client", 56), ("server", 53)):
             mods = alpha.inventory(side)
             self.assertEqual(len(mods), size)
@@ -146,23 +149,29 @@ class AlphaTests(unittest.TestCase):
 
     def test_source_chapters_and_quest_layout(self):
         chapters = sorted((alpha.BOOK / "chapters").glob("*.snbt"))
-        self.assertEqual(len(chapters), 13)
+        self.assertEqual(len(chapters), 18)
+        self.assertEqual(sum(map(len, alpha.GRANTS.values())), 55)
+        # Boss grants have alternative allowed items. Count the actual quest rewards.
+        rewards = 0
         for path in chapters:
             chapter = pack.read_json(path)
             positions = set()
             for quest in chapter["quests"]:
+                rewards += len(quest.get("rewards", []))
                 with self.subTest(chapter=path.stem, quest=quest["id"]):
                     subtitle = quest.get("subtitle")
                     self.assertIsInstance(subtitle, str)
                     self.assertTrue(subtitle.strip())
-                    if path.stem != "b00":
-                        self.assertNotIn("dependencies", quest)
-                    for key in ("rewards", "can_repeat"):
-                        self.assertNotIn(key, quest)
+                    self.assertNotIn("can_repeat", quest)
+                    self.assertEqual("rewards" in quest,
+                                     quest["id"] in alpha.GRANTS.get(path.stem, {}))
+                    self.assertTrue(set(quest.get("dependencies", [])) <=
+                                    {q["id"] for q in chapter["quests"]})
             for node in chapter["quests"] + chapter.get("quest_links", []):
                 xy = node["x"], node["y"]
                 self.assertNotIn(xy, positions, f"{path.name}: overlapping node {node['id']} at {xy}")
                 positions.add(xy)
+        self.assertEqual(rewards, 65)
 
     def test_legacy_quest_ids_and_parents(self):
         # Frozen from e2beeca. Keep this test usable without Git history.
@@ -179,25 +188,43 @@ class AlphaTests(unittest.TestCase):
                 current[quest["id"]] = "quest:" + path.stem
                 for task in quest["tasks"]:
                     current[task["id"]] = "task:" + quest["id"]
-        self.assertEqual(len(current), 907)
+                for reward in quest.get("rewards", []):
+                    current[reward["id"]] = "reward:" + quest["id"]
+        self.assertEqual(len(current), 2243)
+        frozen = pack.read_json(Path(__file__).with_name("v051_quest_ids.json"))
+        self.assertEqual(len(frozen), 1365)
+        self.assertTrue(frozen.items() <= current.items())
+        previous = pack.read_json(Path(__file__).with_name("v05_quest_ids.json"))
+        self.assertEqual(len(previous), 1290)
+        self.assertEqual(previous, {key: current.get(key) for key in previous})
+        # Frozen from e5886b6 before the v0.5 quest merge.
+        old = pack.read_json(Path(__file__).with_name("v04_quest_ids.json"))
+        self.assertEqual(len(old), 907)
+        self.assertEqual(old, {key: current.get(key) for key in old})
         self.assertEqual(legacy, {key: current.get(key) for key in legacy})
 
-    def test_reject_dependencies_outside_b00(self):
-        for name in sorted(alpha.CHAPTERS - {"b00"}):
+    def test_reject_cross_chapter_and_cyclic_dependencies(self):
+        for name in sorted(alpha.CHAPTERS):
             path = alpha.BOOK / f"chapters/{name}.snbt"
             chapter = pack.read_json(path)
-            for deps in ([], [chapter["quests"][0]["id"]]):
-                chapter["quests"][1]["dependencies"] = deps
-                with self.subTest(name=name, deps=deps), patch.object(
+            foreign = "a02" if name == "a01" else "a01"
+            other = pack.read_json(alpha.BOOK / f"chapters/{foreign}.snbt")
+            for target in (other["quests"][0]["id"], chapter["quests"][0]["id"]):
+                chapter["quests"][0]["dependencies"] = [target]
+                with self.subTest(name=name, target=target), patch.object(
                         alpha, "read_json", lambda p: chapter if p == path else pack.read_json(p)):
-                    with self.assertRaisesRegex(ValueError, "Unexpected dependencies"):
+                    with self.assertRaisesRegex(ValueError, "Invalid dependencies|cycle"):
                         alpha.check_book()
 
-    def test_reject_b00_external_and_cyclic_links(self):
+    def test_reject_wrong_b00_route_and_item_consumption(self):
         path = alpha.BOOK / "chapters/b00.snbt"
-        for target in ("6000000000000001", "3000000000000004"):
+        for bad in ("route", "consume"):
             chapter = pack.read_json(path)
-            chapter["quests"][2]["dependencies"] = [target]
+            if bad == "route":
+                links = chapter["quest_links"]
+                links[1]["linked_quest"] = links[0]["linked_quest"]
+            else:
+                chapter["quests"][0]["tasks"][0]["consume_items"] = True
             with patch.object(alpha, "read_json", lambda p: chapter if p == path else pack.read_json(p)):
                 with self.assertRaises(ValueError):
                     alpha.check_book()

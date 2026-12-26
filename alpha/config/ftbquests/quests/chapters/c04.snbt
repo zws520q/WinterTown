@@ -1,0 +1,2621 @@
+{
+  "id": "4040000000000000",
+  "filename": "c04",
+  "group": "7000000000000003",
+  "title": "图鉴四 · 机械动力核心模块速查",
+  "icon": "create:precision_mechanism",
+  "order_index": 4,
+  "subtitle": [
+    "精选 128 个生存可合成机械核心部件与四档总里程碑，按功能分区速查。"
+  ],
+  "quests": [
+    {
+      "id": "4040000000000001",
+      "title": "机械动力核心模块速查总览",
+      "subtitle": "共收录 128 个生存可合成机械部件，悬停按住 W 看演示",
+      "icon": "create:wrench",
+      "shape": "hexagon",
+      "size": 1.5,
+      "x": 0.0,
+      "y": -12.425,
+      "description": [
+        "分七区速查 128 个核心模块：动力与调速 21 件、加工单机与自动农工 22 件、物流传送与漏斗分拣 17 件、原生大仓与包裹物流 12 件、流体、蒸汽锅炉与柴油动力 16 件、移动结构与蒸汽列车铁路 20 件、货币商店、蓝图与附魔工业 20 件。",
+        "持有即点亮不消耗，每格讲清用途接法；底部四档达标可手领纪念花盆。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000001",
+          "type": "checkmark",
+          "title": "确认机械模块速查规则"
+        }
+      ]
+    },
+    {
+      "id": "4040000000000002",
+      "title": "水车",
+      "subtitle": "水流顺叶片输出起步旋转动力",
+      "icon": "create:water_wheel",
+      "x": -6.875,
+      "y": -10.175,
+      "description": [
+        "贴流动水流放置即可输出旋转动力，侧面直接接传动杆。按单向流水冲刷即可，多面接触水流不会叠加转速或应力增益。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000002",
+          "type": "item",
+          "item": "create:water_wheel",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000003",
+      "title": "大型水车",
+      "subtitle": "低转速高应力大型水车",
+      "icon": "create:large_water_wheel",
+      "x": -5.625,
+      "y": -10.175,
+      "description": [
+        "占地三格的大型水车，天生双倍应力容量，最适合前期单台或双台并联撑起全套工坊。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000003",
+          "type": "item",
+          "item": "create:large_water_wheel",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000004",
+      "title": "风车轴承",
+      "subtitle": "连风帆免水流输出高应力",
+      "icon": "create:windmill_bearing",
+      "x": -4.375,
+      "y": -10.175,
+      "description": [
+        "正面连接至少八块风帆并空手右键启动，无需引水就能在屋顶或高塔持续提供稳定动力。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000004",
+          "type": "item",
+          "item": "create:windmill_bearing",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000005",
+      "title": "风帆",
+      "subtitle": "风车叶片无需强力胶自动粘合",
+      "icon": "create:white_sail",
+      "x": -3.125,
+      "y": -10.175,
+      "description": [
+        "直接贴在风车轴承正面拼出风车扇面，互相自动连接无需涂胶，也可按需染色。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000005",
+          "type": "item",
+          "item": "create:white_sail",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000006",
+      "title": "手摇曲柄",
+      "subtitle": "手动摇动提供临时旋转动力",
+      "icon": "create:hand_crank",
+      "x": -1.875,
+      "y": -10.175,
+      "description": [
+        "直接贴在石磨或小机器侧面长按右键即可手摇运转，适合起步测试或应急加工。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000006",
+          "type": "item",
+          "item": "create:hand_crank",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000007",
+      "title": "传动杆",
+      "subtitle": "最基础的直线旋转传动轴",
+      "icon": "create:shaft",
+      "x": -0.625,
+      "y": -10.175,
+      "description": [
+        "沿直线连接动力源与机器，可套安山或黄铜机壳隐藏外观，也能直接铺设传送带。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000007",
+          "type": "item",
+          "item": "create:shaft",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000008",
+      "title": "齿轮",
+      "subtitle": "啮合传力并支持大小齿轮变速",
+      "icon": "create:cogwheel",
+      "x": 0.625,
+      "y": -10.175,
+      "description": [
+        "同轴可直连传动杆，并排可反向传力；与大齿轮斜对角啮合可实现二倍升速或降速。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000008",
+          "type": "item",
+          "item": "create:cogwheel",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000009",
+      "title": "大齿轮",
+      "subtitle": "斜角配小齿轮快速提速",
+      "icon": "create:large_cogwheel",
+      "x": 1.875,
+      "y": -10.175,
+      "description": [
+        "大齿轮带动斜对角小齿轮可将转速翻倍，同时应力消耗加倍；也是垂直换向的常用件。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000009",
+          "type": "item",
+          "item": "create:large_cogwheel",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000000A",
+      "title": "十字齿轮箱",
+      "subtitle": "水平四面九十度直角换向",
+      "icon": "create:gearbox",
+      "x": 3.125,
+      "y": -10.175,
+      "description": [
+        "输入一路水平动力后向其余三面直角分流传动，节省空间，适合整理紧凑厂房线路。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000000A",
+          "type": "item",
+          "item": "create:gearbox",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000000B",
+      "title": "竖直十字齿轮箱",
+      "subtitle": "竖直平面九十度上下换向",
+      "icon": "create:vertical_gearbox",
+      "x": 4.375,
+      "y": -10.175,
+      "description": [
+        "用于将地面动力引向二楼或吊顶传动，与水平十字齿轮箱可在工作台互相无损转换。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000000B",
+          "type": "item",
+          "item": "create:vertical_gearbox",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000000C",
+      "title": "链式传动箱",
+      "subtitle": "并排多格同步传递同向动力",
+      "icon": "create:encased_chain_drive",
+      "x": 5.625,
+      "y": -10.175,
+      "description": [
+        "排成一列或多格相连即可同步传递动力并保持转向一致，旋转九十度还能换轴向。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000000C",
+          "type": "item",
+          "item": "create:encased_chain_drive",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000000D",
+      "title": "可调节链式传动箱",
+      "subtitle": "给红石信号即倍速调节传动",
+      "icon": "create:adjustable_chain_gearshift",
+      "x": 6.875,
+      "y": -10.175,
+      "description": [
+        "接入链式传动箱阵列中，收到红石信号后按信号强度最高将输出转速翻倍或减半。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000000D",
+          "type": "item",
+          "item": "create:adjustable_chain_gearshift",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000000E",
+      "title": "离合器",
+      "subtitle": "收到红石信号即断开动力",
+      "icon": "create:clutch",
+      "x": -5.0,
+      "y": -8.925,
+      "description": [
+        "串接在主轴上，通红石时立刻断电停机，配合满仓比较器即可防止自动产线溢出。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000000E",
+          "type": "item",
+          "item": "create:clutch",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000000F",
+      "title": "反转齿轮箱",
+      "subtitle": "收到红石信号即反转转向",
+      "icon": "create:gearshift",
+      "x": -3.75,
+      "y": -8.925,
+      "description": [
+        "串接在传动轴中，通红石时切换正反转，常用于控制活塞伸缩、升降机与滑轮起落。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000000F",
+          "type": "item",
+          "item": "create:gearshift",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000010",
+      "title": "可编程齿轮箱",
+      "subtitle": "按步骤定圈定格执行动作",
+      "icon": "create:sequenced_gearshift",
+      "x": -2.5,
+      "y": -8.925,
+      "description": [
+        "右键编写旋转角度、活塞距离与等待步骤，收到一次红石脉冲即精确走完一套流程。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000010",
+          "type": "item",
+          "item": "create:sequenced_gearshift",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000011",
+      "title": "转速控制器",
+      "subtitle": "顶部装大齿轮任意无级调速",
+      "icon": "create:rotation_speed_controller",
+      "x": -1.25,
+      "y": -8.925,
+      "description": [
+        "顶部放一只大齿轮，右键滚轮即可在正负两百五十六转速间精准设定输出转速。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000011",
+          "type": "item",
+          "item": "create:rotation_speed_controller",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000012",
+      "title": "转速表",
+      "subtitle": "佩戴护目镜直读当前转速",
+      "icon": "create:speedometer",
+      "x": 0.0,
+      "y": -8.925,
+      "description": [
+        "串接在传动轴上，戴上工程师护目镜准星对准即可直接读出整条轴线的实时 RPM。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000012",
+          "type": "item",
+          "item": "create:speedometer",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000013",
+      "title": "应力表",
+      "subtitle": "佩戴护目镜直读应力负载",
+      "icon": "create:stressometer",
+      "x": 1.25,
+      "y": -8.925,
+      "description": [
+        "串接在动力网中，戴护目镜即可查看当前总应力上限与已用负载，排查过载必备。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000013",
+          "type": "item",
+          "item": "create:stressometer",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000014",
+      "title": "飞轮",
+      "subtitle": "高速旋转装饰飞轮",
+      "icon": "create:flywheel",
+      "x": 2.5,
+      "y": -8.925,
+      "description": [
+        "接在蒸汽引擎或主轴末端随转速飞旋，既是蒸汽厂房的工业美学核心，也能直观辨别转向。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000014",
+          "type": "item",
+          "item": "create:flywheel",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000015",
+      "title": "工程师护目镜",
+      "subtitle": "佩戴查看应力转速与流体存量",
+      "icon": "create:goggles",
+      "x": 3.75,
+      "y": -8.925,
+      "description": [
+        "戴在头盔栏或饰品栏后，注视任意机械方块、储罐或锅炉即可显示精确数据面板。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000015",
+          "type": "item",
+          "item": "create:goggles",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000016",
+      "title": "扳手",
+      "subtitle": "右键旋转朝向，潜行右键秒收机器",
+      "icon": "create:wrench",
+      "x": 5.0,
+      "y": -8.925,
+      "description": [
+        "机械动力万能扳手：普通右键调整朝向，按住 Shift 加右键可将机械方块完整拆回背包。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000016",
+          "type": "item",
+          "item": "create:wrench",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000017",
+      "title": "石磨",
+      "subtitle": "研磨小麦圆石等基础原料",
+      "icon": "create:millstone",
+      "x": -6.875,
+      "y": -6.825,
+      "description": [
+        "侧面小齿轮啮合或底部接轴供能，顶部投料即可磨小麦成面粉、圆石成沙砾。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000017",
+          "type": "item",
+          "item": "create:millstone",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000018",
+      "title": "粉碎轮",
+      "subtitle": "成对相对旋转粉碎矿物原料",
+      "icon": "create:crushing_wheel",
+      "x": -5.625,
+      "y": -6.825,
+      "description": [
+        "两只粉碎轮隔一格相对向内旋转，顶部投入粗矿、圆石或作物可高效粉碎并出副产物。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000018",
+          "type": "item",
+          "item": "create:crushing_wheel",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000019",
+      "title": "动力冲压机",
+      "subtitle": "悬空一格压制金属板与压块",
+      "icon": "create:mechanical_press",
+      "x": -4.375,
+      "y": -6.825,
+      "description": [
+        "置于置物台或传送带正上方留空一格即可压板，下方放工作盆则可将九粒压锭或九锭压块。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000019",
+          "type": "item",
+          "item": "create:mechanical_press",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000001A",
+      "title": "动力搅拌器",
+      "subtitle": "需至少 30 RPM 搅拌合成合金",
+      "icon": "create:mechanical_mixer",
+      "x": -3.125,
+      "y": -6.825,
+      "description": [
+        "悬空一格置于工作盆上方，下方配烈焰人燃烧室加热即可炼黄铜、和面团与煮药水。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000001A",
+          "type": "item",
+          "item": "create:mechanical_mixer",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000001B",
+      "title": "工作盆",
+      "subtitle": "承接搅拌、压块与加热反应",
+      "icon": "create:basin",
+      "x": -1.875,
+      "y": -6.825,
+      "description": [
+        "放在搅拌器或冲压机下方留空一格承装原料与流体，侧面下斜角接出口可直接自动出料。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000001B",
+          "type": "item",
+          "item": "create:basin",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000001C",
+      "title": "置物台",
+      "subtitle": "单格托盘承接冲压注液与风吹",
+      "icon": "create:depot",
+      "x": -0.625,
+      "y": -6.825,
+      "description": [
+        "替代传送带做单件加工工位，可稳稳托住物品供冲压机、注液器、机械手或鼓风机处理。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000001C",
+          "type": "item",
+          "item": "create:depot",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000001D",
+      "title": "鼓风机",
+      "subtitle": "出风口配水火免燃料批量加工",
+      "icon": "create:encased_fan",
+      "x": 0.625,
+      "y": -6.825,
+      "description": [
+        "后端接轴向外吹风，风口摆水洗涤、熔岩熔炼、营火烟熏、灵魂火缠魂，不耗额外燃料。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000001D",
+          "type": "item",
+          "item": "create:encased_fan",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000001E",
+      "title": "动力锯",
+      "subtitle": "锯原木切板，对树底整棵伐木",
+      "icon": "create:mechanical_saw",
+      "x": 1.875,
+      "y": -6.825,
+      "description": [
+        "侧放通动力可整棵伐木并自动收原木，朝上放置可切木板，侧面设过滤可定向切建材。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000001E",
+          "type": "item",
+          "item": "create:mechanical_saw",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000001F",
+      "title": "动力钻头",
+      "subtitle": "自动开采前方方块与刷圆石",
+      "icon": "create:mechanical_drill",
+      "x": 3.125,
+      "y": -6.825,
+      "description": [
+        "固定在刷石口通动力可持续破石，装在矿车或移动结构上即可自动开凿整条隧道。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000001F",
+          "type": "item",
+          "item": "create:mechanical_drill",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000020",
+      "title": "机械手",
+      "subtitle": "模拟玩家右键装配放置与攻击",
+      "icon": "create:deployer",
+      "x": 4.375,
+      "y": -6.825,
+      "description": [
+        "手部放入工具或零件后通动力即定时伸手操作，是序列装配精密构件与自动种树核心。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000020",
+          "type": "item",
+          "item": "create:deployer",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000021",
+      "title": "动力合成器",
+      "subtitle": "拼出大尺寸阵列合成高级件",
+      "icon": "create:mechanical_crafter",
+      "x": 5.625,
+      "y": -6.825,
+      "description": [
+        "多个相连并用扳手调整背面箭头汇向同一出口，专门用来合成粉碎轮、土豆炮等大件。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000021",
+          "type": "item",
+          "item": "create:mechanical_crafter",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000022",
+      "title": "动力臂",
+      "subtitle": "单臂在多台设备间高速搬运",
+      "icon": "create:mechanical_arm",
+      "x": 6.875,
+      "y": -6.825,
+      "description": [
+        "放置前先右键标记取料点与放料点，放好通动力即可绕过繁琐传送带精准多点喂料。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000022",
+          "type": "item",
+          "item": "create:mechanical_arm",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000023",
+      "title": "动力收割机",
+      "subtitle": "移动经过成熟作物自动收补种",
+      "icon": "create:mechanical_harvester",
+      "x": -5.625,
+      "y": -5.575,
+      "description": [
+        "装在旋转轴承或矿车装配体上，经过成熟农田只收果实并原位补种，不破坏耕地。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000023",
+          "type": "item",
+          "item": "create:mechanical_harvester",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000024",
+      "title": "动力犁",
+      "subtitle": "移动犁地推怪并拆轨道火把",
+      "icon": "create:mechanical_plough",
+      "x": -4.375,
+      "y": -5.575,
+      "description": [
+        "装在动态结构前排可自动开垦大片耕地，也能清理路径上的积雪与掉落物。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000024",
+          "type": "item",
+          "item": "create:mechanical_plough",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000025",
+      "title": "动力压路机",
+      "subtitle": "列车前排自动铺路清障填坑",
+      "icon": "create:mechanical_roller",
+      "x": -3.125,
+      "y": -5.575,
+      "description": [
+        "装在蒸汽列车车头，行进时自动铲平前方阻挡物并在悬空轨道下方铺设路基方块。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000025",
+          "type": "item",
+          "item": "create:mechanical_roller",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000026",
+      "title": "鼓风机洗涤触媒",
+      "subtitle": "免流水安全触发鼓风机水洗",
+      "icon": "create_connected:fan_splashing_catalyst",
+      "x": -1.875,
+      "y": -5.575,
+      "description": [
+        "直接摆在鼓风机出风口即可稳定实现水洗加工，无需敞开水源，大幅节省空间与性能。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000026",
+          "type": "item",
+          "item": "create_connected:fan_splashing_catalyst",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000027",
+      "title": "鼓风机冶炼触媒",
+      "subtitle": "免明火熔岩触发鼓风机熔炼",
+      "icon": "create_connected:fan_blasting_catalyst",
+      "x": -0.625,
+      "y": -5.575,
+      "description": [
+        "摆在鼓风机出风口即可安全进行批量熔炼，杜绝厂房裸露熔岩引燃木结构与烫伤风险。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000027",
+          "type": "item",
+          "item": "create_connected:fan_blasting_catalyst",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000028",
+      "title": "鼓风机烟熏触媒",
+      "subtitle": "免营火明烟触发鼓风机烟熏",
+      "icon": "create_connected:fan_smoking_catalyst",
+      "x": 0.625,
+      "y": -5.575,
+      "description": [
+        "摆在鼓风机出风口即可批量烟熏熟食与面包，不再冒浓烟，适合整洁的自动化厨房。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000028",
+          "type": "item",
+          "item": "create_connected:fan_smoking_catalyst",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000029",
+      "title": "鼓风机缠魂触媒",
+      "subtitle": "免灵魂火触发鼓风机缠魂转化",
+      "icon": "create_connected:fan_haunting_catalyst",
+      "x": 1.875,
+      "y": -5.575,
+      "description": [
+        "摆在鼓风机出风口即可批量缠魂转化灵魂沙、黑石与荧石，免去维护灵魂火的麻烦。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000029",
+          "type": "item",
+          "item": "create_connected:fan_haunting_catalyst",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000002A",
+      "title": "切割器",
+      "subtitle": "上方装菜刀自动执行砧板切配",
+      "icon": "sliceanddice:slicer",
+      "x": 3.125,
+      "y": -5.575,
+      "description": [
+        "顶部槽位放入菜刀或斧头，悬空一格置于置物台或传送带上方即可全自动切菜剥树皮。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000002A",
+          "type": "item",
+          "item": "sliceanddice:slicer",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000002B",
+      "title": "洒水器",
+      "subtitle": "接入液体肥料喷洒加速作物",
+      "icon": "sliceanddice:sprinkler",
+      "x": 4.375,
+      "y": -5.575,
+      "description": [
+        "接在流体管道下方，通入水或液体肥料后自动旋转喷洒周边农田，显著提升产出效率。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000002B",
+          "type": "item",
+          "item": "sliceanddice:sprinkler",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000002C",
+      "title": "烹饪指南",
+      "subtitle": "交予烈焰人自动按方炖厨锅菜",
+      "icon": "create_central_kitchen:cooking_guide",
+      "x": 5.625,
+      "y": -5.575,
+      "description": [
+        "右键设定厨锅配方后交给厨锅下方的烈焰人燃烧室，搭配机械臂即可自动投料炖汤出菜。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000002C",
+          "type": "item",
+          "item": "create_central_kitchen:cooking_guide",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000002D",
+      "title": "传送带",
+      "subtitle": "连两根平行传动杆铺设传送带",
+      "icon": "create:belt_connector",
+      "x": -6.875,
+      "y": -3.475,
+      "description": [
+        "手持传送带依次右键两根同向平行传动杆即可铺设，支持水平与四十五度斜坡同时传物传力。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000002D",
+          "type": "item",
+          "item": "create:belt_connector",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000002E",
+      "title": "溜槽",
+      "subtitle": "竖直向下落料或配风向上吸料",
+      "icon": "create:chute",
+      "x": -5.625,
+      "y": -3.475,
+      "description": [
+        "接在容器或机器下方自动向下导物，下方配向上吹风的鼓风机还能将物品抽送上楼。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000002E",
+          "type": "item",
+          "item": "create:chute",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000002F",
+      "title": "智能溜槽",
+      "subtitle": "带过滤与定量控制的智能溜槽",
+      "icon": "create:smart_chute",
+      "x": -4.375,
+      "y": -3.475,
+      "description": [
+        "侧槽放入过滤物品即可只放行指定货物，还能设定单次抽取数量与红石控制开关。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000002F",
+          "type": "item",
+          "item": "create:smart_chute",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000030",
+      "title": "安山漏斗",
+      "subtitle": "贴容器或传送带单件收发物品",
+      "icon": "create:andesite_funnel",
+      "x": -3.125,
+      "y": -3.475,
+      "description": [
+        "贴在箱子、保险库或传送带端头自动吸吐物品，持扳手右键可随时切换吸入与吐出方向。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000030",
+          "type": "item",
+          "item": "create:andesite_funnel",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000031",
+      "title": "黄铜漏斗",
+      "subtitle": "带过滤与按组收发的高级漏斗",
+      "icon": "create:brass_funnel",
+      "x": -1.875,
+      "y": -3.475,
+      "description": [
+        "比安山漏斗多出侧槽过滤与单次整组吞吐功能，是刷铁筛燧石与大仓分流的绝对主力。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000031",
+          "type": "item",
+          "item": "create:brass_funnel",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000032",
+      "title": "安山隧道",
+      "subtitle": "跨传送带分出单件侧向支线",
+      "icon": "create:andesite_tunnel",
+      "x": -0.625,
+      "y": -3.475,
+      "description": [
+        "罩在传送带上可将经过的物品每次分出一件走侧口，适合给多台加工单机均匀分料。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000032",
+          "type": "item",
+          "item": "create:andesite_tunnel",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000033",
+      "title": "黄铜隧道",
+      "subtitle": "多条并行传送带精准过滤分流",
+      "icon": "create:brass_tunnel",
+      "x": 0.625,
+      "y": -3.475,
+      "description": [
+        "并排罩住多条传送带即可按过滤槽定向分拣、均匀轮流分配或凑齐整组同步放行。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000033",
+          "type": "item",
+          "item": "create:brass_tunnel",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000034",
+      "title": "弹射置物台",
+      "subtitle": "蓄力抛射物品或玩家跨区传物",
+      "icon": "create:weighted_ejector",
+      "x": 1.875,
+      "y": -3.475,
+      "description": [
+        "放置前潜行右键标记落点，放好通动力即可按设定堆叠数精准把物品抛向远处目标点。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000034",
+          "type": "item",
+          "item": "create:weighted_ejector",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000035",
+      "title": "物品保险库",
+      "subtitle": "无缝拼接超大容量的工业货仓",
+      "icon": "create:item_vault",
+      "x": 3.125,
+      "y": -3.475,
+      "description": [
+        "支持拼成最大三乘三乘九的整体大仓，单口即可配合漏斗或打包机高速读写全部格位。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000035",
+          "type": "item",
+          "item": "create:item_vault",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000036",
+      "title": "物品舱口",
+      "subtitle": "贴容器侧面手动一键倒空投料",
+      "icon": "create:item_hatch",
+      "x": 4.375,
+      "y": -3.475,
+      "description": [
+        "装在保险库、箱子或工作盆侧面，右键即可将手中或背包同类物品快速倾倒进容器内。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000036",
+          "type": "item",
+          "item": "create:item_hatch",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000037",
+      "title": "列表过滤器",
+      "subtitle": "白名单或黑名单多格物品过滤",
+      "icon": "create:filter",
+      "x": 5.625,
+      "y": -3.475,
+      "description": [
+        "右键打开面板放入多种目标物品并设黑白名单，再装入黄铜漏斗、智能溜槽或黄铜隧道的过滤槽。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000037",
+          "type": "item",
+          "item": "create:filter",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000038",
+      "title": "属性过滤器",
+      "subtitle": "按标签模组与附魔属性智能过滤",
+      "icon": "create:attribute_filter",
+      "x": 6.875,
+      "y": -3.475,
+      "description": [
+        "可按工具耐久、附魔状态、所属模组或食物标签批量筛选物品，大幅减少单格规则数量。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000038",
+          "type": "item",
+          "item": "create:attribute_filter",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000039",
+      "title": "智能侦测器",
+      "subtitle": "侦测容器或传送带指定物品信号",
+      "icon": "create:content_observer",
+      "x": -2.5,
+      "y": -2.225,
+      "description": [
+        "正对容器、传送带或管道摆放，发现过滤槽内的物品或流体时立刻输出红石信号。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000039",
+          "type": "item",
+          "item": "create:content_observer",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000003A",
+      "title": "存量转信器",
+      "subtitle": "按容器满空比例自动启停产线",
+      "icon": "create:stockpile_switch",
+      "x": -1.25,
+      "y": -2.225,
+      "description": [
+        "贴在保险库或箱子旁设定上下限比例，高满停机、低空重启，是最稳的防爆仓开关。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000003A",
+          "type": "item",
+          "item": "create:stockpile_switch",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000003B",
+      "title": "无线红石信号终端",
+      "subtitle": "同频无线收发红石控制信号",
+      "icon": "create:redstone_link",
+      "x": 0.0,
+      "y": -2.225,
+      "description": [
+        "两面槽位设好配对频率物品，潜行右键切收发模式，轻松远程控制产线启停与开关门。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000003B",
+          "type": "item",
+          "item": "create:redstone_link",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000003C",
+      "title": "显示链接器",
+      "subtitle": "采集容器产线数据推送至看板",
+      "icon": "create:display_link",
+      "x": 1.25,
+      "y": -2.225,
+      "description": [
+        "先右键绑定翻牌显示器再贴到保险库、储罐或转速表上，即可实时把数据同步上墙展示。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000003C",
+          "type": "item",
+          "item": "create:display_link",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000003D",
+      "title": "翻牌显示器",
+      "subtitle": "拼接工业大屏实时显示车间信息",
+      "icon": "create:display_board",
+      "x": 2.5,
+      "y": -2.225,
+      "description": [
+        "多块拼接并接少量旋转动力即可点亮，配合显示链接器直观展示全库余量与列车到站时刻。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000003D",
+          "type": "item",
+          "item": "create:display_board",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000003E",
+      "title": "纸板",
+      "subtitle": "纸浆压制，打包机与快递箱耗材",
+      "icon": "create:cardboard",
+      "x": -6.875,
+      "y": -0.125,
+      "description": [
+        "由纸浆经动力冲压机压制而成，是制作打包机、纸板箱及整套包裹物流系统的核心原料。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000003E",
+          "type": "item",
+          "item": "create:cardboard",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000003F",
+      "title": "打包机",
+      "subtitle": "贴容器自动打包出货或解包入库",
+      "icon": "create:packager",
+      "x": -5.625,
+      "y": -0.125,
+      "description": [
+        "贴在保险库或箱子侧面，通红石或收网络单即打包发出，无红石时收到的包裹会自动解包入库。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000003F",
+          "type": "item",
+          "item": "create:packager",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000040",
+      "title": "理包机",
+      "subtitle": "合并拆散包裹确保成套投料不乱",
+      "icon": "create:repackager",
+      "x": -4.375,
+      "y": -0.125,
+      "description": [
+        "贴在加工线入口容器上并通入红石信号激活，待同一订单的拆散分包裹全部送达后，会自动重新合并打包成单一包裹输出。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000040",
+          "type": "item",
+          "item": "create:repackager",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000041",
+      "title": "仓储链接站",
+      "subtitle": "贴打包机将容器接入全库物流网",
+      "icon": "create:stock_link",
+      "x": -3.125,
+      "y": -0.125,
+      "description": [
+        "放前先右键已有仓储链接站配对网络，再贴到打包机上即可把所连容器纳入全网库存汇总。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000041",
+          "type": "item",
+          "item": "create:stock_link",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000042",
+      "title": "仓储发报机",
+      "subtitle": "配管理员全库中文搜物一键下单",
+      "icon": "create:stock_ticker",
+      "x": -1.875,
+      "y": -0.125,
+      "description": [
+        "绑好网络后在邻格放坐垫生物或烈焰人燃烧室值守，右键管理员即可全库搜物并下单出货。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000042",
+          "type": "item",
+          "item": "create:stock_ticker",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000043",
+      "title": "锁链传动轮",
+      "subtitle": "空中拉铁链同时传动力与送包裹",
+      "icon": "create:chain_conveyor",
+      "x": -0.625,
+      "y": -0.125,
+      "description": [
+        "两台以上用铁链相连并通动力，既能远距离传旋转应力，也能让纸板包裹悬空穿梭全镇。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000043",
+          "type": "item",
+          "item": "create:chain_conveyor",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000044",
+      "title": "货物蛙港",
+      "subtitle": "绑定铁链按地址自动抓吐快递包",
+      "icon": "create:package_frogport",
+      "x": 0.625,
+      "y": -0.125,
+      "description": [
+        "先持蛙港右键锁链传动轮绑定，再摆在容器或传送带附近并打开界面在地址框填写收件地址，匹配即自动抓取收发包裹，没有列表过滤槽。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000044",
+          "type": "item",
+          "item": "create:package_frogport",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000045",
+      "title": "工厂仪表",
+      "subtitle": "贴墙监控库存，缺料自动发单补产",
+      "icon": "create:factory_gauge",
+      "x": 1.875,
+      "y": -0.125,
+      "description": [
+        "绑网络贴墙设定目标物品与安全库存，低于阈值自动发单补货或驱动远程产线按配方现做。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000045",
+          "type": "item",
+          "item": "create:factory_gauge",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000046",
+      "title": "红石请求器",
+      "subtitle": "通红石自动向大仓发出固定订单",
+      "icon": "create:redstone_requester",
+      "x": 3.125,
+      "y": -0.125,
+      "description": [
+        "右键预设好物品清单与目的地址，每次收到红石脉冲即自动从总仓打包调拨一套物料。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000046",
+          "type": "item",
+          "item": "create:redstone_requester",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000047",
+      "title": "包裹过滤器",
+      "subtitle": "按包裹目的地地址精准筛选分流",
+      "icon": "create:package_filter",
+      "x": 4.375,
+      "y": -0.125,
+      "description": [
+        "写入地址关键词或通配符后装入黄铜漏斗与隧道，用于按路线把包裹精准分拨到各车间。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000047",
+          "type": "item",
+          "item": "create:package_filter",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000048",
+      "title": "白色邮箱",
+      "subtitle": "先右键绑定列车站点，再摆在站旁按地址装卸包裹",
+      "icon": "create:white_postbox",
+      "x": 5.625,
+      "y": -0.125,
+      "description": [
+        "放置前须先手持邮箱右键列车站点完成绑定，再摆放在站点附近并在界面填写站址；列车停靠时会按包裹地址自动卸下匹配包裹并装走待发包裹。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000048",
+          "type": "item",
+          "item": "create:white_postbox",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000049",
+      "title": "白色桌布",
+      "subtitle": "配合仓储发报机搭自动货架商店",
+      "icon": "create:white_table_cloth",
+      "x": 6.875,
+      "y": -0.125,
+      "description": [
+        "用仓储发报机配对后铺在桌面并定价，队友右键点选商品下单，后台大仓自动打包出货。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000049",
+          "type": "item",
+          "item": "create:white_table_cloth",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000004A",
+      "title": "流体管道",
+      "subtitle": "连接泵与储罐输送各类液体",
+      "icon": "create:fluid_pipe",
+      "x": -6.875,
+      "y": 1.975,
+      "description": [
+        "铺设流体管网传输水、熔岩、蜂蜜与液态经验，持扳手右键可切换透视玻璃段便于观察流向。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000004A",
+          "type": "item",
+          "item": "create:fluid_pipe",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000004B",
+      "title": "智能流体管道",
+      "subtitle": "带桶过滤只放行指定流体",
+      "icon": "create:smart_fluid_pipe",
+      "x": -5.625,
+      "y": 1.975,
+      "description": [
+        "在过滤槽放入目标液体桶后，管道只允许对应流体通过，防止多液混管堵塞产线。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000004B",
+          "type": "item",
+          "item": "create:smart_fluid_pipe",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000004C",
+      "title": "动力泵",
+      "subtitle": "通动力驱动管道单向抽排液体",
+      "icon": "create:mechanical_pump",
+      "x": -4.375,
+      "y": 1.975,
+      "description": [
+        "串接在流体管道中并接侧面齿轮供能，持扳手右键翻转箭头即可切换抽水与排水方向。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000004C",
+          "type": "item",
+          "item": "create:mechanical_pump",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000004D",
+      "title": "流体阀门",
+      "subtitle": "接轴旋转随时开关流体通断",
+      "icon": "create:fluid_valve",
+      "x": -3.125,
+      "y": 1.975,
+      "description": [
+        "串接在主管道上，通过短促旋转动力切换开闭状态，方便检修锅炉或切换液体支路。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000004D",
+          "type": "item",
+          "item": "create:fluid_valve",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000004E",
+      "title": "流体储罐",
+      "subtitle": "拼接大容量储罐并构成蒸汽锅炉",
+      "icon": "create:fluid_tank",
+      "x": -1.875,
+      "y": 1.975,
+      "description": [
+        "支持拼成最大三乘三大型储罐存液，下方加热并持续泵水即可化身为高应力蒸汽锅炉主体。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000004E",
+          "type": "item",
+          "item": "create:fluid_tank",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000004F",
+      "title": "注液器",
+      "subtitle": "悬空一格向传送带物品精准注液",
+      "icon": "create:spout",
+      "x": -0.625,
+      "y": 1.975,
+      "description": [
+        "置于置物台或传送带上方留空一格，接管道后自动给面包注奶、给浆果裹巧克力或灌药水。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000004F",
+          "type": "item",
+          "item": "create:spout",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000050",
+      "title": "分液池",
+      "subtitle": "将桶或瓶内液体倾倒入管网",
+      "icon": "create:item_drain",
+      "x": 0.625,
+      "y": 1.975,
+      "description": [
+        "接收传送带或手动放入的液桶与水瓶，自动倒空液体送入相连流体管道并吐出空容器。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000050",
+          "type": "item",
+          "item": "create:item_drain",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000051",
+      "title": "软管滑轮",
+      "subtitle": "垂下软管抽干或灌满大面积液池",
+      "icon": "create:hose_pulley",
+      "x": 1.875,
+      "y": 1.975,
+      "description": [
+        "架在湖泊或下界熔岩海上空，通动力放管触底即可抽取无限熔岩，反转则可向外灌注流体。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000051",
+          "type": "item",
+          "item": "create:hose_pulley",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000052",
+      "title": "空的烈焰人燃烧室",
+      "subtitle": "右键捕捉烈焰人制成核心热源",
+      "icon": "create:empty_blaze_burner",
+      "x": 3.125,
+      "y": 1.975,
+      "description": [
+        "手持空燃烧室右键烈焰人或刷怪笼即可装入烈焰人，放工作盆或蒸汽锅炉下喂燃料供强热。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000052",
+          "type": "item",
+          "item": "create:empty_blaze_burner",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000053",
+      "title": "蒸汽引擎",
+      "subtitle": "贴锅炉侧壁转化蒸汽为澎湃应力",
+      "icon": "create:steam_engine",
+      "x": 4.375,
+      "y": 1.975,
+      "description": [
+        "贴在达标蒸汽锅炉侧面并接传动杆，单台最高可输出海量应力，是中后期工业心脏。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000053",
+          "type": "item",
+          "item": "create:steam_engine",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000054",
+      "title": "蒸汽笛",
+      "subtitle": "装在锅炉顶部随红石吹响汽笛",
+      "icon": "create:steam_whistle",
+      "x": 5.625,
+      "y": 1.975,
+      "description": [
+        "安装在拥有足够热源与供水压力的蒸汽锅炉上才可通红石鸣响，未加热空罐无法发声；叠加多节或用扳手右键可调节音阶与八度。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000054",
+          "type": "item",
+          "item": "create:steam_whistle",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000055",
+      "title": "柴油引擎",
+      "subtitle": "通生物柴油或柴油输出紧凑高动力",
+      "icon": "createdieselgenerators:diesel_engine",
+      "x": 6.875,
+      "y": 1.975,
+      "description": [
+        "体积小巧却能靠柴油或生物柴油输出充沛应力，适合空间受限的前哨站与独立加工车间。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000055",
+          "type": "item",
+          "item": "createdieselgenerators:diesel_engine",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000056",
+      "title": "分馏塔控制器",
+      "subtitle": "右键流体储罐升级为原油分馏塔",
+      "icon": "createdieselgenerators:distillation_controller",
+      "x": -1.875,
+      "y": 3.225,
+      "description": [
+        "对着底部加热的流体储罐右键安装，即可将抽上来的原油分馏提炼为柴油与汽油。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000056",
+          "type": "item",
+          "item": "createdieselgenerators:distillation_controller",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000057",
+      "title": "大型发酵储罐",
+      "subtitle": "大型发酵罐批量将作物酿成乙醇",
+      "icon": "createdieselgenerators:bulk_fermenter",
+      "x": -0.625,
+      "y": 3.225,
+      "description": [
+        "多格拼接后投入农作物与糖发酵产乙醇，配合植物油混合即可实现全自动生物柴油自给。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000057",
+          "type": "item",
+          "item": "createdieselgenerators:bulk_fermenter",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000058",
+      "title": "工作盆盖板",
+      "subtitle": "盖在工作盆顶部压油与发酵",
+      "icon": "createdieselgenerators:basin_lid",
+      "x": 0.625,
+      "y": 3.225,
+      "description": [
+        "放在工作盆正上方组成密闭反应室，搭配冲压机压榨种子出植物油，或密闭发酵生物质。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000058",
+          "type": "item",
+          "item": "createdieselgenerators:basin_lid",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000059",
+      "title": "原油探测器",
+      "subtitle": "手持探测区块地下原油储量",
+      "icon": "createdieselgenerators:oil_scanner",
+      "x": 1.875,
+      "y": 3.225,
+      "description": [
+        "右键地面探测当前区块是否富含原油及估算储量，找到油田后再架设抽油机开采。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000059",
+          "type": "item",
+          "item": "createdieselgenerators:oil_scanner",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000005A",
+      "title": "动力轴承",
+      "subtitle": "驱动粘合结构整体旋转作业",
+      "icon": "create:mechanical_bearing",
+      "x": -6.875,
+      "y": 5.325,
+      "description": [
+        "正面接底盘或用强力胶粘合机械，通动力后整体旋转，是自动旋转农场与风车门的核心。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000005A",
+          "type": "item",
+          "item": "create:mechanical_bearing",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000005B",
+      "title": "矿车装配站",
+      "subtitle": "将粘合机械装上矿车移动作业",
+      "icon": "create:cart_assembler",
+      "x": -5.625,
+      "y": 5.325,
+      "description": [
+        "骑跨铁轨放置并通红石激活，可将上方粘合的钻头、收割机与箱子整体装配到经过的矿车上。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000005B",
+          "type": "item",
+          "item": "create:cart_assembler",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000005C",
+      "title": "移动式存储接口",
+      "subtitle": "动态结构自动对接静态箱子卸货",
+      "icon": "create:portable_storage_interface",
+      "x": -4.375,
+      "y": 5.325,
+      "description": [
+        "动静两侧间隔一到两格正对摆放，旋转农场或矿车经过瞬间自动暂停并经漏斗快速卸空货物。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000005C",
+          "type": "item",
+          "item": "create:portable_storage_interface",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000005D",
+      "title": "移动式流体接口",
+      "subtitle": "动态结构自动对接管网抽排液体",
+      "icon": "create:portable_fluid_interface",
+      "x": -3.125,
+      "y": 5.325,
+      "description": [
+        "与移动式存储接口用法一致，专门用于在旋转装置或蒸汽列车停靠时自动加注或卸载流体。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000005D",
+          "type": "item",
+          "item": "create:portable_fluid_interface",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000005E",
+      "title": "轴向底盘",
+      "subtitle": "沿正面自动吸附整排结构方块",
+      "icon": "create:linear_chassis",
+      "x": -1.875,
+      "y": 5.325,
+      "description": [
+        "自带向正面延伸吸附范围，无需逐格涂胶即可轻松拼出钻头横梁或收割机长臂，持扳手调距。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000005E",
+          "type": "item",
+          "item": "create:linear_chassis",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000005F",
+      "title": "径向底盘",
+      "subtitle": "向四周放射吸附圆盘旋转平台",
+      "icon": "create:radial_chassis",
+      "x": -0.625,
+      "y": 5.325,
+      "description": [
+        "放在动力轴承正上方，向四周半径吸附方块，最适合搭建圆盘旋转农场或观景旋转地板。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000005F",
+          "type": "item",
+          "item": "create:radial_chassis",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000060",
+      "title": "强力胶",
+      "subtitle": "拉选框精准粘合任意动态方块",
+      "icon": "create:super_glue",
+      "x": 0.625,
+      "y": 5.325,
+      "description": [
+        "左选起点右选终点即可拉出绿色粘合框，将箱子、收割机与底盘牢牢粘成完整移动机械。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000060",
+          "type": "item",
+          "item": "create:super_glue",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000061",
+      "title": "起重机杆",
+      "subtitle": "铺设龙门轨道实现直线往复移动",
+      "icon": "create:gantry_shaft",
+      "x": 1.875,
+      "y": 5.325,
+      "description": [
+        "铺成直线并通动力，配合起重机取物器可搭建大面积矩形自动农场或精准移动的龙门吊。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000061",
+          "type": "item",
+          "item": "create:gantry_shaft",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000062",
+      "title": "起重机取物器",
+      "subtitle": "沿龙门轨道滑行并支持换向传力",
+      "icon": "create:gantry_carriage",
+      "x": 3.125,
+      "y": 5.325,
+      "description": [
+        "套在起重机杆上，杆不加红石时整体滑行、加红石时则把动力转给车身侧面的作业机械。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000062",
+          "type": "item",
+          "item": "create:gantry_carriage",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000063",
+      "title": "动力活塞",
+      "subtitle": "配活塞杆实现超长距离直线伸缩",
+      "icon": "create:mechanical_piston",
+      "x": 4.375,
+      "y": 5.325,
+      "description": [
+        "背后接多根活塞杆并正反转供能，可平稳推拉整面大门、货梯或大型移动工作台。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000063",
+          "type": "item",
+          "item": "create:mechanical_piston",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000064",
+      "title": "绳索滑轮",
+      "subtitle": "垂下绳索精准升降整座矿井平台",
+      "icon": "create:rope_pulley",
+      "x": 5.625,
+      "y": 5.325,
+      "description": [
+        "高处固定并通正反转动力，可平稳吊装大型采矿钻机或货厢垂直上下穿梭矿井。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000064",
+          "type": "item",
+          "item": "create:rope_pulley",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000065",
+      "title": "升降机滑轮",
+      "subtitle": "一键平层停靠的多层客货电梯",
+      "icon": "create:elevator_pulley",
+      "x": 6.875,
+      "y": 5.325,
+      "description": [
+        "配合动态结构控制器与楼层接触器，自动识别每层楼名，按按键即可丝滑往返各层厂房。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000065",
+          "type": "item",
+          "item": "create:elevator_pulley",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000066",
+      "title": "列车轨道",
+      "subtitle": "铺设可大弯道爬坡的蒸汽铁路",
+      "icon": "create:track",
+      "x": -4.375,
+      "y": 6.575,
+      "description": [
+        "手持轨道右键起点再右键远端即可自动生成平滑弯道与缓坡，兼容下界传送门跨维通车。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000066",
+          "type": "item",
+          "item": "create:track",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000067",
+      "title": "列车站点",
+      "subtitle": "组装蒸汽列车并设定停靠站点名",
+      "icon": "create:track_station",
+      "x": -3.125,
+      "y": 6.575,
+      "description": [
+        "贴轨道放置后右键可一键组装或拆解列车，填写站点名即可纳入全镇自动列车时刻表。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000067",
+          "type": "item",
+          "item": "create:track_station",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000068",
+      "title": "列车驾驶台",
+      "subtitle": "列车驾驶台，手动开行或交列车员",
+      "icon": "create:controls",
+      "x": -1.875,
+      "y": 6.575,
+      "description": [
+        "装在列车车头即可右键坐下手动驾驶，也可把坐垫上的生物安排在后方充当自动列车员。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000068",
+          "type": "item",
+          "item": "create:controls",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000069",
+      "title": "列车时刻表",
+      "subtitle": "编写自动往返时刻与发车条件",
+      "icon": "create:schedule",
+      "x": -0.625,
+      "y": 6.575,
+      "description": [
+        "右键规划途经站点、停留时长与满载发车条件，交给列车员后蒸汽列车即可全天候自动运行。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000069",
+          "type": "item",
+          "item": "create:schedule",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000006A",
+      "title": "列车信号机",
+      "subtitle": "划分铁路闭塞区间防止列车追尾",
+      "icon": "create:track_signal",
+      "x": 0.625,
+      "y": 6.575,
+      "description": [
+        "在岔道与双线交汇口贴轨放置，自动亮红黄绿灯调度多列火车错峰通行，绝不相撞。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000006A",
+          "type": "item",
+          "item": "create:track_signal",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000006B",
+      "title": "列车侦测器",
+      "subtitle": "侦测列车经过输出红石联动信号",
+      "icon": "create:track_observer",
+      "x": 1.875,
+      "y": 6.575,
+      "description": [
+        "贴轨道放置，列车驶过或载有指定货物时发出红石信号，用于自动开道口栏杆与迎宾灯光。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000006B",
+          "type": "item",
+          "item": "create:track_observer",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000006C",
+      "title": "臂板信号机",
+      "subtitle": "立柱机械臂板直观指示轨道占用",
+      "icon": "railways:semaphore",
+      "x": 3.125,
+      "y": 6.575,
+      "description": [
+        "直接架在列车信号机旁，用醒目的上下抬落机械臂展示前方路权，铁路复古氛围拉满。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000006C",
+          "type": "item",
+          "item": "railways:semaphore",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000006D",
+      "title": "列车指挥哨",
+      "subtitle": "吹响指挥哨远程召唤绑定列车",
+      "icon": "railways:conductor_whistle",
+      "x": 4.375,
+      "y": 6.575,
+      "description": [
+        "先绑定列车员，在外圈前哨吹响即可远程呼叫专属蒸汽专列开到身旁接送物资与队友。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000006D",
+          "type": "item",
+          "item": "railways:conductor_whistle",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000006E",
+      "title": "银行终端",
+      "subtitle": "管理个人硬币账户与兑换零钱",
+      "icon": "numismatics:bank_terminal",
+      "x": -6.875,
+      "y": 8.675,
+      "description": [
+        "全镇唯一货币的存取柜台：支持存入六档硬币、按需找零兑换，并绑定银行卡与信任队友。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000006E",
+          "type": "item",
+          "item": "numismatics:bank_terminal",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000006F",
+      "title": "售货机",
+      "subtitle": "搭建全天候离线自助售货商店",
+      "icon": "numismatics:vendor",
+      "x": -5.625,
+      "y": 8.675,
+      "description": [
+        "放好后潜行右键设定售卖或收购物品与单价，存满热汤、渔获或工业件即可供队友随时交易。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000006F",
+          "type": "item",
+          "item": "numismatics:vendor",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000070",
+      "title": "银行指南",
+      "subtitle": "交予烈焰人燃烧室建立市政联名账户",
+      "icon": "numismatics:banking_guide",
+      "x": -4.375,
+      "y": 8.675,
+      "description": [
+        "手持银行指南右键烈焰人燃烧室变为烈焰人银行家，支持多人共享公用金库筹建全镇基建。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000070",
+          "type": "item",
+          "item": "numismatics:banking_guide",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000071",
+      "title": "安山收银机",
+      "subtitle": "投入指定硬币触发红石门禁收费",
+      "icon": "numismatics:andesite_depositor",
+      "x": -3.125,
+      "y": 8.675,
+      "description": [
+        "设定单次收费金额，玩家投币即发出红石脉冲，适合制作收费传送门、电梯与游乐设施。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000071",
+          "type": "item",
+          "item": "numismatics:andesite_depositor",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000072",
+      "title": "黄铜收银机",
+      "subtitle": "支持多币种复合定价的投币收费机",
+      "icon": "numismatics:brass_depositor",
+      "x": -1.875,
+      "y": 8.675,
+      "description": [
+        "可设定多档硬币组合定价，按设定币种原币扣款，不能自动找零或跨币种凑数；若需收款直接入账，须先在机内绑定有效的银行账户。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000072",
+          "type": "item",
+          "item": "numismatics:brass_depositor",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000073",
+      "title": "销售点",
+      "subtitle": "先绑移动式存储接口并缓存货物，刷银行卡批量交易",
+      "icon": "numismatics:salepoint",
+      "x": -0.625,
+      "y": 8.675,
+      "description": [
+        "放置前须先手持销售点右键选中移动式存储接口、移动式流体接口或移动式燃料接口，再摆在附近；货物须先输入接口暂存进内部缓存，买家放入银行卡即可批量交易，不能直接连通大仓自动发货。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000073",
+          "type": "item",
+          "item": "numismatics:salepoint",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000074",
+      "title": "交易置物台",
+      "subtitle": "接传送带自动完成村民交易",
+      "icon": "trading_floor:trading_depot",
+      "x": 0.625,
+      "y": 8.675,
+      "description": [
+        "放在村民工作站旁并连入传送带，自动按选定交易项批量换取绿宝石与村民特产。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000074",
+          "type": "item",
+          "item": "trading_floor:trading_depot",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000075",
+      "title": "蓝图桌",
+      "subtitle": "读取预置或自制蓝图写入空白蓝图",
+      "icon": "create:schematic_table",
+      "x": 1.875,
+      "y": 8.675,
+      "description": [
+        "放入空白蓝图选中文件即可写入，右键地面摆放半透明投影，照着虚影手搭零出错。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000075",
+          "type": "item",
+          "item": "create:schematic_table",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000076",
+      "title": "蓝图加农炮",
+      "subtitle": "放蓝图加火药与料箱全自动建造",
+      "icon": "create:schematicannon",
+      "x": 3.125,
+      "y": 8.675,
+      "description": [
+        "放入写好蓝图、旁边摆满材料箱并加少量火药，按下启动即自动飞炮拼装整套复杂机械。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000076",
+          "type": "item",
+          "item": "create:schematicannon",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000077",
+      "title": "蓝图与笔",
+      "subtitle": "框选自己建好的机器存为蓝图",
+      "icon": "create:schematic_and_quill",
+      "x": 4.375,
+      "y": 8.675,
+      "description": [
+        "左键右键框选建筑或产线两个对角即可保存为蓝图文件，方便在雪镇多处快速批量复制。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000077",
+          "type": "item",
+          "item": "create:schematic_and_quill",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000078",
+      "title": "空白蓝图",
+      "subtitle": "蓝图桌写入图纸所需的空白载纸",
+      "icon": "create:empty_schematic",
+      "x": 5.625,
+      "y": 8.675,
+      "description": [
+        "放入蓝图桌写入预置六套入门机器或个人图纸，一张可反复擦写覆盖使用。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000078",
+          "type": "item",
+          "item": "create:empty_schematic",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000079",
+      "title": "安山合金",
+      "subtitle": "整套机械动力工业的基石合金",
+      "icon": "create:andesite_alloy",
+      "x": 6.875,
+      "y": 8.675,
+      "description": [
+        "由安山岩配铁粒或锌粒制成，贯穿轴、齿轮、机壳与各类基础单机，建议前期批量备足。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000079",
+          "type": "item",
+          "item": "create:andesite_alloy",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000007A",
+      "title": "精密构件",
+      "subtitle": "序列装配制成的高阶黄铜核心件",
+      "icon": "create:precision_mechanism",
+      "x": -4.375,
+      "y": 9.925,
+      "description": [
+        "经金板涂齿轮与铁粒五轮序列装配而成，是转速控制器、动力臂与列车控制器的关键心脏。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000007A",
+          "type": "item",
+          "item": "create:precision_mechanism",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000007B",
+      "title": "经验舱口",
+      "subtitle": "右键一键存取液态经验到储罐",
+      "icon": "create_enchantment_industry:experience_hatch",
+      "x": -3.125,
+      "y": 9.925,
+      "description": [
+        "贴在流体储罐侧面，右键瞬间将身上经验存为液态经验，潜行右键随时取回，不怕死亡掉级。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000007B",
+          "type": "item",
+          "item": "create_enchantment_industry:experience_hatch",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000007C",
+      "title": "烈焰人附魔室",
+      "subtitle": "消耗液态经验自动给装备附魔",
+      "icon": "create_enchantment_industry:blaze_enchanter",
+      "x": -1.875,
+      "y": 9.925,
+      "description": [
+        "接通液态经验管道后放上待附魔装备与模板，可稳定打出高等级乃至突破上限的强力附魔。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000007C",
+          "type": "item",
+          "item": "create_enchantment_industry:blaze_enchanter",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000007D",
+      "title": "烈焰人锻造室",
+      "subtitle": "免惩罚自动合并附魔书与装备",
+      "icon": "create_enchantment_industry:blaze_forger",
+      "x": -0.625,
+      "y": 9.925,
+      "description": [
+        "通入液态经验自动将两本附魔书或装备与附魔书合成高阶成品，告别铁砧过于昂贵烦恼。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000007D",
+          "type": "item",
+          "item": "create_enchantment_industry:blaze_forger",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000007E",
+      "title": "打印机",
+      "subtitle": "消耗液态经验批量复制珍稀附魔书",
+      "icon": "create_enchantment_industry:printer",
+      "x": 0.625,
+      "y": 9.925,
+      "description": [
+        "放入母本附魔书与液态经验，即可为全镇冒险队友批量印刷经验修补、抢夺与锋利附魔书。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000007E",
+          "type": "item",
+          "item": "create_enchantment_industry:printer",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000007F",
+      "title": "动力砂轮",
+      "subtitle": "通动力自动卸除装备附魔并回收经验",
+      "icon": "create_enchantment_industry:mechanical_grindstone",
+      "x": 1.875,
+      "y": 9.925,
+      "description": [
+        "通入旋转动力后投入不需要的附魔战利品，自动剥离附魔并把回收经验转化为液态经验。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000007F",
+          "type": "item",
+          "item": "create_enchantment_industry:mechanical_grindstone",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000080",
+      "title": "交流发电机",
+      "subtitle": "旋转动力转 FE 专为建筑工具充电",
+      "icon": "createaddition:alternator",
+      "x": 3.125,
+      "y": 9.925,
+      "description": [
+        "接在水车或蒸汽轴端发电，本包主要用于给建筑小帮手等便携工具稳定充电。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000080",
+          "type": "item",
+          "item": "createaddition:alternator",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4040000000000081",
+      "title": "蓄电池",
+      "subtitle": "拼接储电单元平稳供应工具充电",
+      "icon": "createaddition:modular_accumulator",
+      "x": 4.375,
+      "y": 9.925,
+      "description": [
+        "多格拼接存储交流发电机产出的 FE 电量，配合连接器给工坊充电台提供稳定缓冲。"
+      ],
+      "tasks": [
+        {
+          "id": "4041000000000081",
+          "type": "item",
+          "item": "createaddition:modular_accumulator",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "404000000000F001",
+      "title": "机械模块收集 25%",
+      "subtitle": "机械速查图鉴累计收集达到 25% 共 32 件领纪念奖",
+      "icon": "minecraft:flower_pot",
+      "shape": "hexagon",
+      "x": -4.5,
+      "y": 12.425,
+      "description": [
+        "累计点亮全图鉴 25% 共 32 个机械模块后自动解锁对应收集进度，可手动领取一份纪念装饰花盆。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000F001",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:collection/c04_25",
+          "title": "机械模块图鉴收集达到 25%"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "404200000000F001",
+          "type": "item",
+          "item": "minecraft:flower_pot",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "404000000000F002",
+      "title": "机械模块收集 50%",
+      "subtitle": "机械速查图鉴累计收集达到 50% 共 64 件领纪念奖",
+      "icon": "minecraft:flower_pot",
+      "shape": "hexagon",
+      "x": -1.5,
+      "y": 12.425,
+      "description": [
+        "累计点亮全图鉴 50% 共 64 个机械模块后自动解锁对应收集进度，可手动领取一份纪念装饰花盆。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000F002",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:collection/c04_50",
+          "title": "机械模块图鉴收集达到 50%"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "404200000000F002",
+          "type": "item",
+          "item": "minecraft:flower_pot",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "404000000000F003",
+      "title": "机械模块收集 75%",
+      "subtitle": "机械速查图鉴累计收集达到 75% 共 96 件领纪念奖",
+      "icon": "minecraft:flower_pot",
+      "shape": "hexagon",
+      "x": 1.5,
+      "y": 12.425,
+      "description": [
+        "累计点亮全图鉴 75% 共 96 个机械模块后自动解锁对应收集进度，可手动领取一份纪念装饰花盆。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000F003",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:collection/c04_75",
+          "title": "机械模块图鉴收集达到 75%"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "404200000000F003",
+          "type": "item",
+          "item": "minecraft:flower_pot",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "404000000000F004",
+      "title": "机械模块收集 100%",
+      "subtitle": "机械速查图鉴累计收集达到 100% 共 128 件领纪念奖",
+      "icon": "minecraft:flower_pot",
+      "shape": "hexagon",
+      "x": 4.5,
+      "y": 12.425,
+      "description": [
+        "累计点亮全图鉴 100% 共 128 个机械模块后自动解锁对应收集进度，可手动领取一份纪念装饰花盆。"
+      ],
+      "tasks": [
+        {
+          "id": "404100000000F004",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:collection/c04_100",
+          "title": "机械模块图鉴收集达到 100%"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "404200000000F004",
+          "type": "item",
+          "item": "minecraft:flower_pot",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    }
+  ],
+  "quest_links": [
+    {
+      "id": "4043000000000001",
+      "linked_quest": "2000000000000001",
+      "x": -4.0,
+      "y": -12.425
+    },
+    {
+      "id": "4043000000000002",
+      "linked_quest": "2020000000000001",
+      "x": -2.0,
+      "y": -12.425
+    },
+    {
+      "id": "4043000000000003",
+      "linked_quest": "6000000000000001",
+      "x": 2.0,
+      "y": -12.425
+    }
+  ],
+  "tags": [
+    "wintertown_quest_art"
+  ],
+  "images": [
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 60.0,
+      "height": 33.75,
+      "rotation": 0.0,
+      "image": "wintertown:textures/quests/bg/bg_c04_machinery.png",
+      "alpha": 125,
+      "order": -10
+    }
+  ]
+}

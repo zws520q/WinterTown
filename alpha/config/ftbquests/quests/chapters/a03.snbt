@@ -45,6 +45,9 @@
           "type": "dimension",
           "dimension": "undergarden:undergarden"
         }
+      ],
+      "dependencies": [
+        "1030000000000001"
       ]
     },
     {
@@ -65,6 +68,9 @@
           "item": "undergarden:cloggrum_ingot",
           "consume_items": false
         }
+      ],
+      "dependencies": [
+        "1030000000000002"
       ]
     },
     {
@@ -84,6 +90,9 @@
           "item": "undergarden:slingshot",
           "consume_items": false
         }
+      ],
+      "dependencies": [
+        "1030000000000003"
       ]
     },
     {
@@ -103,6 +112,9 @@
           "item": "undergarden:froststeel_ingot",
           "consume_items": false
         }
+      ],
+      "dependencies": [
+        "1030000000000003"
       ]
     },
     {
@@ -122,6 +134,9 @@
           "item": "undergarden:utherium_crystal",
           "consume_items": false
         }
+      ],
+      "dependencies": [
+        "1030000000000005"
       ]
     },
     {
@@ -141,6 +156,9 @@
           "item": "undergarden:forgotten_nugget",
           "consume_items": false
         }
+      ],
+      "dependencies": [
+        "1030000000000006"
       ]
     },
     {
@@ -160,6 +178,9 @@
           "item": "undergarden:forgotten_ingot",
           "consume_items": false
         }
+      ],
+      "dependencies": [
+        "1030000000000007"
       ]
     }
   ],
@@ -176,6 +197,20 @@
       "image": "wintertown:textures/quests/bg/bg_a03_undergarden.png",
       "alpha": 125,
       "order": -10
+    }
+  ],
+  "quest_links": [
+    {
+      "id": "103000000000F100",
+      "linked_quest": "3000000000000001",
+      "x": 6.5,
+      "y": -3.5
+    },
+    {
+      "id": "103000000000F101",
+      "linked_quest": "6000000000000001",
+      "x": 6.5,
+      "y": -2.0
     }
   ]
 }

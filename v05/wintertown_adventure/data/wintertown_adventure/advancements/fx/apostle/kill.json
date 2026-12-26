@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "event": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "goety:apostle"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "wintertown_adventure:fx/apostle/kill"
+  }
+}

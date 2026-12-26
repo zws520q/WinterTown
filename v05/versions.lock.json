@@ -1,0 +1,429 @@
+{
+  "version": "0.5.0",
+  "dependencies": {
+    "minecraft": "1.20.1",
+    "forge": "47.4.32"
+  },
+  "mods": [
+    {
+      "title": "YUNG's Better End Island",
+      "project": "2BwBOmBQ",
+      "number": "1.20-Forge-2.0.6",
+      "channel": "release",
+      "source": "https://modrinth.com/mod/yungs-better-end-island/version/Izqhg3Va",
+      "download": "https://cdn.modrinth.com/data/2BwBOmBQ/versions/Izqhg3Va/YungsBetterEndIsland-1.20-Forge-2.0.6.jar",
+      "filename": "YungsBetterEndIsland-1.20-Forge-2.0.6.jar",
+      "fileSize": 387111,
+      "sha512": "a51b76fc41d19276bea2ebe081b153d3be53c502ef9de93593990f8b7bf644e3e4fd4cff17477abce16692f23aff3077be1762606f10ca1058771741ad652e2e",
+      "license": "LGPL-3.0-only",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "required": [
+        "Ua7DFN59"
+      ],
+      "ids": [
+        "betterendisland"
+      ],
+      "dependencies": [
+        {
+          "id": "minecraft",
+          "range": "[1.20,1.21)",
+          "side": "BOTH"
+        },
+        {
+          "id": "forge",
+          "range": "[46.0.2,)",
+          "side": "BOTH"
+        },
+        {
+          "id": "yungsapi",
+          "range": "[1.20-Forge-4.0.1,)",
+          "side": "BOTH"
+        }
+      ]
+    },
+    {
+      "title": "YUNG's Extras",
+      "project": "ZYgyPyfq",
+      "number": "1.20-Forge-4.0.3",
+      "channel": "release",
+      "source": "https://modrinth.com/mod/yungs-extras/version/h4m8J7w8",
+      "download": "https://cdn.modrinth.com/data/ZYgyPyfq/versions/h4m8J7w8/YungsExtras-1.20-Forge-4.0.3.jar",
+      "filename": "YungsExtras-1.20-Forge-4.0.3.jar",
+      "fileSize": 200341,
+      "sha512": "2c70e8e2c8e6161139bd19d302e225f7c12dc44f9cbdd63f4a548645fe923eb16de930abe2d2f8a89bee99f31d77798b7352bbd33f3642560cad18d86d372d4f",
+      "license": "LGPL-3.0-only",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "required": [
+        "Ua7DFN59"
+      ],
+      "ids": [
+        "yungsextras"
+      ],
+      "dependencies": [
+        {
+          "id": "minecraft",
+          "range": "[1.20,1.21)",
+          "side": "BOTH"
+        },
+        {
+          "id": "forge",
+          "range": "[46.0.2,)",
+          "side": "BOTH"
+        },
+        {
+          "id": "yungsapi",
+          "range": "[1.20-Forge-4.0.1,)",
+          "side": "BOTH"
+        }
+      ]
+    },
+    {
+      "title": "Paxi",
+      "project": "CU0PAyzb",
+      "number": "1.20-Forge-4.0",
+      "channel": "release",
+      "source": "https://modrinth.com/mod/paxi/version/C7buFh0l",
+      "download": "https://cdn.modrinth.com/data/CU0PAyzb/versions/C7buFh0l/Paxi-1.20-Forge-4.0.jar",
+      "filename": "Paxi-1.20-Forge-4.0.jar",
+      "fileSize": 96892,
+      "sha512": "50ed8c99981b9860c846a18cda215d388b67019b76a172833fa4e4b52cbd122eb8e49e594e5789790f95af06e0a98dcf2433b001b1f559b3e7071d2e6b7c1dd7",
+      "license": "LGPL-3.0-only",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "required": [
+        "Ua7DFN59"
+      ],
+      "ids": [
+        "paxi"
+      ],
+      "dependencies": [
+        {
+          "id": "minecraft",
+          "range": "[1.20,1.21)",
+          "side": "BOTH"
+        },
+        {
+          "id": "forge",
+          "range": "[46.0.2,)",
+          "side": "BOTH"
+        },
+        {
+          "id": "yungsapi",
+          "range": "[1.20-Forge-4.0.1,)",
+          "side": "BOTH"
+        }
+      ]
+    },
+    {
+      "title": "Goety - The Dark Arts",
+      "project": "4ZVIxU8x",
+      "number": "2.5.62.2",
+      "channel": "release",
+      "source": "https://modrinth.com/mod/goety/version/Un4R6SQD",
+      "download": "https://cdn.modrinth.com/data/4ZVIxU8x/versions/Un4R6SQD/goety-2.5.62.2.jar",
+      "filename": "goety-2.5.62.2.jar",
+      "fileSize": 129116140,
+      "sha512": "67ead6736877fc1a8ef5c8e1a575a4f4c7e80b50e820d5eb43a6d8a3a9382120b6a1b624307342c85539a379d0b6be2cbd48ad4c787b6bb5f3b66661b20590e5",
+      "license": "MIT",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "required": [
+        "nU0bVIaL",
+        "vvuO3ImH"
+      ],
+      "ids": [
+        "goety"
+      ],
+      "dependencies": [
+        {
+          "id": "forge",
+          "range": "${forge_version_range}",
+          "side": "BOTH"
+        },
+        {
+          "id": "curios",
+          "range": "[1.20-5.3.4,)",
+          "side": "BOTH"
+        },
+        {
+          "id": "minecraft",
+          "range": "${minecraft_version_range}",
+          "side": "BOTH"
+        }
+      ]
+    },
+    {
+      "title": "Patchouli",
+      "project": "nU0bVIaL",
+      "number": "1.20.1-85-forge",
+      "channel": "release",
+      "source": "https://modrinth.com/mod/patchouli/version/94dtOLgZ",
+      "download": "https://cdn.modrinth.com/data/nU0bVIaL/versions/94dtOLgZ/Patchouli-1.20.1-85-FORGE.jar",
+      "filename": "Patchouli-1.20.1-85-FORGE.jar",
+      "fileSize": 642732,
+      "sha512": "15aedda4efcc553d5e3c83aa867b62554bc2fab298b43f55ed324e10507a3605f0ec2c59c01476e6d80b2a49275ef080142e43a6e663f9463b62f520960fc203",
+      "license": "CC-BY-NC-SA-3.0",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "required": [],
+      "ids": [
+        "patchouli"
+      ],
+      "dependencies": [
+        {
+          "id": "forge",
+          "range": "[47.1.3,)",
+          "side": "BOTH"
+        },
+        {
+          "id": "minecraft",
+          "range": "[1.20.1,1.21)",
+          "side": "BOTH"
+        }
+      ]
+    },
+    {
+      "title": "Lionfish-API",
+      "project": "FoVacERa",
+      "number": "3.0",
+      "channel": "release",
+      "source": "https://modrinth.com/mod/lionfish-api/version/CPftDBcY",
+      "download": "https://cdn.modrinth.com/data/FoVacERa/versions/CPftDBcY/lionfishapi-3.0.jar",
+      "filename": "lionfishapi-3.0.jar",
+      "fileSize": 101931,
+      "sha512": "a7cf6c9bf27a77b45efe434a166f9c99efdb6db14e5d88ce8417c6364aea9d250a9f43627e9e0ac162e106517fccf51cebb5035852c8449fb7fb299a083770c4",
+      "license": "LGPL-3.0-only",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "required": [],
+      "ids": [
+        "lionfishapi"
+      ],
+      "dependencies": [
+        {
+          "id": "forge",
+          "range": "[47.0.34,)",
+          "side": "BOTH"
+        }
+      ]
+    },
+    {
+      "title": "L_Ender's Cataclysm",
+      "project": "46KJle7n",
+      "number": "3.31",
+      "channel": "release",
+      "source": "https://modrinth.com/mod/l_enders-cataclysm/version/C3H0azzB",
+      "download": "https://cdn.modrinth.com/data/46KJle7n/versions/C3H0azzB/L_Enders_Cataclysm-3.31.jar",
+      "filename": "L_Enders_Cataclysm-3.31.jar",
+      "fileSize": 73916104,
+      "sha512": "0dccedd79e3e555f5a38075612d91aec23e1f6ca674e7637ea88c669095b44554385abb75826dfa5a0170585c6b3c3b6d9465bed049c0186d80f75d88f45c5e8",
+      "license": "CC-BY-NC-ND-4.0",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "required": [
+        "FoVacERa",
+        "vvuO3ImH"
+      ],
+      "ids": [
+        "cataclysm"
+      ],
+      "dependencies": [
+        {
+          "id": "lionfishapi",
+          "range": "[3.0,)",
+          "side": "BOTH"
+        },
+        {
+          "id": "forge",
+          "range": "[36.0.42,)",
+          "side": "BOTH"
+        }
+      ]
+    },
+    {
+      "title": "Loot Beams: Refork",
+      "project": "rp7ooqvq",
+      "number": "forge-1.20.1-3.4.7",
+      "channel": "release",
+      "source": "https://modrinth.com/mod/loot-beams-refork/version/lJW4wb7b",
+      "download": "https://cdn.modrinth.com/data/rp7ooqvq/versions/lJW4wb7b/Loot%20Beams%20Refork-forge-1.20.1-3.4.7.jar",
+      "filename": "Loot Beams Refork-forge-1.20.1-3.4.7.jar",
+      "fileSize": 552123,
+      "sha512": "9cfbe57680ad99f0a0a16ec9f037105804b89a04c3806b48516dbb69f6be727add6728a36997732514e864fd4155ad6412f50d29c85554e545e3c75e81675768",
+      "license": "MIT",
+      "sides": [
+        "client"
+      ],
+      "required": [
+        "6gKEW2ql"
+      ],
+      "ids": [
+        "lootbeams"
+      ],
+      "dependencies": [
+        {
+          "id": "forge",
+          "range": "[47.3.0,)",
+          "side": "BOTH"
+        },
+        {
+          "id": "minecraft",
+          "range": "1.20.1",
+          "side": "BOTH"
+        },
+        {
+          "id": "nirvana_lib",
+          "range": "[2.1.6,)",
+          "side": "CLIENT"
+        }
+      ]
+    },
+    {
+      "title": "Nirvana Library",
+      "project": "6gKEW2ql",
+      "number": "forge-1.20.1-2.2.0",
+      "channel": "release",
+      "source": "https://modrinth.com/mod/nirvana-library/version/wzv9dD6L",
+      "download": "https://cdn.modrinth.com/data/6gKEW2ql/versions/wzv9dD6L/Nirvana%20Lib-forge-1.20.1-2.2.0.jar",
+      "filename": "Nirvana Lib-forge-1.20.1-2.2.0.jar",
+      "fileSize": 1270905,
+      "sha512": "e6f13c3ab9dbbd9d786df6bf02804e9a905900c3b3f8b907a25de8b594b78edbc1448afa7dce4f68457cbea3cc7af7fb5bc507896b04858c7607ded16d6b4f19",
+      "license": "MIT",
+      "sides": [
+        "client"
+      ],
+      "required": [
+        "HIuqnQpi",
+        "hYykXjDp"
+      ],
+      "ids": [
+        "nirvana_lib"
+      ],
+      "dependencies": [
+        {
+          "id": "forge",
+          "range": "[1.20.1-47.3.0,)",
+          "side": "BOTH"
+        },
+        {
+          "id": "minecraft",
+          "range": "1.20.1",
+          "side": "BOTH"
+        },
+        {
+          "id": "fzzy_config",
+          "range": "[0.7.6,)",
+          "side": "BOTH"
+        },
+        {
+          "id": "commonnetworking",
+          "range": "1.0.5-1.20.1",
+          "side": "BOTH"
+        }
+      ]
+    },
+    {
+      "title": "Enhanced Boss Bars (Fabric/Forge/Neoforge)",
+      "project": "J5bVsBt9",
+      "number": "1.1.3-1.20.1-forge",
+      "channel": "release",
+      "source": "https://modrinth.com/mod/enhanced-boss-bars-mod/version/FsQhL7Dx",
+      "download": "https://cdn.modrinth.com/data/J5bVsBt9/versions/FsQhL7Dx/enhanced_boss_bars-1.1.3-1.20.1-forge.jar",
+      "filename": "enhanced_boss_bars-1.1.3-1.20.1-forge.jar",
+      "fileSize": 252069,
+      "sha512": "13b41d57da751c8db2cde23b14c68be93cb57d64bb0717af2017b6e896c8a490eca787d85c32d20b9127e498bfe1fa634b09af7241af201fdedafa5896b71292",
+      "license": "LicenseRef-All-Rights-Reserved",
+      "sides": [
+        "client"
+      ],
+      "required": [
+        "9s6osm5g"
+      ],
+      "ids": [
+        "enhanced_boss_bars"
+      ],
+      "dependencies": [
+        {
+          "id": "forge",
+          "range": "[47,)",
+          "side": "BOTH"
+        },
+        {
+          "id": "minecraft",
+          "range": "[1.20.1,1.21)",
+          "side": "BOTH"
+        },
+        {
+          "id": "cloth_config",
+          "range": "[11.1.136,)",
+          "side": "CLIENT"
+        }
+      ]
+    },
+    {
+      "title": "Common Network",
+      "project": "HIuqnQpi",
+      "number": "1.0.6-1.20.1",
+      "channel": "release",
+      "source": "https://modrinth.com/mod/common-network/version/TkOARDQh",
+      "download": "https://cdn.modrinth.com/data/HIuqnQpi/versions/TkOARDQh/common-networking-forge-1.0.6-1.20.1.jar",
+      "filename": "common-networking-forge-1.0.6-1.20.1.jar",
+      "fileSize": 21680,
+      "sha512": "91395315ec984af809036fd1ca39d98d0f0dca76a4a6f76876f0a818725965bba22c41f6fcb1fb5d4151c51eaa41e682f4eaae05c99ba1e210fc0ec4030a32a6",
+      "license": "MIT",
+      "sides": [
+        "client"
+      ],
+      "required": [],
+      "ids": [
+        "commonnetworking"
+      ],
+      "dependencies": [
+        {
+          "id": "forge",
+          "range": "[45,)",
+          "side": "BOTH"
+        },
+        {
+          "id": "minecraft",
+          "range": "[1.19.4,)",
+          "side": "BOTH"
+        }
+      ]
+    }
+  ],
+  "resourcepacks": [
+    {
+      "title": "Enhanced Boss Bars",
+      "project": "U5SedJ9S",
+      "number": "1.6",
+      "channel": "release",
+      "source": "https://modrinth.com/resourcepack/enhanced-boss-bars/version/fzlnlUF3",
+      "download": "https://cdn.modrinth.com/data/U5SedJ9S/versions/fzlnlUF3/%5B1.6%5D%20Enhanced%20Boss%20Bars.zip",
+      "filename": "[1.6] Enhanced Boss Bars.zip",
+      "fileSize": 109140,
+      "sha512": "4abb98ea60fd15c1f19c59f82c69d44003cf575dab13d31728f51145a567f392d6cd68779f5305da4f6448d1c9bd819503b6cabea19092c44206060a9fa1e3c7",
+      "license": "LicenseRef-All-Rights-Reserved",
+      "sides": [
+        "client"
+      ],
+      "required": []
+    }
+  ]
+}

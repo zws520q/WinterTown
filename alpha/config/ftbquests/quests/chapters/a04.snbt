@@ -6,7 +6,7 @@
   "icon": "twilightforest:filled_magic_map",
   "order_index": 4,
   "subtitle": [
-    "花草水池丢钻石进入暮色，按顺序推进八位首领并解锁最终高原。"
+    "花草水池丢钻石入界，依次击败八位首领并登顶最终城堡挑战暮色王冠。"
   ],
   "quests": [
     {
@@ -15,7 +15,7 @@
       "subtitle": "2×2 水池四周种满花草，丢入 1 颗钻石激活",
       "icon": "minecraft:diamond",
       "x": -4.5,
-      "y": -2.5,
+      "y": -3.0,
       "description": [
         "在泥土或草方块上挖 2×2 深 1 格的水池并倒满水源，外围 12 格全摆满花草、树苗、蘑菇或树叶，按 Q 往水池丢 1 颗钻石触发落雷即可开启传送门。"
       ],
@@ -34,7 +34,7 @@
       "subtitle": "猎杀渡鸦取羽毛合成魔法地图，查看全图首领图标",
       "icon": "twilightforest:filled_magic_map",
       "x": -1.5,
-      "y": -2.5,
+      "y": -3.0,
       "description": [
         "进入暮色森林后立即按 N 标点。击杀渡鸦得渡鸦羽毛，配火炬浆果与萤石粉合魔法地图核心，再围 8 张纸合空白魔法地图，右键展开即可看清全部首领建筑位置；未击破前置首领不可硬闯高阶结界区。"
       ],
@@ -44,6 +44,9 @@
           "type": "dimension",
           "dimension": "twilightforest:twilight_forest"
         }
+      ],
+      "dependencies": [
+        "1040000000000001"
       ]
     },
     {
@@ -52,7 +55,7 @@
       "subtitle": "正面举盾格挡冲锋将其撞晕，解锁巫妖塔结界",
       "icon": "twilightforest:naga_trophy",
       "x": 1.5,
-      "y": -2.5,
+      "y": -3.0,
       "description": [
         "在娜迦庭院迎战娜迦，当它竖头直冲时正面举盾格挡可将其撞晕数秒，趁机输出。掉落娜迦奖杯和娜迦鳞片，请保留至少 1 枚奖杯用于后续开启黑暗森林基座。"
       ],
@@ -63,6 +66,9 @@
           "item": "twilightforest:naga_trophy",
           "consume_items": false
         }
+      ],
+      "dependencies": [
+        "1040000000000002"
       ]
     },
     {
@@ -71,7 +77,7 @@
       "subtitle": "挥剑反弹青绿色能量球破 5 面护盾，解锁三条支线",
       "icon": "twilightforest:lich_trophy",
       "x": 4.5,
-      "y": -2.5,
+      "y": -3.0,
       "description": [
         "登上巫妖高塔顶层，一阶段挥剑反弹真身射出的青绿色能量球击碎 5 面护盾，二三阶段清僵尸并防反近战即可击败。掉落巫妖奖杯与四柄权杖之一，解锁沼泽、黑暗森林、雪原三条路线。"
       ],
@@ -82,6 +88,9 @@
           "item": "twilightforest:lich_trophy",
           "consume_items": false
         }
+      ],
+      "dependencies": [
+        "1040000000000003"
       ]
     },
     {
@@ -90,7 +99,7 @@
       "subtitle": "下潜牛头人迷宫底层击败米诺菇，吃牛头人沙拉酱肉",
       "icon": "twilightforest:minoshroom_trophy",
       "x": -4.5,
-      "y": 0.0,
+      "y": -1.0,
       "description": [
         "在暮色沼泽找到土丘入口下潜牛头人迷宫底层，利用栅栏卡位避开冲锋与震地击杀米诺菇。掉落奖杯、钻石米诺陶战斧和牛头人沙拉酱肉，必须吃下一份沙拉酱肉才能解除火焰沼泽结界。"
       ],
@@ -101,6 +110,9 @@
           "item": "twilightforest:minoshroom_trophy",
           "consume_items": false
         }
+      ],
+      "dependencies": [
+        "1040000000000004"
       ]
     },
     {
@@ -109,7 +121,7 @@
       "subtitle": "喝抗火药水，攻击张开的嘴并反弹火焰弹",
       "icon": "twilightforest:hydra_trophy",
       "x": -1.5,
-      "y": 0.0,
+      "y": -1.0,
       "description": [
         "进入火焰沼泽中央空心土丘迎战九头蛇，建议先喝抗火药水。其躯干减伤极高，须在其张嘴喷火或吐弹时攻击口腔，或挥剑将火焰弹打回嘴里；掉落奖杯、九头蛇肉排和炽热的血液。"
       ],
@@ -120,6 +132,9 @@
           "item": "twilightforest:hydra_trophy",
           "consume_items": false
         }
+      ],
+      "dependencies": [
+        "1040000000000005"
       ]
     },
     {
@@ -128,7 +143,7 @@
       "subtitle": "在奖杯基座放任意奖杯开地牢，击杀 6 名幻影骑士",
       "icon": "twilightforest:knight_phantom_trophy",
       "x": 1.5,
-      "y": 0.0,
+      "y": -1.0,
       "description": [
         "在黑暗森林找到奖杯基座，放上任意一枚首领奖杯即可打开地下哥布林骑士要塞入口。墓室内共有 6 名穿墙投斧的幻影骑士，优先集火实体发亮的个体；全灭后开箱得奖杯并解锁幽冥高塔。"
       ],
@@ -139,6 +154,9 @@
           "item": "twilightforest:knight_phantom_trophy",
           "consume_items": false
         }
+      ],
+      "dependencies": [
+        "1040000000000004"
       ]
     },
     {
@@ -147,7 +165,7 @@
       "subtitle": "登顶幽冥高塔，给恶魂陷阱充能将其拽下地面输出",
       "icon": "twilightforest:ur_ghast_trophy",
       "x": 4.5,
-      "y": 0.0,
+      "y": -1.0,
       "description": [
         "收集塔钥登上黑暗森林中央的幽冥高塔顶层。在天台四周的恶魂陷阱旁击杀小恶灵为其充能至冒烟，拉下拉杆发出的光束会把暮初恶魂拉到地面晕眩，趁机集中输出；击败开箱得奖杯与炽热之泪。"
       ],
@@ -158,6 +176,9 @@
           "item": "twilightforest:ur_ghast_trophy",
           "consume_items": false
         }
+      ],
+      "dependencies": [
+        "1040000000000007"
       ]
     },
     {
@@ -166,7 +187,7 @@
       "subtitle": "避开抓取，等其震落冰块累晕后输出",
       "icon": "twilightforest:alpha_yeti_trophy",
       "x": -4.5,
-      "y": 2.5,
+      "y": 1.0,
       "description": [
         "在雪林群系寻找方形雪山洞穴进入雪怪巢穴。保持中距离躲避抓取和冰块，等它跺脚震落洞顶冰块并进入发蓝疲惫状态后贴身输出；掉落奖杯与雪怪首领毛皮，获得毛皮后解除极光宫殿结界。"
       ],
@@ -177,6 +198,9 @@
           "item": "twilightforest:alpha_yeti_trophy",
           "consume_items": false
         }
+      ],
+      "dependencies": [
+        "1040000000000004"
       ]
     },
     {
@@ -185,7 +209,7 @@
       "subtitle": "登顶极光宫殿，避开脚下浮冰盾打击上半身",
       "icon": "twilightforest:snow_queen_trophy",
       "x": -1.5,
-      "y": 2.5,
+      "y": 1.0,
       "description": [
         "沿极光宫殿冰阶清怪登顶迎战冰雪女王。其脚下浮冰会挡住下方攻击，需瞄准上半身射击或在她下压时绕侧近战；掉落奖杯以及三发弓或追踪弓。"
       ],
@@ -196,6 +220,9 @@
           "item": "twilightforest:snow_queen_trophy",
           "consume_items": false
         }
+      ],
+      "dependencies": [
+        "1040000000000009"
       ]
     },
     {
@@ -204,7 +231,7 @@
       "subtitle": "三王全破后寻魔豆登云拿巨人镐，砸开巨型黑曜石取灯",
       "icon": "twilightforest:lamp_of_cinders",
       "x": 1.5,
-      "y": 2.5,
+      "y": 1.0,
       "description": [
         "击败九头蛇、暮初恶魂与冰雪女王后高原酸雨消散。在高原下巨魔洞穴开箱得魔豆，种在超肥沃泥土上爬豆茎击杀巨人矿工拿巨人镐，回洞穴砸开巨型黑曜石取余烬之灯，长按右键可烧开荆棘墙进入终极城堡。"
       ],
@@ -215,6 +242,11 @@
           "item": "twilightforest:lamp_of_cinders",
           "consume_items": false
         }
+      ],
+      "dependencies": [
+        "1040000000000006",
+        "1040000000000008",
+        "104000000000000A"
       ]
     },
     {
@@ -223,7 +255,7 @@
       "subtitle": "炽铁锭、骑士金属锭等可直接投入匠魂冶炼炉",
       "icon": "twilightforest:fiery_ingot",
       "x": 4.5,
-      "y": 2.5,
+      "y": 1.0,
       "description": [
         "暮色森林产出的铁木锭、钢叶、骑士金属锭和炽铁锭除合成原模组装备外，炽铁与骑士金属还原生支持投入匠魂焦黑冶炼炉浇铸部件。"
       ],
@@ -234,6 +266,53 @@
           "item": "twilightforest:fiery_ingot",
           "consume_items": false
         }
+      ],
+      "dependencies": [
+        "1040000000000006"
+      ]
+    },
+    {
+      "id": "104000000000000D",
+      "title": "13 · 登顶最终城堡设祭坛",
+      "subtitle": "携巨人镐与余烬之灯，在屋顶紫色力场旁放金块",
+      "icon": "twilightforest:giant_pickaxe",
+      "x": 1.5,
+      "y": 3.0,
+      "description": [
+        "持余烬之灯烧开荆棘墙登上最终城堡屋顶。确保背包同时带着巨人镐和余烬之灯，在屋顶紫色力场旁一至四格内放置金块作为祭坛。"
+      ],
+      "tasks": [
+        {
+          "id": "104000000000010D",
+          "type": "item",
+          "item": "twilightforest:giant_pickaxe",
+          "consume_items": false
+        }
+      ],
+      "dependencies": [
+        "104000000000000B"
+      ]
+    },
+    {
+      "id": "104000000000000E",
+      "title": "14 · 暮色王冠终局试炼",
+      "subtitle": "站金块输入 /trigger wt_crown 击败暮色残响",
+      "icon": "minecraft:golden_helmet",
+      "x": 4.5,
+      "y": 3.0,
+      "description": [
+        "站上屋顶金块输入 /trigger wt_crown 迎战暮色残响与守卫，半血时会再召援兵。击败后附近队友共享王冠进度与贺报，首次祭坛生成独立王座箱，复战可续开。"
+      ],
+      "tasks": [
+        {
+          "id": "104000000000010E",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:twilight_crown",
+          "title": "击败暮色残响获得暮色王冠进度"
+        }
+      ],
+      "dependencies": [
+        "104000000000000D"
       ]
     }
   ],
@@ -250,6 +329,20 @@
       "image": "wintertown:textures/quests/bg/bg_a04_twilight.png",
       "alpha": 125,
       "order": -10
+    }
+  ],
+  "quest_links": [
+    {
+      "id": "104000000000F100",
+      "linked_quest": "3000000000000001",
+      "x": 6.5,
+      "y": -3.5
+    },
+    {
+      "id": "104000000000F101",
+      "linked_quest": "6000000000000001",
+      "x": 6.5,
+      "y": -2.0
     }
   ]
 }
