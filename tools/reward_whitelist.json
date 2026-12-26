@@ -152,5 +152,33 @@
     "402000000000F004": {
       "minecraft:flower_pot": 1
     }
+  },
+  "c03": {
+    "403000000000F001": {
+      "minecraft:flower_pot": 1
+    },
+    "403000000000F002": {
+      "minecraft:flower_pot": 1
+    },
+    "403000000000F003": {
+      "minecraft:flower_pot": 1
+    },
+    "403000000000F004": {
+      "minecraft:flower_pot": 1
+    }
+  },
+  "c04": {
+    "404000000000F001": {
+      "minecraft:flower_pot": 1
+    },
+    "404000000000F002": {
+      "minecraft:flower_pot": 1
+    },
+    "404000000000F003": {
+      "minecraft:flower_pot": 1
+    },
+    "404000000000F004": {
+      "minecraft:flower_pot": 1
+    }
   }
 }

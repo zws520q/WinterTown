@@ -4,7 +4,7 @@ from pack import read_json, require
 
 ROWS = (-4.5, -1.5, 1.5, 4.5)
 COLUMNS = (-8.5, -4.5, -2, 1, 8.8, 13.2)
-COLLECTIONS = {"c01": 174, "c02": 223}
+COLLECTIONS = {"c01": 174, "c02": 223, "c03": 290, "c04": 128}
 
 
 def overlay(book):
@@ -28,11 +28,17 @@ def overlay(book):
 def collection_entries(book, pack):
     """Derive one hidden, never revoked inventory criterion per player and item.
 
-    The eight public milestones test cumulative scores. Stable task IDs persist
+    The sixteen public milestones test cumulative scores. Stable task IDs persist
     across reordering. No reward items are issued by the data pack.
     """
     root = pack / "data/wintertown_adventure/advancements/collection"
+    functions = root.parents[1] / "functions"
+    load = (functions / "load.mcfunction").read_text("utf8").splitlines()
     for name, size in COLLECTIONS.items():
+        require([line for line in load if f"wt_{name}" in line] ==
+                [f"scoreboard objectives add wt_{name} dummy"], f"{name} initialization")
+        action = (functions / f"collection/{name}.mcfunction").read_text("utf8")
+        require(action.splitlines() == [f"scoreboard players add @s wt_{name} 1"], f"{name} counter")
         quests = read_json(book / f"chapters/{name}.snbt")["quests"]
         tasks = [t for q in quests for t in q["tasks"] if t["type"] == "item"]
         require(len(tasks) == len({t["item"] for t in tasks}) == size, f"{name} collection")
@@ -42,10 +48,19 @@ def collection_entries(book, pack):
                              scores={"wt_" + name: {"min": (size * percent + 99) // 100}})
             criterion = dict(trigger="minecraft:tick", conditions={"player": [predicate]})
             require(milestone == {"criteria": {"collected": criterion}}, f"{name} {percent}%")
+        folder = root / "seen" / name
+        # The two original chapters are generated at staging time only.
+        if name in {"c03", "c04"} or folder.exists():
+            require(set(folder.rglob("*.json")) == {folder / (t["id"].lower() + ".json") for t in tasks},
+                    f"{name} tracker files")
         for task in tasks:
             criterion = dict(trigger="minecraft:inventory_changed",
                              conditions={"items": [{"items": [task["item"]]}]})
-            yield root / "seen" / name / (task["id"].lower() + ".json"), {
+            path = folder / (task["id"].lower() + ".json")
+            entry = {
                 "criteria": {"found": criterion},
                 "rewards": {"function": "wintertown_adventure:collection/" + name},
             }
+            if path.exists():
+                require(read_json(path) == entry, f"Incorrect inventory trigger: {path.name}")
+            yield path, entry

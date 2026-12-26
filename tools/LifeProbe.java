@@ -12,7 +12,13 @@ public final class LifeProbe {
         return Class.forName(name, true, loader);
     }
 
-    private static void snapshot() throws Exception {
+    private static void snapshot(Executor server) throws Exception {
+        Object manager = server.getClass().getMethod("m_129889_").invoke(server);
+        Collection<?> advancements = (Collection<?>) manager.getClass().getMethod("m_136028_").invoke(manager);
+        Set<String> ids = new TreeSet<>();
+        for (Object entry : advancements)
+            ids.add(entry.getClass().getMethod("m_138327_").invoke(entry).toString());
+        Files.write(Path.of("runtime-advancements.txt"), ids);
         Class<?> forge = type("net.minecraftforge.registries.ForgeRegistries");
         Class<?> registry = type("net.minecraftforge.registries.IForgeRegistry");
         Class<?> block = type("net.minecraft.world.level.block.Block");
@@ -68,7 +74,7 @@ public final class LifeProbe {
                 loader = hooks.getClassLoader();
                 Executor server = (Executor) hooks.getMethod("getCurrentServer").invoke(null);
                 server.execute(() -> {
-                    try { snapshot(); } catch (Throwable error) { failed(error); }
+                    try { snapshot(server); } catch (Throwable error) { failed(error); }
                 });
             } catch (Throwable error) { failed(error); }
         }, "WinterTown registry request");

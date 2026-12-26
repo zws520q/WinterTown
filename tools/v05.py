@@ -269,7 +269,7 @@ def check():
     require(len(tables) == 74 and set(tables.values()) == {1, 2, 3, 4}, "Loot tier drift")
     root = PACK / "data/wintertown_adventure"
     v05_book.overlay(alpha.BOOK)
-    require(len(dict(v05_book.collection_entries(alpha.BOOK, PACK))) == 397, "Collection IDs")
+    require(len(dict(v05_book.collection_entries(alpha.BOOK, PACK))) == 815, "Collection IDs")
     for slot in read_json(BASE / "slots.json"):
         if "advancement" in slot:
             path = slot["advancement"].partition(":")[2]

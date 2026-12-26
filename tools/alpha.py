@@ -15,7 +15,8 @@ DIMENSIONS = {
     "a01": "eternal_starlight:starlight", "a02": "aether:the_aether",
     "a03": "undergarden:undergarden", "a04": "twilightforest:twilight_forest",
 }
-CHAPTERS = {*DIMENSIONS, "a05", "a06", "g00", "b00", "c01", "c02", "l00", "l01", "l02", "l03", "l04", "l05"}
+CHAPTERS = {*DIMENSIONS, "a05", "a06", "g00", "b00", "c01", "c02", "c03", "c04",
+            "l00", "l01", "l02", "l03", "l04", "l05"}
 GRANTS = BASE_GRANTS | LIFE
 ADDONS = {"ftb-library-forge-2001.2.9.jar", "ftb-teams-forge-2001.3.2.jar",
           "ftb-quests-forge-2001.4.18.jar", "EternalStarlight-0.9.2.jar"}
@@ -111,14 +112,16 @@ def check_book(book=BOOK, *, adventure=False):
     routes = [l["linked_quest"] for l in chapters["b00"]["quest_links"]]
     expected = {chapters[f"a0{i}"]["quests"][0]["id"] for i in range(1, 7)}
     approved = {(c, q) for c in GRANTS for q in GRANTS[c]}
-    require(len(approved) == 47, "Expected 39 baseline and 8 life grants")
+    rewards = sum(len(q.get("rewards", [])) for ch in chapters.values() for q in ch["quests"])
+    require(len(approved) == 55 and rewards == 65, "Expected 55 nodes and 65 manual rewards")
     hub = chapters["l00"]
     require(hub["id"] == "2000000000000000" and hub["order_index"] == 0, "L00 identity")
     expected.add(hub["quests"][0]["id"])
-    targets = {chapters[k]["quests"][0]["id"] for k in ("g00", "b00", "l01", "l02", "l03", "l04", "l05")}
-    require(len(hub["quest_links"]) == 7 and
+    targets = {chapters[k]["quests"][0]["id"]
+               for k in ("g00", "b00", "l01", "l02", "l03", "l04", "l05", "c03", "c04")}
+    require(len(hub["quest_links"]) == 9 and
             targets == {link["linked_quest"] for link in hub["quest_links"]}, "L00 routes")
-    require(count == 614 and len(ids) == 1365, "Unexpected quest or ID count")
+    require(count == 1042 and len(ids) == 2243, "Unexpected quest or ID count")
     require(len(routes) == len(expected) and set(routes) == expected, "Broken B00 navigation")
     require(granted == approved, "Missing approved manual rewards")
     return count

@@ -25,7 +25,7 @@ def history(book):
             for kind in ("task", "reward"):
                 for child in quest.get(kind + "s", []):
                     add(child, kind + ":" + quest["id"])
-    for version, count in (("legacy", 149), ("v04", 907), ("v05", 1290)):
+    for version, count in (("legacy", 149), ("v04", 907), ("v05", 1290), ("v051", 1365)):
         old = read_json(Path(__file__).with_name(version + "_quest_ids.json"))
         require(len(old) == count and old.items() <= current.items(), version + " history")
     return current

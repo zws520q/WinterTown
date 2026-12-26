@@ -83,8 +83,8 @@ class Release(unittest.TestCase):
         self.assertEqual(config["miscellaneous"], dict(resetOnDeath=False, limitProgressionToSurvival=True))
 
     def test_history(self):
-        self.assertEqual(v051_book.check(), 614)
-        self.assertEqual(len(v051_book.history(alpha.BOOK)), 1365)
+        self.assertEqual(v051_book.check(), 1042)
+        self.assertEqual(len(v051_book.history(alpha.BOOK)), 2243)
 
     def test_l02_copy_scope(self):
         for token in ["schematics/wintertown_starter/", "schematics/", ".nbt",
@@ -100,10 +100,23 @@ class Release(unittest.TestCase):
             with self.assertRaises(ValueError, msg=text):
                 policy.copy_check(text, "l02")
 
+    def test_collection_grants(self):
+        for name in ("c03", "c04"):
+            quests = read_json(alpha.BOOK / f"chapters/{name}.snbt")["quests"]
+            grants = [q for q in quests if "rewards" in q]
+            self.assertEqual(len(grants), 4)
+            for q in grants:
+                reward, = q["rewards"]
+                self.assertEqual((reward["item"], reward["count"]), ("minecraft:flower_pot", 1))
+                for bad in ({"team_reward": True}, {"auto": "enabled"}, {"count": 2},
+                            {"item": "cataclysm:infernal_forge"}):
+                    with self.assertRaises(ValueError):
+                        policy.check_quest(name, q | {"rewards": [reward | bad]}, id)
+
     def test_ftb_log(self):
-        line = "[Server thread/INFO] [FTB Quests/]: Loaded 4 chapter groups, 16 chapters, 614 quests, 0 reward tables"
+        line = "[Server thread/INFO] [FTB Quests/]: Loaded 4 chapter groups, 18 chapters, 1042 quests, 0 reward tables"
         self.assertEqual(v051_gate.quest_log(line)["snbt_errors"], 0)
-        for invalid in (line.replace("614", "594"), line.replace("16 chapters", "15 chapters"),
+        for invalid in (line.replace("1042", "614"), line.replace("18 chapters", "16 chapters"),
                         line.replace("FTB Quests", "Other"), line + "\nSNBTParseException",
                         line + "\n[Server thread/ERROR] [FTB Quests/]: Failed to load l02.snbt"):
             with self.assertRaises(ValueError):

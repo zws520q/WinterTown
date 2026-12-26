@@ -106,7 +106,14 @@ def templates(ref, folder, generate=False):
 def check(server=None):
     ref = read_json(STATES)
     if server:
-        require(extract(server) == ref, "Regenerate against installed Forge states")
+        live = extract(server)
+        # Forge may iterate unrelated entries in a different order between boots.
+        if live["registry_sha512"] != ref["registry_sha512"]:
+            original = (GATE.with_name("v051-gate") / "final/registry.tsv").read_bytes()
+            require(sha(original) == ref["registry_sha512"] and sorted(original.splitlines()) ==
+                    sorted((server / "registry.tsv").read_bytes().splitlines()), "Registry drift")
+        require(live["server_jars"] == ref["server_jars"] and live["blocks"] == ref["blocks"],
+                "Regenerate against installed Forge states")
     return templates(ref, SRC)
 
 
@@ -130,7 +137,7 @@ def stage(client):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["generate", "check", "stage"])
-    parser.add_argument("--server", default="final")
+    parser.add_argument("--server", default="s6")
     args = parser.parse_args()
     server = isolated(GATE / args.server)
     if args.action == "generate":

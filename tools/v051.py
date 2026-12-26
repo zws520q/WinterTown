@@ -1,4 +1,4 @@
-"""Local 0.5.1 gate. Reuses only locked lab caches and a copy of Forge libraries."""
+"""Local 0.5.2 gate, retaining the 0.5.1 mod lock and Forge libraries."""
 import argparse
 import re
 import shutil
@@ -10,7 +10,7 @@ import v05
 from pack import ROOT, read_json, require
 from prepare import verify
 
-GATE = v05.GATE.with_name("v051-gate")
+GATE = v05.GATE.with_name("v052-gate")
 BASE = ROOT / "v051"
 LOCK = BASE / "versions.lock.json"
 CONFIG = "defaultconfigs/solcarrot-server.toml"
@@ -93,8 +93,13 @@ if __name__ == "__main__":
     parser.add_argument("--name")
     args = parser.parse_args()
     if args.side == "check":
+        import alpha
+        import v05_book
         import v051_book
         print("quests", v051_book.check())
+        trackers = dict(v05_book.collection_entries(alpha.BOOK, v05.PACK))
+        require(len(trackers) == 815, "Collection tracker count")
+        print("collection entries", len(trackers))
         for side in TOTAL:
             print(side, len(inventory(side)))
     else:

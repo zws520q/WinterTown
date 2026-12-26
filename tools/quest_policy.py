@@ -31,7 +31,7 @@ def check_life(grants):
 
 TERMS = {"Shift", "II", "III", "IV", "mB", "RPM", "FE"}
 CAPS = {"b00": {"numismatics:spur": 2, "minecraft:compass": 1},
-        "c01": {"minecraft:flower_pot": 1}, "c02": {"minecraft:flower_pot": 1}}
+        **{f"c0{n}": {"minecraft:flower_pot": 1} for n in range(1, 5)}}
 FORBIDDEN = re.compile(
     r"[（(][^）)]*[A-Za-zＡ-Ｚａ-ｚ]|[（(][^）)]*[（(]|(?:[（(][^）)]*[）)]\s*){3}"
     r"|【(?:背景|提示|剧情|完成条件|奖励|效果|获取)】|(?:完成条件|效果|获取|奖励)\s*[:：]"
@@ -41,10 +41,10 @@ FORBIDDEN = re.compile(
 def check_grants(grants):
     bosses = [*range(2, 9), *range(10, 21), *range(32, 40), *range(48, 53)]
     valid = {"b00": {f"30000000000000{i:02X}" for i in bosses},
-             **{f"c0{n}": {f"40{n}000000000F00{i}" for i in range(1, 5)} for n in (1, 2)}}
+             **{f"c0{n}": {f"40{n}000000000F00{i}" for i in range(1, 5)} for n in range(1, 5)}}
     require(grants.keys() == valid.keys(), "Unexpected reward chapter")
     for chapter, rows in grants.items():
-        require(rows.keys() <= valid[chapter], "Unauthorized quest ID")
+        require(rows.keys() == valid[chapter], "Missing or unauthorized quest ID")
         for allowed in rows.values():
             require(allowed and all(type(n) is int and 1 <= n <= CAPS[chapter].get(key, 0)
                                     for key, n in allowed.items()), "Unauthorized item or cap")
@@ -90,7 +90,7 @@ def check_quest(chapter, quest, register, *, life=False):
     if chapter == "l02":
         require(quest["tasks"] and all(t["type"] == "item" and t.get("consume_items") is False
                 for t in quest["tasks"]), "Expected non-consuming machine tasks")
-    if chapter in {"c01", "c02"}:
+    if chapter in {"c01", "c02", "c03", "c04"}:
         percent = 25 * int(key[-1])
         tasks = quest["tasks"]
         require(re.search(rf"(?<!\d){percent}%", quest["title"]) and len(tasks) == 1

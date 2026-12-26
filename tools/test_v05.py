@@ -48,6 +48,7 @@ class Adventure(unittest.TestCase):
             self.assertEqual(len(ch["quests"]), 37)
             self.assertEqual(len(ch["quest_links"]), 7)
             hub = read_json(book / "chapters/l00.snbt")
+            self.assertEqual(len(hub["quest_links"]), 9)
             self.assertEqual([link["linked_quest"] for link in ch["quest_links"]
                               if (link["x"], link["y"]) == (-11.5, 6.5)], [hub["quests"][0]["id"]])
             self.assertEqual(len(v05_book.COLUMNS), 6)
@@ -90,7 +91,7 @@ class Adventure(unittest.TestCase):
                 policy.check_grants(policy.GRANTS | {"b00": {"300000000000000B": bad}})
 
     def test_milestones(self):
-        for chapter in ("c01", "c02"):
+        for chapter in ("c01", "c02", "c03", "c04"):
             for key in policy.GRANTS[chapter]:
                 q = dict(id=key, title=f"收藏达到{25*int(key[-1])}%", subtitle="领取纪念品",
                          description=["记录收藏进度。"], tasks=[dict(
@@ -109,10 +110,14 @@ class Adventure(unittest.TestCase):
     def test_unique_inventory_and_thresholds(self):
         generated = dict(v05_book.collection_entries(alpha.BOOK, v05.PACK))
         root = v05.PACK / "data/wintertown_adventure"
-        for name, limits in (("c01", [44, 87, 131, 174]), ("c02", [56, 112, 168, 223])):
+        self.assertEqual(len(generated), 815)
+        for name, limits in (("c01", [44, 87, 131, 174]), ("c02", [56, 112, 168, 223]),
+                             ("c03", [73, 145, 218, 290]), ("c04", [32, 64, 96, 128])):
             items = set()
             for path, data in generated.items():
                 if path.parent.name == name:
+                    if name in {"c03", "c04"}:
+                        self.assertEqual(read_json(path), data)
                     trigger = data["criteria"]["found"]
                     self.assertEqual(trigger["trigger"], "minecraft:inventory_changed")
                     items.add(trigger["conditions"]["items"][0]["items"][0])
