@@ -13,12 +13,12 @@ from prepare import verify
 from v05 import BASE, GATE, LOCK, PACK, dump, isolated, verify_client, verify_folder
 
 
-def regress(out):
+def regress(out, *, extra=()):
     out.mkdir(exist_ok=False)
     results = {}
     for name, args, minimum in [("test_pack", ["-v"], 23), ("test_v04", ["-v"], 6),
                                 ("test_v05", ["-v"], 12), ("pack", ["check"], 0),
-                                ("v05", ["check"], 0), ("art", [], 0)]:
+                                ("v05", ["check"], 0), ("art", [], 0), *extra]:
         script = "docs/wintertown/quest-art/verify.py" if name == "art" else f"tools/{name}.py"
         cmd = ["py", "-3", "-B", script, *args]
         env = dict(os.environ, TMP=str(out), TEMP=str(out), PYTHONIOENCODING="utf-8")

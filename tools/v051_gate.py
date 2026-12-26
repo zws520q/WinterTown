@@ -99,5 +99,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("name", default="server", nargs="?")
     parser.add_argument("--audit", action="store_true")
+    parser.add_argument("--regress", action="store_true")
     args = parser.parse_args()
-    (audit if args.audit else run)(v051.isolated(v051.GATE / args.name))
+    if args.regress:
+        from v05_gate import regress
+        regress(v051.isolated(v051.GATE / "evidence" / args.name),
+                extra=[("test_v051", ["-v"], 10), ("v051", ["check"], 0),
+                       ("v051_schematics", ["check"], 0)])
+    else:
+        (audit if args.audit else run)(v051.isolated(v051.GATE / args.name))
