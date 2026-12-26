@@ -1,0 +1,12 @@
+scoreboard players remove @s wf_budget 20
+particle minecraft:electric_spark ~ ~1 ~ 0.2 0.35 0.2 0.03 6 normal @s[tag=!wt_quiet]
+particle minecraft:crit ~ ~1 ~ 0.2 0.35 0.2 0.03 5 normal @s[tag=!wt_quiet]
+particle minecraft:dust_color_transition 0.008 0.451 0.388 1.12 0.125 0.792 0.800 ~0.924 ~1.130 ~0.632 0 0 0 0 1 normal @s[tag=!wt_quiet]
+particle minecraft:dust_color_transition 0.125 0.792 0.800 1.12 0.008 0.451 0.388 ~0.302 ~0.979 ~1.079 0 0 0 0 1 normal @s[tag=!wt_quiet]
+particle minecraft:dust_color_transition 0.125 0.792 0.800 1.12 0.008 0.451 0.388 ~-0.462 ~0.891 ~1.020 0 0 0 0 1 normal @s[tag=!wt_quiet]
+particle minecraft:dust_color_transition 0.008 0.451 0.388 1.12 0.125 0.792 0.800 ~-1.010 ~1.130 ~0.484 0 0 0 0 1 normal @s[tag=!wt_quiet]
+particle minecraft:dust_color_transition 0.125 0.792 0.800 1.12 0.008 0.451 0.388 ~-1.085 ~0.979 ~-0.278 0 0 0 0 1 normal @s[tag=!wt_quiet]
+particle minecraft:dust_color_transition 0.125 0.792 0.800 1.12 0.008 0.451 0.388 ~-0.652 ~0.891 ~-0.910 0 0 0 0 1 normal @s[tag=!wt_quiet]
+particle minecraft:dust_color_transition 0.008 0.451 0.388 1.12 0.125 0.792 0.800 ~0.085 ~1.130 ~-1.117 0 0 0 0 1 normal @s[tag=!wt_quiet]
+particle minecraft:dust_color_transition 0.125 0.792 0.800 1.12 0.008 0.451 0.388 ~0.783 ~0.979 ~-0.801 0 0 0 0 1 normal @s[tag=!wt_quiet]
+particle minecraft:dust_color_transition 0.125 0.792 0.800 1.12 0.008 0.451 0.388 ~1.115 ~0.891 ~-0.110 0 0 0 0 1 normal @s[tag=!wt_quiet]

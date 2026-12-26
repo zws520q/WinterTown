@@ -1,5 +1,6 @@
 {
   "values": [
-    "wintertown_adventure:tick"
+    "wintertown_adventure:tick",
+    "wintertown_fx:tick"
   ]
 }

@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "#wintertown_fx:aether_bosses"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "wintertown_fx:slay/sky"
+  }
+}

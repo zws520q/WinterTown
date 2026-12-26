@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "twilightforest:minoshroom"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "wintertown_fx:slay/minoshroom"
+  }
+}

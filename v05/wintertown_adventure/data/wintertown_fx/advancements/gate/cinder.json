@@ -1,0 +1,13 @@
+{
+  "criteria": {
+    "enter": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "minecraft:the_nether"
+      }
+    }
+  },
+  "rewards": {
+    "function": "wintertown_fx:gate/cinder/start"
+  }
+}

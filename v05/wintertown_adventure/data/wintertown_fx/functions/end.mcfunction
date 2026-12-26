@@ -1,0 +1,9 @@
+execute if score @s wf_style matches 1 run function wintertown_fx:grove/end
+execute if score @s wf_style matches 2 run function wintertown_fx:grotto/end
+execute if score @s wf_style matches 3 run function wintertown_fx:halo/end
+execute if score @s wf_style matches 4 run function wintertown_fx:cinder/end
+execute if score @s wf_style matches 5 run function wintertown_fx:orbit/end
+execute if score @s wf_style matches 6 run function wintertown_fx:tide/end
+execute if score @s wf_style matches 7 run function wintertown_fx:sand/end
+execute if score @s wf_style matches 8 run function wintertown_fx:frost/end
+execute if score @s wf_style matches 9 run function wintertown_fx:hex/end
