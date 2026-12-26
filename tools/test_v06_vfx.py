@@ -126,6 +126,15 @@ class Vfx(unittest.TestCase):
         kind = re.search(r"type=#wintertown_fx:aether_bosses\] run scoreboard players set @s wf_kind (\d+)",
                          fn("identify"))[1]
         self.assertIn("wf_kind=" + kind + "}", fn("slay/sky"))
+        # Both per-tick combat and the player-kill advancement must reach
+        # the dispatchers. A generated but unreferenced dispatcher is not enough.
+        for chain in ("tick visit watch identify", "watch wake", "watch combat",
+                      "combat sample thresholds hit", "thresholds high phase",
+                      "thresholds low phase", "slay/sky candidate finish end",
+                      "tick cleanup age end"):
+            path = chain.split()
+            for parent, child in zip(path, path[1:]):
+                self.assertRegex(fn(parent), rf"(?m)\bfunction {NS}:{child}$")
         style = list(PALETTE).index("halo") + 1
         for boss in sky:
             with self.subTest(boss=boss):
