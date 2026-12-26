@@ -25,4 +25,5 @@ jobs:
       - name: Check lock, translations, advancement graph and client build
         run: |
           python3 tools/test_pack.py
+          python3 -B tools/test_quest_layout.py -v
           python3 tools/pack.py build
