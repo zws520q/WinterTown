@@ -52,7 +52,9 @@ def check_grants(grants):
 
 BLUEPRINT = re.compile(
     r"(?<![A-Za-z0-9_./\\-])"
-    r"(?:schematics/wintertown_starter/|schematics/|wt_0[1-6]_[a-z0-9_]+\.nbt|\.nbt)"
+    r"(?:schematics/wintertown_starter/|schematics/|\.nbt|"
+    r"wt_(?:01_waterwheel_tower|02_4in1_workshop|03_cobble_iron_mill|"
+    r"04_wheat_flour_bakery|05_frogport_depot|06_starter_steam_boiler)\.nbt)"
     r"(?![A-Za-z0-9_./\\-])"
 )
 

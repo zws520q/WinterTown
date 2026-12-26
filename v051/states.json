@@ -117,6 +117,61 @@
         {}
       ]
     },
+    "minecraft:water": {
+      "default": {
+        "level": "0"
+      },
+      "states": [
+        {
+          "level": "0"
+        },
+        {
+          "level": "1"
+        },
+        {
+          "level": "2"
+        },
+        {
+          "level": "3"
+        },
+        {
+          "level": "4"
+        },
+        {
+          "level": "5"
+        },
+        {
+          "level": "6"
+        },
+        {
+          "level": "7"
+        },
+        {
+          "level": "8"
+        },
+        {
+          "level": "9"
+        },
+        {
+          "level": "10"
+        },
+        {
+          "level": "11"
+        },
+        {
+          "level": "12"
+        },
+        {
+          "level": "13"
+        },
+        {
+          "level": "14"
+        },
+        {
+          "level": "15"
+        }
+      ]
+    },
     "minecraft:spruce_log": {
       "default": {
         "axis": "y"
@@ -14697,6 +14752,400 @@
           "extracting": "false",
           "facing": "down",
           "powered": "false",
+          "waterlogged": "false"
+        }
+      ]
+    },
+    "create:brass_belt_funnel": {
+      "default": {
+        "facing": "north",
+        "powered": "false",
+        "shape": "retracted",
+        "waterlogged": "false"
+      },
+      "states": [
+        {
+          "facing": "north",
+          "powered": "true",
+          "shape": "retracted",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "north",
+          "powered": "true",
+          "shape": "retracted",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "north",
+          "powered": "true",
+          "shape": "extended",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "north",
+          "powered": "true",
+          "shape": "extended",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "north",
+          "powered": "true",
+          "shape": "pushing",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "north",
+          "powered": "true",
+          "shape": "pushing",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "north",
+          "powered": "true",
+          "shape": "pulling",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "north",
+          "powered": "true",
+          "shape": "pulling",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "north",
+          "powered": "false",
+          "shape": "retracted",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "north",
+          "powered": "false",
+          "shape": "retracted",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "north",
+          "powered": "false",
+          "shape": "extended",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "north",
+          "powered": "false",
+          "shape": "extended",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "north",
+          "powered": "false",
+          "shape": "pushing",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "north",
+          "powered": "false",
+          "shape": "pushing",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "north",
+          "powered": "false",
+          "shape": "pulling",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "north",
+          "powered": "false",
+          "shape": "pulling",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "south",
+          "powered": "true",
+          "shape": "retracted",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "south",
+          "powered": "true",
+          "shape": "retracted",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "south",
+          "powered": "true",
+          "shape": "extended",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "south",
+          "powered": "true",
+          "shape": "extended",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "south",
+          "powered": "true",
+          "shape": "pushing",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "south",
+          "powered": "true",
+          "shape": "pushing",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "south",
+          "powered": "true",
+          "shape": "pulling",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "south",
+          "powered": "true",
+          "shape": "pulling",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "south",
+          "powered": "false",
+          "shape": "retracted",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "south",
+          "powered": "false",
+          "shape": "retracted",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "south",
+          "powered": "false",
+          "shape": "extended",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "south",
+          "powered": "false",
+          "shape": "extended",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "south",
+          "powered": "false",
+          "shape": "pushing",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "south",
+          "powered": "false",
+          "shape": "pushing",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "south",
+          "powered": "false",
+          "shape": "pulling",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "south",
+          "powered": "false",
+          "shape": "pulling",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "west",
+          "powered": "true",
+          "shape": "retracted",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "west",
+          "powered": "true",
+          "shape": "retracted",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "west",
+          "powered": "true",
+          "shape": "extended",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "west",
+          "powered": "true",
+          "shape": "extended",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "west",
+          "powered": "true",
+          "shape": "pushing",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "west",
+          "powered": "true",
+          "shape": "pushing",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "west",
+          "powered": "true",
+          "shape": "pulling",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "west",
+          "powered": "true",
+          "shape": "pulling",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "west",
+          "powered": "false",
+          "shape": "retracted",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "west",
+          "powered": "false",
+          "shape": "retracted",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "west",
+          "powered": "false",
+          "shape": "extended",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "west",
+          "powered": "false",
+          "shape": "extended",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "west",
+          "powered": "false",
+          "shape": "pushing",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "west",
+          "powered": "false",
+          "shape": "pushing",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "west",
+          "powered": "false",
+          "shape": "pulling",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "west",
+          "powered": "false",
+          "shape": "pulling",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "east",
+          "powered": "true",
+          "shape": "retracted",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "east",
+          "powered": "true",
+          "shape": "retracted",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "east",
+          "powered": "true",
+          "shape": "extended",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "east",
+          "powered": "true",
+          "shape": "extended",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "east",
+          "powered": "true",
+          "shape": "pushing",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "east",
+          "powered": "true",
+          "shape": "pushing",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "east",
+          "powered": "true",
+          "shape": "pulling",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "east",
+          "powered": "true",
+          "shape": "pulling",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "east",
+          "powered": "false",
+          "shape": "retracted",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "east",
+          "powered": "false",
+          "shape": "retracted",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "east",
+          "powered": "false",
+          "shape": "extended",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "east",
+          "powered": "false",
+          "shape": "extended",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "east",
+          "powered": "false",
+          "shape": "pushing",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "east",
+          "powered": "false",
+          "shape": "pushing",
+          "waterlogged": "false"
+        },
+        {
+          "facing": "east",
+          "powered": "false",
+          "shape": "pulling",
+          "waterlogged": "true"
+        },
+        {
+          "facing": "east",
+          "powered": "false",
+          "shape": "pulling",
           "waterlogged": "false"
         }
       ]

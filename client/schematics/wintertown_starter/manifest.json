@@ -30,7 +30,7 @@
     "blocks": 138,
     "valid": 29,
     "palette": 29,
-    "sha512": "8a0cade30ccfa289bce7026e2b769a38bd9495d008be660ea9d0bdd6e9b71911bfacb743d1b63ac8756f08af315b6a9f6e16803f92e7c69a7b81b471aea68036"
+    "sha512": "d7f6781384afc0c08cfeddf5b0f79c86f9635887434fcde970cfe7731a751de41a9ee079a172445d9184695082474494e6070fdb79922ca07a695b7d32bb0ddc"
   },
   "wt_04_wheat_flour_bakery.nbt": {
     "size": [
@@ -39,9 +39,9 @@
       11
     ],
     "blocks": 285,
-    "valid": 31,
-    "palette": 31,
-    "sha512": "6e948e2c83c17baeb4b07b0101ce6914ea6e60ecff65cf5e81baafa02ddabfe41ed3e6377228981070aaad6a4491362bb784056f6ea832b5b56571d5bf2c4992"
+    "valid": 32,
+    "palette": 32,
+    "sha512": "25debfec853637617b17c7943b510d71de3bcf6a3e482f94ec61874b6bd281c53e8b49a94614372c24cb483ead4e8542093c5178807f07e608b5b904fdb383f8"
   },
   "wt_05_frogport_depot.nbt": {
     "size": [
@@ -49,20 +49,20 @@
       6,
       7
     ],
-    "blocks": 89,
+    "blocks": 92,
     "valid": 14,
     "palette": 14,
-    "sha512": "e4ad53e68fdec9ab0ef7f1f6badf18c730338f97bc21aac42b4a03efc37f84965a4b1d2e47fa91a93ca95f70a893b8177179e25ea07b245c6393ae14347dbfb2"
+    "sha512": "acca7f88212e68e4ccb3c54e7c95adbbb48ea4a636c98defd09b356c737884694de00d1c381bff5d259ad42626712b801804e8bdf4e9d597d6895712807e8495"
   },
   "wt_06_starter_steam_boiler.nbt": {
     "size": [
-      11,
-      5,
-      9
+      21,
+      7,
+      11
     ],
-    "blocks": 138,
-    "valid": 14,
-    "palette": 14,
-    "sha512": "3d59d2e280228f004d6fab559ac2f1d8666fd805c2abf81b73c910603aa1271738e2fbbcca540234e6223bbd1eb58a2fedd002c391a51b9243e13e5ee3a65b07"
+    "blocks": 387,
+    "valid": 19,
+    "palette": 19,
+    "sha512": "5257f20945e4a7fc4908d2f9612066ba9863255db53e91de263b7c7afea2fd36cd47928adaf5a228e341e079caeb47e9710598bb2b1440faa7e694b0823a5da9"
   }
 }

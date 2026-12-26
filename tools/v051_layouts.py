@@ -90,9 +90,10 @@ def iron():
     b(3, 1, 3, "shaft", axis="z")
     b(6, 2, 2, "encased_fan", facing="south")
     b(6, 2, 3, "minecraft:oak_leaves", persistent="true")
-    b(8, 2, 5, "brass_funnel", facing="north")
-    b(8, 2, 6, "storagedrawers:oak_full_drawers_1")
-    b(9, 2, 4, "brass_funnel", facing="west")
+    # BeltFunnelInteractionHandler checks segment.above(), including the end stop.
+    b(8, 2, 4, "brass_belt_funnel", facing="north", shape="pulling")
+    b(8, 2, 5, "storagedrawers:oak_full_drawers_1")
+    b(9, 2, 4, "brass_belt_funnel", facing="west", shape="retracted")
     b(10, 2, 4, "minecraft:barrel")
     b(10, 1, 3, "minecraft:stone")
     b(10, 2, 3, "minecraft:comparator", facing="south")
@@ -135,10 +136,12 @@ def wheat():
     b(11, 3, 6, "brass_funnel", facing="south", extracting="true")
     b(11, 2, 6, "minecraft:hopper", facing="east")
     b(12, 2, 6, "storagedrawers:oak_full_drawers_1")
-    b(10, 2, 5, "minecraft:stone")
-    b(10, 3, 5, "minecraft:comparator", facing="east")
-    b.wire(10, 3, 4, "south", "north")
-    b.wire(10, 2, 3, "south", "west")
+    # Read the barrel to the south. Leave (10,3,3) open over the descending step.
+    b(11, 2, 4, "minecraft:stone")
+    b(11, 3, 4, "minecraft:comparator", facing="south")
+    b.wire(11, 3, 3, "south", "west")
+    b(10, 1, 3, "minecraft:stone")
+    b(10, 2, 3, "minecraft:redstone_wire", east="up", west="side")
     for x in range(5, 10):
         b.wire(x, 2, 3, "east", "south" if x == 5 else "west")
     b.wire(5, 2, 4, "north", "south")
@@ -153,50 +156,71 @@ def wheat():
 
 
 def depot():
-    b = Layout("05_frogport_depot", 9, 7, {(6, z) for z in range(3, 7)})
-    for x in (1, 6):
-        for dx in (0, 1):
-            b(x+dx, 2, 3, "item_vault")
-        b(x, 2, 2, "packager")
-        b(x, 3, 2, "package_frogport")
-        b(x, 3, 3, "stock_link")
+    b = Layout("05_frogport_depot", 9, 7)
+    # North-facing packagers see the inventory to their south. Each east wall
+    # link looks west at its packager, leaving the top free for a frogport.
+    for x, y in ((1, 3), (6, 1)):
+        b(x, y, 2, "packager", facing="north", linked="true")
+        b(x, y+1, 2, "package_frogport")
+        b(x+1, y, 2, "stock_link", face="wall", facing="east")
         b(x, 5, 1, "chain_conveyor")
         for y in range(1, 5):
             b(x, y, 1, "shaft")
     b(4, 1, 2, "stock_ticker")
-    b(4, 1, 3, "brown_seat")
-    b(6, 1, 3, "smart_chute", powered="false")
-    b(6, 0, 3, "minecraft:hopper", facing="south")
-    b(6, 0, 4, "minecraft:hopper", facing="south")
-    b(6, 0, 5, "minecraft:hopper", facing="south")
-    b(6, 0, 6, "storagedrawers:controller")
-    b(6, 1, 6, "storagedrawers:oak_full_drawers_2")
-    for x in (5, 7):
-        b(x, 1, 6, "storagedrawers:oak_full_drawers_2")
+    b(4, 1, 1, "brown_seat")
+    for x in (1, 2):
+        b(x, 3, 3, "item_vault", axis="x")
+    b(2, 2, 3, "smart_chute", powered="false")
+    for x in range(2, 6):
+        b(x, 1, 3, "minecraft:hopper", facing="east")
+    b(6, 1, 3, "storagedrawers:controller")
+    for x in (5, 6, 7):
+        b(x, 1, 4, "storagedrawers:oak_full_drawers_2", facing="south")
     return b
 
 
 def steam():
-    b = Layout("06_starter_steam_boiler", 11, 9)
-    for x in (5, 6, 7):
-        for z in (3, 4, 5):
-            if x != 6 and z != 4:
+    b = Layout("06_starter_steam_boiler", 21, 11)
+    for x in (9, 10, 11):
+        for z in (5, 6, 7):
+            if x != 10 and z != 6:
                 b(x, 1, z, "minecraft:campfire")
             for y in (2, 3):
                 b(x, y, z, "fluid_tank", bottom=str(y == 2).lower(), top=str(y == 3).lower())
-    for x in (5, 7):
-        for z, face, shaft in ((2, "north", 0), (6, "south", 8)):
+    for x in (9, 11):
+        for z, face, shaft in ((4, "north", 2), (8, "south", 10)):
             b(x, 3, z, "steam_engine", face="wall", facing=face)
             b(x, 3, shaft, "shaft", axis="x")
-    b(3, 2, 4, "mechanical_pump", facing="east")
-    b(3, 3, 3, "large_cogwheel", axis="x")
-    b(2, 3, 3, "cogwheel", axis="x")
-    b(2, 4, 2, "large_cogwheel", axis="x")
-    b(1, 4, 2, "shaft", axis="x")
-    b(0, 4, 2, "water_wheel", facing="west")
-    for x in (1, 2, 4):
-        b(x, 2, 4, "fluid_pipe", north="false", south="false", up="false",
-          west=str(x != 1).lower(), down=str(x == 1).lower())
+    for sign, facing in ((1, "east"), (-1, "west")):
+        def mirror(x):
+            return 10 + sign * (x - 10)
+
+        # Two coaxial wheels per branch share one north-side waterfall.
+        for x in (2, 3):
+            b(mirror(x), 5, 3, "water_wheel", facing="east")
+            b(mirror(x), 6, 2, "minecraft:water", level="0")
+        for y in range(1, 7):
+            for x, z in ((1, 2), (4, 2), (2, 1), (3, 1), (2, 3), (3, 3)):
+                if y != 5 or z != 3:
+                    b(mirror(x), y, z, "minecraft:glass")
+        b(mirror(4), 5, 3, "shaft", axis="x")
+        # X-axis pairs mesh diagonally in YZ. Pump itself is the last small cog.
+        for i in range(3):
+            b(mirror(5+i), 5-i, 3+i, "large_cogwheel", axis="x")
+            if i < 2:
+                b(mirror(5+i), 4-i, 4+i, "cogwheel", axis="x")
+        b(mirror(7), 2, 6, "mechanical_pump", facing=facing)
+        # Separate renewable pools. Only the tank is common to both networks.
+        for x in range(4, 8):
+            for z in range(5, 9):
+                if x in (5, 6) and z in (6, 7):
+                    b(mirror(x), 1, z, "minecraft:water", level="0")
+                else:
+                    b(mirror(x), 1, z, "minecraft:stone")
+        b(mirror(6), 2, 6, "fluid_pipe", north="false", south="false", up="false",
+          down="true", east=str(sign == 1).lower(), west=str(sign == -1).lower())
+        b(mirror(8), 2, 6, "fluid_pipe", north="false", south="false", up="false",
+          down="false", east="true", west="true")
     return b
 
 

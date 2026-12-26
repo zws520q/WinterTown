@@ -95,7 +95,7 @@ class Release(unittest.TestCase):
                     policy.copy_check(token, other)
             with self.assertRaises(ValueError):
                 policy.copy_check("（" + token + "）", "l02")
-        for text in ("蓝图 wt_07_bad.nbt", "wt_01_bad.nbt.exe", "foo.nbt", "schematics/../",
+        for text in ("蓝图 wt_07_bad.nbt", "wt_01_bad.nbt", "wt_01_bad.nbt.exe", "foo.nbt", "schematics/../",
                      "wt_01_NAME.nbt", "schematics/ English", "wt_01_a.nbt（Ignis）"):
             with self.assertRaises(ValueError, msg=text):
                 policy.copy_check(text, "l02")
