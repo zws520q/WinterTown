@@ -56,6 +56,13 @@ public final class LifeProbe {
         }
         Files.write(Path.of("registry.tmp"), rows);
         Files.move(Path.of("registry.tmp"), Path.of("registry.tsv"));
+        Path classes = Path.of("world-probe");
+        if (Files.isRegularFile(classes.resolve("WorldProbe.class"))) {
+            try (var bridge = new java.net.URLClassLoader(new java.net.URL[]{classes.toUri().toURL()}, loader)) {
+                bridge.loadClass("WorldProbe").getMethod("snapshot", Object.class).invoke(null, server);
+            }
+            Files.createFile(Path.of("probe.done"));
+        }
     }
 
     private static void failed(Throwable error) {

@@ -19,9 +19,9 @@ VERSIONS = dict(solcarrot="1.15.1", aquaculture="2.5.7", aquaculturedelight="1.1
 TOTAL = dict(server=101, client=109)
 
 
-def isolated(path):
-    require(GATE.is_absolute() and GATE.resolve() == GATE and path.resolve() == path
-            and path.is_relative_to(GATE) and path != GATE, str(path))
+def isolated(path, gate=GATE):
+    require(gate.is_absolute() and gate.resolve() == gate and path.resolve() == path
+            and path.is_relative_to(gate) and path != gate, str(path))
     return path
 
 
@@ -63,18 +63,18 @@ def audit(side, dest):
     return report
 
 
-def stage(side, dest):
-    isolated(dest)
-    tempfile.tempdir = str(GATE)
+def stage(side, dest, *, gate=GATE):
+    isolated(dest, gate)
+    tempfile.tempdir = str(gate)
     v05._stage_base(side, dest)
     for m in read_json(LOCK)["mods"]:
-        src = isolated(GATE / "jars" / m["filename"])
+        src = isolated(gate / "jars" / m["filename"], gate)
         verify(src, "sha512", m["sha512"], m["fileSize"])
         shutil.copyfile(src, dest / "mods" / src.name)
     (dest / CONFIG).parent.mkdir(exist_ok=True)
     shutil.copyfile(BASE / CONFIG, dest / CONFIG)
     if side == "server":
-        cache = GATE.parent / "v04-gate"
+        cache = gate.parent / "v04-gate"
         shutil.copytree(cache / "forge/libraries", dest / "libraries")
         shutil.copyfile(cache / "eula.txt", dest / "eula.txt")
     else:
