@@ -95,9 +95,17 @@ def entry(style, k):
     t = k/10
     if style == "halo":
         for side in (-1, 1):
-            for i in range(1, 9):
-                u = i/8
-                yield (side*(.5+2.9*t)*u, .45+2.7*u*u*t+.3*sin(3*u), -.9+sin(u*3+t))
+            for i in range(8):
+                u = i/7
+                # Sweep two open wings away from the camera, keeping the roots apart.
+                yield (side*(1.35+.65*t+u*(1.7+1.15*t)),
+                       .92+.45*t+2.65*u**2.8, -.18+1.36*t-2.65*u**3)
+    elif style == "orbit":
+        for band in (-1, 1):
+            for i in range(8):
+                angle = tau*i/8+band*.227*k
+                radius = 3.28+band*.81+.14*sin(t*tau)
+                yield polar(radius, angle, 1.25+band*.64*cos(angle))
     elif style == "grove":
         for j in (-1, 1):
             for i in range(8):
@@ -113,24 +121,90 @@ def entry(style, k):
                 yield (.74*cos(a), 3*t+.21*j, .74*sin(a))
 
 
+def polar(r, angle, y):
+    return r*cos(angle), y, r*sin(angle)
+
+
+def relative(point):
+    return " ".join(f"~{v:.3f}" for v in point)
+
+
+def sigil(frame, twist, tips):
+    # Sample the straight edges from each point to the two adjacent valleys.
+    radius = 1.6+.7*frame
+    for j in range(tips):
+        angle = twist+j*tau/tips
+        x, _, z = polar(radius, angle, .19)
+        for side in (-1, 1):
+            vx, _, vz = polar(.49*radius, angle+side*tau/(2*tips), .19)
+            for k in range(12//tips):
+                t = (k+(side > 0))/(12//tips)
+                yield x+(vx-x)*t, .19, z+(vz-z)*t
+
+
+def helix(frame, twist):
+    # Each new slice continues the previous one. The two strands stay antipodal.
+    for arm in (0, 1):
+        for i in range(4):
+            t = (frame*4+i)/11
+            yield polar(.81, twist+tau*(1.27*t+arm/2), .43+5.8*t)
+
+
+def orbit(frame, twist):
+    for side, count in ((1, 3), (-1, 2)):
+        for j in range(count):
+            angle = twist + side*(.58+(frame*count+j)*2.08/(3*count-1))
+            yield polar(2.06+side*.26, angle, 1.12+side*.52+.24*cos(angle))
+
+
+def fronts(frame, twist):
+    for band in (0, 1):
+        for j in range(24):
+            angle = tau*(j+band*.5)/24 + twist+.12*frame
+            yield polar((3.6+2.4*frame)*(1-.25*band), angle, .25+.5*band)
+
+
+def fracture(twist):
+    for j in range(6):
+        a = twist+tau*(j+.5)/6
+        for i in range(6):
+            r = (.38+.63*i)*(1 if j % 3 else .73)
+            yield polar(r, a+(.08 if i == 2 else 0), 1.65-.33*r*sin(a))
+
+
 def sphere():
-    for i in range(32):
-        h = (2*i+1)/32-1
-        r = 2.35*sqrt(1-h*h)
-        a = i*tau*.381966
-        yield r*cos(a), 2.46+2.35*h, r*sin(a)
+    for i in range(56):
+        h = (2*i+1)/56-1
+        yield polar(4.75*sqrt(1-h*h), i*tau*.381966, 5+4.75*h)
 
 
-def dust(style, pts):
+def dust(style, pts, size=1.12, reverse=None):
     a, b = map(rgb, PALETTE[style][:2])
     for i, (x, y, z) in enumerate(pts):
-        start, end = (a, b) if i % 3 else (b, a)
-        yield (f"particle minecraft:dust_color_transition {start} 1.12 {end} "
+        highlight = i % 3 == 0 if reverse is None else reverse
+        start, end = (b, a) if highlight else (a, b)
+        yield (f"particle minecraft:dust_color_transition {start} {size:.2f} {end} "
                f"~{x:.3f} ~{y:.3f} ~{z:.3f} 0 0 0 0 1 normal @s[tag=!wt_quiet]")
 
 
 def spark(kind, count, at="~ ~1 ~", spread="0.2 0.35 0.2", speed=.03):
     return f"particle minecraft:{kind} {at} {spread} {speed} {count} normal @s[tag=!wt_quiet]"
+
+
+def gate_particles(style, i, accent, extra):
+    pts = list(entry(style, i))
+    if style in ("halo", "orbit"):
+        # Dust has no alpha argument in 1.20.1. Reduce coverage at the inner edge.
+        for j, point in enumerate(pts):
+            size = .68+.39*(j % 8)/7 if style == "halo" else (.73 if j < 8 else .98)
+            highlight = j % 8 in (3, 6) if style == "halo" else j < 8
+            yield from dust(style, [point], size, highlight)
+        for particle, j in ((accent, 6), (extra, 14)):
+            yield spark(particle, 1, relative(pts[j]), "0 0 0", .005)
+    else:
+        yield from dust(style, pts)
+        yield spark(accent, 2, relative(pts[-1]))
+        yield spark(extra, 2, f"~ ~{.2+i*.29:.2f} ~", ".32 .21 .32")
 
 
 def sound(name, pitch=1, local=False, volume=.72):
@@ -188,11 +262,8 @@ class Pack:
         for i in range(11):
             key = f"{base}/f{i}"
             lines.append(f"execute if score @s wf_entry matches {4*i} run {F}{key}")
-            pts = list(entry(style, i))
-            x, y, z = pts[-1]
             self.fn(key, *(title(name, poetry, color, True) if i == 1 else []),
-                    *dust(style, pts), spark(accent, 2, f"~{x:.3f} ~{y:.3f} ~{z:.3f}"),
-                    spark(extra, 2, f"~ ~{.2+i*.29:.2f} ~", ".32 .21 .32"))
+                    *gate_particles(style, i, accent, extra))
         self.fn(base+"/animate", *lines)
 
     def style(self, s, idx):
@@ -209,34 +280,42 @@ class Pack:
             start.extend(f"execute if entity @s[tag=wf_live{other}] run {line}"
                          for line in title(" ", "云穹守护者", color))
         self.fn(s+"/wake", *start)
-        live = []
+        live, intros = [], []
+        tips = 4 if s in ("halo", "orbit", "sand") else 6
+        twist = .085*(idx-5)
         for i in range(3):
-            aura = list(ring(s, 1.65, i*.86, 8, .8))
-            lines = list(dust(s, aura[::2])) + [spark(accent, 1)]
+            lines = [next(dust(s, [pt], size, j >= 3))
+                     for j, (pt, size) in enumerate(zip(orbit(i, twist), (.85, 1.15, 1.5, .9, 1.42)))]
             live.append(f"execute if score #beat wf_time matches 0 if score #arc wf_time matches {i} run "
                         + self.frame(f"{s}/orbit{i}", lines))
-            for kind, interval, radius in (("intro", 4, 1.1+i*1.16), ("wave", 2, 1.45+1.75*i)):
-                lines = list(dust(s, ring(s, radius, .39*i)))
-                if kind == "intro":
-                    lines += [spark(accent, 9, "~ ~2 ~", ".09 1.24 .09")]
-                elif i == 0:
-                    lines += [spark("flash", 1), spark("sonic_boom", 1), spark(accent, 8)]
-                live.append(f"execute if score @s wf_{kind} matches {interval*i} run "
-                            + self.frame(f"{s}/{kind}{i}", lines))
-        self.fn(s+"/live", *live,
+            lines = [*dust(s, sigil(i, twist, tips), .98),
+                     *(spark(accent, 1, relative(p), "0 0 0", .005) for p in helix(i, twist))]
+            intros.append(f"execute if score @s wf_intro matches {4*i} run "
+                          + self.frame(f"{s}/intro{i}", lines))
+            wave = list(fronts(i, twist))
+            lines = [*dust(s, wave[:24], 1.42, False), *dust(s, wave[24:], .92, True)]
+            if i == 0:
+                lines += [spark("flash", 1), spark("sonic_boom", 1), spark(accent, 4)]
+            live.append(f"execute if score @s wf_wave matches {2*i} run "
+                        + self.frame(f"{s}/wave{i}", lines))
+        # On first contact with a wounded boss, reserve the warning before the intro.
+        self.fn(s+"/live", *live, *intros,
                 "execute if score @s wf_intro matches 11 run "+sound("veil", pitch, volume=.29))
         self.fn(s+"/phase", *title("\ue001", "领域震荡", color), sound("surge", pitch))
-        self.fn(s+"/hit", sound("fracture", pitch),
-                self.frame(s+"/hit", [spark("electric_spark", 6), spark("crit", 5),
-                                      *dust(s, ring(s, 1.12, .6, 9, 1))]))
+        shards = list(fracture(twist))
+        cracks = [next(dust(s, [pt], 1.56-.18*(j % 6), j % 6 in (1, 4)))
+                  for j, pt in enumerate(shards)]
+        cracks.extend(spark("electric_spark" if j % 2 else "crit", 1, relative(p), ".06 .06 .06")
+                      for j, p in enumerate(shards[4::6]))
+        self.fn(s+"/hit", sound("fracture", pitch), self.frame(s+"/hit", cracks))
         ending = []
         for age, lines in (
             (0, list(dust(s, ring(s, 2.4, 0)))),
             (4, list(dust(s, ring(s, .85, .43)))),
-            (8, [*dust(s, sphere()), *dust(s, ring(s, 3.45, 1)), spark(accent, 6)]),
-            (16, [spark("end_rod", 15, "~ ~4 ~", ".12 2.0 .12"),
-                  spark("falling_spore_blossom", 14, "~ ~4 ~", "1.35 .22 1.35", .005),
-                  *dust(s, ((0, .35*i, 0) for i in range(19)))])):
+            (8, [*dust(s, sphere(), 1.54), spark(accent, 6, "~ ~5 ~", "1.3 1.3 1.3")]),
+            (16, [*(spark("end_rod", 1, f"~ ~{.75*i} ~", ".04 .05 .04") for i in range(1, 17)),
+                  spark("falling_spore_blossom", 12, "~ ~8 ~", "1.45 .22 1.45", .005),
+                  *dust(s, ((0, .5*i, 0) for i in range(25)), 1.4)])):
             ending.append(f"execute if score @s wf_age matches {age} run "
                           + self.frame(f"{s}/end{age}", lines))
         self.fn(s+"/end", *ending,

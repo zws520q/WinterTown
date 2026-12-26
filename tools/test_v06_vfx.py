@@ -44,6 +44,16 @@ def fn(key):
     return FUNCTIONS[NS+":"+key]
 
 
+def positions(key):
+    """Read actual spawn centers, including auxiliary particle commands."""
+    return np.array([[float(c.removeprefix("~") or 0) for c in line.split()[-10:-7]]
+                     for line in fn(key).splitlines() if line.startswith("particle ")])
+
+
+def radii(points):
+    return np.hypot(points[:, 0], points[:, 2])
+
+
 def particles(line):
     parts = line.split("particle ")[-1].split()
     name = parts.pop(0).removeprefix("minecraft:")
@@ -230,11 +240,32 @@ class Vfx(unittest.TestCase):
             self.assertEqual(particles(next(l for l in step.splitlines() if "particle " in l))[1], 1)
             self.assertEqual([int(k) for k in re.findall(r"matches (\d+)", fn(f"gate/{gate}/animate"))],
                              list(range(0, 41, 4)))
+        for gate, clearance in (("halo", 1.35), ("orbit", 2.32)):
+            for i in range(11):
+                xyz = positions(f"gate/{gate}/f{i}")
+                self.assertEqual(len(xyz), 18)
+                self.assertGreaterEqual(radii(xyz).min(), clearance)
+                self.assertGreater(np.hypot(xyz[:, 0], .5*xyz[:, 2]-.866*(xyz[:, 1]-1.25)).min(), .9)
         for style in PALETTE:
             self.assertEqual(fn(style+"/live").count("#beat wf_time matches 0"), 3)
+            base = f"draw/{style}/"
             for i in range(3):
                 self.assertEqual(fn(f"draw/{style}/intro{i}").count("dust_color_transition"), 24)
                 self.assertLessEqual(fn(f"draw/{style}/orbit{i}").count("particle "), 5)
+                intro = positions(base+f"intro{i}")
+                self.assertAlmostEqual(radii(intro[:24]).max(), 1.6+.7*i, delta=.001)
+                np.testing.assert_allclose(intro[24:28, ::2], -intro[28:, ::2], atol=.001)
+                arc = positions(base+f"orbit{i}")
+                angles = np.arctan2(arc[:, 2], arc[:, 0])
+                self.assertTrue(np.all(np.diff(angles[:3]) > 0) and angles[3] > angles[4])
+                wave = radii(positions(base+f"wave{i}"))
+                np.testing.assert_allclose(wave[:24], 3.6+2.4*i, atol=.001)
+                np.testing.assert_allclose(wave[24:48], 2.7+1.8*i, atol=.001)
+            rays = radii(positions(base+"hit")[:36]).reshape(6, 6)
+            self.assertTrue((np.diff(rays, axis=1) > .4).all())
+            shell = positions(base+"end8")[:56] - [0, 5, 0]
+            np.testing.assert_allclose(np.linalg.norm(shell, axis=1), 4.75, atol=.001)
+            self.assertEqual(positions(base+"end16")[:, 1].max(), 12)
             self.assertEqual(fn(f"draw/{style}/end8").count("dust_color_transition"), 56)
             for age in (0, 4, 8, 16):
                 self.assertIn(f"wf_age matches {age} run", fn(style+"/end"))
