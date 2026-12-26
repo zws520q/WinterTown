@@ -40,7 +40,7 @@
       "subtitle": "摆放整盘烤鸡，持空碗右键盛出 4 份盘装烤鸡",
       "icon": "farmersdelight:roast_chicken_block",
       "x": -2.5,
-      "y": 3.5,
+      "y": 2.75,
       "dependencies": [
         "2010000000000601"
       ],
@@ -64,7 +64,7 @@
       "shape": "hexagon",
       "size": 1.5,
       "x": 0.0,
-      "y": 0.0,
+      "y": -0.25,
       "description": [
         "用砖块、铁锭和营火合成炉灶，上方摆放厨锅。右键厨锅在上方 6 格放食材、容器格放空碗，无需另加燃料即可炖汤；饮用后获得舒适效果，饥饿值不空时持续自然回血并抵抗饥饿与虚弱。",
         "对应原版进度可得 20 经验，由此向农田、盛宴、茶酒与垂钓四路展开。"
@@ -172,7 +172,7 @@
       "subtitle": "食材放上砧板，持刀右键切配增产，持斧剥树皮",
       "icon": "farmersdelight:cutting_board",
       "x": -2.5,
-      "y": 1.5,
+      "y": 1.0,
       "dependencies": [
         "2010000000000701"
       ],
@@ -194,7 +194,7 @@
       "subtitle": "在厨锅中炖煮牛肉炖，提供舒适续航效果",
       "icon": "farmersdelight:beef_stew",
       "x": -5.0,
-      "y": 1.5,
+      "y": 1.0,
       "dependencies": [
         "2010000000000601"
       ],
@@ -216,7 +216,7 @@
       "subtitle": "采集疣猪兽腰肉、爆弹椒与烟药竹制作下界料理",
       "icon": "mynethersdelight:cooked_loin",
       "x": -5.0,
-      "y": 3.5,
+      "y": 2.75,
       "dependencies": [
         "2010000000000901"
       ],
@@ -353,7 +353,7 @@
       "subtitle": "合成钓具箱改装金属鱼竿，在各群系钓起三十种特色鱼",
       "icon": "aquaculture:tackle_box",
       "x": 2.5,
-      "y": 1.5,
+      "y": 1.0,
       "dependencies": [
         "2010000000000701"
       ],
@@ -375,7 +375,7 @@
       "subtitle": "绿条节奏拉鱼手感更佳，可配软木、陷阱与声呐浮标",
       "icon": "stardew_fishing:cork_bobber",
       "x": 5.0,
-      "y": 1.5,
+      "y": 1.0,
       "dependencies": [
         "2010000000001101"
       ],
@@ -396,7 +396,7 @@
       "subtitle": "将鱿鱼须、守卫者肉与三十种渔获烹成高回复海鲜菜",
       "icon": "oceansdelight:baked_tentacle_on_a_stick",
       "x": 5.0,
-      "y": 3.5,
+      "y": 2.75,
       "dependencies": [
         "2010000000001201"
       ],
@@ -418,7 +418,7 @@
       "subtitle": "书配胡萝卜合食物清单，吃新菜十档最高永久加 10 心",
       "icon": "solcarrot:food_book",
       "x": 2.5,
-      "y": 3.5,
+      "y": 2.75,
       "dependencies": [
         "2010000000001101"
       ],
@@ -440,7 +440,7 @@
       "subtitle": "一人掌勺全镇涨血，备齐热汤、茶饮与盛宴迎战高星首领",
       "icon": "farmersdelight:honey_glazed_ham_block",
       "x": 3.75,
-      "y": 5.25,
+      "y": 4.25,
       "dependencies": [
         "2010000000000B01",
         "2010000000001301"
