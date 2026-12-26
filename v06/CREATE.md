@@ -13,7 +13,7 @@ python -B tools/test_v06_create_blueprints.py -v
 python -B tools/v06_create_previews.py C:\Users\hp\WinterTownLab\v06-blueprints\create-previews
 ```
 
-离线复核去掉 `--live` 即可。生成新原型使用 `generate --source <空目录绝对路径>`。校验和生成使用 Python 3.11 以上标准库。预览另需 Pillow 和微软雅黑，也可用 `--font` 指定中文字体。俯视图只画各列最高方块，两个等轴测视角按功能着色，方块朝向以 NBT 为准。
+离线复核去掉 `--live` 即可。生成新原型使用 `generate --source <空目录绝对路径>`。校验和生成使用 Python 3.11 以上标准库。预览另需 Pillow 和微软雅黑，也可用 `--font` 指定中文字体。主图用引线标出设备，分区俯视图上北右东，局部拆解图放大关键机构。为看清内部结构，图中省略部分遮挡，设备图标和局部拆解不按比例。箭头表示设备朝向或建议运行方向，实际摆放以 NBT 为准。
 
 ## 交付索引
 
