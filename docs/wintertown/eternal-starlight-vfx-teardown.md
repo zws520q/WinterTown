@@ -36,3 +36,13 @@
 |诡厄巫法|紫红瓣状符环，内外半径错位|低音与微失谐尾波|
 
 视觉层按玩家筛选，静音和仅音效沿用旧标签。沉静期每六刻只留一个环境点。局部短音按声源定位，领域不循环播放背景音乐。验收重点为同场不同开关、跨维取消、同时过双线、同种多目标、王冠奖励和卸载重载。
+
+## 实现与复核
+
+- `v05/wintertown_adventure/data/minecraft/tags/functions` 先跑原包，再跑 wintertown_fx。个人开关沿用完整、仅声音、静音三档。新层不修改 wt_mode 或 wt_fx_toggle。玩家进入任一目标维度时 changed_dimension 进度自行撤销，随后 0–40 刻每 4 刻取一帧，换维取消。入维单帧最多 24 粒，常驻每 6 刻 1 粒。
+- 首次发现 36 格内非旁观、未静音玩家时觉醒。48 格内每个实体每刻只处理一次，领域每 6 刻 5 粒。按观看者预扣整帧开销，每人每刻最多 104 个新增战斗粒子，超出即跳过该帧。入维同时发生时两层合计最多 128 个。原包、其他模组、客户端粒子寿命和二次渲染不计入该数。
+- Health 和 attribute get minecraft:generic.max_health 同取千分单位，后者包括属性修饰器。每 3 刻比较交叉乘积，避免先做整数百分比截断。最大生命超过 21474.836 时跳过乘法以防计分板溢出。连过两线排队播放，回血不重置标签。重创取两次采样之间的净损失，冷却 9 刻。
+- 1.20.1 的 player_killed_entity 奖励函数在击杀者上下文执行。每个被跟踪实体拥有专属编号，临时 marker 每刻跟随，击杀时匹配类型、编号和存活状态，以最近一次采样位置演出。高速位移可相差一刻。没有有效定位、玩家归属击杀或附近观众时不补播，避免把玩家坐标当死亡点。未刷新的定位点在清理时删除，星爆在第 16 刻后删除，卸载期间不强制加载，重载按游戏时间过期。王冠只认带 wt_echo 的凋灵骷髅。
+- 天境附属在 `data/wintertown_fx/tags/entity_types/aether_bosses.json` 的 values 加入一个注册 ID 即继承天境色板、通用副标题和全部阶段。tracked_bosses 通过嵌套标签引用它，生成器读取并保留手工条目。灾变与诡厄巫法属于派系，没有虚构入维 ID。
+- 在仓库根用 `py -3 -B tools/test_v06_vfx.py -v` 校验。可通过 WT_VFX_CLIENT、WT_VFX_SERVER、WT_VFX_JAVA 指定客户端版本目录、原版 1.20.1 服务端整包和 Java 17。Brigadier 只解析语法，模组实体及方块参数在内存中用同类原版项代入。实体另查实装注册类、语言键及已有 s6 注册表。测试不启动服务端。
+- 生成预览用 `py -3 -B tools/v06_showcase.py C:\Users\hp\WinterTownLab\v06-vfx`。数据和音效生成器分别为 tools/v06_vfx.py 与 tools/v06_sound.py，参数为临时 data 和 assets/wintertown 输出目录。需要 Python、NumPy、Pillow、FFmpeg、ffprobe 和微软雅黑。
