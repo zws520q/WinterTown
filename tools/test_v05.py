@@ -45,7 +45,7 @@ class Adventure(unittest.TestCase):
             shutil.copytree(alpha.BOOK, book)
             v05_book.overlay(book)
             ch = read_json(book / "chapters/b00.snbt")
-            self.assertEqual(len(ch["quests"]), 37)
+            self.assertEqual(len(ch["quests"]), 40)
             self.assertEqual(len(ch["quest_links"]), 7)
             hub = read_json(book / "chapters/l00.snbt")
             self.assertEqual(len(hub["quest_links"]), 9)
@@ -56,7 +56,7 @@ class Adventure(unittest.TestCase):
                              (alpha.BOOK / "chapters/b00.snbt").read_bytes())
             stars = {q["id"]: q["y"] for q in ch["quests"]}
             self.assertEqual([stars[f"300000000000004{i}"] for i in range(1, 5)], list(v05_book.ROWS))
-            self.assertEqual(len({q["id"] for q in ch["quests"]} & policy.GRANTS["b00"].keys()), 31)
+            self.assertEqual(len({q["id"] for q in ch["quests"]} & policy.GRANTS["b00"].keys()), 34)
 
     def test_graph(self):
         chapters = {"a": {"quests": [{"id": "1", "x": 0, "y": 0},

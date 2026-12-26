@@ -141,7 +141,7 @@ class AlphaTests(unittest.TestCase):
         with patch.object(alpha, "copy_check", wraps=alpha.copy_check) as checked:
             alpha.check_book()
             self.assertGreaterEqual(checked.call_count, len(alpha.CHAPTERS))
-        self.assertEqual(alpha.check_book(), 1042)
+        self.assertEqual(alpha.check_book(), 1074)
         for side, size in (("client", 56), ("server", 53)):
             mods = alpha.inventory(side)
             self.assertEqual(len(mods), size)
@@ -150,7 +150,7 @@ class AlphaTests(unittest.TestCase):
     def test_source_chapters_and_quest_layout(self):
         chapters = sorted((alpha.BOOK / "chapters").glob("*.snbt"))
         self.assertEqual(len(chapters), 18)
-        self.assertEqual(sum(map(len, alpha.GRANTS.values())), 55)
+        self.assertEqual(sum(map(len, alpha.GRANTS.values())), 58)
         # Boss grants have alternative allowed items. Count the actual quest rewards.
         rewards = 0
         for path in chapters:
@@ -171,7 +171,7 @@ class AlphaTests(unittest.TestCase):
                 xy = node["x"], node["y"]
                 self.assertNotIn(xy, positions, f"{path.name}: overlapping node {node['id']} at {xy}")
                 positions.add(xy)
-        self.assertEqual(rewards, 65)
+        self.assertEqual(rewards, 68)
 
     def test_legacy_quest_ids_and_parents(self):
         # Frozen from e2beeca. Keep this test usable without Git history.
@@ -190,7 +190,7 @@ class AlphaTests(unittest.TestCase):
                     current[task["id"]] = "task:" + quest["id"]
                 for reward in quest.get("rewards", []):
                     current[reward["id"]] = "reward:" + quest["id"]
-        self.assertEqual(len(current), 2243)
+        self.assertEqual(len(current), 2310)
         baseline = pack.read_json(Path(__file__).with_name("v052_quest_ids.json"))
         self.assertEqual(len(baseline), 2243)
         self.assertTrue(baseline.items() <= current.items())

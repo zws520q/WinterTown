@@ -15,7 +15,7 @@ def overlay(book):
                 f"Staged quest drift: {src.name}")
     ch = read_json(book / "chapters/b00.snbt")
     rows = {q["id"]: q["y"] for q in ch["quests"]}
-    require(len(rows) == 37 and tuple(rows.get(f"300000000000004{i}") for i in range(1, 5))
+    require(len(rows) == 40 and tuple(rows.get(f"300000000000004{i}") for i in range(1, 5))
             == ROWS, "B00 stars")
     routes = {(link["x"], link["y"]): link["linked_quest"] for link in ch["quest_links"]}
     life = read_json(book / "chapters/l00.snbt")["quests"][0]["id"]

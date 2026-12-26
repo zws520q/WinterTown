@@ -455,6 +455,138 @@
           "title": "确认已备好战前饮食补给"
         }
       ]
+    },
+    {
+      "id": "2010000000001601",
+      "title": "森罗厨房 · 生火开灶",
+      "subtitle": "挑一面通风的墙，留出两口锅的位置",
+      "icon": "kaleidoscope_cookery:stove",
+      "x": 7.5,
+      "y": -0.5,
+      "description": [
+        "用八块圆石围住一堆营火做炉灶。用六枚铁锭摆满上两行，底行正中再放一枚，做出炒锅。把锅架在点燃的炉灶上方，旁边留块台面切菜。"
+      ],
+      "tasks": [
+        {
+          "id": "2010000000001602",
+          "type": "item",
+          "item": "kaleidoscope_cookery:stove",
+          "consume_items": false
+        }
+      ],
+      "dependencies": [
+        "2010000000000301"
+      ]
+    },
+    {
+      "id": "2010000000001701",
+      "title": "一块菜板备三份肉",
+      "subtitle": "备好菜刀，留出生熟食各自的位置",
+      "icon": "kaleidoscope_cookery:chopping_board",
+      "x": 9.5,
+      "y": -0.5,
+      "description": [
+        "用六块木质压力板排成两行做菜板。放上一块生猪排，用菜刀切四次，收下三份生五花肉。另把油壶放在石磨下方，给磨油留好接油处。"
+      ],
+      "tasks": [
+        {
+          "id": "2010000000001702",
+          "type": "item",
+          "item": "kaleidoscope_cookery:chopping_board",
+          "consume_items": false
+        }
+      ],
+      "dependencies": [
+        "2010000000001601"
+      ]
+    },
+    {
+      "id": "2010000000001801",
+      "title": "第一碗蛋炒饭",
+      "subtitle": "油热下料，挥铲三次再等米饭炒熟",
+      "icon": "kaleidoscope_cookery:egg_fried_rice",
+      "x": 9.5,
+      "y": 1.5,
+      "description": [
+        "从左上到右下斜放铁锭、铁粒和木棍做锅铲。用锅铲右击盛有油脂的搪瓷盆子取油，给热炒锅添油。按标准食谱放两枚鸡蛋和一份熟米饭，翻炒三次，炒熟后用碗盛出。"
+      ],
+      "tasks": [
+        {
+          "id": "2010000000001802",
+          "type": "item",
+          "item": "kaleidoscope_cookery:egg_fried_rice",
+          "consume_items": false
+        }
+      ],
+      "dependencies": [
+        "2010000000001701"
+      ]
+    },
+    {
+      "id": "2010000000001901",
+      "title": "小火守一锅汤",
+      "subtitle": "先加汤底，最后盖上汤锅盖",
+      "icon": "kaleidoscope_cookery:stockpot",
+      "x": 7.5,
+      "y": 1.5,
+      "description": [
+        "在另一处热源上方架汤锅。照选好的汤谱先加汤底，再放食材，核对无误才盖上汤锅盖。趁炖煮时布置餐桌，等烹饪完成揭盖取餐。"
+      ],
+      "tasks": [
+        {
+          "id": "2010000000001902",
+          "type": "item",
+          "item": "kaleidoscope_cookery:stockpot",
+          "consume_items": false
+        }
+      ],
+      "dependencies": [
+        "2010000000001601"
+      ]
+    },
+    {
+      "id": "2010000000001A01",
+      "title": "一笼热包子",
+      "subtitle": "给蒸笼封顶，让蒸汽留在笼里",
+      "icon": "kaleidoscope_cookery:steamer",
+      "x": 7.5,
+      "y": 3.5,
+      "description": [
+        "把蒸笼架在热源上，从顶部放入裹馅面食，封顶开蒸。同一热源最多供八层蒸笼。等熟透再揭盖，逐层取下蒸笼，留五个包子摆盘。"
+      ],
+      "tasks": [
+        {
+          "id": "2010000000001A02",
+          "type": "item",
+          "item": "kaleidoscope_cookery:steamer",
+          "consume_items": false
+        }
+      ],
+      "dependencies": [
+        "2010000000001901"
+      ]
+    },
+    {
+      "id": "2010000000001B01",
+      "title": "围桌分食与加血",
+      "subtitle": "把热包子摆上桌，轮换没尝过的菜",
+      "icon": "kaleidoscope_cookery:baozi_plate",
+      "x": 9.5,
+      "y": 3.5,
+      "description": [
+        "五个包子加一只碗无序合成一盘包子，摆上公共餐桌。森罗厨房有 105 种可食物品，其中 101 种计入胡萝卜版的加血进度。每个人都要亲自尝新，重复吃同一种不会多算，摆盘本身也不加血。"
+      ],
+      "tasks": [
+        {
+          "id": "2010000000001B02",
+          "type": "item",
+          "item": "kaleidoscope_cookery:baozi_plate",
+          "consume_items": false
+        }
+      ],
+      "dependencies": [
+        "2010000000001A01"
+      ]
     }
   ],
   "quest_links": [

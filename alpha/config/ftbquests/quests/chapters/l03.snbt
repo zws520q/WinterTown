@@ -211,6 +211,118 @@
           "consume_items": false
         }
       ]
+    },
+    {
+      "id": "2030000000000C01",
+      "title": "大投影 · 从选图到落地",
+      "subtitle": "在按键设置里找到投影主菜单，先检查按键冲突",
+      "icon": "minecraft:spyglass",
+      "x": -7,
+      "y": 1.5,
+      "description": [
+        "22 套蓝图已放在蓝图根目录，机械动力蓝图桌和大投影都能直接选，无需手动复制。",
+        "打开投影主菜单，点「加载原理图」，按下列文件名选图，勾选「创建放置」后加载。对齐地面和入口，照虚影从底层往上搭。重进世界若投影消失，重新加载即可。"
+      ],
+      "tasks": [
+        {
+          "id": "2030000000000C02",
+          "type": "checkmark",
+          "title": "已选图并对齐地面"
+        }
+      ],
+      "dependencies": [
+        "2030000000000801"
+      ]
+    },
+    {
+      "id": "2030000000000D01",
+      "title": "居家 · 林间与水岸",
+      "subtitle": "把入户石阶接上村道，栈桥朝向湖面",
+      "icon": "minecraft:spruce_log",
+      "x": -7,
+      "y": -0.5,
+      "description": [
+        "北欧原木暖冬木屋，石基陡顶，双人安家。 wt_a01_nordic_cabin.nbt",
+        "湖畔高脚钓鱼小屋与栈桥，木桩架高，垂钓歇脚。 wt_a09_lakeside_fishing_pier.nbt"
+      ],
+      "tasks": [
+        {
+          "id": "2030000000000D02",
+          "type": "checkmark",
+          "title": "已选好蓝图和建造地点"
+        }
+      ],
+      "dependencies": [
+        "2030000000000C01"
+      ]
+    },
+    {
+      "id": "2030000000000E01",
+      "title": "生产 · 农床与灶火",
+      "subtitle": "让暖房和酒馆共用一条送菜小径",
+      "icon": "minecraft:campfire",
+      "x": -9,
+      "y": 1.5,
+      "description": [
+        "拱顶冬日玻璃暖房，云杉拱肋，双排育苗。 wt_a02_winter_greenhouse.nbt",
+        "小镇暖冬酒馆与厨房，半木白墙，围桌聚餐。 wt_a03_tavern_kitchen.nbt"
+      ],
+      "tasks": [
+        {
+          "id": "2030000000000E02",
+          "type": "checkmark",
+          "title": "已选好蓝图和建造地点"
+        }
+      ],
+      "dependencies": [
+        "2030000000000C01"
+      ]
+    },
+    {
+      "id": "2030000000000F01",
+      "title": "生产 · 工匠街",
+      "subtitle": "先留检修通道，再把工坊和货廊连起来",
+      "icon": "minecraft:anvil",
+      "x": -7,
+      "y": 3.5,
+      "description": [
+        "红砖蒸汽机械工坊，锯齿铜顶，安放产线。 wt_a04_steampunk_workshop.nbt",
+        "匠魂红砖铁匠锻造铺，砖烟道，预留锻造区。 wt_a06_tinkers_smithy.nbt",
+        "城镇中央大仓与交易大厅，彩篷货廊，存货摆摊。 wt_a08_central_warehouse.nbt"
+      ],
+      "tasks": [
+        {
+          "id": "2030000000000F02",
+          "type": "checkmark",
+          "title": "已选好蓝图和建造地点"
+        }
+      ],
+      "dependencies": [
+        "2030000000000C01"
+      ]
+    },
+    {
+      "id": "2030000000001001",
+      "title": "地标 · 从站台到广场",
+      "subtitle": "站台迎客，广场集合，塔尖指路",
+      "icon": "minecraft:bell",
+      "x": -5,
+      "y": 3.5,
+      "description": [
+        "冬日时钟列车站台，铜钟雨棚，候车换乘。 wt_a05_clock_train_station.nbt",
+        "星穹尖顶魔法塔，紫晶尖顶，登高观星。 wt_a07_starlight_magic_tower.nbt",
+        "冬日小镇中心广场与钟楼喷泉，八角叠泉，集合认路。 wt_a10_town_plaza_fountain.nbt"
+      ],
+      "tasks": [
+        {
+          "id": "2030000000001002",
+          "type": "checkmark",
+          "title": "已选好蓝图和建造地点"
+        }
+      ],
+      "dependencies": [
+        "2030000000000C01"
+      ]
     }
   ],
   "tags": [

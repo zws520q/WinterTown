@@ -39,7 +39,7 @@ FORBIDDEN = re.compile(
 
 
 def check_grants(grants):
-    bosses = [*range(2, 9), *range(10, 21), *range(32, 40), *range(48, 53)]
+    bosses = [*range(2, 9), *range(10, 24), *range(32, 40), *range(48, 53)]
     valid = {"b00": {f"30000000000000{i:02X}" for i in bosses},
              **{f"c0{n}": {f"40{n}000000000F00{i}" for i in range(1, 5)} for n in range(1, 5)}}
     require(grants.keys() == valid.keys(), "Unexpected reward chapter")

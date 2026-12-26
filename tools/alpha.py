@@ -22,6 +22,15 @@ ADDONS = {"ftb-library-forge-2001.2.9.jar", "ftb-teams-forge-2001.3.2.jar",
           "ftb-quests-forge-2001.4.18.jar", "EternalStarlight-0.9.2.jar"}
 
 
+# The three single-criterion player_killed_entity advancements in the pinned
+# add-ons are shared by the adventure chapter and the boss matrix.
+AETHER_KILLS = {
+    "ancient_aether:laboratory_dungeon": {"1020000000000012", "3000000000000015"},
+    "deep_aether:brass_dungeon": {"1020000000000014", "3000000000000016"},
+    "lost_aether_content:platinum_dungeon": {"1020000000000016", "3000000000000017"},
+}
+
+
 def check_book(book=BOOK, *, adventure=False):
     """Keep a JSON-compatible SNBT subset so CI can check the graph without a game."""
     data = read_json(book / "data.snbt")
@@ -95,6 +104,8 @@ def check_book(book=BOOK, *, adventure=False):
                 kind = task["type"]
                 require(task.get("consume_items", False) is False, f"Consumes items: {key}")
                 if kind == "advancement":
+                    if key in AETHER_KILLS.get(task[kind], ()):
+                        continue
                     ns, _, path_id = task[kind].partition(":")
                     require(ns == "wintertown_adventure" and re.fullmatch("[a-z0-9_/]+", path_id)
                             and not path_id.startswith("/") and
@@ -113,7 +124,7 @@ def check_book(book=BOOK, *, adventure=False):
     expected = {chapters[f"a0{i}"]["quests"][0]["id"] for i in range(1, 7)}
     approved = {(c, q) for c in GRANTS for q in GRANTS[c]}
     rewards = sum(len(q.get("rewards", [])) for ch in chapters.values() for q in ch["quests"])
-    require(len(approved) == 55 and rewards == 65, "Expected 55 nodes and 65 manual rewards")
+    require(len(approved) == 58 and rewards == 68, "Expected 58 nodes and 68 manual rewards")
     hub = chapters["l00"]
     require(hub["id"] == "2000000000000000" and hub["order_index"] == 0, "L00 identity")
     expected.add(hub["quests"][0]["id"])
@@ -121,7 +132,7 @@ def check_book(book=BOOK, *, adventure=False):
                for k in ("g00", "b00", "l01", "l02", "l03", "l04", "l05", "c03", "c04")}
     require(len(hub["quest_links"]) == 9 and
             targets == {link["linked_quest"] for link in hub["quest_links"]}, "L00 routes")
-    require(count == 1042 and len(ids) == 2243, "Unexpected quest or ID count")
+    require(count == 1074 and len(ids) == 2310, "Unexpected quest or ID count")
     require(len(routes) == len(expected) and set(routes) == expected, "Broken B00 navigation")
     require(granted == approved, "Missing approved manual rewards")
     return count

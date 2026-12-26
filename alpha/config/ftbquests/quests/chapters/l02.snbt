@@ -200,7 +200,7 @@
     {
       "id": "2020000000001301",
       "title": "蓝图桌投影与蓝图加农炮",
-      "subtitle": "六套预置蓝图复制到根目录即可投影手搭或自动打印",
+      "subtitle": "蓝图桌直接选图，按投影手搭或用加农炮打印",
       "icon": "create:schematic_table",
       "x": -5.0,
       "y": -3.5,
@@ -208,7 +208,7 @@
         "2020000000000601"
       ],
       "description": [
-        "本包预置六套入门蓝图对应双水车、四合一工坊、刷铁机、面包坊、蛙港仓与蒸汽锅炉。将所需 .nbt 从 schematics/wintertown_starter/ 复制一份到 schematics/ 根目录即可在蓝图桌选中打印。",
+        "新版 12 套机械蓝图与 10 套建筑蓝图已平铺在 schematics/ 根目录，机械动力蓝图桌和大投影均可直接选用，无需复制文件。",
         "写入空白蓝图后右键地面摆放投影可照虚影手搭，放入蓝图加农炮配火药与原料箱可自动建造。"
       ],
       "tasks": [
@@ -758,6 +758,160 @@
           "item": "copycats:copycat_block",
           "consume_items": false
         }
+      ]
+    },
+    {
+      "id": "2020000000001C01",
+      "title": "大投影 · 从选图到落地",
+      "subtitle": "在按键设置里找到投影主菜单，先检查按键冲突",
+      "icon": "minecraft:spyglass",
+      "x": -5,
+      "y": -5.5,
+      "description": [
+        "22 套蓝图已放在蓝图根目录，机械动力蓝图桌和大投影都能直接选，无需手动复制。",
+        "打开投影主菜单，点「加载原理图」，按下列文件名选图，勾选「创建放置」后加载。对齐地面和入口，照虚影从底层往上搭。重进世界若投影消失，重新加载即可。"
+      ],
+      "tasks": [
+        {
+          "id": "2020000000001C02",
+          "type": "checkmark",
+          "title": "已选图并对齐地面"
+        }
+      ],
+      "dependencies": [
+        "2020000000001301"
+      ]
+    },
+    {
+      "id": "2020000000001D01",
+      "title": "前期一 · 水车与工坊",
+      "subtitle": "从动力塔引一根轴到基础工坊",
+      "icon": "create:large_water_wheel",
+      "x": -7.25,
+      "y": -5.5,
+      "description": [
+        "双层水车动力塔，同侧放水，给工坊供转速。 wt_c01_waterwheel_tower.nbt",
+        "四合一基础工坊，接入冲压、搅拌、研磨和锯切。 wt_c02_4in1_workshop.nbt"
+      ],
+      "tasks": [
+        {
+          "id": "2020000000001D02",
+          "type": "checkmark",
+          "title": "已选好蓝图和建造地点"
+        }
+      ],
+      "dependencies": [
+        "2020000000001C01"
+      ]
+    },
+    {
+      "id": "2020000000001E01",
+      "title": "前期二 · 铁粒与面包",
+      "subtitle": "给第一间工坊备铁，也给工人备饭",
+      "icon": "minecraft:bread",
+      "x": -9.5,
+      "y": -5.5,
+      "description": [
+        "全自动刷石刷铁线，钻取圆石，磨碎再洗出铁粒。 wt_c03_cobble_iron_mill.nbt",
+        "小麦面粉面包线，收麦磨粉，接续烘焙。 wt_c04_wheat_flour_bakery.nbt"
+      ],
+      "tasks": [
+        {
+          "id": "2020000000001E02",
+          "type": "checkmark",
+          "title": "已选好蓝图和建造地点"
+        }
+      ],
+      "dependencies": [
+        "2020000000001D01"
+      ]
+    },
+    {
+      "id": "2020000000001F01",
+      "title": "中期一 · 木炭与合金",
+      "subtitle": "从可再生原料做起，逐段试跑",
+      "icon": "minecraft:charcoal",
+      "x": -9.5,
+      "y": -3.5,
+      "description": [
+        "旋转树场与木炭窑，伐木补苗，烧制木炭。 wt_c05_tree_charcoal_farm.nbt",
+        "安山合金自动线，洗出铁粒供合金生产。 wt_c06_andesite_alloy_line.nbt"
+      ],
+      "tasks": [
+        {
+          "id": "2020000000001F02",
+          "type": "checkmark",
+          "title": "已选好蓝图和建造地点"
+        }
+      ],
+      "dependencies": [
+        "2020000000001E01"
+      ]
+    },
+    {
+      "id": "2020000000002001",
+      "title": "中期二 · 粉碎与装配",
+      "subtitle": "先看两轮转向，再接入加热段",
+      "icon": "create:crushing_wheel",
+      "x": -11.75,
+      "y": -3.5,
+      "description": [
+        "双粉碎轮与九宫格合成站，两轮向内碾碎，另接自动合成。 wt_c07_crushing_crafter_station.nbt",
+        "烈焰黄铜与精密构件装配线，加热炼黄铜，装配精密构件。 wt_c08_brass_blaze_foundry.nbt"
+      ],
+      "tasks": [
+        {
+          "id": "2020000000002002",
+          "type": "checkmark",
+          "title": "已选好蓝图和建造地点"
+        }
+      ],
+      "dependencies": [
+        "2020000000001F01"
+      ]
+    },
+    {
+      "id": "2020000000002101",
+      "title": "后期一 · 蛙港与大仓",
+      "subtitle": "先用一只包裹试通往返",
+      "icon": "create:item_vault",
+      "x": -9.5,
+      "y": -1.5,
+      "description": [
+        "蛙港包裹收发站，绑定链路，按地址寄件。 wt_c09_frogport_depot.nbt",
+        "中央大仓与全库检索中心，合并库存，集中查货。 wt_c10_vault_stock_center.nbt"
+      ],
+      "tasks": [
+        {
+          "id": "2020000000002102",
+          "type": "checkmark",
+          "title": "已选好蓝图和建造地点"
+        }
+      ],
+      "dependencies": [
+        "2020000000001F01"
+      ]
+    },
+    {
+      "id": "2020000000002201",
+      "title": "后期二 · 蒸汽供能",
+      "subtitle": "另备水源和燃料，先看水泵箭头",
+      "icon": "create:steam_engine",
+      "x": -11.75,
+      "y": -1.5,
+      "description": [
+        "四级蒸汽锅炉，先供水再点火，带动小厂。 wt_c11_steam_boiler_t4.nbt",
+        "九级蒸汽动力站，三路供水，集中驱动大厂。 wt_c12_steam_powerhouse_t9.nbt"
+      ],
+      "tasks": [
+        {
+          "id": "2020000000002202",
+          "type": "checkmark",
+          "title": "已选好蓝图和建造地点"
+        }
+      ],
+      "dependencies": [
+        "2020000000002101"
       ]
     }
   ],
