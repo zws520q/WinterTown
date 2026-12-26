@@ -58,11 +58,25 @@ BLUEPRINT = re.compile(
     r"(?![A-Za-z0-9_./\\-])"
 )
 
+COMPASS = read_json(Path(__file__).parents[1] / "v06/compass.json")
+# Explorer's Compass filters the displayed name. The registry key is provenance,
+# not an alias. Require a complete, quoted search instruction in route copy.
+SEARCH = re.compile(r"(?<![A-Za-z0-9_])结构指南针搜索「([^「」\r\n]*)」(?![A-Za-z0-9_./\\-])")
+
 
 def copy_check(text, chapter=None):
     text = re.sub(r"/trigger wt_(?:crown|fx_toggle)(?![A-Za-z_])", "", text)
     # Test parentheses against the original copy even for approved L02 tokens.
     prose = BLUEPRINT.sub(" ", text) if chapter == "l02" else text
+    if "结构指南针搜索「" in prose:
+        require(chapter in {"a01", "a02", "a03", "a04", "a05", "a06", "b00"},
+                "Compass search outside adventure copy")
+
+        def search(match):
+            require(match[1] in COMPASS.values(), "Unknown compass search")
+            return " "
+        prose = SEARCH.sub(search, prose)
+        require("结构指南针搜索「" not in prose, "Malformed compass search")
     words = re.findall(r"[A-Za-zＡ-Ｚａ-ｚ]+", prose)
     require(not FORBIDDEN.search(text) and all(
         word in TERMS or re.fullmatch("[A-Z]", word) for word in words

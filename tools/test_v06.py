@@ -1,0 +1,77 @@
+"""Portable release and copy contracts. No network, server or local lab required."""
+import unittest
+
+import quest_policy as policy
+import v06
+import v051
+from pack import read_json
+
+
+class TrackOne(unittest.TestCase):
+    def test_delta(self):
+        for side, total in (("client", 120), ("server", 110)):
+            rows = v06.inventory(side)
+            self.assertEqual(len(rows), total)
+            self.assertTrue(v051.inventory(side).items() <= rows.items())
+            for m in read_json(v06.LOCK)["mods"]:
+                self.assertEqual(m["filename"] in rows, side == "client" or m["id"] in v06.SHARED)
+                self.assertRegex(m["sha512"], r"^[a-f0-9]{128}$")
+        self.assertEqual(v06.CLIENT_ONLY, {"forgematica", "mafglib"})
+        self.assertEqual(v06.SHARED, {"ancient_aether", "aether_redux", "deep_aether",
+            "lost_aether_content", "aeroblender", "terrablender", "structure_gel", "geckolib",
+            "kaleidoscope_cookery"})
+
+    def test_mutations(self):
+        for changes in (dict(sides=["client"]), dict(sha512=""), dict(loaders=["fabric"]),
+                        dict(loader="fabric"), dict(filename="../mod.jar"), dict(download="file:/x")):
+            data = read_json(v06.LOCK)
+            next(m for m in data["mods"] if m["id"] == "deep_aether").update(changes)
+            with self.assertRaises(ValueError):
+                v06.inventory("server", data)
+        for key in v06.CLIENT_ONLY:
+            data = read_json(v06.LOCK)
+            next(m for m in data["mods"] if m["id"] == key)["sides"].append("server")
+            with self.assertRaises(ValueError):
+                v06.inventory("server", data)
+
+    def test_compass(self):
+        self.assertEqual(len(policy.COMPASS), 37)
+        for key, keyword in policy.COMPASS.items():
+            self.assertRegex(key, r"^[a-z0-9_]+:[a-z0-9_/]+$")
+            policy.copy_check(f"在结构指南针搜索「{keyword}」。", "a02")
+            with self.assertRaises(ValueError):
+                policy.copy_check(f"结构指南针搜索「{key}」", "a02")
+        for name in ("Brass Dungeon", "Platinum Dungeon", "Ancient Dungeon", "Catacombs"):
+            self.assertIn(name, policy.COMPASS.values())
+            for text in (name, "结构指南针「"+name+"」", "结构指南针搜索「"+name+"s」",
+                         "结构指南针搜索「"+name+"」.x", "结构指南针搜索「"+name.lower()+"」",
+                         "（结构指南针搜索「"+name+"」）", "结构指南针搜索「"+name+"」(Boss)"):
+                with self.assertRaises(ValueError, msg=text):
+                    policy.copy_check(text, "a02")
+            with self.assertRaises(ValueError):
+                policy.copy_check("结构指南针搜索「"+name+"」", "l02")
+
+    def test_existing_copy(self):
+        for text in ("(Boss)", "Iron Ingot", "wt_01_bad.nbt", "结构指南针搜索「Iron Ingot」",
+                     "结构指南针搜索「aether:bronze_dungeon_fake」", "结构指南针搜索「假地牢」"):
+            for chapter in ("a01", "l02", None):
+                with self.assertRaises(ValueError):
+                    policy.copy_check(text, chapter)
+        policy.copy_check("使用 wt_01_waterwheel_tower.nbt。", "l02")
+
+    def test_evidence(self):
+        data = read_json(v06.LOCK.with_name("registry.json"))
+        self.assertEqual(data["compass"], policy.COMPASS)
+        self.assertEqual(data["server"], {k:v[0] for k,v in v06.inventory("server").items()})
+        self.assertEqual(set(data["dungeons"]), {"deep_aether:brass_dungeon",
+                         "ancient_aether:ancient_dungeon", "lost_aether_content:platinum_dungeon"})
+        self.assertTrue(set(data["dungeons"]) <= policy.COMPASS.keys())
+        self.assertEqual(len(data["food"]), 105)
+        self.assertEqual(set(data["probe_sha512"]), {"registry.tsv", "world.tsv", "runtime-advancements.txt"})
+        self.assertTrue(all(isinstance(n, int) and n >= 0 for n in data["food"].values()))
+        for digest in data["probe_sha512"].values():
+            self.assertRegex(digest, r"^[a-f0-9]{128}$")
+
+
+if __name__ == "__main__":
+    unittest.main()
