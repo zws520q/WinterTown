@@ -50,9 +50,18 @@ def check_grants(grants):
                                     for key, n in allowed.items()), "Unauthorized item or cap")
 
 
-def copy_check(text):
+BLUEPRINT = re.compile(
+    r"(?<![A-Za-z0-9_./\\-])"
+    r"(?:schematics/wintertown_starter/|schematics/|wt_0[1-6]_[a-z0-9_]+\.nbt|\.nbt)"
+    r"(?![A-Za-z0-9_./\\-])"
+)
+
+
+def copy_check(text, chapter=None):
     text = re.sub(r"/trigger wt_(?:crown|fx_toggle)(?![A-Za-z_])", "", text)
-    words = re.findall(r"[A-Za-zＡ-Ｚａ-ｚ]+", text)
+    # Test parentheses against the original copy even for approved L02 tokens.
+    prose = BLUEPRINT.sub(" ", text) if chapter == "l02" else text
+    words = re.findall(r"[A-Za-zＡ-Ｚａ-ｚ]+", prose)
     require(not FORBIDDEN.search(text) and all(
         word in TERMS or re.fullmatch("[A-Z]", word) for word in words
     ), f"PR #19: {text[:55]}")
@@ -63,7 +72,7 @@ def check_quest(chapter, quest, register, *, life=False):
     description = "".join(quest["description"])
     for text in (quest["title"], quest["subtitle"], description,
                  *(task.get("title", "") for task in quest["tasks"])):
-        copy_check(text)
+        copy_check(text, chapter)
     if len(quest["subtitle"]) > 36 or len(description) > 160:
         warnings.warn(f"建议拆分长文案 {key}", stacklevel=2)
     require(not {"can_repeat", "repeatable", "repeat_delay", "autoclaim_rewards",

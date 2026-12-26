@@ -18,6 +18,8 @@ def overlay(book):
     require(len(rows) == 37 and tuple(rows.get(f"300000000000004{i}") for i in range(1, 5))
             == ROWS, "B00 stars")
     routes = {(link["x"], link["y"]): link["linked_quest"] for link in ch["quest_links"]}
+    life = read_json(book / "chapters/l00.snbt")["quests"][0]["id"]
+    require(len(routes) == 7 and routes.get((-11.5, 6.5)) == life, "B00 life route")
     for i, x in enumerate(COLUMNS, 1):
         target = read_json(book / f"chapters/a0{i}.snbt")["quests"][0]["id"]
         require(routes.get((x, -6.5)) == target, f"B00 column a0{i}")

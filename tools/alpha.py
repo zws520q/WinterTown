@@ -2,7 +2,7 @@
 import argparse
 import re
 import shutil
-from quest_policy import GRANTS, check_grants, check_quest, graph_check, copy_check
+from quest_policy import GRANTS as BASE_GRANTS, LIFE, check_grants, check_life, check_quest, graph_check, copy_check
 from pathlib import Path
 
 from pack import DATA, LANG, ROOT, SHARED_CONFIGS, read_json, require, validate_lock
@@ -15,15 +15,18 @@ DIMENSIONS = {
     "a01": "eternal_starlight:starlight", "a02": "aether:the_aether",
     "a03": "undergarden:undergarden", "a04": "twilightforest:twilight_forest",
 }
-CHAPTERS = {*DIMENSIONS, "a05", "a06", "g00", "b00", "c01", "c02", "l01", "l02", "l03", "l04", "l05"}
+CHAPTERS = {*DIMENSIONS, "a05", "a06", "g00", "b00", "c01", "c02", "l00", "l01", "l02", "l03", "l04", "l05"}
+GRANTS = BASE_GRANTS | LIFE
 ADDONS = {"ftb-library-forge-2001.2.9.jar", "ftb-teams-forge-2001.3.2.jar",
           "ftb-quests-forge-2001.4.18.jar", "EternalStarlight-0.9.2.jar"}
 
 
-def check_book(book=BOOK, *, adventure=False, life=False):
+def check_book(book=BOOK, *, adventure=False):
     """Keep a JSON-compatible SNBT subset so CI can check the graph without a game."""
     data = read_json(book / "data.snbt")
-    check_grants(GRANTS)
+    from v051_book import history
+    check_grants(BASE_GRANTS)
+    check_life(LIFE)
     require(data["version"] == 13 and data["default_consume_items"] is False
             and data["default_autoclaim_rewards"] == "disabled"
             and data["default_reward_team"] is False, "Unsafe defaults")
@@ -42,10 +45,8 @@ def check_book(book=BOOK, *, adventure=False, life=False):
     group_for = {"a": exploration, "b": exploration, "l": life_group, "c": collection, "g": ""}
     files = sorted((book / "chapters").glob("*.snbt"))
     names = {p.stem for p in files}
-    require(names == (CHAPTERS | {"l00"} if life else CHAPTERS), "Unexpected chapter files")
-    if life:
-        from v051_book import history
-        history(book)
+    require(names == CHAPTERS, "Unexpected chapter files")
+    history(book)
     granted = set()
     chapters = {}
     entries, links = set(), []
@@ -55,9 +56,9 @@ def check_book(book=BOOK, *, adventure=False, life=False):
         register(ch)
         name = path.stem
         chapters[name] = ch
-        copy_check(ch["title"])
+        copy_check(ch["title"], name)
         for line in ch.get("subtitle", []):
-            copy_check(line)
+            copy_check(line, name)
         require(ch["filename"] == name, f"Filename drift: {name}")
         require(ch["group"] == group_for[name[0]], name)
         images = ch.get("images", [])
@@ -87,7 +88,7 @@ def check_book(book=BOOK, *, adventure=False, life=False):
             positions.add(xy)
             if "rewards" in q:
                 granted.add((name, key))
-            check_quest(name, q, register, life=life)
+            check_quest(name, q, register, life=True)
             for task in q["tasks"]:
                 register(task)
                 kind = task["type"]
@@ -110,17 +111,14 @@ def check_book(book=BOOK, *, adventure=False, life=False):
     routes = [l["linked_quest"] for l in chapters["b00"]["quest_links"]]
     expected = {chapters[f"a0{i}"]["quests"][0]["id"] for i in range(1, 7)}
     approved = {(c, q) for c in GRANTS for q in GRANTS[c]}
-    require(len(approved) == 39, "Baseline grants")
-    if life:
-        from quest_policy import LIFE
-        hub = chapters["l00"]
-        require(hub["id"] == "2000000000000000" and hub["order_index"] == 0, "L00 identity")
-        expected.add(hub["quests"][0]["id"])
-        targets = {chapters[k]["quests"][0]["id"] for k in ("b00", "l01", "l02", "l03", "l04", "l05")}
-        require(targets <= {link["linked_quest"] for link in hub["quest_links"]}, "L00 routes")
-        approved.update(("l02", q) for q in LIFE["l02"])
-    else:
-        require(count == 594 and len(ids) == 1290, "Unexpected quest or ID count")
+    require(len(approved) == 47, "Expected 39 baseline and 8 life grants")
+    hub = chapters["l00"]
+    require(hub["id"] == "2000000000000000" and hub["order_index"] == 0, "L00 identity")
+    expected.add(hub["quests"][0]["id"])
+    targets = {chapters[k]["quests"][0]["id"] for k in ("g00", "b00", "l01", "l02", "l03", "l04", "l05")}
+    require(len(hub["quest_links"]) == 7 and
+            targets == {link["linked_quest"] for link in hub["quest_links"]}, "L00 routes")
+    require(count == 614 and len(ids) == 1365, "Unexpected quest or ID count")
     require(len(routes) == len(expected) and set(routes) == expected, "Broken B00 navigation")
     require(granted == approved, "Missing approved manual rewards")
     return count

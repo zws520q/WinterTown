@@ -1,8 +1,7 @@
-"""Validate the frozen parent map and optional life expansion without activating rewards."""
+"""Validate the frozen parent map and the active life expansion."""
 from pathlib import Path
 
 import alpha
-import quest_policy
 from pack import read_json, require
 
 
@@ -33,9 +32,4 @@ def history(book):
 
 
 def check(book=alpha.BOOK):
-    quest_policy.check_life(quest_policy.LIFE)
-    ids = history(book)
-    if not (book / "chapters/l00.snbt").exists():
-        require(len(ids) == 1290, "Unexpected pre-expansion IDs")
-        return alpha.check_book(book)
-    return alpha.check_book(book, life=True)
+    return alpha.check_book(book)
