@@ -439,8 +439,8 @@
       "title": "战前盛宴反哺远征",
       "subtitle": "一人掌勺全镇涨血，备齐热汤、茶饮与盛宴迎战高星首领",
       "icon": "farmersdelight:honey_glazed_ham_block",
-      "x": 7.5,
-      "y": 2.5,
+      "x": 3.75,
+      "y": 5.25,
       "dependencies": [
         "2010000000000B01",
         "2010000000001301"

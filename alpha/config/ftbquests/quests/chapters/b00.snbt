@@ -36,7 +36,7 @@
       "subtitle": "主世界星光遗迹切磋，掉落先知球体与漠光石板",
       "icon": "eternal_starlight:orb_of_prophecy",
       "x": -8.5,
-      "y": -4.5,
+      "y": -3.25,
       "description": [
         "右键星光遗迹中的守门人开始切磋，躲开冲锋与锤击后反击，切磋不会致命。获胜掉落先知球体与漠光石板，结束后不要选择请他离开。"
       ],
@@ -64,7 +64,7 @@
       "title": "星光 2 · 星光傀儡",
       "subtitle": "傀儡锻造厂，充能时熄灭四周全部能量方块破防",
       "icon": "eternal_starlight:oxidized_golem_steel_ingot",
-      "x": -8.5,
+      "x": -10.0,
       "y": -1.5,
       "dependencies": [
         "3000000000000002"
@@ -97,7 +97,7 @@
       "subtitle": "诅咒花园，打火石点火破减伤，撕咬前兆举盾反震",
       "icon": "eternal_starlight:moonring_bow",
       "x": -8.5,
-      "y": 1.5,
+      "y": 0.25,
       "dependencies": [
         "3000000000000002"
       ],
