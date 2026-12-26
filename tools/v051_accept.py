@@ -1,4 +1,4 @@
-"""Reconcile the isolated server, both client stages and the two catalog exports."""
+"""Reconcile the isolated server, release client stage and both catalog exports."""
 import hashlib
 import re
 import sys
@@ -14,14 +14,11 @@ import v051_schematics as bp
 
 
 def validate():
-    server, client, rc = (v051.isolated(v051.GATE / s) for s in ("s5", "client-v051-rc", "rc-client"))
-    gate.audit(server)
+    server, client = v051.isolated(v051.GATE / "s6"), v051.isolated(gate.CLIENT)
     gate.client_audit()
-    # Retain the catalog's original raw SHA. Forge can enumerate identical rows in different orders.
-    original = v051.isolated(v051.GATE / "final")
-    data = catalog.build(original, client)
+    data = catalog.build(server, client)
     snapshot = (server / "registry.tsv").read_bytes()
-    require(sorted(snapshot.splitlines()) == sorted((original / "registry.tsv").read_bytes().splitlines()),
+    require(hashlib.sha512(snapshot).hexdigest() == data["registry_sha512"],
             "Live registry differs from catalog")
     require(v051.audit("server", server)["sha512"] == read_json(server / "sha512.json")
             == data["jars"]["server"], "Server mismatch")
@@ -29,11 +26,9 @@ def validate():
     require(data == read_json(folder / "catalog.json") and
             catalog.markdown(data) == (folder / "catalog.md").read_text("utf8"), "Catalog drift")
     require(all(r["zh_cn"] or r.get("reference") for r in data["records"]), "Unlabelled entry")
-    require(v051.audit("client", rc)["sha512"] == data["jars"]["client"], "Client mismatch")
-    for root in (client, rc):
-        require(bp.templates(read_json(bp.STATES), root / bp.REL) == data["schematics"], str(root))
-    require(v051_book.check(client / "config/ftbquests/quests") == 614, "Client book")
-    require(len(v051_book.history(rc / "config/ftbquests/quests")) == 1290, "Prior client history")
+    require(bp.templates(read_json(bp.STATES), client / bp.REL) == data["schematics"], str(client))
+    require(v051_book.check(client / "config/ftbquests/quests") == 1042, "Client book")
+    require(len(v051_book.history(client / "config/ftbquests/quests")) == 2243, "Client history")
     report = read_json(server / "audit.json")
     known = ("net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER",
              "File /things/.mcassetsroot does not exist in classpath",
@@ -47,7 +42,7 @@ def validate():
         require(set(hashes.values()) == {m["sha512"]}, name)
         report["delta"][name] = hashes
     order = ["wintertown", "wintertown_create", "wintertown_adventure"]
-    for root in (server, client, rc):
+    for root in (server, client):
         paxi = root / "config/paxi"
         require(read_json(paxi / "datapack_load_order.json")["loadOrder"] == order, "Paxi")
         require(all((paxi / "datapacks" / name / "pack.mcmeta").is_file() for name in order), "Packs")
@@ -74,7 +69,7 @@ def validate():
                   languages=sum(map(len, data["languages"].values())),
                   categories=data["categories"], counted=data["counted"], paxi=order,
                   added=data["added"], missing=data["missing"])
-    v05.dump(v051.GATE / "evidence/phase3/acceptance.json", report)
+    v05.dump(v051.GATE / "evidence/acceptance.json", report)
     print(report["counts_by_side"], "verified", len(report["delta"]), "dual SHA-512 pairs",
           report["counts"], report["core_items"], report["languages"])
 

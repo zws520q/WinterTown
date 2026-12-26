@@ -125,7 +125,7 @@ def build(server, client):
     records.sort(key=lambda r: (r["id"], r["kind"]))
     summary = {m["id"]: {kind: sum(counts[ns + "/" + kind] for ns in m["providers"])
                           for kind in ("item", "block")} for m in mods}
-    return dict(version="0.5.1", source="final/registry.tsv", registry_sha512=hashlib.sha512(raw).hexdigest(),
+    return dict(version="0.5.2", source=f"{server.name}/registry.tsv", registry_sha512=hashlib.sha512(raw).hexdigest(),
                 jars=hashes, registered_items=len(items), added=summary, config=config,
                 categories=dict(Counter(g for r in records for g in r["categories"])),
                 counted=sum(bool(r.get("counts")) for r in records), schematics=report,
@@ -138,7 +138,7 @@ def cell(text):
 
 def markdown(data):
     lines = ["# 冬日小镇生活与机械图鉴", "",
-             f"版本 0.5.1。已遍历 {data['registered_items']} 个实装注册物品，"
+             f"版本 {data['version']}。已遍历 {data['registered_items']} 个实装注册物品，"
              f"胡萝卜版判定 {data['counted']} 项可计入。{data['missing']} 条未找到对应简中名。",
              "物品和方块分列。营养按默认物品栈读取，单位为半格鸡腿。计心直接调用模组判定。",
              "仅有进食或饮用动作的条目包括药水和工具，单独标为待核。特殊标签、玩家状态、"
@@ -170,7 +170,7 @@ def markdown(data):
 
 if __name__ == "__main__":
     out = v051.isolated(v051.GATE / "catalog")
-    data = build(v051.isolated(v051.GATE / "final"), v051.isolated(v051.GATE / "client"))
+    data = build(v051.isolated(v051.GATE / "s6"), v051.isolated(v051_gate.CLIENT))
     dump(out / "catalog.json", data)
     (out / "catalog.md").write_text(markdown(data), "utf8")
     print(data["added"], data["categories"], data["missing"], data["counted"])
