@@ -34,6 +34,7 @@ Thumbs.db
 !/client/schematics/
 /client/schematics/*
 !/client/schematics/wintertown_starter/
+!/client/schematics/wintertown_create/
 !/client/resourcepacks/
 /client/resourcepacks/*
 !/client/resourcepacks/WinterTown-ZH/

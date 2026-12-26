@@ -140,3 +140,14 @@
 - 用 `py -3 -B tools/quest_layout.py --json` 查看 18 章的几何报告。相较 64335a8，全书严格交叉 5 → 0，共线重叠 14 → 1，穿节点 19 → 1，节点重叠保持 0，超长斜线 12 → 0。全部 1102 个节点中心位于背景内。按原样保留 a06，第 18 → 21 题与 18 → 20 共线并穿过第 20 题。
 - 将 `py -3 -B tools/test_quest_layout.py -v` 对应的测试加入 Pack checks，仅允许上述 a06 既有边对及穿点。九项原回归和新增测试本地通过。对比页与记录见本机 `C:\Users\hp\WinterTownLab\v06-layout\` 下的 `layout-before-after.html`、`tests/tests.json` 和 `invariants.json`。实机显示待验收。
 - 根据对比图复核调整 l01 下方分支，第 20 题中心距背景底边由 0.75 格增至 1.75 格，左右等长汇入。b00 第 21–28 题列距由 1.8 格增至 2.25 格，行距统一为 1.75 格，保留四星分区和六线导航。两章五项几何问题均为零。复跑 9+1 项退出码均为 0，记录见同目录 `polish/tests/tests.json`，标杆原图见 `previews/ref_l02.png` 和 `previews/ref_a06.png`。
+
+## 2026-12-26　0.6.0 机械动力蓝图库
+
+- 在 `client/schematics/wintertown_create/` 新增十二份结构与中文启动清单。继承六条入门线路，补充树场木炭、安山合金、重工、黄铜装配、中央仓和九级蒸汽站。旧六图和任务书未改动。打包、使用和校验见 `v06/CREATE.md`。
+- 对照隔离服 s6 核实 61 种方块、251/251 个调色板条目、2977 个方块。四级与九级理论供水每刻分别为 64 和 96 毫桶。原九项回归、新增 17 项测试及实装快照比对通过。临时包根平铺十二图，逐文件核对一致。
+- 本机 `C:\Users\hp\WinterTownLab\v06-blueprints\` 下的 `create-evidence/tests/tests.json` 和 `create-previews/index.html` 保存回归记录和三视图。游戏内打印、投影、负载和连续运转待验。
+
+## 2026-12-26　0.6.0 机械蓝图预览返修
+
+- 为十二图增加中文引线、分区俯视与局部拆解，标出轮轴、粉碎轮缝、动臂扫向、机械手分组、泵向、炉位及引擎连杆。刷新本机 `create-previews/` 下十二张 2200×1460 图片和总览。
+- 十二份 NBT 和清单的哈希不变。旧九项回归、新增十七项测试和实装状态比对通过。核对记录见 `create-evidence/visual-v2/results.json` 与同目录 `tests/tests.json`。待独立视觉复核。
