@@ -1,5 +1,22 @@
 # 冬日小镇 · 0.2.0 模组表
 
+## 0.6.0 可选居民与好友互动
+
+按[试住指南](residents/README.md)从干净的 0.6.0 生成试装副本，客户端 126 个 JAR，专服 116 个。常规 0.6.0 构建保持原样。两端各替换两个 FTB 文件，增加六个模组。第三方文件见[居民锁表](residents/versions.lock.json)、[好友互动锁表](residents/friends.lock.json)和[订单锁表](residents/orders.lock.json)。
+
+| 模组与作者发布页 | 用途和前置 |
+|---|---|
+| [WH: NPCs 1.0.3](https://modrinth.com/mod/without-honor-npcs/version/z6IB3dQA) | 居民实体、对话、日程和阵营。Forge ≥ 47.3.19，装有 FTB Quests 时要求 ≥ 2001.2.1。 |
+| [往来 1.2.3](https://modrinth.com/mod/contact-loverekindled/version/bGdlDxEX) | 邮筒、信件和包裹。需要 OELib ≥ 0.1.3。 |
+| [OELib 0.3.2](https://www.curseforge.com/minecraft/mc-mods/oelib/files/9486539) | 往来和 ContactQuests 共用。已有好友试装的副本不再加载 0.2.4.1。 |
+| [Hardcore Revival 20.1.19](https://modrinth.com/mod/hardcore-revival/version/7WqVfW0w) | 倒地救援。需要 Balm ≥ 7.3.32，复用原包的 7.3.44。 |
+| [FTB Quests 2001.4.22](https://www.curseforge.com/minecraft/mc-mods/ftb-quests-forge/files/8078538) | 替换 2001.4.18。保留原任务和团队记录。 |
+| [FTB Library 2001.2.13](https://www.curseforge.com/minecraft/mc-mods/ftb-library-forge/files/8226927) | 替换 2001.2.9。 |
+| [ContactQuests 2.4.0](https://modrinth.com/mod/contactquests/version/7hdCiqtB) | 居民收件、组队交货和退件。复用 FTB Teams 2001.3.2 和 Kotlin for Forge 4.13.0。 |
+| [WinterTown Orders 0.5.0](residents/bridge/src/town/winter/orders/TownEvents.java) | 随试装工具本地编译，复用 Create 6.0.8 和[来客簿](residents/VISITORS.md)。七位特殊居民各有团队主线和[个人日常](residents/bridge/src/town/winter/orders/DailyOrders.java)。薇薇安另有个人剧情、送礼和亲笔回信。从 0.4.0 升级时，双端更新扩展、新增「小镇来信 · 明天的邮戳」章节并合入收件人。 |
+
+保留 Supplementaries 的礼物盒和 Cluttered 的两种纸张装饰。信封改为上下两排纸，救援动作改为 7 秒。详见[组队订单与个人好感](residents/CONTACTQUESTS.md)。
+
 ## 0.4.0 隔离验证
 
 在下列两层锁上叠加 [36 个精确文件](v04/versions.lock.json)，共 95 个，客户端 92、服务端 88。每项列出来源、许可、文件大小、SHA-512、安装侧、项目依赖与 Forge 必需依赖范围。仅限本机，服务端冷启动通过，客户端渲染与多人待验。见[范围、排除项及复现](docs/wintertown/v04-gate.md)。

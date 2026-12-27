@@ -1,0 +1,121 @@
+{
+  "dependencies": {
+    "minecraft": "1.20.1",
+    "forge": "47.4.32"
+  },
+  "mods": [
+    {
+      "id": "contactquests",
+      "title": "ContactQuests",
+      "number": "2.4.0-1.20.1",
+      "filename": "contactquests-2.4.0-1.20.1.jar",
+      "project": "Kv1T6Imo",
+      "release": "7hdCiqtB",
+      "source": "https://modrinth.com/mod/contactquests/version/7hdCiqtB",
+      "download": "https://cdn.modrinth.com/data/Kv1T6Imo/versions/7hdCiqtB/contactquests-2.4.0-1.20.1.jar",
+      "license": "CC-BY-SA-4.0",
+      "loader": "kotlinforforge",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "fileSize": 7227230,
+      "sha512": "86f94db016456189dc09dfb611761f65248e92abed698c9f30de425d11f365a7bb81ba75bbe8fd158cc4bb55be3caaee1fa553b8a431510d098a9af5c366cfed",
+      "sha1": "daf45cdea1107475c4aa5cd2e2afceaefeb6ac7c",
+      "requires": {
+        "forge": "[47,)",
+        "minecraft": "[1.20.1,1.21)",
+        "kotlinforforge": "[4.13,)",
+        "ftbquests": "[2001.4.22,2002)",
+        "contact": "[1.2.3,)",
+        "ftbteams": "[2001.3,2002)",
+        "oelib": "[0.3.2,)",
+        "ftblibrary": "[2001.2.13,2002)"
+      },
+      "optional": {
+        "jade": "[11.13.2,)",
+        "kubejs": "[2001.6.5,)",
+        "jei": "[15,)"
+      }
+    },
+    {
+      "id": "oelib",
+      "title": "OELib",
+      "number": "0.3.2",
+      "filename": "oelib-forge-1.20.1-0.3.2.jar",
+      "project": "oelib",
+      "release": "9486539",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/oelib/files/9486539",
+      "download": "https://edge.forgecdn.net/files/9486/539/oelib-forge-1.20.1-0.3.2.jar",
+      "license": "MIT",
+      "loader": "javafml",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "fileSize": 4042056,
+      "sha512": "12649901b6fa20e89f187f253437c625a6a835826ba0ab08757a7d9ef69f20ceae48141b5ba7f140b0f5ad00b33e7bea08075e7c4c2ccba30a8bb74b591b4fec",
+      "sha1": "554864d1e39d131ec3412199f8c9fa3222f791f7",
+      "requires": {
+        "forge": "[47,)",
+        "minecraft": "[1.20.1,)"
+      },
+      "optional": {}
+    },
+    {
+      "id": "ftbquests",
+      "title": "FTB Quests",
+      "number": "2001.4.22",
+      "filename": "ftb-quests-forge-2001.4.22.jar",
+      "project": "ftb-quests-forge",
+      "release": "8078538",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/ftb-quests-forge/files/8078538",
+      "download": "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-quests-forge/2001.4.22/ftb-quests-forge-2001.4.22.jar",
+      "license": "All Rights Reserved",
+      "loader": "javafml",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "fileSize": 1255469,
+      "sha512": "7ffec667d4bb73e33e1815655361c93a7564d9040af937b26035bfa3cc26f6125962f173c623eb71cf949b0b0a49181a0459648007b3054e97150bd72fcc0bf8",
+      "sha1": "70f3bd771ab3b5921ce1ff5f14166fab694ca1aa",
+      "requires": {
+        "minecraft": "[1.20.1,)",
+        "architectury": "[9.0.8,)",
+        "ftblibrary": "[2001.2.1,)",
+        "ftbteams": "[2001.1.4,)"
+      },
+      "optional": {
+        "itemfilters": "[2001.1.0-build.55,)"
+      }
+    },
+    {
+      "id": "ftblibrary",
+      "title": "FTB Library",
+      "number": "2001.2.13",
+      "filename": "ftb-library-forge-2001.2.13.jar",
+      "project": "ftb-library-forge",
+      "release": "8226927",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/ftb-library-forge/files/8226927",
+      "download": "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-library-forge/2001.2.13/ftb-library-forge-2001.2.13.jar",
+      "license": "All Rights Reserved",
+      "loader": "javafml",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "fileSize": 780558,
+      "sha512": "433c890fc64b31f140cdb92c6f03f78400bcc105229d1026dbbecb027ff75a8e2f94af5b1eef083d7cf3d37a9afa176731bc59cfeb771d01738353f9f1c113bf",
+      "sha1": "a5427d5ff07eb044144ed0b54308370d88bce17e",
+      "requires": {
+        "forge": "[47.3,)",
+        "minecraft": "[1.20,)",
+        "architectury": "[9.0.8,)"
+      },
+      "optional": {
+        "ftbquests": "[2001.4.8,)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "wintertown_orders.affinity": "%s · 好感 +%s（当前 %s）",
+  "wintertown_orders.daily.header": "§6小镇来信 · 我的日常§r  天亮换新，队友各有一份。",
+  "wintertown_orders.daily.away": "§7%s　尚未入住，去 /wttown 查看来信。§r",
+  "wintertown_orders.daily.visit": "§7%s　%s　好感 %s · %s　先找本人聊聊。§r",
+  "wintertown_orders.daily.open": "§b%s§r　%s　好感 %s · %s　邮筒可寄",
+  "wintertown_orders.daily.done": "§a%s　%s　好感 %s · %s　已交齐§r",
+  "wintertown_orders.daily.locked": "请先和%s交谈，查看个人日常。包裹仍在寄件格。",
+  "wintertown_orders.daily.closed": "%s今天这份已经收齐了。包裹仍在寄件格。",
+  "wintertown_orders.daily.parcel": "%s今天要收的是%s。请核对后再寄，原件仍在寄件格。",
+  "wintertown_orders.daily.busy": "个人日常进度暂时无法保存。请取回包裹，稍后再试。",
+  "wintertown_orders.daily.complete": "§a个人日常已完成§r　%s · %s %s/%s　好感+%s",
+  "wintertown_orders.daily.partial": "个人日常　%s · %s %s/%s　好感+%s",
+  "wintertown_orders.daily.remainder": "没收下的物品还在邮筒的包裹里，记得取回。"
+}
