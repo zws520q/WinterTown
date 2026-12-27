@@ -1,0 +1,44 @@
+modLoader = "javafml"
+loaderVersion = "[47,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "wintertown_orders"
+version = "0.5.0"
+displayName = "WinterTown Orders"
+description = "WinterTown guestbook, rotating WH visitors, settlement, personal stories, gifts and deliveries."
+
+[[dependencies.wintertown_orders]]
+modId = "create"
+mandatory = true
+versionRange = "[6.0.8,6.1)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.wintertown_orders]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.wintertown_orders]]
+modId = "wh_npcs"
+mandatory = true
+versionRange = "[1.0.3]"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.wintertown_orders]]
+modId = "contactquests"
+mandatory = true
+versionRange = "[2.4.0-1.20.1]"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.wintertown_orders]]
+modId = "contact"
+mandatory = true
+versionRange = "[1.2.3]"
+ordering = "AFTER"
+side = "BOTH"

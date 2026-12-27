@@ -12,6 +12,7 @@
 
 | 你想做什么 | 直接从这里开始 |
 |---|---|
+| 在 0.6.0 副本里体验居民与好友互动 | 按[试住指南](residents/README.md)安装后，拿纸潜行右键钟，开启[来客轮换和邀请入住](residents/VISITORS.md)。`/wttown` 看来客，`/wtorders` 看个人日常和好感。邀请薇薇安后可送礼、读她写给你的信。还可以[合做七份主线](residents/CONTACTQUESTS.md)、互寄包裹和救起队友。[实测记录](residents/TESTS.md) |
 | 试玩首版快照 | 打开保留的 [0.1.0 快照包](WinterTown-0.1.0.mrpack) 并下载原始文件，用 PCL2 导入全新隔离实例。 |
 | 试玩最新 0.2.0 开发版 | 按 [开发环境与联调](docs/SETUP.md) 运行 `py -3 tools/pack.py build`，用 PCL2 导入生成的 `dist/WinterTown-0.2.0-dev.mrpack`。 |
 | 帮忙测试 | [领一项新手任务](https://github.com/zws520q/WinterTown/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22)，按验收清单反馈即可。 |

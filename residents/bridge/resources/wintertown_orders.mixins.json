@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "town.winter.orders.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": ["DeliveryMixin", "DailyDialogueMixin", "DailyTargetsMixin", "DailyMailMixin"],
+  "injectors": {"defaultRequire": 1}
+}

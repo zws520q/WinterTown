@@ -1,0 +1,131 @@
+{
+  "innkeeper": {
+    "name": "温禾",
+    "title": "酒馆掌柜",
+    "building": "wt_a03_tavern_kitchen",
+    "landmark": [8, 1, 14, "campfire"],
+    "hand": "bread",
+    "apron": "8F4637",
+    "route": [
+      ["06:00", "柜台备餐", 6, 1, 9],
+      ["11:30", "堂前迎客", 6, 1, 6],
+      ["18:00", "炉边留座", 7, 1, 13]
+    ],
+    "contribution": "soup",
+    "greeting": "快把手套搁炉边。你也是来等夜班车的？我叫温禾，站里那口南瓜汤归我管。",
+    "answer": "路上冷，我来帮你备汤吧。",
+    "order": {
+      "base": "6F06010000000200",
+      "icon": "farmersdelight:cooking_pot",
+      "item": "farmersdelight:pumpkin_soup",
+      "count": 4,
+      "goods": "南瓜汤",
+      "unit": "碗",
+      "title": "炉边的四碗汤",
+      "intro": "后厨的锅还热着，赶夜车的人可等不了。你和朋友凑齐这几碗，我就把它们装进保温篮。",
+      "return": "篮子里多出来的东西给你捎回去了。汤我只收清单上还缺的那几碗。",
+      "color": "#DD9349"
+    },
+    "return": "你的座位还空着呢。昨晚谁把时刻表垫在锅底下了？现在整张纸都闻着甜。",
+    "helped": "你送来的南瓜汤我收好了。碗底系了蓝线的那份留给站长，他一忙起来就忘了吃饭。",
+    "departed": "车开走了，有人隔着起雾的车窗画了个南瓜。你说，明年要不要再多熬一锅？",
+    "daily": {
+      "thanks": "好啦，你这份已经进了后厨。趁热喝口茶，今天就不用再跑一趟了。",
+      "items": [
+        {"item": "farmersdelight:onion", "goods": "洋葱", "unit": "个", "count": 3, "line": "傍晚要炖一锅浓汤。先把洋葱煎甜，汤底才够香。"},
+        {"item": "farmersdelight:tomato", "goods": "番茄", "unit": "个", "count": 2, "line": "有位常客点了番茄酱拌面。我翻了两遍菜篮，只剩下空藤了。"},
+        {"item": "farmersdelight:rice", "goods": "稻米", "unit": "份", "count": 3, "line": "守夜的伙计想喝碗热粥。能帮我给米缸添一点吗？"},
+        {"item": "farmersdelight:wheat_dough", "goods": "面团", "unit": "团", "count": 2, "line": "烤炉刚好空出来。要是有现成的面团，赶火车的人就能带上热面包。"},
+        {"item": "farmersdelight:raw_pasta", "goods": "生意面", "unit": "份", "count": 2, "line": "酱汁已经熬稠了，今天想多煮几份面给晚到的客人。"},
+        {"item": "farmersdelight:cabbage_leaf", "goods": "卷心菜叶", "unit": "片", "count": 3, "line": "我打算做点卷心菜卷。帮我挑几片完整的叶子，馅儿才不会漏。"}
+      ]
+    },
+    "thanks": "还记得你送的那锅汤吗？最晚赶上车的姑娘捧着碗，直到发车才把冻僵的手指伸开。"
+  },
+  "stationmaster": {
+    "name": "陆准",
+    "title": "站长",
+    "building": "wt_a05_clock_train_station",
+    "landmark": [4, 1, 3, "spruce_door"],
+    "hand": "clock",
+    "apron": "304B69",
+    "route": [
+      ["06:30", "票务桌", 3, 1, 6],
+      ["12:00", "北月台", 1, 1, 2],
+      ["18:30", "值班室", 6, 1, 5]
+    ],
+    "contribution": "meals",
+    "greeting": "陆准，本站站长。钟走得准，雪可说不定。初雪那趟夜班车要给旅客备些吃的，你想看看清单吗？",
+    "answer": "给我抄一张备餐清单。",
+    "return": "又来对表了？我今天慢了半分钟，替一位小乘客在月台上找回一只掉了的靴子。",
+    "order": {
+      "base": "6F06010000000100",
+      "icon": "minecraft:clock",
+      "item": "minecraft:bread",
+      "count": 8,
+      "goods": "面包",
+      "unit": "个",
+      "title": "初雪夜班车的口粮",
+      "intro": "最后一节车厢还有几位小乘客。把面包寄给我，汤的事请去酒馆问温禾。",
+      "return": "值班簿上暂时用不到这些，原件随信退回。请核对备餐单再寄。",
+      "color": "#63B4D2"
+    },
+    "helped": "你送的那份已经记进值班簿了。等车一到，我就把餐篮送上去。",
+    "departed": "初雪夜班车准点发车。那趟车连行李架上都飘着面包香，月台上还留了一串小脚印。",
+    "daily": {
+      "thanks": "今天的账我已经勾掉了。等明早头班车进站，你再来看看值班簿。",
+      "items": [
+        {"item": "minecraft:carrot", "goods": "胡萝卜", "unit": "根", "count": 3, "line": "月台尽头拴着匹拉行李的马。它今天走了两趟，得给它加点餐。"},
+        {"item": "minecraft:baked_potato", "goods": "烤马铃薯", "unit": "个", "count": 2, "line": "晚点的乘客还饿着肚子。我想在候车室里分点热乎的。"},
+        {"item": "minecraft:egg", "goods": "鸡蛋", "unit": "枚", "count": 3, "line": "明早有一队孩子坐头班车。我打算煮几枚鸡蛋，让他们带在路上。"},
+        {"item": "minecraft:paper", "goods": "纸", "unit": "张", "count": 2, "line": "售票窗下的空白票快用光了。给我匀几张纸，今晚就能裁好。"},
+        {"item": "minecraft:string", "goods": "线", "unit": "根", "count": 2, "line": "失物招领箱里有副小手套。趁人还没来取，我想把开了的线缝上。"},
+        {"item": "minecraft:feather", "goods": "羽毛", "unit": "根", "count": 2, "line": "值班室的羽毛笔又写劈了。替我找几根直一点的羽毛吧。"}
+      ]
+    },
+    "thanks": "列车出站时，最后一节车厢的人举着面包朝这儿挥手。替我在值班簿上签个名吧，备餐人那栏给你留着呢。"
+  },
+  "smith": {
+    "name": "石砚",
+    "title": "铁匠",
+    "building": "wt_a06_tinkers_smithy",
+    "landmark": [6, 1, 9, "campfire"],
+    "hand": "iron_ingot",
+    "apron": "584A40",
+    "route": [
+      ["07:00", "铁砧修件", 10, 1, 3],
+      ["12:30", "淬火水槽", 10, 1, 6],
+      ["19:00", "炉边取料", 7, 1, 8]
+    ],
+    "contribution": "lamps",
+    "greeting": "往这边站，火星子往外蹦。我叫石砚，在给站台换灯架。雪一厚，矮灯连铁轨都照不见。",
+    "answer": "灯架缺什么材料？我去找。",
+    "order": {
+      "base": "6F06010000000300",
+      "icon": "minecraft:anvil",
+      "item": "minecraft:iron_ingot",
+      "count": 6,
+      "goods": "铁锭",
+      "unit": "块",
+      "title": "西月台的灯架",
+      "intro": "灯架得再加两道撑。你把铁锭捎来，我趁炉火正旺打好铆钉。",
+      "return": "用不上的材料我寄回去了，别让它们在炉边落灰。",
+      "color": "#B5AACB"
+    },
+    "return": "听这声儿，清亮了吧？上回你走后，我把灯架的铆钉又敲紧了一遍。",
+    "helped": "你帮忙修的那盏灯挂在月台西头。天黑去瞧瞧，灯下那片雪比别处白。",
+    "departed": "夜班车走得够远了，西头那盏灯还亮着。给扫雪的人留一会儿。",
+    "daily": {
+      "thanks": "你捎来的东西都收妥了。明早开炉的时候，我再看看手头缺什么。",
+      "items": [
+        {"item": "minecraft:coal", "goods": "煤炭", "unit": "块", "count": 3, "line": "今晚要给车轮补一圈铁箍。炉子得一直烧着，煤筐眼看就要空了。"},
+        {"item": "minecraft:charcoal", "goods": "木炭", "unit": "块", "count": 2, "line": "这批小铆钉得慢慢烧。捎点木炭来，我好把火候压稳。"},
+        {"item": "minecraft:stick", "goods": "木棍", "unit": "根", "count": 3, "line": "两把小锤的柄都松了。我要削几枚木楔，明早就能装回去。"},
+        {"item": "minecraft:cobblestone", "goods": "圆石", "unit": "块", "count": 3, "line": "炉边那排石头让雪水泡松了。我想趁收工前把缺口补上。"},
+        {"item": "minecraft:clay_ball", "goods": "黏土球", "unit": "个", "count": 2, "line": "炉壁上裂了道细缝。给我带点黏土，和上砂就能补。"},
+        {"item": "minecraft:flint", "goods": "燧石", "unit": "块", "count": 2, "line": "老火镰还好使，配的燧石却快磨平了。帮我从河滩捡两块吧。"}
+      ]
+    },
+    "thanks": "昨晚车尾都看不见了，你帮忙修的灯还稳稳当当。下回咱俩把酒馆门口那盏也修了。"
+  }
+}

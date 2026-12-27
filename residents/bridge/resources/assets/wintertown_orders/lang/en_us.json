@@ -1,0 +1,15 @@
+{
+  "wintertown_orders.affinity": "%s · Affinity +%s (now %s)",
+  "wintertown_orders.daily.header": "§6My daily orders§r  New at dawn, separate for each player.",
+  "wintertown_orders.daily.away": "§7%s  Awaiting settlement. Check /wttown for invitations.§r",
+  "wintertown_orders.daily.visit": "§7%s  %s  Affinity %s · %s  Speak to them first.§r",
+  "wintertown_orders.daily.open": "§b%s§r  %s  Affinity %s · %s  Send via postbox",
+  "wintertown_orders.daily.done": "§a%s  %s  Affinity %s · %s  Complete§r",
+  "wintertown_orders.daily.locked": "Speak to %s first. Your parcel is still in the postbox.",
+  "wintertown_orders.daily.closed": "Today's order for %s is complete. Your parcel is still in the postbox.",
+  "wintertown_orders.daily.parcel": "%s needs %s today. Check the parcel in your postbox.",
+  "wintertown_orders.daily.busy": "Could not save daily progress. Take back your parcel and try again later.",
+  "wintertown_orders.daily.complete": "§aDaily order complete§r  %s · %s %s/%s  Affinity +%s",
+  "wintertown_orders.daily.partial": "Daily order  %s · %s %s/%s  Affinity +%s",
+  "wintertown_orders.daily.remainder": "Take the parcel with the remaining items back from the postbox."
+}

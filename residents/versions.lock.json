@@ -1,0 +1,38 @@
+{
+  "version": "1.0.3",
+  "dependencies": {
+    "minecraft": "1.20.1",
+    "forge": "47.4.32"
+  },
+  "mods": [
+    {
+      "id": "wh_npcs",
+      "title": "WH: NPCs",
+      "number": "1.0.3",
+      "filename": "wh_npcs-forge-1.20.1-1.0.3.jar",
+      "project": "z3LQpsHg",
+      "release": "z6IB3dQA",
+      "source": "https://modrinth.com/mod/without-honor-npcs/version/z6IB3dQA",
+      "download": "https://cdn.modrinth.com/data/z3LQpsHg/versions/z6IB3dQA/wh_npcs-forge-1.20.1-1.0.3.jar",
+      "license": "All Rights Reserved",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "fileSize": 6207573,
+      "sha1": "4c3063bb23d2e0262f0affbdf5b0f3047fd08198",
+      "sha512": "fca0fad36b0380cafcfd89aeda92e1bd38642572fc665a0034d85af7e08f23d9ca454bc6dd966f7708e617ff5598076a6d758de56e2477f2c0e9355e8eca26ad",
+      "requires": {
+        "forge": "[47.3.19,)",
+        "minecraft": "[1.20.1]"
+      },
+      "mods_toml": {
+        "sha512": "cb8f0c6648a565768f920cbb32a426acc29e1a41172fce6b17e7d6fe9e48d1cc8ca109467de82487638c17e12229d3b535189f7ec2a09957b2983ad8c46dfb46",
+        "ignored_line": 80
+      },
+      "optional": {
+        "ftbquests": "[2001.2.1,)"
+      }
+    }
+  ]
+}
