@@ -219,5 +219,90 @@
         "order": -10
       }
     ]
+  },
+  "a05": {
+    "tags": [
+      "wintertown_quest_art"
+    ],
+    "images": [
+      {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 22.0,
+        "height": 12.375,
+        "rotation": 0.0,
+        "image": "wintertown:textures/quests/bg/bg_a05_cataclysm.png",
+        "alpha": 125,
+        "order": -10
+      }
+    ]
+  },
+  "a06": {
+    "tags": [
+      "wintertown_quest_art"
+    ],
+    "images": [
+      {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 22.0,
+        "height": 12.375,
+        "rotation": 0.0,
+        "image": "wintertown:textures/quests/bg/bg_a06_goety.png",
+        "alpha": 125,
+        "order": -10
+      }
+    ]
+  },
+  "l00": {
+    "tags": [
+      "wintertown_quest_art"
+    ],
+    "images": [
+      {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 22.0,
+        "height": 12.375,
+        "rotation": 0.0,
+        "image": "wintertown:textures/quests/bg/bg_l00_town_life.png",
+        "alpha": 125,
+        "order": -10
+      }
+    ]
+  },
+  "c03": {
+    "tags": [
+      "wintertown_quest_art"
+    ],
+    "images": [
+      {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 22.0,
+        "height": 12.375,
+        "rotation": 0.0,
+        "image": "wintertown:textures/quests/bg/bg_c03_cuisine.png",
+        "alpha": 125,
+        "order": -10
+      }
+    ]
+  },
+  "c04": {
+    "tags": [
+      "wintertown_quest_art"
+    ],
+    "images": [
+      {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 22.0,
+        "height": 12.375,
+        "rotation": 0.0,
+        "image": "wintertown:textures/quests/bg/bg_c04_machinery.png",
+        "alpha": 125,
+        "order": -10
+      }
+    ]
   }
 }

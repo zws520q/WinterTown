@@ -6,21 +6,21 @@
   "icon": "simplyswords:stars_edge",
   "order_index": 2,
   "subtitle": [
-    "收录 174 件冒险、匠魂与独特武器，背包持有即完成且不消耗。"
+    "收录 223 件冒险、匠魂、独特、灾变与诡厄核心武器及四档总里程碑。"
   ],
   "quests": [
     {
       "id": "4020000000000001",
       "title": "武器全收集总览",
-      "subtitle": "共收录 174 件核心武器，持有即完成",
+      "subtitle": "共收录 223 件核心武器，四档总里程碑可领纪念奖",
       "icon": "eternal_starlight:golem_steel_greatsword",
       "shape": "hexagon",
       "size": 1.5,
       "x": 0.0,
       "y": -11.15,
       "description": [
-        "本页自上而下分五区收录 174 件核心武器：永恒星光 49 件、天境与深暗之园 25 件、暮色森林 19 件、匠魂与暗影飞刃 24 件、独特冷兵器 57 件。所有名称均与游戏内中文一致，可在配方栏直接按中文检索。",
-        "所有武器放入背包即可点亮，不会消耗物品。"
+        "本页分七区收录 223 件核心武器：永恒星光 49 件、天境与深暗 25 件、暮色 19 件、匠魂与飞刃 24 件、独特冷兵器 57 件、灾变 23 件、诡厄兵器与魔杖 26 件。",
+        "所有武器放入背包即可点亮不消耗；顶部四档收集总里程碑可按人手动领取纪念装饰。"
       ],
       "tasks": [
         {
@@ -3509,6 +3509,1057 @@
           "consume_items": false
         }
       ]
+    },
+    {
+      "id": "40200000000000B0",
+      "title": "守卫者护手",
+      "subtitle": "主手右键可牵引拉近前方敌人",
+      "icon": "cataclysm:gauntlet_of_guard",
+      "x": -6.875,
+      "y": 12.65,
+      "description": [
+        "主手持握右键可将远处敌人拉近至身前连击，兼顾控制与重拳输出。击败末影守卫掉落。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000B0",
+          "type": "item",
+          "item": "cataclysm:gauntlet_of_guard",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000B1",
+      "title": "壁垒护手",
+      "subtitle": "蓄力推开敌人挂烙印，松手向前冲锋",
+      "icon": "cataclysm:gauntlet_of_bulwark",
+      "x": -5.625,
+      "y": 12.65,
+      "description": [
+        "按住右键蓄力一秒震退四周并附加炽热烙印，松开后高速向前冲锋撞击。机械融合砧融合获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000B1",
+          "type": "item",
+          "item": "cataclysm:gauntlet_of_bulwark",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000B2",
+      "title": "漩涡护手",
+      "subtitle": "右键召唤虚空漩涡牵引并压制目标",
+      "icon": "cataclysm:gauntlet_of_maelstrom",
+      "x": -4.375,
+      "y": 12.65,
+      "description": [
+        "右键在目标区域召唤虚空漩涡持续拉扯并伤害敌人。机械融合砧融合获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000B2",
+          "type": "item",
+          "item": "cataclysm:gauntlet_of_maelstrom",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000B3",
+      "title": "虚空核心",
+      "subtitle": "右键方块召唤连续虚空符文爆发",
+      "icon": "cataclysm:void_core",
+      "x": -3.125,
+      "y": 12.65,
+      "description": [
+        "主手右键地面方块即可沿方向召唤虚空符文打击群怪。击杀废弃堡垒末影傀儡掉落。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000B3",
+          "type": "item",
+          "item": "cataclysm:void_core",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000B4",
+      "title": "炼狱锻锤",
+      "subtitle": "右键方块引发范围震地，兼任高效率镐",
+      "icon": "cataclysm:infernal_forge",
+      "x": -1.875,
+      "y": 12.65,
+      "description": [
+        "主手右键方块可造成大范围砸地爆发伤害，同时还能当作矿镐使用。击败下界合金巨兽掉落。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000B4",
+          "type": "item",
+          "item": "cataclysm:infernal_forge",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000B5",
+      "title": "虚空锻锤",
+      "subtitle": "右键方块释放扇形虚空符文，兼作矿镐",
+      "icon": "cataclysm:void_forge",
+      "x": -0.625,
+      "y": 12.65,
+      "description": [
+        "主手右键方块向前方召唤扇形虚空符文群伤，并保留矿镐挖掘功能。机械融合砧融合获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000B5",
+          "type": "item",
+          "item": "cataclysm:void_forge",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000B6",
+      "title": "掣雷巨锤",
+      "subtitle": "长按右键投掷引雷风暴，同时可作矿镐",
+      "icon": "cataclysm:brontes",
+      "x": 0.625,
+      "y": 12.65,
+      "description": [
+        "长按右键可将巨锤掷出并触发风暴雷击范围伤害，仍保留矿镐采集能力。机械融合砧融合获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000B6",
+          "type": "item",
+          "item": "cataclysm:brontes",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000B7",
+      "title": "炎葬",
+      "subtitle": "长按右键充能三秒释放烈焰轰击",
+      "icon": "cataclysm:the_incinerator",
+      "x": 1.875,
+      "y": 12.65,
+      "description": [
+        "高面板火系巨剑，长按右键蓄力三秒松手可向前方释放大片烈焰轰击，注意爆炸可能波及掉落物。工作台用腾炎锭与下界合金剑合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000B7",
+          "type": "item",
+          "item": "cataclysm:the_incinerator",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000B8",
+      "title": "火焰壁垒",
+      "subtitle": "潜行持盾右键冲锋，撞墙附加额外晕伤",
+      "icon": "cataclysm:bulwark_of_the_flame",
+      "x": 3.125,
+      "y": 12.65,
+      "description": [
+        "兼具防御与进攻的重盾，潜行右键向前猛冲，若将目标撞上墙壁会造成更高伤害并短暂眩晕。工作台用腾炎锭与盾牌合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000B8",
+          "type": "item",
+          "item": "cataclysm:bulwark_of_the_flame",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000B9",
+      "title": "献祭者",
+      "subtitle": "攻击炽热烙印目标必暴击，双持可蓄力轰击",
+      "icon": "cataclysm:the_immolator",
+      "x": 4.375,
+      "y": 12.65,
+      "description": [
+        "命中带炽热烙印的敌人必定暴击；双持献祭者时按住右键两秒可释放烈焰轰击。机械融合砧融合获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000B9",
+          "type": "item",
+          "item": "cataclysm:the_immolator",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000BA",
+      "title": "凋灵突击肩炮",
+      "subtitle": "发射凋灵导弹，潜行右键改射凋灵榴弹",
+      "icon": "cataclysm:wither_assault_shoulder_weapon",
+      "x": 5.625,
+      "y": 12.65,
+      "description": [
+        "重型肩扛炮，直接右键发射追踪凋灵导弹，潜行右键则改射高伤凋灵榴弹。工作台用凋灵合金锭合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000BA",
+          "type": "item",
+          "item": "cataclysm:wither_assault_shoulder_weapon",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000BB",
+      "title": "虚空突击肩炮",
+      "subtitle": "右键发射带虚空符文的强化榴弹",
+      "icon": "cataclysm:void_assault_shoulder_weapon",
+      "x": 6.875,
+      "y": 12.65,
+      "description": [
+        "肩炮的虚空进阶型，右键发射在落点引发虚空符文爆发的虚空榴弹。机械融合砧融合获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000BB",
+          "type": "item",
+          "item": "cataclysm:void_assault_shoulder_weapon",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000BC",
+      "title": "绞肉锯",
+      "subtitle": "右键持续锯击前方敌人且无视无敌帧",
+      "icon": "cataclysm:meat_shredder",
+      "x": -6.25,
+      "y": 13.9,
+      "description": [
+        "链锯形近战重器，按住右键可对前方目标高速连击且无视受击无敌帧。工作台用凋灵合金锭合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000BC",
+          "type": "item",
+          "item": "cataclysm:meat_shredder",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000BD",
+      "title": "激光加特林",
+      "subtitle": "消耗背包红石粉装弹的高速激光连射炮",
+      "icon": "cataclysm:laser_gatling",
+      "x": -5.0,
+      "y": 13.9,
+      "description": [
+        "远程速射光束武器，可直接使用背包里的红石粉补充弹药持续压制敌人。工作台用凋灵合金锭合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000BD",
+          "type": "item",
+          "item": "cataclysm:laser_gatling",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000BE",
+      "title": "远古之矛",
+      "subtitle": "左键挥刺同时向前发射小型沙尘暴",
+      "icon": "cataclysm:ancient_spear",
+      "x": -3.75,
+      "y": 13.9,
+      "description": [
+        "沙漠金属长矛，左键进攻时会额外推出一道小型沙尘暴击伤路径目标。工作台用远古金属锭合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000BE",
+          "type": "item",
+          "item": "cataclysm:ancient_spear",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000BF",
+      "title": "瓶中沙暴",
+      "subtitle": "右键召唤两道环绕自身旋转的大型沙暴",
+      "icon": "cataclysm:sandstorm_in_a_bottle",
+      "x": -2.5,
+      "y": 13.9,
+      "description": [
+        "右键释放两道绕身旋转的大型沙暴龙卷，适合在近战混战中清场控怪。击败远古遗魂掉落。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000BF",
+          "type": "item",
+          "item": "cataclysm:sandstorm_in_a_bottle",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000C0",
+      "title": "沙暴之怒",
+      "subtitle": "齐射三枚诅咒沙暴弹的沙漠神弓",
+      "icon": "cataclysm:wrath_of_the_desert",
+      "x": -1.25,
+      "y": 13.9,
+      "description": [
+        "强力沙漠远程弓，蓄力射击可同时放出三发诅咒沙暴弹覆盖前方区域。机械融合砧融合获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000C0",
+          "type": "item",
+          "item": "cataclysm:wrath_of_the_desert",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000C1",
+      "title": "歼灭战锤",
+      "subtitle": "更高暴击伤害，双持蓄力释放范围重击",
+      "icon": "cataclysm:the_annihilator",
+      "x": 0.0,
+      "y": 13.9,
+      "description": [
+        "暴击倍率极高的咒魂战锤；副手再持一把歼灭战锤时右键蓄力两秒可触发大范围冲击。工作台用咒魂锭与黑钢合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000C1",
+          "type": "item",
+          "item": "cataclysm:the_annihilator",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000C2",
+      "title": "断魂战戟",
+      "subtitle": "长按右键快速冲刺，潜行改召环形幻影戟",
+      "icon": "cataclysm:soul_render",
+      "x": 1.25,
+      "y": 13.9,
+      "description": [
+        "长按右键可高速突进切入，潜行施放则在自身四周召出环形幻影戟群伤。工作台用咒魂锭与黑钢合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000C2",
+          "type": "item",
+          "item": "cataclysm:soul_render",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000C3",
+      "title": "咒魂弓",
+      "subtitle": "齐射三支幽灵之箭，特殊箭矢改为两支",
+      "icon": "cataclysm:cursed_bow",
+      "x": 2.5,
+      "y": 13.9,
+      "description": [
+        "自动射出三支带追踪特性的幽灵之箭，装填药水等特殊箭矢时改为双发齐射。工作台用咒魂锭与黑钢合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000C3",
+          "type": "item",
+          "item": "cataclysm:cursed_bow",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000C4",
+      "title": "潮汐利爪",
+      "subtitle": "左键放潮汐触手群攻，右键可作抓钩位移",
+      "icon": "cataclysm:tidal_claws",
+      "x": 3.75,
+      "y": 13.9,
+      "description": [
+        "攻移一体深海神兵，左键向前放出潮汐触手打击多个目标，右键发射抓钩快速拉移。击败利维坦掉落。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000C4",
+          "type": "item",
+          "item": "cataclysm:tidal_claws",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000C5",
+      "title": "霆浪锚戟",
+      "subtitle": "右键投掷重锚，潜行额外召唤扇形波浪",
+      "icon": "cataclysm:ceraunus",
+      "x": 5.0,
+      "y": 13.9,
+      "description": [
+        "巨型海锚长戟，右键可投掷重创敌人，潜行使用时还会沿扇形放出冲击波浪。工作台用风暴精华与泪宝石合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000C5",
+          "type": "item",
+          "item": "cataclysm:ceraunus",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000C6",
+      "title": "神怒长槊",
+      "subtitle": "右键掷出鸣雷槊引发雷霆范围打击",
+      "icon": "cataclysm:astrape",
+      "x": 6.25,
+      "y": 13.9,
+      "description": [
+        "风暴主题短矛，右键投出鸣雷槊命中后爆发范围雷电伤害。工作台用风暴精华与泪宝石合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000C6",
+          "type": "item",
+          "item": "cataclysm:astrape",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000C7",
+      "title": "黑暗剑",
+      "subtitle": "耗灵魂自修的黑暗合金近战长剑",
+      "icon": "goety:dark_sword",
+      "x": -7.5,
+      "y": 15.4,
+      "description": [
+        "黑暗金属锻造的均衡长剑，具备高基础面板并能消耗灵魂能量自我修复。工作台用黑暗金属锭合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000C7",
+          "type": "item",
+          "item": "goety:dark_sword",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000C8",
+      "title": "黑暗斧",
+      "subtitle": "高单次伤害并可破盾的黑暗战斧",
+      "icon": "goety:dark_axe",
+      "x": -6.25,
+      "y": 15.4,
+      "description": [
+        "黑暗金属重斧，兼顾伐木与破盾重劈并支持灵魂自修。工作台用黑暗金属锭合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000C8",
+          "type": "item",
+          "item": "goety:dark_axe",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000C9",
+      "title": "尖牙匕首",
+      "subtitle": "高攻速剧毒匕首，击杀额外多得灵魂",
+      "icon": "goety:fanged_dagger",
+      "x": -5.0,
+      "y": 15.4,
+      "description": [
+        "攻速极快且附带剧毒效果，用它击杀敌人可获得更多灵魂能量。工作台合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000C9",
+          "type": "item",
+          "item": "goety:fanged_dagger",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000CA",
+      "title": "饥饿匕首",
+      "subtitle": "按伤害比例吸血，噬魂附魔越高吸血越多",
+      "icon": "goety:hungry_dagger",
+      "x": -3.75,
+      "y": 15.4,
+      "description": [
+        "尖牙匕首的进阶形态，每次攻击按伤害比例回复生命且可消耗灵魂自修。锻造仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000CA",
+          "type": "item",
+          "item": "goety:hungry_dagger",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000CB",
+      "title": "黑暗镰刀",
+      "subtitle": "大范围横扫并可耗灵魂自修的进阶镰刀",
+      "icon": "goety:dark_metal_scythe",
+      "x": -2.5,
+      "y": 15.4,
+      "description": [
+        "强化版大范围横扫镰刀，命中敌人获取灵魂并支持灵魂能量自动修复。锻造仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000CB",
+          "type": "item",
+          "item": "goety:dark_metal_scythe",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000CC",
+      "title": "不祥镰刀",
+      "subtitle": "大半径横扫多目标，命中即回收灵魂",
+      "icon": "goety:dark_scythe",
+      "x": -1.25,
+      "y": 15.4,
+      "description": [
+        "攻击范围宽广，满冷却挥砍触发大半径横扫，副手空置可加快恢复速度，还能收割幽匿方块。锻造仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000CC",
+          "type": "item",
+          "item": "goety:dark_scythe",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000CD",
+      "title": "死神之镰",
+      "subtitle": "挥砍释放远距穿透斩波并脆弱目标",
+      "icon": "goety:death_scythe",
+      "x": 0.0,
+      "y": 15.4,
+      "description": [
+        "死灵系终阶镰刀，挥动即可射出穿透空气的锋利攻击波并削弱敌人防御，可耗灵魂自修。死灵仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000CD",
+          "type": "item",
+          "item": "goety:death_scythe",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000CE",
+      "title": "大锤",
+      "subtitle": "满冷却触发范围震击，兼可三乘三挖掘",
+      "icon": "goety:great_hammer",
+      "x": 1.25,
+      "y": 15.4,
+      "description": [
+        "重型双手大锤，满冷却攻击造成大范围冲击波，副手空置加快冷却恢复，右键铁块可砸成铁砧。锻造仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000CE",
+          "type": "item",
+          "item": "goety:great_hammer",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000CF",
+      "title": "头骨锤",
+      "subtitle": "重击可将周边敌人拉向攻击目标",
+      "icon": "goety:bonehead_hammer",
+      "x": 2.5,
+      "y": 15.4,
+      "description": [
+        "挥动重击时会把周围怪物拉扯聚拢到目标身边，适合聚怪清场。死灵仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000CF",
+          "type": "item",
+          "item": "goety:bonehead_hammer",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000D0",
+      "title": "贤者之锤",
+      "subtitle": "防火神锤，兼作镐锹并使目标死掉金粒",
+      "icon": "goety:philosophers_mace",
+      "x": 3.75,
+      "y": 15.4,
+      "description": [
+        "集重锤、矿镐与铁锹于一体，命中附加点金效果令目标死亡掉落金粒，且免疫火焰熔岩销毁。锻造仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000D0",
+          "type": "item",
+          "item": "goety:philosophers_mace",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000D1",
+      "title": "狂暴之斧",
+      "subtitle": "连杀或连伐叠加狂暴，满五层触发爆发",
+      "icon": "goety:rampaging_axe",
+      "x": 5.0,
+      "y": 15.4,
+      "description": [
+        "击杀生物或砍树后十秒内提升力量与急迫，连续叠至五层将引发爆炸性增益效果。锻造仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000D1",
+          "type": "item",
+          "item": "goety:rampaging_axe",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000D2",
+      "title": "霜冻之刃",
+      "subtitle": "附带寒霜压制的地穴战利品冰刃",
+      "icon": "goety:frozen_blade",
+      "x": 6.25,
+      "y": 15.4,
+      "description": [
+        "诡厄墓穴专属冰霜长剑，近战附带冰冻压制效果。诡厄地下墓穴宝箱掉落。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000D2",
+          "type": "item",
+          "item": "goety:frozen_blade",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000D3",
+      "title": "末影之刃",
+      "subtitle": "满蓄挥砍放虚空剑气，右键突刺或后撤",
+      "icon": "goety:blade_of_ender",
+      "x": 7.5,
+      "y": 15.4,
+      "description": [
+        "冲刺右键向前突刺、常规右键后撤步，满冷却挥击发射末影剑气并施加虚空之蚀，支持灵魂自修。末地仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000D3",
+          "type": "item",
+          "item": "goety:blade_of_ender",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000D4",
+      "title": "猎人之弓",
+      "subtitle": "射杀动物获得超越抢夺 III 的掉落量",
+      "icon": "goety:hunters_bow",
+      "x": -7.5,
+      "y": 16.65,
+      "description": [
+        "专精狩猎的长弓，射杀动物时掉落物数量远超抢夺 III 附魔。锻造仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000D4",
+          "type": "item",
+          "item": "goety:hunters_bow",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000D5",
+      "title": "黑暗魔杖",
+      "subtitle": "诡厄入门通用施法魔杖，按 Z 装入聚晶",
+      "icon": "goety:dark_wand",
+      "x": -6.25,
+      "y": 16.65,
+      "description": [
+        "基础施法魔杖，手持按 Z 打开聚晶槽装入法术聚晶，消耗灵魂能量施放全学派基础法术。工作台合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000D5",
+          "type": "item",
+          "item": "goety:dark_wand",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000D6",
+      "title": "死灵魔杖",
+      "subtitle": "强化死灵法术并增加单次召唤数量",
+      "icon": "goety:necro_staff",
+      "x": -5.0,
+      "y": 16.65,
+      "description": [
+        "死灵学派进阶魔杖，显著提高死灵法术威力，单次施法可召唤多名亡灵仆从。死灵仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000D6",
+          "type": "item",
+          "item": "goety:necro_staff",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000D7",
+      "title": "无名魔杖",
+      "subtitle": "将灵魂束化为强力死灵束，强化幻象齐射",
+      "icon": "goety:nameless_staff",
+      "x": -3.75,
+      "y": 16.65,
+      "description": [
+        "死灵终阶魔杖，把灵魂束升级为高伤死灵束，穿无名套放幻象聚晶时替身也会同步齐射。死灵仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000D7",
+          "type": "item",
+          "item": "goety:nameless_staff",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000D8",
+      "title": "下界魔杖",
+      "subtitle": "大幅强化烈焰、凋灵等下界学派法术",
+      "icon": "goety:nether_staff",
+      "x": -2.5,
+      "y": 16.65,
+      "description": [
+        "汲取下界凋灵之力铸造的进阶魔杖，全面增强下界系火焰与召唤法术威力。专家下界仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000D8",
+          "type": "item",
+          "item": "goety:nether_staff",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000D9",
+      "title": "霜冻魔杖",
+      "subtitle": "增强冰刺、冰暴等全套霜冻系法术",
+      "icon": "goety:frost_staff",
+      "x": -1.25,
+      "y": 16.65,
+      "description": [
+        "蕴含极寒之力的学派魔杖，提升霜冻系伤害与冰冻控制表现。冰霜仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000D9",
+          "type": "item",
+          "item": "goety:frost_staff",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000DA",
+      "title": "风之魔杖",
+      "subtitle": "强化烈风位移与风刃，且闪电不受避雷针干扰",
+      "icon": "goety:wind_staff",
+      "x": 0.0,
+      "y": 16.65,
+      "description": [
+        "显著增强烈风系控场与机动法术，同时使施放的闪电不再被避雷针吸走。天空仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000DA",
+          "type": "item",
+          "item": "goety:wind_staff",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000DB",
+      "title": "风暴魔杖",
+      "subtitle": "强化风暴雷电并令闪电在多目标间连锁",
+      "icon": "goety:storm_staff",
+      "x": 1.25,
+      "y": 16.65,
+      "description": [
+        "驾驭雷暴的进阶魔杖，闪电无视避雷针并可在成群敌人之间弹射连锁。风暴仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000DB",
+          "type": "item",
+          "item": "goety:storm_staff",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000DC",
+      "title": "荒野魔杖",
+      "subtitle": "强化藤蔓、毒镖与自然召唤等荒野法术",
+      "icon": "goety:wild_staff",
+      "x": 2.5,
+      "y": 16.65,
+      "description": [
+        "以自然法则铸造的学派魔杖，增强荒野系植物控制与召唤威力。增生仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000DC",
+          "type": "item",
+          "item": "goety:wild_staff",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000DD",
+      "title": "深渊魔杖",
+      "subtitle": "强化水柱、气泡与潮汐等深渊海洋法术",
+      "icon": "goety:abyss_staff",
+      "x": 3.75,
+      "y": 16.65,
+      "description": [
+        "提升全套深渊学派水系伤害与水下作战表现。深渊仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000DD",
+          "type": "item",
+          "item": "goety:abyss_staff",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000DE",
+      "title": "地卜魔杖",
+      "subtitle": "强化穿凿、撼地与矿脉感应等地卜法术",
+      "icon": "goety:geo_staff",
+      "x": 5.0,
+      "y": 16.65,
+      "description": [
+        "以紫水晶强化的大地法杖，提升挖矿、地震与地卜战斗法术效果。大地仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000DE",
+          "type": "item",
+          "item": "goety:geo_staff",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000DF",
+      "title": "不祥之杖",
+      "subtitle": "强化灾厄尖牙法术并改召亡灵灾厄仆从",
+      "icon": "goety:ominous_staff",
+      "x": 6.25,
+      "y": 16.65,
+      "description": [
+        "仿制大臣手杖打造的魔杖，强化全部灾厄系魔法，配腐烂与骨质聚晶可召唤亡灵灾厄村民。魔法仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000DF",
+          "type": "item",
+          "item": "goety:ominous_staff",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40200000000000E0",
+      "title": "虚空魔杖",
+      "subtitle": "大幅强化瞬闪、撕裂与末影召唤等虚空法术",
+      "icon": "goety:void_staff",
+      "x": 7.5,
+      "y": 16.65,
+      "description": [
+        "缠绕末地虚空能量的终阶魔杖，显著强化各类虚空位移、空间撕裂与虚空仆从法术。末地仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40210000000000E0",
+          "type": "item",
+          "item": "goety:void_staff",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "402000000000F001",
+      "title": "武器收集 25%",
+      "subtitle": "武器图鉴累计收集达到 25% 领纪念奖",
+      "icon": "minecraft:flower_pot",
+      "x": -5.0,
+      "y": -11.15,
+      "description": [
+        "累计点亮全图鉴 25% 武器后自动解锁对应收集进度，可手动领取一份纪念装饰花盆。"
+      ],
+      "tasks": [
+        {
+          "id": "402100000000F001",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:collection/c02_25",
+          "title": "武器图鉴收集达到 25%"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "402200000000F001",
+          "type": "item",
+          "item": "minecraft:flower_pot",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "shape": "hexagon"
+    },
+    {
+      "id": "402000000000F002",
+      "title": "武器收集 50%",
+      "subtitle": "武器图鉴累计收集达到 50% 领纪念奖",
+      "icon": "minecraft:flower_pot",
+      "x": -2.5,
+      "y": -11.15,
+      "description": [
+        "累计点亮全图鉴 50% 武器后自动解锁对应收集进度，可手动领取一份纪念装饰花盆。"
+      ],
+      "tasks": [
+        {
+          "id": "402100000000F002",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:collection/c02_50",
+          "title": "武器图鉴收集达到 50%"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "402200000000F002",
+          "type": "item",
+          "item": "minecraft:flower_pot",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "shape": "hexagon"
+    },
+    {
+      "id": "402000000000F003",
+      "title": "武器收集 75%",
+      "subtitle": "武器图鉴累计收集达到 75% 领纪念奖",
+      "icon": "minecraft:flower_pot",
+      "x": 2.5,
+      "y": -11.15,
+      "description": [
+        "累计点亮全图鉴 75% 武器后自动解锁对应收集进度，可手动领取一份纪念装饰花盆。"
+      ],
+      "tasks": [
+        {
+          "id": "402100000000F003",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:collection/c02_75",
+          "title": "武器图鉴收集达到 75%"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "402200000000F003",
+          "type": "item",
+          "item": "minecraft:flower_pot",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "shape": "hexagon"
+    },
+    {
+      "id": "402000000000F004",
+      "title": "武器收集 100%",
+      "subtitle": "武器图鉴累计收集达到 100% 领纪念奖",
+      "icon": "minecraft:flower_pot",
+      "x": 5.0,
+      "y": -11.15,
+      "description": [
+        "累计点亮全图鉴 100% 武器后自动解锁对应收集进度，可手动领取一份纪念装饰花盆。"
+      ],
+      "tasks": [
+        {
+          "id": "402100000000F004",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:collection/c02_100",
+          "title": "武器图鉴收集达到 100%"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "402200000000F004",
+          "type": "item",
+          "item": "minecraft:flower_pot",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "shape": "hexagon"
     }
   ],
   "tags": [
@@ -3517,9 +4568,9 @@
   "images": [
     {
       "x": 0.0,
-      "y": 0.0,
-      "width": 53.0,
-      "height": 29.8125,
+      "y": 2.75,
+      "width": 64.0,
+      "height": 36.0,
       "rotation": 0.0,
       "image": "wintertown:textures/quests/bg/bg_c02_armory.png",
       "alpha": 125,

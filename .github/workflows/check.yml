@@ -22,7 +22,11 @@ jobs:
             echo 'Remove private runtime files before merging.'
             exit 1
           fi
-      - name: Check lock, translations, advancement graph and client build
+      - name: Install image and audio check dependencies
         run: |
-          python3 tools/test_pack.py
-          python3 tools/pack.py build
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python3 -m venv "$RUNNER_TEMP/check-env"
+          "$RUNNER_TEMP/check-env/bin/python" -m pip install numpy Pillow
+      - name: Check locks, quests, FX, blueprints and build the client archive
+        run: '"$RUNNER_TEMP/check-env/bin/python" -B tools/v06_checks.py --out "$RUNNER_TEMP/pack-checks"'

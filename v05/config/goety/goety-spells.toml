@@ -1,0 +1,685 @@
+["Servant Limits"]
+broodMotherLimit = 2
+blackBeastLimit = 2
+redstoneGolemLimit = 1
+wildfireLimit = 2
+necromancerLimit = 8
+boundIllagerLimit = 8
+elderGuardianLimit = 3
+witherNecromancerLimit = 2
+spiderLimit = 8
+monstrosityGlobalLimit = 4
+monstrosityPlayerLimit = 1
+graveGolemLimit = 1
+drownedNecromancerLimit = 2
+flameConstructLimit = 8
+[Spells]
+[Spells.Storm]
+[Spells.Storm."Monsoon Spell"]
+monsoonCost = 8
+monsoonCoolDown = 100
+monsoonTime = 40
+[Spells.Storm."Electro Orb Spell"]
+electroOrbDamage = 4.0
+electroOrbTime = 0
+electroOrbCoolDown = 40
+electroOrbCost = 8
+[Spells.Storm."Lightning Spell"]
+lightningTime = 0
+lightningCoolDown = 100
+lightningCost = 16
+lightningDamage = 5.0
+[Spells.Storm."Bolting Spell"]
+boltingCost = 40
+boltingDamage = 5.0
+boltingTime = 0
+boltingCoolDown = 200
+[Spells.Storm."Surging Spell"]
+surgingShots = 0
+surgingChargeUp = 80
+surgingDamage = 3.0
+surgingCoolDown = 200
+surgingCost = 24
+surgingTime = 6
+[Spells.Storm."Shocking Spell"]
+shockingDamage = 2.0
+shockingTime = 100
+shockingChargeUp = 0
+shockingCoolDown = 100
+shockingCost = 4
+[Spells.Storm."Thunderbolt Spell"]
+thunderboltDamage = 5.0
+thunderboltTime = 40
+thunderboltCoolDown = 0
+thunderboltCost = 16
+[Spells.Storm."Sprightly Spell"]
+spriteCoolDown = 200
+spriteCost = 24
+spriteLimit = 8
+spriteDuration = 100
+spriteSummonDown = 200
+[Spells.Storm."Thunderstorm Spell"]
+thunderstormCoolDown = 300
+thunderstormTime = 60
+thunderstormCost = 64
+thunderstormDamage = 5.0
+[Spells.Storm."Discharge Spell"]
+dischargeTime = 0
+dischargeCost = 40
+dischargeMaxDamage = 12.0
+dischargeCoolDown = 100
+dischargeMinDamage = 6.0
+[Spells.Storm."Charge Spell"]
+chargeDamage = 4.0
+chargeCoolDown = 20
+chargeCost = 4
+[Spells.Wind]
+[Spells.Wind."Updraft Spell"]
+updraftCoolDown = 60
+updraftCost = 8
+updraftBlastDamage = 5.0
+updraftTime = 0
+[Spells.Wind."Wind Blast Spell"]
+windBlastCost = 4
+windBlastTime = 0
+windBlastCoolDown = 60
+[Spells.Wind."Whirlwind Spell"]
+whirlwindCost = 4
+whirlwindChargeUp = 0
+whirlwindTime = 0
+whirlwindCoolDown = 0
+[Spells.Wind."Launching Spell"]
+launchCoolDown = 20
+launchTime = 20
+launchCost = 4
+[Spells.Wind."Cushion Spell"]
+cushionTime = 0
+cushionCoolDown = 40
+cushionCost = 8
+[Spells.Wind."Razor Wind Spell"]
+razorWindCost = 24
+razorWindCoolDown = 60
+razorWindDuration = 0
+razorWindDamage = 6.0
+[Spells.Wind."Flight Spell"]
+flightCost = 4
+flightChargeUp = 0
+flightPower = 0.5
+[Spells.Wind."Cyclone Spell"]
+cycloneCoolDown = 300
+cycloneCost = 16
+cycloneTime = 0
+[Spells.Wind."Trembling Spell"]
+tremblingCost = 8
+tremblingCoolDown = 200
+tremblingTime = 0
+[Spells.Wild]
+[Spells.Wild."Mauling Spell"]
+maulingLimit = 8
+maulingTime = 20
+maulingSummonDown = 150
+maulingCost = 16
+maulingCoolDown = 600
+[Spells.Wild."Slimy Spell"]
+slimyCoolDown = 200
+slimyTime = 20
+slimyLimit = 8
+slimyCost = 16
+slimySummonDown = 100
+[Spells.Wild."Blossoming Spell"]
+blossomCost = 32
+blossomTime = 40
+blossomCoolDown = 200
+blossomDamage = 6.0
+[Spells.Wild."Swarm Spell"]
+swarmTime = 100
+swarmChargeUp = 0
+swarmDamage = 2.0
+swarmCost = 2
+swarmCoolDown = 100
+[Spells.Wild."Poison Dart Spell"]
+poisonDartCoolDown = 20
+poisonDartTime = 0
+poisonDartDamage = 2.5
+poisonDartCost = 8
+[Spells.Wild."Grapple Spell"]
+grappleCost = 4
+grappleTime = 0
+grappleCoolDown = 20
+[Spells.Wild."Overgrowth Spell"]
+overgrowthTime = 0
+overgrowthCoolDown = 120
+overgrowthCost = 8
+[Spells.Wild."Leaping Spell"]
+leapingCost = 32
+leapingSummonDown = 300
+leapleafLimit = 2
+leapingCoolDown = 1200
+leapingTime = 100
+[Spells.Wild."Carrion Spell"]
+carrionSummonDown = 200
+carrionTime = 100
+carrionCoolDown = 300
+carrionLimit = 8
+carrionCost = 16
+[Spells.Wild."Entangling Spell"]
+entanglingCoolDown = 400
+entanglingTime = 50
+entanglingCost = 8
+entanglingStaffAmount = 8
+[Spells.Wild."Hunting Spell"]
+huntingSummonDown = 100
+huntingLimit = 8
+huntingTime = 20
+huntingCost = 8
+huntingCoolDown = 200
+[Spells.Wild."Whispering Spell"]
+whisperTime = 100
+whisperLimit = 4
+whisperCost = 16
+whisperSummonDown = 300
+whisperCoolDown = 1200
+[Spells.Necromancy]
+[Spells.Necromancy."Killing Spell"]
+killingCost = 444
+killingFeedback = 1.1
+killingCoolDown = 200
+killingTime = 60
+[Spells.Necromancy."Rotting Spell"]
+zombieTime = 20
+zombieSummonDown = 120
+zombieLimit = 8
+zombieCost = 5
+zombieCoolDown = 100
+[Spells.Necromancy."Blackguard Spell"]
+blackguardTime = 180
+blackguardCoolDown = 1200
+blackguardCost = 48
+blackguardLimit = 8
+blackguardSummonDown = 300
+[Spells.Necromancy."Reaping Spell"]
+reaperSummonDown = 300
+reaperTime = 60
+reaperCost = 24
+reaperLimit = 8
+reaperCoolDown = 100
+[Spells.Necromancy."Leeching Spell"]
+leechingTime = 0
+leechingCost = 8
+leechingDamage = 1.0
+leechingCoolDown = 0
+leechingChargeUp = 0
+leechingPercent = 100
+[Spells.Necromancy."Skull Spell"]
+skullLimit = 8
+hauntedSkullDamage = 5.0
+hauntedSkullCost = 16
+hauntedSkullSummonDown = 0
+hauntedSkullCoolDown = 20
+hauntedSkullGriefing = false
+hauntedSkullTime = 20
+[Spells.Necromancy."Phantasm Spell"]
+phantomTime = 60
+phantomCoolDown = 100
+phantomLimit = 8
+phantomCost = 24
+phantomSummonDown = 300
+[Spells.Necromancy."Spooky Spell"]
+wraithSummonDown = 300
+wraithCoolDown = 100
+wraithTime = 60
+wraithLimit = 6
+wraithCost = 24
+[Spells.Necromancy."Ghost Fire Spell"]
+ghostFireCoolDown = 200
+ghostFireCost = 16
+ghostFireTime = 40
+[Spells.Necromancy."Osseous Spell"]
+skeletonCoolDown = 100
+skeletonCost = 8
+skeletonSummonDown = 120
+skeletonLimit = 8
+skeletonTime = 60
+[Spells.Necromancy."Vanguard Spell"]
+vanguardLimit = 8
+vanguardTime = 180
+vanguardCoolDown = 100
+vanguardCost = 24
+vanguardSummonDown = 300
+[Spells.Nether]
+[Spells.Nether."Fire Blast Spell"]
+fireBlastDamage = 6.0
+fireBlastMaxDamage = 12.0
+fireBlastCoolDown = 100
+fireBlastCost = 40
+fireBlastDuration = 0
+[Spells.Nether."Wither Skull Spell"]
+witherSkullCost = 24
+witherSkullDamage = 8.0
+witherSkullCoolDown = 0
+witherSkullGriefing = false
+witherSkullTime = 0
+[Spells.Nether."Blazing Spell"]
+blazeCost = 16
+blazeDuration = 100
+blazeLimit = 8
+blazeSummonDown = 400
+blazeCoolDown = 200
+[Spells.Nether."Flame Strike Spell"]
+flameStrikeDamage = 4.0
+flameStrikeTime = 60
+flameStrikeCoolDown = 200
+flameStrikeCost = 32
+[Spells.Nether."Hogging Spell"]
+hoggingCoolDown = 300
+hoggingLimit = 4
+hoggingCost = 24
+hoggingSummonDown = 100
+hoggingDuration = 40
+[Spells.Nether."Meteor Shower Spell"]
+meteorShowerCost = 64
+meteorShowerChargeUp = 60
+meteorShowerTime = 10
+meteorShowerCoolDown = 400
+meteorShowerShots = 20
+[Spells.Nether."Fire Breath Spell"]
+staffFireGriefing = false
+fireBreathTime = 100
+fireBreathDamage = 2.0
+fireBreathCoolDown = 100
+fireBreathCost = 2
+fireBreathChargeUp = 0
+[Spells.Nether."Fireball Spell"]
+fireballGriefing = false
+fireballCost = 4
+fireballCoolDown = 20
+fireballDamage = 5.0
+fireballTime = 20
+[Spells.Nether."Bombardment Spell"]
+bombardmentCoolDown = 100
+bombardmentChargeUp = 60
+bombardmentCost = 8
+bombardmentTime = 6
+bombardmentShots = 6
+[Spells.Nether."Lava Bomb Spell"]
+lavaBombTime = 40
+lavaballDamage = 6.0
+lavaBombCoolDown = 40
+lavaballGriefing = false
+lavaBombCost = 16
+[Spells.Nether."Magma Bomb Spell"]
+magmaBombCost = 16
+magmaBombCoolDown = 400
+magmaBombTime = 100
+[Spells.Nether."Ghastly Spell"]
+ghastLimit = 8
+ghastCost = 24
+ghastCoolDown = 200
+ghastDuration = 100
+ghastSummonDown = 300
+[Spells.Magic]
+[Spells.Magic."Sonic Boom Spell"]
+sonicBoomTime = 60
+sonicBoomDamage = 10.0
+sonicBoomCoolDown = 40
+sonicBoomCost = 16
+[Spells.Magic."Shredding Spell & Royal Spikes"]
+spikeDamage = 1.0
+spikeCoolDown = 100
+spikeCost = 16
+spikeGainSouls = 1
+spikeTime = 160
+[Spells.Magic."Bulwark Spell"]
+bulwarkShieldTime = 1500
+bulwarkCost = 100
+bulwarkDuration = 100
+bulwarkShieldAmount = 4
+bulwarkCoolDown = 6000
+bulwarkShieldBreakExtra = 15.0
+[Spells.Magic."Magic Bolt Spell"]
+magicBoltTime = 0
+magicBoltDamage = 4.0
+magicBoltCoolDown = 20
+magicBoltCost = 8
+[Spells.Magic."Teeth Spell"]
+teethCoolDown = 20
+teethTime = 60
+viciousToothDamage = 12.0
+teethCost = 8
+[Spells.Magic."Telekinesis Spell"]
+telekinesisMaxHealth = 100
+telekinesisCost = 4
+telekinesisChargeUp = 0
+telekinesisBlackList = []
+[Spells.Magic."Arrow Rain Spell"]
+arrowRainCost = 4
+arrowRainTime = 100
+arrowRainCoolDown = 400
+arrowRainDamage = 0.0
+arrowRainChargeUp = 20
+[Spells.Magic."Shockwave Spell"]
+shockwaveMaxDamage = 24.0
+shockwaveMinDamage = 5.0
+shockwaveTime = 0
+shockwaveCoolDown = 80
+shockwaveCost = 80
+[Spells.Magic."Vexing Spell"]
+vexCoolDown = 340
+vexCost = 18
+vexLimit = 8
+vexSummonDown = 340
+vexTime = 100
+[Spells.Magic."Soul Bolt Spell"]
+soulBoltCost = 4
+witherBoltDamage = 4.0
+soulBoltCoolDown = 20
+necroBoltDamage = 12.0
+soulBoltTime = 0
+soulBoltDamage = 4.0
+poisonBoltDamage = 3.0
+[Spells.Magic."Glow Light Spell"]
+glowLightTime = 0
+glowLightCost = 2
+glowLightCoolDown = 10
+[Spells.Magic."Sword Spell"]
+swordTime = 0
+swordCost = 16
+swordCoolDown = 20
+[Spells.Magic."Soul Heal Spell"]
+soulHealCost = 250
+soulHealAmount = 8
+soulHealCoolDown = 200
+soulHealDuration = 0
+[Spells.Magic."Soul Light Spell"]
+soulLightTime = 0
+soulLightCoolDown = 10
+soulLightCost = 1
+[Spells.Magic."Biting Spell & Magic Fangs"]
+fangCost = 8
+fangDamage = 6.0
+fangGainSouls = 1
+fangCoolDown = 100
+fangTime = 40
+[Spells.Magic."Mirror Spell"]
+illusionTime = 40
+illusionCost = 20
+illusionCoolDown = 340
+[Spells.Magic."Corruption Spell"]
+corruptionCost = 2500
+corruptionCoolDown = 50
+corruptionChargeUp = 0
+corruptionTime = 0
+corruptedBeamDamage = 10.0
+corruptionImmobile = true
+[Spells.Magic."Iron Hide Spell"]
+ironHideTime = 60
+ironHideCoolDown = 500
+ironHideCost = 24
+[Spells.Magic."Feasting Spell"]
+feastChargeUp = 0
+feastCost = 16
+feastTime = 20
+[Spells.Magic."Ignite Spell"]
+igniteFireSeconds = 5
+igniteCoolDown = 10
+igniteCost = 2
+[Spells.Magic."Crafting Spell"]
+craftingCoolDown = 20
+craftingCost = 2
+craftingDuration = 0
+[Spells.Magic."Illuminate Spell"]
+illuminateCost = 4
+illuminateMinLightLevel = 5
+illuminateTime = 5
+illuminateChargeUp = 0
+[Spells.Magic."Weakening Spell"]
+weakeningCost = 100
+weakeningDuration = 0
+weakeningCoolDown = 400
+[Spells.Abyss]
+[Spells.Abyss."Water Jet Spell"]
+waterJetDamage = 2.0
+waterJetTime = 100
+waterJetChargeUp = 0
+waterJetCoolDown = 100
+waterJetCost = 2
+[Spells.Abyss."Prisma Beam Spell"]
+prismaBeamTime = 80
+prismaBeamCoolDown = 20
+prismaBeamCost = 8
+prismaBeamDamage = 6.0
+[Spells.Abyss."Guardian Spell"]
+guardianTime = 20
+guardianLimit = 8
+guardianCost = 16
+guardianCoolDown = 600
+guardianSummonDown = 150
+[Spells.Abyss."Water Whip Spell"]
+waterWhipDamage = 4.0
+waterWhipTime = 0
+waterWhipCost = 16
+waterWhipCoolDown = 10
+[Spells.Abyss."Steaming Spell"]
+steamingCoolDown = 20
+steamingTime = 0
+steamingCost = 4
+steamingDamage = 4.0
+[Spells.Abyss."Tidal Spell"]
+tidalBaseDamage = 1.0
+tidalCost = 24
+tidalCoolDown = 60
+tidalTime = 20
+[Spells.Abyss."Bouncy Bubble Spell"]
+bouncyBubbleCost = 8
+bouncyBubbleCoolDown = 100
+bouncyBubbleTime = 0
+bouncyBubbleDamage = 4.0
+[Spells.Abyss."Trident Storm Spell"]
+tridentStormCoolDown = 200
+tridentStormDamage = 16.0
+tridentStormCost = 48
+[Spells.Abyss."Biomine Spell"]
+biomineCost = 16
+biomineCoolDown = 200
+biomineAcidDamage = 2.0
+biomineDamage = 3.0
+biomineTime = 40
+[Spells.Frost]
+[Spells.Frost."Ice Spike Spell"]
+iceSpikeDamage = 3.0
+iceSpikeCoolDown = 20
+iceSpikeCost = 8
+iceSpikeTime = 0
+[Spells.Frost."Frost Breath Spell"]
+frostBreathChargeUp = 0
+frostBreathCost = 2
+frostBreathCoolDown = 100
+frostBreathDamage = 1.0
+staffFrostGriefing = false
+frostBreathTime = 100
+[Spells.Frost."Chilling Spell"]
+chillingTime = 60
+chillingCoolDown = 500
+chillingCost = 48
+[Spells.Frost."Hail Spell"]
+hailTime = 40
+hailCoolDown = 100
+hailDamage = 1.0
+hailCost = 8
+[Spells.Frost."Ice Storm Spell"]
+iceStormCoolDown = 100
+iceStormCost = 16
+iceStormTime = 40
+iceStormDamage = 5.0
+[Spells.Frost."Frost Nova Spell"]
+frostNovaCost = 40
+frostNovaTargetCoolDown = 160
+frostNovaMinDamage = 5.0
+frostNovaMaxDamage = 10.0
+frostNovaCoolDown = 100
+frostNovaTime = 0
+[Spells.Frost."Frostborn Spell"]
+iceGolemLimit = 2
+frostbornSummonDown = 300
+frostbornCoolDown = 1200
+frostbornCost = 24
+frostbornDuration = 20
+[Spells.Frost."Iceology Spell"]
+iceChunkDamage = 8.0
+iceChunkCost = 16
+iceChunkTime = 0
+iceChunkCoolDown = 300
+[Spells.Frost."Blizzard Spell"]
+blizzardCoolDown = 400
+blizzardChargeUp = 20
+blizzardTime = 100
+blizzardCost = 8
+[Spells.Void]
+[Spells.Void."Call Spell"]
+callCost = 16
+callCoolDown = 0
+callTime = 100
+[Spells.Void."Blink Spell"]
+blinkCost = 8
+blinkCoolDown = 20
+blinkDuration = 0
+[Spells.Void."Rupture Spell"]
+ruptureCoolDown = 6000
+ruptureDamage = 2.0
+ruptureTime = 120
+ruptureCost = 250
+[Spells.Void."Void Flash Spell"]
+voidFlashDuration = 86
+voidFlashCoolDown = 200
+voidFlashCost = 32
+voidFlashDamage = 7.0
+[Spells.Void."Recall Spell"]
+recallTime = 160
+recallCoolDown = 100
+recallCost = 1000
+[Spells.Void."Tunnel Spell"]
+tunnelCoolDown = 100
+tunnelDefaultDistance = 8
+tunnelDefaultLifespan = 100
+tunnelHaveBlacklist = true
+tunnelCost = 16
+[Spells.Void."Blasting Spell"]
+blastlingCoolDown = 400
+blastlingLimit = 8
+blastlingSummonDown = 120
+blastlingCost = 32
+blastlingTime = 60
+[Spells.Void."Troop Spell"]
+troopCoolDown = 20
+troopTime = 100
+troopCost = 32
+[Spells.Void."Banish Spell"]
+banishMaxHealth = 100
+banishCoolDown = 400
+banishBlackList = []
+banishCost = 16
+[Spells.Void."Ender Chest Spell"]
+enderChestDuration = 0
+enderChestCoolDown = 20
+enderChestCost = 8
+[Spells.Void."End Walker Spell"]
+endWalkCost = 48
+endWalkCoolDown = 1200
+endWalkEffectDuration = 200
+endWalkDuration = 60
+[Spells.Void."Stellar Spell"]
+stellarDuration = 35
+stellarCoolDown = 100
+stellarCost = 16
+stellarDamage = 7.0
+[Spells.Void."Watching Spell"]
+watchlingTime = 40
+watchlingSummonDown = 120
+watchlingCost = 20
+watchlingLimit = 8
+watchlingCoolDown = 300
+[Spells.Void."Snaring Spell"]
+snarelingCoolDown = 350
+snarelingCost = 24
+snarelingLimit = 8
+snarelingSummonDown = 120
+snarelingTime = 40
+[Spells.Geomancy]
+[Spells.Geomancy."Temblor Clap Spell"]
+temblorClapTime = 0
+temblorClapCoolDown = 140
+temblorClapMinDamage = 3.0
+temblorClapCost = 40
+temblorClapMaxDamage = 9.0
+[Spells.Geomancy."Ministrous Spell"]
+ministrousCost = 8
+ministrousCoolDown = 200
+ministrousSummonDown = 100
+ministrousLimit = 8
+ministrousTime = 20
+[Spells.Geomancy."Quaking Spell"]
+quakingTime = 20
+quakingDamage = 4.0
+quakingCost = 8
+quakingCoolDown = 100
+[Spells.Geomancy."Burrowing Spell"]
+burrowingInitialSpeed = 4
+burrowingCoolDown = 0
+burrowingCost = 4
+[Spells.Geomancy."Sensing Spell"]
+sensingTime = 20
+sensingCoolDown = 200
+sensingCost = 8
+[Spells.Geomancy."Earth Fist Spell"]
+earthFistCoolDown = 60
+earthFistDamage = 6.0
+earthFistCost = 8
+earthFistTime = 0
+[Spells.Geomancy."Scatter Spell"]
+scatterCoolDown = 240
+scatterCost = 16
+scatterTime = 0
+scatterMinesDamage = 6.0
+[Spells.Geomancy."Barricade Spell"]
+barricadeTime = 0
+barricadeCoolDown = 100
+barricadeCost = 16
+[Spells.Geomancy."Smack Stone Spell"]
+smackStoneTime = 0
+smackStoneCost = 4
+smackStoneCoolDown = 40
+smackStoneDamage = 4.0
+[Spells.Geomancy."Rotation Spell"]
+rotationCost = 2
+rotationCoolDown = 0
+[Spells.Geomancy."Eruption Spell"]
+eruptionCost = 32
+pyroclastDamage = 6.0
+eruptionCoolDown = 100
+eruptionTime = 60
+pyroclastStun = true
+[Spells.Geomancy."Pulverize Spell"]
+pulverizeCoolDown = 20
+pulverizeCost = 16
+[Enchantments]
+maxSoulEaterLevel = 5
+maxVelocityLevel = 5
+maxRadiusLevel = 2
+maxWantingLevel = 3
+maxRangeLevel = 5
+potencyPower = 1
+maxDurationLevel = 3
+focusEnchantsTrades = true
+maxPotencyLevel = 3
+maxBurningLevel = 3
+[General]
+spellDamageMultiplierDecimal = 1.0
+ownerHitKill = 0
+spellDamageEnderDragon = true
+fullStopCast = false
+enchantMultiCost = true
+summonDown = true
+environmentalCost = true
+spellDamageMultiplier = 1
+ownerHitCommand = true
+spellExplosionDouble = false

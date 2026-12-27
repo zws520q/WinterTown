@@ -1,0 +1,13 @@
+{
+  "criteria": {
+    "enter": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "twilightforest:twilight_forest"
+      }
+    }
+  },
+  "rewards": {
+    "function": "wintertown_fx:gate/grove/start"
+  }
+}

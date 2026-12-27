@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "found": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "createaddition:modular_accumulator"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "function": "wintertown_adventure:collection/c04"
+  }
+}

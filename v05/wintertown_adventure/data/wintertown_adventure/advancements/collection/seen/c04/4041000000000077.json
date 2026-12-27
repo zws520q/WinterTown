@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "found": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "create:schematic_and_quill"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "function": "wintertown_adventure:collection/c04"
+  }
+}

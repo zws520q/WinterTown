@@ -6,21 +6,21 @@
   "icon": "artifacts:crystal_heart",
   "order_index": 1,
   "subtitle": [
-    "收录 132 件实装饰品，按来源分五区排布，背包持有即完成且不消耗。"
+    "收录 174 件可生存获取饰品与四档总里程碑，持有即完成且不消耗。"
   ],
   "quests": [
     {
       "id": "4010000000000001",
       "title": "饰品全收集总览",
-      "subtitle": "共收录 132 件可获取饰品，持有即完成",
+      "subtitle": "共收录 174 件实装饰品，四档总里程碑可领纪念奖",
       "icon": "relics:magic_mirror",
       "shape": "hexagon",
       "size": 1.5,
       "x": 0.0,
       "y": -9.9,
       "description": [
-        "本页自上而下分五区收录 132 件实装饰品：奇异饰品 41 件、上古遗物 27 件、生活饰品 21 件、天境饰品 32 件、异界与暮色饰品 11 件。通用饰品按 G 佩戴，天境饰品按 I 佩戴，奇异饰品与遗物放主背包悬停按住 Shift 升级。",
-        "所有饰品放入背包即可点亮，不会消耗物品。"
+        "本页分七区收录 174 件饰品：奇异饰品 41 件、上古遗物 27 件、生活饰品 21 件、天境 32 件、异界与暮色 11 件、灾变 9 件、诡厄巫法 33 件。",
+        "通用饰品按 G 佩戴，天境饰品按 I 佩戴，背包持有即点亮不消耗；顶部四档进度里程碑可领取纪念奖励。"
       ],
       "tasks": [
         {
@@ -2669,6 +2669,924 @@
           "consume_items": false
         }
       ]
+    },
+    {
+      "id": "4010000000000086",
+      "title": "初学者腰带",
+      "subtitle": "腰部基础属性饰品，开荒易于合成",
+      "icon": "cataclysm:belt_of_beginner",
+      "x": -5.0,
+      "y": 11.4,
+      "description": [
+        "按 G 装入腰部槽位提供基础战斗属性加成。工作台用皮革与铁锭合成。"
+      ],
+      "tasks": [
+        {
+          "id": "4011000000000086",
+          "type": "item",
+          "item": "cataclysm:belt_of_beginner",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4010000000000087",
+      "title": "炽热之握",
+      "subtitle": "攻击有概率对目标施加炽热烙印",
+      "icon": "cataclysm:blazing_grips",
+      "x": -3.75,
+      "y": 11.4,
+      "description": [
+        "按 G 装入手部槽位，命中敌人时有概率施加炽热烙印削弱并持续灼烧。工作台用腾炎锭与下界砖合成。"
+      ],
+      "tasks": [
+        {
+          "id": "4011000000000087",
+          "type": "item",
+          "item": "cataclysm:blazing_grips",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4010000000000088",
+      "title": "粘性手套",
+      "subtitle": "阻止沙漠骸龙偷抢手中物品",
+      "icon": "cataclysm:sticky_gloves",
+      "x": -2.5,
+      "y": 11.4,
+      "description": [
+        "按 G 装入手部槽位，探索诅咒金字塔时可防止骸龙抢走手持装备。工作台用线、皮革、黏液球与兔子皮合成。"
+      ],
+      "tasks": [
+        {
+          "id": "4011000000000088",
+          "type": "item",
+          "item": "cataclysm:sticky_gloves",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4010000000000089",
+      "title": "结实皮靴",
+      "subtitle": "可在细雪表面稳步行走不陷入",
+      "icon": "cataclysm:sturdy_boots",
+      "x": -1.25,
+      "y": 11.4,
+      "description": [
+        "按 G 装入脚部槽位，允许直接在细雪表面行走并提升雪原机动性。废弃堡垒或相关宝库箱掉落。"
+      ],
+      "tasks": [
+        {
+          "id": "4011000000000089",
+          "type": "item",
+          "item": "cataclysm:sturdy_boots",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "401000000000008A",
+      "title": "战魂护符",
+      "subtitle": "项链槽位进攻型战斗护符",
+      "icon": "cataclysm:berserker_soul_amulet",
+      "x": 0.0,
+      "y": 11.4,
+      "description": [
+        "按 G 装入项链槽位强化战斗进攻能力，适合近战爆发流派。废弃堡垒宝库箱掉落。"
+      ],
+      "tasks": [
+        {
+          "id": "401100000000008A",
+          "type": "item",
+          "item": "cataclysm:berserker_soul_amulet",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "401000000000008B",
+      "title": "怨怒之戒",
+      "subtitle": "戒指槽位输出型灾变指环",
+      "icon": "cataclysm:ring_of_grudged",
+      "x": 1.25,
+      "y": 11.4,
+      "description": [
+        "按 G 装入戒指槽位强化输出能力，与各类近战兵器相性良好。废弃堡垒宝库箱掉落。"
+      ],
+      "tasks": [
+        {
+          "id": "401100000000008B",
+          "type": "item",
+          "item": "cataclysm:ring_of_grudged",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "401000000000008C",
+      "title": "不破之颅",
+      "subtitle": "抵消一次眩晕效果并进入冷却",
+      "icon": "cataclysm:unbreakable_skull",
+      "x": 2.5,
+      "y": 11.4,
+      "description": [
+        "按 G 装入护符槽位，受击时可自动抵消一次眩晕效果，触发后进入冷却。诅咒金字塔宝库箱掉落。"
+      ],
+      "tasks": [
+        {
+          "id": "401100000000008C",
+          "type": "item",
+          "item": "cataclysm:unbreakable_skull",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "401000000000008D",
+      "title": "活力安卡",
+      "subtitle": "项链槽位生存向护符",
+      "icon": "cataclysm:vitality_ankh",
+      "x": 3.75,
+      "y": 11.4,
+      "description": [
+        "按 G 装入项链槽位提升续航与生存容错，适合高难首领战。诅咒金字塔宝库箱掉落。"
+      ],
+      "tasks": [
+        {
+          "id": "401100000000008D",
+          "type": "item",
+          "item": "cataclysm:vitality_ankh",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "401000000000008E",
+      "title": "甲壳巨钳",
+      "subtitle": "手部槽位近战增幅饰品",
+      "icon": "cataclysm:chitin_claw",
+      "x": 5.0,
+      "y": 11.4,
+      "description": [
+        "按 G 装入手部槽位增强近战压制力，探索卫城时的实用战利品。击杀卫城精英巨钳守卫掉落。"
+      ],
+      "tasks": [
+        {
+          "id": "401100000000008E",
+          "type": "item",
+          "item": "cataclysm:chitin_claw",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "401000000000008F",
+      "title": "灵魂图腾",
+      "subtitle": "随身积攒并供应法术所需灵魂能量",
+      "icon": "goety:totem_of_souls",
+      "x": -6.25,
+      "y": 12.9,
+      "description": [
+        "按 G 装入护符或图腾槽位，击杀生物自动积攒灵魂能量并供魔杖施法使用。工作台合成。"
+      ],
+      "tasks": [
+        {
+          "id": "401100000000008F",
+          "type": "item",
+          "item": "goety:totem_of_souls",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4010000000000090",
+      "title": "根之图腾",
+      "subtitle": "随时间自然缓慢恢复灵魂能量",
+      "icon": "goety:totem_of_roots",
+      "x": -5.0,
+      "y": 12.9,
+      "description": [
+        "按 G 装入护符或图腾槽位，适合自然学派前期缓慢积攒与补充灵魂。工作台合成。"
+      ],
+      "tasks": [
+        {
+          "id": "4011000000000090",
+          "type": "item",
+          "item": "goety:totem_of_roots",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4010000000000091",
+      "title": "聚晶包",
+      "subtitle": "随身收纳多枚聚晶并快捷切换",
+      "icon": "goety:focus_bag",
+      "x": -3.75,
+      "y": 12.9,
+      "description": [
+        "按 G 装入腰带或聚晶包槽位，集中存放法术聚晶并配合魔杖按键快速切换。工作台合成。"
+      ],
+      "tasks": [
+        {
+          "id": "4011000000000091",
+          "type": "item",
+          "item": "goety:focus_bag",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4010000000000092",
+      "title": "多晶大袋",
+      "subtitle": "更大容量的进阶法术聚晶收纳袋",
+      "icon": "goety:focus_pack",
+      "x": -2.5,
+      "y": 12.9,
+      "description": [
+        "按 G 装入腰带或聚晶包槽位，提供比聚晶包更多的法术聚晶携带格位。工作台合成。"
+      ],
+      "tasks": [
+        {
+          "id": "4011000000000092",
+          "type": "item",
+          "item": "goety:focus_pack",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4010000000000093",
+      "title": "药酿包",
+      "subtitle": "专门存放女巫精酿的腰带收纳袋",
+      "icon": "goety:brew_bag",
+      "x": -1.25,
+      "y": 12.9,
+      "description": [
+        "按 G 装入腰带槽位，方便随身携带并整理各类女巫精酿药剂。工作台合成。"
+      ],
+      "tasks": [
+        {
+          "id": "4011000000000093",
+          "type": "item",
+          "item": "goety:brew_bag",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4010000000000094",
+      "title": "灵魂治疗护符",
+      "subtitle": "佩戴后按键消耗灵魂恢复生命值",
+      "icon": "goety:soul_healer",
+      "x": 0.0,
+      "y": 12.9,
+      "description": [
+        "按 G 装入护符槽位，按对应快捷键消耗灵魂治疗自身，也可交给灾厄仆从自愈。工作台合成。"
+      ],
+      "tasks": [
+        {
+          "id": "4011000000000094",
+          "type": "item",
+          "item": "goety:soul_healer",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4010000000000095",
+      "title": "紫水晶项链",
+      "subtitle": "减半地卜学派法术的施法时间",
+      "icon": "goety:amethyst_necklace",
+      "x": 1.25,
+      "y": 12.9,
+      "description": [
+        "按 G 装入项链槽位，使地卜系法术施法时间减半，提升大地魔法手感和节奏。工作台合成。"
+      ],
+      "tasks": [
+        {
+          "id": "4011000000000095",
+          "type": "item",
+          "item": "goety:amethyst_necklace",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4010000000000096",
+      "title": "术士腰带",
+      "subtitle": "受到负面效果时自动触发疣蛋净化",
+      "icon": "goety:warlock_sash",
+      "x": 2.5,
+      "y": 12.9,
+      "description": [
+        "按 G 装入腰带槽位，受负面状态影响时自动触发下界疣蛋效果。工作台合成或击杀术士掉落。"
+      ],
+      "tasks": [
+        {
+          "id": "4011000000000096",
+          "type": "item",
+          "item": "goety:warlock_sash",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4010000000000097",
+      "title": "警示护符",
+      "subtitle": "灾厄猎杀临近时提前发出警报",
+      "icon": "goety:alarming_charm",
+      "x": 3.75,
+      "y": 12.9,
+      "description": [
+        "按 G 装入护符槽位，在灾厄猎杀事件触发时向佩戴者发出提示。大地仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "4011000000000097",
+          "type": "item",
+          "item": "goety:alarming_charm",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4010000000000098",
+      "title": "不祥护符",
+      "subtitle": "吸收并储存不祥之兆供手动触发",
+      "icon": "goety:ominous_charm",
+      "x": 5.0,
+      "y": 12.9,
+      "description": [
+        "按 G 装入护符槽位，自动吸收不祥之兆状态，需要触发袭击时再按键主动释放。大地仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "4011000000000098",
+          "type": "item",
+          "item": "goety:ominous_charm",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4010000000000099",
+      "title": "猫的护身符",
+      "subtitle": "散发猫科气息驱赶苦力怕与幻翼",
+      "icon": "goety:feline_amulet",
+      "x": 6.25,
+      "y": 12.9,
+      "description": [
+        "按 G 装入项链槽位，使附近苦力怕与幻翼主动远离佩戴者，建镇跑图极为省心。大地仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "4011000000000099",
+          "type": "item",
+          "item": "goety:feline_amulet",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "401000000000009A",
+      "title": "饥饿吊坠",
+      "subtitle": "自动收集背包腐肉并在饥饿时喂食",
+      "icon": "goety:pendant_of_hunger",
+      "x": -6.25,
+      "y": 14.15,
+      "description": [
+        "按 G 装入项链槽位，吸收背包中的腐肉储存，饥饿值下降时自动补充。大地仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "401100000000009A",
+          "type": "item",
+          "item": "goety:pendant_of_hunger",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "401000000000009B",
+      "title": "海洋护身符",
+      "subtitle": "靠近潮涌核心充能，水下自动给潮涌能量",
+      "icon": "goety:sea_amulet",
+      "x": -5.0,
+      "y": 14.15,
+      "description": [
+        "按 G 装入项链槽位，靠近激活的潮涌核心八格内即可充能，入水后自动赋予潮涌能量。深渊仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "401100000000009B",
+          "type": "item",
+          "item": "goety:sea_amulet",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "401000000000009C",
+      "title": "灵魂盾护身符",
+      "subtitle": "半血以下禁止飞行但免疫全部箭矢伤害",
+      "icon": "goety:star_amulet",
+      "x": -3.75,
+      "y": 14.15,
+      "description": [
+        "按 G 装入项链槽位，生命值低于一半时免疫所有箭矢攻击，代价是暂时无法飞行。大地仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "401100000000009C",
+          "type": "item",
+          "item": "goety:star_amulet",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "401000000000009D",
+      "title": "恶意腰带",
+      "subtitle": "受击时以荆棘反伤攻击者",
+      "icon": "goety:spiteful_belt",
+      "x": -2.5,
+      "y": 14.15,
+      "description": [
+        "按 G 装入腰带槽位，遭到攻击时对敌人施加荆棘反弹伤害。大地仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "401100000000009D",
+          "type": "item",
+          "item": "goety:spiteful_belt",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "401000000000009E",
+      "title": "旅人腰带",
+      "subtitle": "提升移速、泳速与跳跃并自动迈上一格",
+      "icon": "goety:wayfarers_belt",
+      "x": -1.25,
+      "y": 14.15,
+      "description": [
+        "按 G 装入腰带槽位，同步提高奔跑、游泳速度与跳跃高度，并可直接跨上一格高方块。天空仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "401100000000009E",
+          "type": "item",
+          "item": "goety:wayfarers_belt",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "401000000000009F",
+      "title": "坟墓手套",
+      "subtitle": "大幅提升镰刀类武器攻击速度",
+      "icon": "goety:grave_glove",
+      "x": 0.0,
+      "y": 14.15,
+      "description": [
+        "按 G 装入手部槽位，使镰刀类武器攻速提高一半，契合死灵近战玩法。死灵仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "401100000000009F",
+          "type": "item",
+          "item": "goety:grave_glove",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40100000000000A0",
+      "title": "锤击手套",
+      "subtitle": "大幅提升大锤类武器攻击速度",
+      "icon": "goety:thrash_glove",
+      "x": 1.25,
+      "y": 14.15,
+      "description": [
+        "按 G 装入手部槽位，使大锤类武器攻速提高一半，缓解重锤后摇。锻造仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40110000000000A0",
+          "type": "item",
+          "item": "goety:thrash_glove",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40100000000000A1",
+      "title": "寻位眼镜",
+      "subtitle": "按键锁定附近目标便于精准施法",
+      "icon": "goety:targeting_monocle",
+      "x": 2.5,
+      "y": 14.15,
+      "description": [
+        "按 G 装入头部或护符槽位，按键可锁定或切换附近敌人，潜行按键关闭锁定。大地仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40110000000000A1",
+          "type": "item",
+          "item": "goety:targeting_monocle",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40100000000000A2",
+      "title": "原力戒指",
+      "subtitle": "使原力法术额外对目标施加窒息伤害",
+      "icon": "goety:ring_of_force",
+      "x": 3.75,
+      "y": 14.15,
+      "description": [
+        "按 G 装入戒指槽位，施放原力法术控制敌人时会持续造成窒息伤害。魔法仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40110000000000A2",
+          "type": "item",
+          "item": "goety:ring_of_force",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40100000000000A3",
+      "title": "龙息戒指",
+      "subtitle": "瞬移传送时在起点位置触发爆炸",
+      "icon": "goety:ring_of_the_dragon",
+      "x": 5.0,
+      "y": 14.15,
+      "description": [
+        "按 G 装入戒指槽位，使用瞬移类法术离开原位时会留下一场伤害爆炸。大地仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40110000000000A3",
+          "type": "item",
+          "item": "goety:ring_of_the_dragon",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40100000000000A4",
+      "title": "锻造之戒",
+      "subtitle": "新召唤的僵尸与骷髅仆从自带盔甲",
+      "icon": "goety:ring_of_the_forge",
+      "x": 6.25,
+      "y": 14.15,
+      "description": [
+        "按 G 装入戒指槽位，让后续召唤的亡灵仆从出生自带防具，显著提升前排坦度。大地仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40110000000000A4",
+          "type": "item",
+          "item": "goety:ring_of_the_forge",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40100000000000A5",
+      "title": "渴解之戒",
+      "subtitle": "本人与仆从击杀所得经验直接入袋",
+      "icon": "goety:ring_of_thirst",
+      "x": -6.25,
+      "y": 15.4,
+      "description": [
+        "按 G 装入戒指槽位，自己和仆从击败怪物产生的经验值会立刻归入佩戴者。大地仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40110000000000A5",
+          "type": "item",
+          "item": "goety:ring_of_thirst",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40100000000000A6",
+      "title": "渴望戒指",
+      "subtitle": "配合渴望附魔提升法术与仆从掉落量",
+      "icon": "goety:ring_of_want",
+      "x": -5.0,
+      "y": 15.4,
+      "description": [
+        "按 G 装入戒指槽位，携带渴望附魔时用多数法术或仆从击杀怪物可提高战利品掉落。大地仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40110000000000A6",
+          "type": "item",
+          "item": "goety:ring_of_want",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40100000000000A7",
+      "title": "破灭之戒",
+      "subtitle": "本人与仆从击杀怪物不再掉杂物装备",
+      "icon": "goety:ring_of_wrecking",
+      "x": -3.75,
+      "y": 15.4,
+      "description": [
+        "按 G 装入戒指槽位，过滤怪物掉落的残破武器防具，长时间刷怪不塞背包。大地仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40110000000000A7",
+          "type": "item",
+          "item": "goety:ring_of_wrecking",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40100000000000A8",
+      "title": "黑暗帽子",
+      "subtitle": "减半所有法术施法时间的入门法师帽",
+      "icon": "goety:dark_hat",
+      "x": -2.5,
+      "y": 15.4,
+      "description": [
+        "按 G 装入头部槽位，将所有学派法术的吟唱时间减半。工作台用黑暗布料合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40110000000000A8",
+          "type": "item",
+          "item": "goety:dark_hat",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40100000000000A9",
+      "title": "黑暗长袍",
+      "subtitle": "降低所有法术灵魂消耗的入门法袍",
+      "icon": "goety:dark_robe",
+      "x": -1.25,
+      "y": 15.4,
+      "description": [
+        "按 G 装入身体槽位，按比例降低全部法术的灵魂能量消耗。工作台用黑暗布料合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40110000000000A9",
+          "type": "item",
+          "item": "goety:dark_robe",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40100000000000AA",
+      "title": "死灵王冠",
+      "subtitle": "减半死灵施法时间并让亡灵仆从永续",
+      "icon": "goety:necro_crown",
+      "x": 0.0,
+      "y": 15.4,
+      "description": [
+        "按 G 装入头部槽位，减半死灵施法时间且使亡灵仆从永久存在，日光下有虚弱代价。死灵仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40110000000000AA",
+          "type": "item",
+          "item": "goety:necro_crown",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40100000000000AB",
+      "title": "死灵长袍",
+      "subtitle": "允许亡灵仆从耗灵魂自愈并获新能力",
+      "icon": "goety:necro_cape",
+      "x": 1.25,
+      "y": 15.4,
+      "description": [
+        "按 G 装入身体或背部槽位，赋予亡灵仆从耗灵魂治疗自身与额外能力，日光下会增加饥饿。死灵仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40110000000000AB",
+          "type": "item",
+          "item": "goety:necro_cape",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40100000000000AC",
+      "title": "不洁圣冠",
+      "subtitle": "防火减伤、下界仆从永续并强化狱火",
+      "icon": "goety:unholy_hat",
+      "x": 2.5,
+      "y": 15.4,
+      "description": [
+        "按 G 装入头部槽位，赋予防火与下界减伤、减半下界施法时间，配不洁长袍可打出狱火伤害。专家下界仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40110000000000AC",
+          "type": "item",
+          "item": "goety:unholy_hat",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40100000000000AD",
+      "title": "不洁长袍",
+      "subtitle": "防火且允许下界仆从耗灵魂治疗自身",
+      "icon": "goety:unholy_robe",
+      "x": 3.75,
+      "y": 15.4,
+      "description": [
+        "按 G 装入身体槽位，降低下界法术消耗并提供防火，与不洁圣冠成套触发狱火强化。专家下界仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40110000000000AD",
+          "type": "item",
+          "item": "goety:unholy_robe",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40100000000000AE",
+      "title": "虚空王冠",
+      "subtitle": "减半虚空施法时间并让虚空仆从永续",
+      "icon": "goety:void_crown",
+      "x": 5.0,
+      "y": 15.4,
+      "description": [
+        "按 G 装入头部槽位，减半虚空法术吟唱时间并使虚空仆从永久存在。末地仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40110000000000AE",
+          "type": "item",
+          "item": "goety:void_crown",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40100000000000AF",
+      "title": "虚空长袍",
+      "subtitle": "受击概率瞬移闪避并降虚空法术能耗",
+      "icon": "goety:void_robe",
+      "x": 6.25,
+      "y": 15.4,
+      "description": [
+        "按 G 装入身体槽位，降低虚空法术能耗、允许虚空仆从耗灵魂自愈，且有概率瞬移躲避攻击。末地仪式合成。"
+      ],
+      "tasks": [
+        {
+          "id": "40110000000000AF",
+          "type": "item",
+          "item": "goety:void_robe",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "401000000000F001",
+      "title": "饰品收集 25%",
+      "subtitle": "饰品图鉴累计收集达到 25% 领纪念奖",
+      "icon": "minecraft:flower_pot",
+      "x": -5.0,
+      "y": -9.9,
+      "description": [
+        "累计点亮全图鉴 25% 饰品后自动解锁对应收集进度，可手动领取一份纪念装饰花盆。"
+      ],
+      "tasks": [
+        {
+          "id": "401100000000F001",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:collection/c01_25",
+          "title": "饰品图鉴收集达到 25%"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "401200000000F001",
+          "type": "item",
+          "item": "minecraft:flower_pot",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "shape": "hexagon"
+    },
+    {
+      "id": "401000000000F002",
+      "title": "饰品收集 50%",
+      "subtitle": "饰品图鉴累计收集达到 50% 领纪念奖",
+      "icon": "minecraft:flower_pot",
+      "x": -2.5,
+      "y": -9.9,
+      "description": [
+        "累计点亮全图鉴 50% 饰品后自动解锁对应收集进度，可手动领取一份纪念装饰花盆。"
+      ],
+      "tasks": [
+        {
+          "id": "401100000000F002",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:collection/c01_50",
+          "title": "饰品图鉴收集达到 50%"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "401200000000F002",
+          "type": "item",
+          "item": "minecraft:flower_pot",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "shape": "hexagon"
+    },
+    {
+      "id": "401000000000F003",
+      "title": "饰品收集 75%",
+      "subtitle": "饰品图鉴累计收集达到 75% 领纪念奖",
+      "icon": "minecraft:flower_pot",
+      "x": 2.5,
+      "y": -9.9,
+      "description": [
+        "累计点亮全图鉴 75% 饰品后自动解锁对应收集进度，可手动领取一份纪念装饰花盆。"
+      ],
+      "tasks": [
+        {
+          "id": "401100000000F003",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:collection/c01_75",
+          "title": "饰品图鉴收集达到 75%"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "401200000000F003",
+          "type": "item",
+          "item": "minecraft:flower_pot",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "shape": "hexagon"
+    },
+    {
+      "id": "401000000000F004",
+      "title": "饰品收集 100%",
+      "subtitle": "饰品图鉴累计收集达到 100% 领纪念奖",
+      "icon": "minecraft:flower_pot",
+      "x": 5.0,
+      "y": -9.9,
+      "description": [
+        "累计点亮全图鉴 100% 饰品后自动解锁对应收集进度，可手动领取一份纪念装饰花盆。"
+      ],
+      "tasks": [
+        {
+          "id": "401100000000F004",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:collection/c01_100",
+          "title": "饰品图鉴收集达到 100%"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "401200000000F004",
+          "type": "item",
+          "item": "minecraft:flower_pot",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "shape": "hexagon"
     }
   ],
   "tags": [
@@ -2677,9 +3595,9 @@
   "images": [
     {
       "x": 0.0,
-      "y": 0.0,
-      "width": 47.0,
-      "height": 26.4375,
+      "y": 2.75,
+      "width": 60.0,
+      "height": 33.75,
       "rotation": 0.0,
       "image": "wintertown:textures/quests/bg/bg_c01_relics.png",
       "alpha": 125,

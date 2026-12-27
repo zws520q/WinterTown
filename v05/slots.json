@@ -1,0 +1,188 @@
+[
+  {
+    "id": "3000000000000013",
+    "title": "暮色王冠",
+    "subtitle": "在最终城堡屋顶击败暮色残响",
+    "x": 2.8,
+    "y": 1.5,
+    "description": "带上巨人镐和余烬之灯，在屋顶紫色力场旁放金块，站上去输入 /trigger wt_crown。击败残响后到祭坛开箱。",
+    "icon": "minecraft:golden_helmet",
+    "advancement": "wintertown_adventure:twilight_crown"
+  },
+  {
+    "id": "3000000000000014",
+    "title": "末影龙",
+    "subtitle": "登上末地主岛",
+    "x": 6.5,
+    "y": 1.5,
+    "description": "先拆掉水晶，再击败末影龙。用四颗末地水晶可以再次挑战。",
+    "icon": "minecraft:iron_sword",
+    "advancement": "wintertown_adventure:kills/ender_dragon"
+  },
+  {
+    "id": "3000000000000020",
+    "title": "末影守卫",
+    "subtitle": "灾变 · 远征",
+    "x": 8.8,
+    "y": 0.9,
+    "description": "在末地废弃堡垒击败末影守卫。",
+    "icon": "minecraft:iron_sword",
+    "advancement": "wintertown_adventure:kills/ender_guardian"
+  },
+  {
+    "id": "3000000000000021",
+    "title": "下界合金巨兽",
+    "subtitle": "灾变 · 远征",
+    "x": 10.600000000000001,
+    "y": 0.9,
+    "description": "在下界灵魂锻炉击败下界合金巨兽。",
+    "icon": "minecraft:iron_sword",
+    "advancement": "wintertown_adventure:kills/netherite_monstrosity"
+  },
+  {
+    "id": "3000000000000022",
+    "title": "远古遗魂",
+    "subtitle": "灾变 · 远征",
+    "x": 8.8,
+    "y": 2.1,
+    "description": "在诅咒金字塔击败远古遗魂。",
+    "icon": "minecraft:iron_sword",
+    "advancement": "wintertown_adventure:kills/ancient_remnant"
+  },
+  {
+    "id": "3000000000000023",
+    "title": "先驱者",
+    "subtitle": "灾变 · 远征",
+    "x": 10.600000000000001,
+    "y": 2.1,
+    "description": "在远古工厂击败先驱者。",
+    "icon": "minecraft:iron_sword",
+    "advancement": "wintertown_adventure:kills/the_harbinger"
+  },
+  {
+    "id": "3000000000000024",
+    "title": "烈焰魔",
+    "subtitle": "灾变 · 终局",
+    "x": 8.8,
+    "y": 3.9,
+    "description": "在下界烈焰竞技场击败烈焰魔。",
+    "icon": "minecraft:iron_sword",
+    "advancement": "wintertown_adventure:kills/ignis"
+  },
+  {
+    "id": "3000000000000025",
+    "title": "利维坦",
+    "subtitle": "灾变 · 终局",
+    "x": 10.600000000000001,
+    "y": 3.9,
+    "description": "在沉没之城击败利维坦。",
+    "icon": "minecraft:iron_sword",
+    "advancement": "wintertown_adventure:kills/the_leviathan"
+  },
+  {
+    "id": "3000000000000026",
+    "title": "咒翼灵骸",
+    "subtitle": "灾变 · 终局",
+    "x": 8.8,
+    "y": 5.1,
+    "description": "在霜冻监狱击败咒翼灵骸。",
+    "icon": "minecraft:iron_sword",
+    "advancement": "wintertown_adventure:kills/maledictus"
+  },
+  {
+    "id": "3000000000000027",
+    "title": "斯库拉",
+    "subtitle": "灾变 · 终局",
+    "x": 10.600000000000001,
+    "y": 5.1,
+    "description": "在暖海上空的卫城击败斯库拉。",
+    "icon": "minecraft:iron_sword",
+    "advancement": "wintertown_adventure:kills/scylla"
+  },
+  {
+    "id": "3000000000000030",
+    "title": "大臣",
+    "subtitle": "诡厄 · 大臣",
+    "x": 13.2,
+    "y": -2.1,
+    "description": "击败袭击中出现的大臣。",
+    "icon": "minecraft:iron_sword",
+    "advancement": "wintertown_adventure:kills/minister"
+  },
+  {
+    "id": "3000000000000031",
+    "title": "维齐尔",
+    "subtitle": "诡厄 · 维齐尔",
+    "x": 13.2,
+    "y": -0.9,
+    "description": "在林地府邸用黑暗卷轴召唤维齐尔并击败它。",
+    "icon": "minecraft:iron_sword",
+    "advancement": "wintertown_adventure:kills/vizier"
+  },
+  {
+    "id": "3000000000000032",
+    "title": "使徒",
+    "subtitle": "诡厄 · 使徒",
+    "x": 13.2,
+    "y": 1.5,
+    "description": "到下界举行安息日仪式，击败使徒。",
+    "icon": "minecraft:iron_sword",
+    "advancement": "wintertown_adventure:kills/apostle"
+  },
+  {
+    "id": "3000000000000033",
+    "title": "红石巨兽",
+    "subtitle": "诡厄 · 红石巨兽",
+    "x": 13.2,
+    "y": 3.9,
+    "description": "击败敌对的红石巨兽。友方构装不计入讨伐。",
+    "icon": "minecraft:iron_sword",
+    "advancement": "wintertown_adventure:kills/hostile_redstone_monstrosity"
+  },
+  {
+    "id": "3000000000000034",
+    "title": "末影守望者",
+    "subtitle": "诡厄 · 末影守望者",
+    "x": 13.2,
+    "y": 5.1,
+    "description": "在虚空神殿击败末影守望者。",
+    "icon": "minecraft:iron_sword",
+    "advancement": "wintertown_adventure:kills/ender_keeper"
+  },
+  {
+    "id": "3000000000000041",
+    "title": "★ 启程",
+    "subtitle": "出发前的准备",
+    "x": -11.5,
+    "y": -4.5,
+    "description": "铁甲和盾牌适合独自出发。",
+    "icon": "minecraft:shield"
+  },
+  {
+    "id": "3000000000000042",
+    "title": "★★ 开拓",
+    "subtitle": "出发前的准备",
+    "x": -11.5,
+    "y": -1.5,
+    "description": "换上附魔钻石甲，带好弓箭和热汤。",
+    "icon": "minecraft:shield"
+  },
+  {
+    "id": "3000000000000043",
+    "title": "★★★ 远征",
+    "subtitle": "出发前的准备",
+    "x": -11.5,
+    "y": 1.5,
+    "description": "准备下界合金甲和盛宴，建议两三人同行。",
+    "icon": "minecraft:shield"
+  },
+  {
+    "id": "3000000000000044",
+    "title": "★★★★ 终局",
+    "subtitle": "出发前的准备",
+    "x": -11.5,
+    "y": 4.5,
+    "description": "备齐附魔装备和图腾，建议三到五人组队。",
+    "icon": "minecraft:shield"
+  }
+]

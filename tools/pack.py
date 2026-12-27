@@ -212,12 +212,15 @@ def validate_mild_seasons_datapack():
 
 
 def build(lock, version, out_dir=None):
+    from v06_templates import files as templates
     fields = ("path", "hashes", "env", "downloads", "fileSize")
     files = [{key: m[key] for key in fields} for m in lock["mods"] if "client" in m["sides"]]
     index = {"formatVersion": 1, "game": "minecraft", "versionId": version,
              "name": "WinterTown " + version, "dependencies": lock["dependencies"],
              "files": files}
     content = {"modrinth.index.json": json.dumps(index, indent=2).encode("utf-8")}
+    for name, data in templates().items():
+        content["overrides/schematics/" + name] = data
     for path in sorted(LANG.rglob("*")):
         if path.is_file() and path.suffix in (".json", ".mcmeta"):
             entry = "overrides/" + path.relative_to(ROOT / "client").as_posix()
@@ -246,6 +249,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=["check", "build"])
     parser.add_argument("--version", default="0.2.0-dev")
+    parser.add_argument("--out-dir", type=Path)
     args = parser.parse_args()
     require(re.fullmatch(r"\d+\.\d+\.\d+(-[a-z0-9.-]+)?", args.version), "Invalid version")
     data = read_json(ROOT / "versions.lock.json")
@@ -254,4 +258,4 @@ if __name__ == "__main__":
     count = validate_content()
     print(f"OK: {len(sides['client'])} client, {len(sides['server'])} server, {count} advancements")
     if args.command == "build":
-        build(data, args.version)
+        build(data, args.version, args.out_dir)

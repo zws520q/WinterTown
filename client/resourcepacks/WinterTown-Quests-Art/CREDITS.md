@@ -19,3 +19,8 @@
 | `bg_l05_forge.png` | 匠魂锻造与平地工具 | 自制 · 锻锤、铁砧与炉火 | 随 WinterTown 修改、再分发 |
 | `bg_c01_relics.png` | 饰品全收集 | 自制 · 宝石吊坠 | 随 WinterTown 修改、再分发 |
 | `bg_c02_armory.png` | 武器全收集 | 自制 · 交叉双剑 | 随 WinterTown 修改、再分发 |
+| `bg_a05_cataclysm.png` | 灾变 | 自制 · 火冠面甲与熔岩城垛 | 随 WinterTown 修改、再分发 |
+| `bg_a06_goety.png` | 诡厄巫法 | 自制 · 月牙、烛台与法阵 | 随 WinterTown 修改、再分发 |
+| `bg_l00_town_life.png` | 生活与机械总览 | 自制 · 雪镇水轮与木屋 | 随 WinterTown 修改、再分发 |
+| `bg_c03_cuisine.png` | 美食与菜品全收集 | 自制 · 灯笼下的热汤与蛋糕 | 随 WinterTown 修改、再分发 |
+| `bg_c04_machinery.png` | 机械动力核心模块速查 | 自制 · 齿轮、铜管与制图网格 | 随 WinterTown 修改、再分发 |

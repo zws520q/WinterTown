@@ -1,0 +1,396 @@
+[tools_and_abilities]
+[tools_and_abilities.ignitium_armor]
+[tools_and_abilities.ignitium_armor.armor_config]
+armor_multiplier = 1.0
+toughness = 4.0
+knockback_resistance = 0.15
+[tools_and_abilities.cursium_armor]
+[tools_and_abilities.cursium_armor.armor_config]
+armor_multiplier = 1.0
+toughness = 4.0
+knockback_resistance = 0.05
+[tools_and_abilities.bone_reptile_armor]
+[tools_and_abilities.bone_reptile_armor.armor_config]
+armor_multiplier = 1.0
+toughness = 2.5
+knockback_resistance = 0.15
+[tools_and_abilities.bloom_stone_armor]
+[tools_and_abilities.bloom_stone_armor.armor_config]
+armor_multiplier = 1.0
+toughness = 2.0
+knockback_resistance = 0.1
+[tools_and_abilities.incinerator]
+incinerator_cooldown = 400
+[tools_and_abilities.incinerator.tool_config]
+attack_damage = 14.0
+attack_speed = 1.4
+[tools_and_abilities.bulwark_of_the_flame]
+bulwark_of_the_flame_cooldown = 80
+[tools_and_abilities.gauntlet_of_guard]
+[tools_and_abilities.gauntlet_of_guard.tool_config]
+attack_damage = 11.0
+attack_speed = 1.6
+[tools_and_abilities.gauntlet_of_bulwark]
+gauntlet_of_bulwark_cooldown = 80
+[tools_and_abilities.gauntlet_of_bulwark.tool_config]
+attack_damage = 11.0
+attack_speed = 1.6
+[tools_and_abilities.gauntlet_of_maelstrom]
+maelstrom_cooldown = 180
+[tools_and_abilities.gauntlet_of_maelstrom.tool_config]
+attack_damage = 11.0
+attack_speed = 1.6
+[tools_and_abilities.infernal_forge]
+infernal_forge_cooldown = 80
+[tools_and_abilities.infernal_forge.tool_config]
+attack_damage = 13.0
+attack_speed = 1.0
+[tools_and_abilities.void_forge]
+void_forge_cooldown = 100
+void_forge_rune_damage = 7.0
+[tools_and_abilities.void_forge.tool_config]
+attack_damage = 13.0
+attack_speed = 1.0
+[tools_and_abilities.brontes]
+brontes_storm_damage = 10.0
+brontes_storm_area_damage = 1.0
+[tools_and_abilities.brontes.tool_config]
+attack_damage = 13.0
+attack_speed = 1.0
+[tools_and_abilities.wither_assault_shoulder_weapon]
+missile_cooldown = 40
+missile_damage = 16.0
+howitzer_cooldown = 100
+[tools_and_abilities.void_assault_shoulder_weapon]
+howitzer_cooldown = 160
+vasw_rune_damage = 7.0
+[tools_and_abilities.void_core]
+void_core_cooldown = 160
+void_core_rune_damage = 7.0
+[tools_and_abilities.sandstorm]
+sandstorm_cooldown = 300
+[tools_and_abilities.soul_render]
+soul_render_cooldown = 100
+phantom_halberd_damage = 12.0
+[tools_and_abilities.soul_render.tool_config]
+attack_damage = 15.0
+attack_speed = 1.05
+[tools_and_abilities.immolator]
+immolator_cooldown = 250
+[tools_and_abilities.immolator.tool_config]
+attack_damage = 8.5
+attack_speed = 1.6
+[tools_and_abilities.tidal_claws]
+[tools_and_abilities.tidal_claws.tool_config]
+attack_damage = 8.0
+attack_speed = 1.6
+[tools_and_abilities.ceraunus]
+ceraunus_wave_damage = 6.0
+ceraunus_cooldown = 150
+[tools_and_abilities.ceraunus.tool_config]
+attack_damage = 16.0
+attack_speed = 0.7
+[tools_and_abilities.astrape]
+astrape_damage = 11.0
+astrape_area_damage = 2.0
+astrape_cooldown = 60
+[tools_and_abilities.astrape.tool_config]
+attack_damage = 10.5
+attack_speed = 1.4
+[tools_and_abilities.meat_shredder]
+[tools_and_abilities.meat_shredder.tool_config]
+attack_damage = 8.5
+attack_speed = 1.4
+[tools_and_abilities.annihilator]
+[tools_and_abilities.annihilator.tool_config]
+attack_damage = 8.5
+attack_speed = 1.6
+[tools_and_abilities.cursed_bow]
+cursed_bow_damage = 8.0
+[tools_and_abilities.wrath_of_the_desert]
+wrath_of_the_desert_damage = 7.5
+[tools_and_abilities.laser_gatling]
+laser_damage = 7.0
+[tools_and_abilities.ancient_spear]
+sand_storm_damage = 6.0
+[tools_and_abilities.ancient_spear.tool_config]
+attack_damage = 9.5
+attack_speed = 1.4
+[mobs]
+[mobs.etc]
+return_home = 20
+[mobs.ender_guardian]
+gravity_punch_hp_damage = 0.05
+teleport_attack_hp_damage = 0.05
+knockback_hp_damage = 0.06
+uppercut_hp_damage = 0.1
+rocket_punch_hp_damage = 0.1
+area_attack_hp_damage = 0.08
+block_break_x = 15
+block_break_y = 2
+block_break_z = 15
+void_rune_damage = 9.0
+separate_phase_music = true
+[mobs.ender_guardian.combat_config]
+health_multiplier = 1.0
+attack_multiplier = 1.0
+[mobs.ender_guardian.cap_config]
+damage_cap = 22.0
+dps_cap = 13.0
+dps_limit_time = 20
+range_cap = 12.0
+[mobs.ender_guardian.nature_heal_config]
+nature_heal = 25.0
+[mobs.ender_guardian.respawner_config]
+respawner = true
+[mobs.ender_guardian.ignore_mobgriefing_config]
+ignore_mobgriefing = false
+[mobs.ender_golem]
+void_rune_damage = 7.0
+[mobs.ender_golem.combat_config]
+health_multiplier = 1.0
+attack_multiplier = 1.0
+[mobs.ender_golem.cap_config]
+damage_cap = 999999.0
+dps_cap = 999999.0
+dps_limit_time = 20
+range_cap = 8.0
+[mobs.ender_golem.nature_heal_config]
+nature_heal = 25.0
+[mobs.ender_golem.ignore_mobgriefing_config]
+ignore_mobgriefing = false
+[mobs.netherite_monstrosity]
+lava_bomb_magazine = 3
+lava_bomb_amount = 3
+lava_bomb_duration = 350
+lava_bomb_random_duration = 150
+body_collided = true
+smash_hp_damage = 0.08
+flame_jet_damage = 7.0
+flare_bomb_damage = 10.0
+[mobs.netherite_monstrosity.combat_config]
+health_multiplier = 1.0
+attack_multiplier = 1.0
+[mobs.netherite_monstrosity.cap_config]
+damage_cap = 25.0
+dps_cap = 20.0
+dps_limit_time = 20
+range_cap = 18.0
+[mobs.netherite_monstrosity.nature_heal_config]
+nature_heal = 25.0
+[mobs.netherite_monstrosity.respawner_config]
+respawner = true
+[mobs.netherite_monstrosity.ignore_mobgriefing_config]
+ignore_mobgriefing = false
+[mobs.netherite_ministrosity]
+[mobs.netherite_ministrosity.combat_config]
+health_multiplier = 1.0
+attack_multiplier = 1.0
+[mobs.ignis]
+healing_multiplier = 1.0
+separate_phase_music = true
+[mobs.ignis.combat_config]
+health_multiplier = 1.0
+attack_multiplier = 1.0
+[mobs.ignis.cap_config]
+damage_cap = 20.0
+dps_cap = 14.0
+dps_limit_time = 20
+range_cap = 15.0
+[mobs.ignis.nature_heal_config]
+nature_heal = 25.0
+[mobs.ignis.ignore_mobgriefing_config]
+ignore_mobgriefing = false
+[mobs.ignited_revenant]
+ashen_breath_damage = 4.0
+blazing_bone_damage = 5.0
+[mobs.ignited_revenant.combat_config]
+health_multiplier = 1.0
+attack_multiplier = 1.0
+[mobs.harbinger]
+harbinger_auto_heal = 2.0
+harbinger_life_steal = 5.0
+wither_missile_damage = 8.0
+laser_damage = 5.0
+death_laser_damage = 5.0
+death_laser_hp_damage = 0.05
+charge_hp_damage = 0.06
+[mobs.harbinger.combat_config]
+health_multiplier = 1.0
+attack_multiplier = 1.0
+[mobs.harbinger.cap_config]
+damage_cap = 22.0
+dps_cap = 14.0
+dps_limit_time = 20
+range_cap = 35.0
+[mobs.harbinger.nature_heal_config]
+nature_heal = 25.0
+[mobs.harbinger.respawner_config]
+respawner = true
+[mobs.harbinger.ignore_mobgriefing_config]
+ignore_mobgriefing = false
+[mobs.prowler]
+range_cap = 15.0
+homing_missile = 5.0
+death_laser_damage = 5.0
+death_laser_hp_damage = 0.05
+[mobs.prowler.combat_config]
+health_multiplier = 1.0
+attack_multiplier = 1.0
+[mobs.amethyst_crab]
+earth_quake_damage = 5.0
+amethyst_cluster_damage = 12.0
+[mobs.amethyst_crab.combat_config]
+health_multiplier = 1.0
+attack_multiplier = 1.0
+[mobs.leviathan]
+bite_hp_damage = 0.1
+rush_hp_damage = 0.05
+tail_swing_hp_damage = 0.06
+tentacle_hp_damage = 0.06
+dimensional_rift_damage = 10.0
+abyss_blast_damage = 10.0
+abyss_blast_hp_damage = 0.1
+abyss_orb_damage = 4.0
+immune_out_of_water = true
+separate_phase_music = true
+[mobs.leviathan.ignore_mobgriefing_config]
+ignore_mobgriefing = false
+[mobs.leviathan.combat_config]
+health_multiplier = 1.0
+attack_multiplier = 1.0
+[mobs.leviathan.cap_config]
+damage_cap = 20.0
+dps_cap = 15.0
+dps_limit_time = 20
+range_cap = 38.0
+[mobs.leviathan.nature_heal_config]
+nature_heal = 25.0
+[mobs.baby_leviathan]
+[mobs.baby_leviathan.combat_config]
+health_multiplier = 1.0
+attack_multiplier = 1.0
+[mobs.ancient_remnant]
+charge_hp_damage = 0.1
+hp_damage = 0.05
+stomp_hp_damage = 0.03
+earthquake_damage = 11.0
+ancient_desert_stele_damage = 11.0
+[mobs.ancient_remnant.combat_config]
+health_multiplier = 1.0
+attack_multiplier = 1.0
+[mobs.ancient_remnant.cap_config]
+damage_cap = 21.0
+dps_cap = 14.0
+dps_limit_time = 20
+range_cap = 14.0
+[mobs.ancient_remnant.nature_heal_config]
+nature_heal = 25.0
+[mobs.ancient_remnant.respawner_config]
+respawner = true
+[mobs.ancient_remnant.ignore_mobgriefing_config]
+ignore_mobgriefing = false
+[mobs.modern_remnant]
+[mobs.modern_remnant.combat_config]
+health_multiplier = 1.0
+attack_multiplier = 1.0
+[mobs.koboleton]
+drop_hand = 5.0
+[mobs.kobolediator]
+[mobs.kobolediator.combat_config]
+health_multiplier = 1.0
+attack_multiplier = 1.0
+[mobs.kobolediator.ignore_mobgriefing_config]
+ignore_mobgriefing = false
+[mobs.wadjet]
+sandstorm_damage = 6.0
+ancient_desert_stele_damage = 11.0
+[mobs.wadjet.combat_config]
+health_multiplier = 1.0
+attack_multiplier = 1.0
+[mobs.maledictus]
+phantom_halberd_damage = 11.0
+hp_damage = 0.05
+shock_wave_hp_damage = 0.03
+aoe_hp_damage = 0.15
+flying_smash_hp_damage = 0.1
+smash_hp_damage = 0.08
+phantom_arrow_damage = 5.0
+[mobs.maledictus.combat_config]
+health_multiplier = 1.0
+attack_multiplier = 1.0
+[mobs.maledictus.cap_config]
+damage_cap = 20.0
+dps_cap = 13.0
+dps_limit_time = 20
+range_cap = 14.0
+[mobs.maledictus.nature_heal_config]
+nature_heal = 25.0
+[mobs.maledictus.ignore_mobgriefing_config]
+ignore_mobgriefing = false
+[mobs.aptrgangr]
+axe_blade_damage = 8.0
+[mobs.aptrgangr.combat_config]
+health_multiplier = 1.0
+attack_multiplier = 1.0
+[mobs.aptrgangr.nature_heal_config]
+nature_heal = 25.0
+[mobs.scylla]
+spear_damage = 14.0
+lightning_storm_damage = 10.0
+lightning_area_damage = 4.0
+snake_damage = 16.0
+anchor_damage = 16.0
+weather_change = true
+hp_damage = 0.05
+spin_hp_damage = 0.07
+lightning_storm_hp_damage = 0.04
+[mobs.scylla.combat_config]
+health_multiplier = 1.0
+attack_multiplier = 1.0
+[mobs.scylla.cap_config]
+damage_cap = 21.0
+dps_cap = 13.0
+dps_limit_time = 20
+range_cap = 12.0
+[mobs.scylla.respawner_config]
+respawner = true
+[mobs.scylla.nature_heal_config]
+nature_heal = 25.0
+[mobs.scylla.ignore_mobgriefing_config]
+ignore_mobgriefing = false
+[mobs.clawdian]
+[mobs.clawdian.combat_config]
+health_multiplier = 1.0
+attack_multiplier = 1.0
+[mobs.clawdian.cap_config]
+damage_cap = 21.0
+dps_cap = 12.0
+dps_limit_time = 20
+range_cap = 12.0
+[mobs.clawdian.ignore_mobgriefing_config]
+ignore_mobgriefing = false
+[mobs.clawdian.nature_heal_config]
+nature_heal = 25.0
+[blocks]
+[blocks.cursed_tombstone]
+cursed_tombstone_cooldown = 1
+[spawning]
+deepling_spawn_weight = 2
+deepling_spawn_rolls = 30
+deepling_brute_spawn_weight = 1
+deepling_brute_spawn_rolls = 50
+deepling_angler_spawn_weight = 2
+deepling_angler_spawn_rolls = 30
+deepling_priest_spawn_weight = 1
+deepling_priest_spawn_rolls = 70
+deepling_warlock_spawn_weight = 1
+deepling_warlock_spawn_rolls = 70
+coral_golem_spawn_weight = 1
+coral_golem_spawn_rolls = 70
+amethyst_crab_spawn_weight = 1
+amethyst_crab_spawn_rolls = 20
+koboleton_spawn_weight = 15
+koboleton_spawn_rolls = 1
+ignited_berserker_spawn_weight = 7
+ignited_berserker_spawn_rolls = 2

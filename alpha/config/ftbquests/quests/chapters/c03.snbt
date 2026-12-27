@@ -1,0 +1,5699 @@
+{
+  "id": "4030000000000000",
+  "filename": "c03",
+  "group": "7000000000000003",
+  "title": "图鉴三 · 美食与菜品全收集",
+  "icon": "farmersdelight:roast_chicken_block",
+  "order_index": 3,
+  "subtitle": [
+    "收录 290 道生存可获取计心美食与四档总里程碑，持有即完成且不消耗。"
+  ],
+  "quests": [
+    {
+      "id": "4030000000000001",
+      "title": "美食与菜品全收集总览",
+      "subtitle": "共收录 290 道计心美食，底部四档里程碑可领纪念奖",
+      "icon": "solcarrot:food_book",
+      "shape": "hexagon",
+      "size": 1.5,
+      "x": 0.0,
+      "y": -17.0,
+      "description": [
+        "分六区收录 290 道计心美食：农夫主食汤煲与甜点 78 道、聚餐盛宴与分食拼盘 25 道、茶饮、奶酪与发酵美食 25 道、水产与海洋海鲜料理 35 道、下界辛辣与匠魂特色料理 84 道、异界风味与远征美食 43 道。",
+        "持有即点亮不消耗并全计入吃新菜加血；底部四档达标可手领纪念花盆。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000001",
+          "type": "checkmark",
+          "title": "确认美食收集规则"
+        }
+      ]
+    },
+    {
+      "id": "4030000000000002",
+      "title": "巧克力棒",
+      "subtitle": "农夫主食，回复 3 格饥饿值并计入加血",
+      "icon": "create:bar_of_chocolate",
+      "x": -9.375,
+      "y": -14.75,
+      "description": [
+        "巧克力棒属于农夫主食汤煲与甜点，食用回复 3 格饥饿值并计入饮食加血里程碑。通过机械动力注液器、搅拌器或冲压机加工制成。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000002",
+          "type": "item",
+          "item": "create:bar_of_chocolate",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000003",
+      "title": "巧克力包层浆果",
+      "subtitle": "农夫主食，回复 3 格半饥饿值并计入加血",
+      "icon": "create:chocolate_glazed_berries",
+      "x": -8.125,
+      "y": -14.75,
+      "description": [
+        "巧克力包层浆果属于农夫主食汤煲与甜点，食用回复 3 格半饥饿值并计入饮食加血里程碑。通过机械动力注液器、搅拌器或冲压机加工制成。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000003",
+          "type": "item",
+          "item": "create:chocolate_glazed_berries",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000004",
+      "title": "蜜渍苹果",
+      "subtitle": "农夫主食，回复 4 格饥饿值并计入加血",
+      "icon": "create:honeyed_apple",
+      "x": -6.875,
+      "y": -14.75,
+      "description": [
+        "蜜渍苹果属于农夫主食汤煲与甜点，食用回复 4 格饥饿值并计入饮食加血里程碑。通过机械动力注液器、搅拌器或冲压机加工制成。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000004",
+          "type": "item",
+          "item": "create:honeyed_apple",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000005",
+      "title": "甜甜卷",
+      "subtitle": "农夫主食，回复 3 格饥饿值并计入加血",
+      "icon": "create:sweet_roll",
+      "x": -5.625,
+      "y": -14.75,
+      "description": [
+        "甜甜卷属于农夫主食汤煲与甜点，食用回复 3 格饥饿值并计入饮食加血里程碑。通过机械动力注液器、搅拌器或冲压机加工制成。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000005",
+          "type": "item",
+          "item": "create:sweet_roll",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000006",
+      "title": "巧克力蛋糕切片",
+      "subtitle": "农夫主食，回复 1 格半饥饿值并计入加血",
+      "icon": "create_central_kitchen:chocolate_cake_slice",
+      "x": -4.375,
+      "y": -14.75,
+      "description": [
+        "巧克力蛋糕切片属于农夫主食汤煲与甜点，食用回复 1 格半饥饿值并计入饮食加血里程碑。将成品摆上砧板，持菜刀切分获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000006",
+          "type": "item",
+          "item": "create_central_kitchen:chocolate_cake_slice",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000007",
+      "title": "蜂蜜蛋糕切片",
+      "subtitle": "农夫主食，回复 1 格半饥饿值并计入加血",
+      "icon": "create_central_kitchen:honey_cake_slice",
+      "x": -3.125,
+      "y": -14.75,
+      "description": [
+        "蜂蜜蛋糕切片属于农夫主食汤煲与甜点，食用回复 1 格半饥饿值并计入饮食加血里程碑。将成品摆上砧板，持菜刀切分获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000007",
+          "type": "item",
+          "item": "create_central_kitchen:honey_cake_slice",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000008",
+      "title": "苹果派切片",
+      "subtitle": "农夫主食，回复 1 格半饥饿值并计入加血",
+      "icon": "farmersdelight:apple_pie_slice",
+      "x": -1.875,
+      "y": -14.75,
+      "description": [
+        "苹果派切片属于农夫主食汤煲与甜点，食用回复 1 格半饥饿值并计入饮食加血里程碑。将成品摆上砧板，持菜刀切分获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000008",
+          "type": "item",
+          "item": "farmersdelight:apple_pie_slice",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000009",
+      "title": "培根蛋",
+      "subtitle": "农夫主食，回复 5 格饥饿值并计入加血",
+      "icon": "farmersdelight:bacon_and_eggs",
+      "x": -0.625,
+      "y": -14.75,
+      "description": [
+        "培根蛋属于农夫主食汤煲与甜点，食用回复 5 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000009",
+          "type": "item",
+          "item": "farmersdelight:bacon_and_eggs",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000000A",
+      "title": "培根三明治",
+      "subtitle": "农夫主食，回复 5 格饥饿值并计入加血",
+      "icon": "farmersdelight:bacon_sandwich",
+      "x": 0.625,
+      "y": -14.75,
+      "description": [
+        "培根三明治属于农夫主食汤煲与甜点，食用回复 5 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000000A",
+          "type": "item",
+          "item": "farmersdelight:bacon_sandwich",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000000B",
+      "title": "烘焙鳕鱼炖",
+      "subtitle": "农夫主食，回复 7 格饥饿值并计入加血",
+      "icon": "farmersdelight:baked_cod_stew",
+      "x": 1.875,
+      "y": -14.75,
+      "description": [
+        "烘焙鳕鱼炖属于农夫主食汤煲与甜点，食用回复 7 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000000B",
+          "type": "item",
+          "item": "farmersdelight:baked_cod_stew",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000000C",
+      "title": "烧烤串",
+      "subtitle": "农夫主食，回复 4 格饥饿值并计入加血",
+      "icon": "farmersdelight:barbecue_stick",
+      "x": 3.125,
+      "y": -14.75,
+      "description": [
+        "烧烤串属于农夫主食汤煲与甜点，食用回复 4 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000000C",
+          "type": "item",
+          "item": "farmersdelight:barbecue_stick",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000000D",
+      "title": "牛肉饼",
+      "subtitle": "农夫主食，回复 2 格饥饿值并计入加血",
+      "icon": "farmersdelight:beef_patty",
+      "x": 4.375,
+      "y": -14.75,
+      "description": [
+        "牛肉饼属于农夫主食汤煲与甜点，食用回复 2 格饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000000D",
+          "type": "item",
+          "item": "farmersdelight:beef_patty",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000000E",
+      "title": "牛肉炖",
+      "subtitle": "农夫主食，回复 6 格饥饿值并计入加血",
+      "icon": "farmersdelight:beef_stew",
+      "x": 5.625,
+      "y": -14.75,
+      "description": [
+        "牛肉炖属于农夫主食汤煲与甜点，食用回复 6 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000000E",
+          "type": "item",
+          "item": "farmersdelight:beef_stew",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000000F",
+      "title": "大骨汤",
+      "subtitle": "农夫主食，回复 4 格饥饿值并计入加血",
+      "icon": "farmersdelight:bone_broth",
+      "x": 6.875,
+      "y": -14.75,
+      "description": [
+        "大骨汤属于农夫主食汤煲与甜点，食用回复 4 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000000F",
+          "type": "item",
+          "item": "farmersdelight:bone_broth",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000010",
+      "title": "卷心菜卷",
+      "subtitle": "农夫主食，回复 2 格半饥饿值并计入加血",
+      "icon": "farmersdelight:cabbage_rolls",
+      "x": 8.125,
+      "y": -14.75,
+      "description": [
+        "卷心菜卷属于农夫主食汤煲与甜点，食用回复 2 格半饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000010",
+          "type": "item",
+          "item": "farmersdelight:cabbage_rolls",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000011",
+      "title": "蛋糕切片",
+      "subtitle": "农夫主食，回复 1 格饥饿值并计入加血",
+      "icon": "farmersdelight:cake_slice",
+      "x": 9.375,
+      "y": -14.75,
+      "description": [
+        "蛋糕切片属于农夫主食汤煲与甜点，食用回复 1 格饥饿值并计入饮食加血里程碑。将成品摆上砧板，持菜刀切分获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000011",
+          "type": "item",
+          "item": "farmersdelight:cake_slice",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000012",
+      "title": "鸡肉三明治",
+      "subtitle": "农夫主食，回复 5 格饥饿值并计入加血",
+      "icon": "farmersdelight:chicken_sandwich",
+      "x": -9.375,
+      "y": -13.5,
+      "description": [
+        "鸡肉三明治属于农夫主食汤煲与甜点，食用回复 5 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000012",
+          "type": "item",
+          "item": "farmersdelight:chicken_sandwich",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000013",
+      "title": "鸡肉汤",
+      "subtitle": "农夫主食，回复 6 格饥饿值并计入加血",
+      "icon": "farmersdelight:chicken_soup",
+      "x": -8.125,
+      "y": -13.5,
+      "description": [
+        "鸡肉汤属于农夫主食汤煲与甜点，食用回复 6 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000013",
+          "type": "item",
+          "item": "farmersdelight:chicken_soup",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000014",
+      "title": "巧克力派切片",
+      "subtitle": "农夫主食，回复 1 格半饥饿值并计入加血",
+      "icon": "farmersdelight:chocolate_pie_slice",
+      "x": -6.875,
+      "y": -13.5,
+      "description": [
+        "巧克力派切片属于农夫主食汤煲与甜点，食用回复 1 格半饥饿值并计入饮食加血里程碑。将成品摆上砧板，持菜刀切分获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000014",
+          "type": "item",
+          "item": "farmersdelight:chocolate_pie_slice",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000015",
+      "title": "鳕鱼寿司",
+      "subtitle": "农夫主食，回复 3 格半饥饿值并计入加血",
+      "icon": "farmersdelight:cod_roll",
+      "x": -5.625,
+      "y": -13.5,
+      "description": [
+        "鳕鱼寿司属于农夫主食汤煲与甜点，食用回复 3 格半饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000015",
+          "type": "item",
+          "item": "farmersdelight:cod_roll",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000016",
+      "title": "熟培根",
+      "subtitle": "农夫主食，回复 2 格饥饿值并计入加血",
+      "icon": "farmersdelight:cooked_bacon",
+      "x": -4.375,
+      "y": -13.5,
+      "description": [
+        "熟培根属于农夫主食汤煲与甜点，食用回复 2 格饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000016",
+          "type": "item",
+          "item": "farmersdelight:cooked_bacon",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000017",
+      "title": "熟鸡肉丁",
+      "subtitle": "农夫主食，回复 1 格半饥饿值并计入加血",
+      "icon": "farmersdelight:cooked_chicken_cuts",
+      "x": -3.125,
+      "y": -13.5,
+      "description": [
+        "熟鸡肉丁属于农夫主食汤煲与甜点，食用回复 1 格半饥饿值并计入饮食加血里程碑。将成品摆上砧板，持菜刀切分获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000017",
+          "type": "item",
+          "item": "farmersdelight:cooked_chicken_cuts",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000018",
+      "title": "熟鳕鱼片",
+      "subtitle": "农夫主食，回复 1 格半饥饿值并计入加血",
+      "icon": "farmersdelight:cooked_cod_slice",
+      "x": -1.875,
+      "y": -13.5,
+      "description": [
+        "熟鳕鱼片属于农夫主食汤煲与甜点，食用回复 1 格半饥饿值并计入饮食加血里程碑。将成品摆上砧板，持菜刀切分获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000018",
+          "type": "item",
+          "item": "farmersdelight:cooked_cod_slice",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000019",
+      "title": "熟羊排",
+      "subtitle": "农夫主食，回复 1 格半饥饿值并计入加血",
+      "icon": "farmersdelight:cooked_mutton_chops",
+      "x": -0.625,
+      "y": -13.5,
+      "description": [
+        "熟羊排属于农夫主食汤煲与甜点，食用回复 1 格半饥饿值并计入饮食加血里程碑。将成品摆上砧板，持菜刀切分获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000019",
+          "type": "item",
+          "item": "farmersdelight:cooked_mutton_chops",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000001A",
+      "title": "米饭",
+      "subtitle": "农夫主食，回复 3 格饥饿值并计入加血",
+      "icon": "farmersdelight:cooked_rice",
+      "x": 0.625,
+      "y": -13.5,
+      "description": [
+        "米饭属于农夫主食汤煲与甜点，食用回复 3 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000001A",
+          "type": "item",
+          "item": "farmersdelight:cooked_rice",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000001B",
+      "title": "熟鲑鱼片",
+      "subtitle": "农夫主食，回复 1 格半饥饿值并计入加血",
+      "icon": "farmersdelight:cooked_salmon_slice",
+      "x": 1.875,
+      "y": -13.5,
+      "description": [
+        "熟鲑鱼片属于农夫主食汤煲与甜点，食用回复 1 格半饥饿值并计入饮食加血里程碑。将成品摆上砧板，持菜刀切分获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000001B",
+          "type": "item",
+          "item": "farmersdelight:cooked_salmon_slice",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000001C",
+      "title": "饺子",
+      "subtitle": "农夫主食，回复 4 格饥饿值并计入加血",
+      "icon": "farmersdelight:dumplings",
+      "x": 3.125,
+      "y": -13.5,
+      "description": [
+        "饺子属于农夫主食汤煲与甜点，食用回复 4 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000001C",
+          "type": "item",
+          "item": "farmersdelight:dumplings",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000001D",
+      "title": "夹蛋三明治",
+      "subtitle": "农夫主食，回复 4 格饥饿值并计入加血",
+      "icon": "farmersdelight:egg_sandwich",
+      "x": 4.375,
+      "y": -13.5,
+      "description": [
+        "夹蛋三明治属于农夫主食汤煲与甜点，食用回复 4 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000001D",
+          "type": "item",
+          "item": "farmersdelight:egg_sandwich",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000001E",
+      "title": "鱼肉炖",
+      "subtitle": "农夫主食，回复 6 格饥饿值并计入加血",
+      "icon": "farmersdelight:fish_stew",
+      "x": 5.625,
+      "y": -13.5,
+      "description": [
+        "鱼肉炖属于农夫主食汤煲与甜点，食用回复 6 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000001E",
+          "type": "item",
+          "item": "farmersdelight:fish_stew",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000001F",
+      "title": "煎蛋",
+      "subtitle": "农夫主食，回复 2 格饥饿值并计入加血",
+      "icon": "farmersdelight:fried_egg",
+      "x": 6.875,
+      "y": -13.5,
+      "description": [
+        "煎蛋属于农夫主食汤煲与甜点，食用回复 2 格饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000001F",
+          "type": "item",
+          "item": "farmersdelight:fried_egg",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000020",
+      "title": "炒饭",
+      "subtitle": "农夫主食，回复 6 格饥饿值并计入加血",
+      "icon": "farmersdelight:fried_rice",
+      "x": 8.125,
+      "y": -13.5,
+      "description": [
+        "炒饭属于农夫主食汤煲与甜点，食用回复 6 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000020",
+          "type": "item",
+          "item": "farmersdelight:fried_rice",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000021",
+      "title": "水果沙拉",
+      "subtitle": "农夫主食，回复 3 格饥饿值并计入加血",
+      "icon": "farmersdelight:fruit_salad",
+      "x": 9.375,
+      "y": -13.5,
+      "description": [
+        "水果沙拉属于农夫主食汤煲与甜点，食用回复 3 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000021",
+          "type": "item",
+          "item": "farmersdelight:fruit_salad",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000022",
+      "title": "发光浆果蛋奶沙司",
+      "subtitle": "农夫主食，回复 3 格半饥饿值并计入加血",
+      "icon": "farmersdelight:glow_berry_custard",
+      "x": -9.375,
+      "y": -12.25,
+      "description": [
+        "发光浆果蛋奶沙司属于农夫主食汤煲与甜点，食用回复 3 格半饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000022",
+          "type": "item",
+          "item": "farmersdelight:glow_berry_custard",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000023",
+      "title": "香烤鲑鱼",
+      "subtitle": "农夫主食，回复 7 格饥饿值并计入加血",
+      "icon": "farmersdelight:grilled_salmon",
+      "x": -8.125,
+      "y": -12.25,
+      "description": [
+        "香烤鲑鱼属于农夫主食汤煲与甜点，食用回复 7 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000023",
+          "type": "item",
+          "item": "farmersdelight:grilled_salmon",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000024",
+      "title": "汉堡包",
+      "subtitle": "农夫主食，回复 5 格半饥饿值并计入加血",
+      "icon": "farmersdelight:hamburger",
+      "x": -6.875,
+      "y": -12.25,
+      "description": [
+        "汉堡包属于农夫主食汤煲与甜点，食用回复 5 格半饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000024",
+          "type": "item",
+          "item": "farmersdelight:hamburger",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000025",
+      "title": "蜂蜜曲奇",
+      "subtitle": "农夫主食，回复 1 格饥饿值并计入加血",
+      "icon": "farmersdelight:honey_cookie",
+      "x": -5.625,
+      "y": -12.25,
+      "description": [
+        "蜂蜜曲奇属于农夫主食汤煲与甜点，食用回复 1 格饥饿值并计入饮食加血里程碑。通过机械动力注液器、搅拌器或冲压机加工制成。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000025",
+          "type": "item",
+          "item": "farmersdelight:honey_cookie",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000026",
+      "title": "海带寿司卷",
+      "subtitle": "农夫主食，回复 6 格饥饿值并计入加血",
+      "icon": "farmersdelight:kelp_roll",
+      "x": -4.375,
+      "y": -12.25,
+      "description": [
+        "海带寿司卷属于农夫主食汤煲与甜点，食用回复 6 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000026",
+          "type": "item",
+          "item": "farmersdelight:kelp_roll",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000027",
+      "title": "海带寿司",
+      "subtitle": "农夫主食，回复 3 格饥饿值并计入加血",
+      "icon": "farmersdelight:kelp_roll_slice",
+      "x": -3.125,
+      "y": -12.25,
+      "description": [
+        "海带寿司属于农夫主食汤煲与甜点，食用回复 3 格饥饿值并计入饮食加血里程碑。将成品摆上砧板，持菜刀切分获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000027",
+          "type": "item",
+          "item": "farmersdelight:kelp_roll_slice",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000028",
+      "title": "西瓜冰棍",
+      "subtitle": "农夫主食，回复 1 格半饥饿值并计入加血",
+      "icon": "farmersdelight:melon_popsicle",
+      "x": -1.875,
+      "y": -12.25,
+      "description": [
+        "西瓜冰棍属于农夫主食汤煲与甜点，食用回复 1 格半饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000028",
+          "type": "item",
+          "item": "farmersdelight:melon_popsicle",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000029",
+      "title": "混合沙拉",
+      "subtitle": "农夫主食，回复 3 格饥饿值并计入加血",
+      "icon": "farmersdelight:mixed_salad",
+      "x": -0.625,
+      "y": -12.25,
+      "description": [
+        "混合沙拉属于农夫主食汤煲与甜点，食用回复 3 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000029",
+          "type": "item",
+          "item": "farmersdelight:mixed_salad",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000002A",
+      "title": "蘑菇饭",
+      "subtitle": "农夫主食，回复 6 格饥饿值并计入加血",
+      "icon": "farmersdelight:mushroom_rice",
+      "x": 0.625,
+      "y": -12.25,
+      "description": [
+        "蘑菇饭属于农夫主食汤煲与甜点，食用回复 6 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000002A",
+          "type": "item",
+          "item": "farmersdelight:mushroom_rice",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000002B",
+      "title": "羊肉卷饼",
+      "subtitle": "农夫主食，回复 5 格饥饿值并计入加血",
+      "icon": "farmersdelight:mutton_wrap",
+      "x": 1.875,
+      "y": -12.25,
+      "description": [
+        "羊肉卷饼属于农夫主食汤煲与甜点，食用回复 5 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000002B",
+          "type": "item",
+          "item": "farmersdelight:mutton_wrap",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000002C",
+      "title": "下界沙拉",
+      "subtitle": "农夫主食，回复 2 格半饥饿值并计入加血",
+      "icon": "farmersdelight:nether_salad",
+      "x": 3.125,
+      "y": -12.25,
+      "description": [
+        "下界沙拉属于农夫主食汤煲与甜点，食用回复 2 格半饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000002C",
+          "type": "item",
+          "item": "farmersdelight:nether_salad",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000002D",
+      "title": "面条汤",
+      "subtitle": "农夫主食，回复 7 格饥饿值并计入加血",
+      "icon": "farmersdelight:noodle_soup",
+      "x": 4.375,
+      "y": -12.25,
+      "description": [
+        "面条汤属于农夫主食汤煲与甜点，食用回复 7 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000002D",
+          "type": "item",
+          "item": "farmersdelight:noodle_soup",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000002E",
+      "title": "洋葱汤",
+      "subtitle": "农夫主食，回复 6 格饥饿值并计入加血",
+      "icon": "farmersdelight:onion_soup",
+      "x": 5.625,
+      "y": -12.25,
+      "description": [
+        "洋葱汤属于农夫主食汤煲与甜点，食用回复 6 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000002E",
+          "type": "item",
+          "item": "farmersdelight:onion_soup",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000002F",
+      "title": "肉丸意面",
+      "subtitle": "农夫主食，回复 6 格饥饿值并计入加血",
+      "icon": "farmersdelight:pasta_with_meatballs",
+      "x": 6.875,
+      "y": -12.25,
+      "description": [
+        "肉丸意面属于农夫主食汤煲与甜点，食用回复 6 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000002F",
+          "type": "item",
+          "item": "farmersdelight:pasta_with_meatballs",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000030",
+      "title": "羊排意面",
+      "subtitle": "农夫主食，回复 6 格饥饿值并计入加血",
+      "icon": "farmersdelight:pasta_with_mutton_chop",
+      "x": 8.125,
+      "y": -12.25,
+      "description": [
+        "羊排意面属于农夫主食汤煲与甜点，食用回复 6 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000030",
+          "type": "item",
+          "item": "farmersdelight:pasta_with_mutton_chop",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000031",
+      "title": "南瓜派切片",
+      "subtitle": "农夫主食，回复 1 格半饥饿值并计入加血",
+      "icon": "farmersdelight:pumpkin_pie_slice",
+      "x": 9.375,
+      "y": -12.25,
+      "description": [
+        "南瓜派切片属于农夫主食汤煲与甜点，食用回复 1 格半饥饿值并计入饮食加血里程碑。将成品摆上砧板，持菜刀切分获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000031",
+          "type": "item",
+          "item": "farmersdelight:pumpkin_pie_slice",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000032",
+      "title": "南瓜汤",
+      "subtitle": "农夫主食，回复 7 格饥饿值并计入加血",
+      "icon": "farmersdelight:pumpkin_soup",
+      "x": -9.375,
+      "y": -11.0,
+      "description": [
+        "南瓜汤属于农夫主食汤煲与甜点，食用回复 7 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000032",
+          "type": "item",
+          "item": "farmersdelight:pumpkin_soup",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000033",
+      "title": "蔬菜杂烩",
+      "subtitle": "农夫主食，回复 5 格饥饿值并计入加血",
+      "icon": "farmersdelight:ratatouille",
+      "x": -8.125,
+      "y": -11.0,
+      "description": [
+        "蔬菜杂烩属于农夫主食汤煲与甜点，食用回复 5 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000033",
+          "type": "item",
+          "item": "farmersdelight:ratatouille",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000034",
+      "title": "烤羊排",
+      "subtitle": "农夫主食，回复 7 格饥饿值并计入加血",
+      "icon": "farmersdelight:roasted_mutton_chops",
+      "x": -6.875,
+      "y": -11.0,
+      "description": [
+        "烤羊排属于农夫主食汤煲与甜点，食用回复 7 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000034",
+          "type": "item",
+          "item": "farmersdelight:roasted_mutton_chops",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000035",
+      "title": "鲑鱼寿司",
+      "subtitle": "农夫主食，回复 3 格半饥饿值并计入加血",
+      "icon": "farmersdelight:salmon_roll",
+      "x": -5.625,
+      "y": -11.0,
+      "description": [
+        "鲑鱼寿司属于农夫主食汤煲与甜点，食用回复 3 格半饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000035",
+          "type": "item",
+          "item": "farmersdelight:salmon_roll",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000036",
+      "title": "烟熏火腿",
+      "subtitle": "农夫主食，回复 5 格饥饿值并计入加血",
+      "icon": "farmersdelight:smoked_ham",
+      "x": -4.375,
+      "y": -11.0,
+      "description": [
+        "烟熏火腿属于农夫主食汤煲与甜点，食用回复 5 格饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000036",
+          "type": "item",
+          "item": "farmersdelight:smoked_ham",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000037",
+      "title": "鱿鱼墨面",
+      "subtitle": "农夫主食，回复 7 格饥饿值并计入加血",
+      "icon": "farmersdelight:squid_ink_pasta",
+      "x": -3.125,
+      "y": -11.0,
+      "description": [
+        "鱿鱼墨面属于农夫主食汤煲与甜点，食用回复 7 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000037",
+          "type": "item",
+          "item": "farmersdelight:squid_ink_pasta",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000038",
+      "title": "牛排配马铃薯",
+      "subtitle": "农夫主食，回复 6 格饥饿值并计入加血",
+      "icon": "farmersdelight:steak_and_potatoes",
+      "x": -1.875,
+      "y": -11.0,
+      "description": [
+        "牛排配马铃薯属于农夫主食汤煲与甜点，食用回复 6 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000038",
+          "type": "item",
+          "item": "farmersdelight:steak_and_potatoes",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000039",
+      "title": "填馅马铃薯",
+      "subtitle": "农夫主食，回复 5 格饥饿值并计入加血",
+      "icon": "farmersdelight:stuffed_potato",
+      "x": -0.625,
+      "y": -11.0,
+      "description": [
+        "填馅马铃薯属于农夫主食汤煲与甜点，食用回复 5 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000039",
+          "type": "item",
+          "item": "farmersdelight:stuffed_potato",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000003A",
+      "title": "甜浆果芝士派切片",
+      "subtitle": "农夫主食，回复 1 格半饥饿值并计入加血",
+      "icon": "farmersdelight:sweet_berry_cheesecake_slice",
+      "x": 0.625,
+      "y": -11.0,
+      "description": [
+        "甜浆果芝士派切片属于农夫主食汤煲与甜点，食用回复 1 格半饥饿值并计入饮食加血里程碑。将成品摆上砧板，持菜刀切分获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000003A",
+          "type": "item",
+          "item": "farmersdelight:sweet_berry_cheesecake_slice",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000003B",
+      "title": "甜浆果曲奇",
+      "subtitle": "农夫主食，回复 1 格饥饿值并计入加血",
+      "icon": "farmersdelight:sweet_berry_cookie",
+      "x": 1.875,
+      "y": -11.0,
+      "description": [
+        "甜浆果曲奇属于农夫主食汤煲与甜点，食用回复 1 格饥饿值并计入饮食加血里程碑。通过机械动力注液器、搅拌器或冲压机加工制成。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000003B",
+          "type": "item",
+          "item": "farmersdelight:sweet_berry_cookie",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000003C",
+      "title": "番茄酱",
+      "subtitle": "农夫主食，回复 2 格饥饿值并计入加血",
+      "icon": "farmersdelight:tomato_sauce",
+      "x": 3.125,
+      "y": -11.0,
+      "description": [
+        "番茄酱属于农夫主食汤煲与甜点，食用回复 2 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000003C",
+          "type": "item",
+          "item": "farmersdelight:tomato_sauce",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000003D",
+      "title": "蔬菜面",
+      "subtitle": "农夫主食，回复 7 格饥饿值并计入加血",
+      "icon": "farmersdelight:vegetable_noodles",
+      "x": 4.375,
+      "y": -11.0,
+      "description": [
+        "蔬菜面属于农夫主食汤煲与甜点，食用回复 7 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000003D",
+          "type": "item",
+          "item": "farmersdelight:vegetable_noodles",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000003E",
+      "title": "蔬菜汤",
+      "subtitle": "农夫主食，回复 6 格饥饿值并计入加血",
+      "icon": "farmersdelight:vegetable_soup",
+      "x": 5.625,
+      "y": -11.0,
+      "description": [
+        "蔬菜汤属于农夫主食汤煲与甜点，食用回复 6 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000003E",
+          "type": "item",
+          "item": "farmersdelight:vegetable_soup",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000003F",
+      "title": "烤马铃薯",
+      "subtitle": "农夫主食，回复 2 格半饥饿值并计入加血",
+      "icon": "minecraft:baked_potato",
+      "x": 6.875,
+      "y": -11.0,
+      "description": [
+        "烤马铃薯属于农夫主食汤煲与甜点，食用回复 2 格半饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000003F",
+          "type": "item",
+          "item": "minecraft:baked_potato",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000040",
+      "title": "甜菜汤",
+      "subtitle": "农夫主食，回复 3 格饥饿值并计入加血",
+      "icon": "minecraft:beetroot_soup",
+      "x": 8.125,
+      "y": -11.0,
+      "description": [
+        "甜菜汤属于农夫主食汤煲与甜点，食用回复 3 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000040",
+          "type": "item",
+          "item": "minecraft:beetroot_soup",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000041",
+      "title": "面包",
+      "subtitle": "农夫主食，回复 2 格半饥饿值并计入加血",
+      "icon": "minecraft:bread",
+      "x": 9.375,
+      "y": -11.0,
+      "description": [
+        "面包属于农夫主食汤煲与甜点，食用回复 2 格半饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000041",
+          "type": "item",
+          "item": "minecraft:bread",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000042",
+      "title": "牛排",
+      "subtitle": "农夫主食，回复 4 格饥饿值并计入加血",
+      "icon": "minecraft:cooked_beef",
+      "x": -8.125,
+      "y": -9.75,
+      "description": [
+        "牛排属于农夫主食汤煲与甜点，食用回复 4 格饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000042",
+          "type": "item",
+          "item": "minecraft:cooked_beef",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000043",
+      "title": "熟鸡肉",
+      "subtitle": "农夫主食，回复 3 格饥饿值并计入加血",
+      "icon": "minecraft:cooked_chicken",
+      "x": -6.875,
+      "y": -9.75,
+      "description": [
+        "熟鸡肉属于农夫主食汤煲与甜点，食用回复 3 格饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000043",
+          "type": "item",
+          "item": "minecraft:cooked_chicken",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000044",
+      "title": "熟鳕鱼",
+      "subtitle": "农夫主食，回复 2 格半饥饿值并计入加血",
+      "icon": "minecraft:cooked_cod",
+      "x": -5.625,
+      "y": -9.75,
+      "description": [
+        "熟鳕鱼属于农夫主食汤煲与甜点，食用回复 2 格半饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000044",
+          "type": "item",
+          "item": "minecraft:cooked_cod",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000045",
+      "title": "熟羊肉",
+      "subtitle": "农夫主食，回复 3 格饥饿值并计入加血",
+      "icon": "minecraft:cooked_mutton",
+      "x": -4.375,
+      "y": -9.75,
+      "description": [
+        "熟羊肉属于农夫主食汤煲与甜点，食用回复 3 格饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000045",
+          "type": "item",
+          "item": "minecraft:cooked_mutton",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000046",
+      "title": "熟猪排",
+      "subtitle": "农夫主食，回复 4 格饥饿值并计入加血",
+      "icon": "minecraft:cooked_porkchop",
+      "x": -3.125,
+      "y": -9.75,
+      "description": [
+        "熟猪排属于农夫主食汤煲与甜点，食用回复 4 格饥饿值并计入饮食加血里程碑。将成品摆上砧板，持菜刀切分获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000046",
+          "type": "item",
+          "item": "minecraft:cooked_porkchop",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000047",
+      "title": "熟兔肉",
+      "subtitle": "农夫主食，回复 2 格半饥饿值并计入加血",
+      "icon": "minecraft:cooked_rabbit",
+      "x": -1.875,
+      "y": -9.75,
+      "description": [
+        "熟兔肉属于农夫主食汤煲与甜点，食用回复 2 格半饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000047",
+          "type": "item",
+          "item": "minecraft:cooked_rabbit",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000048",
+      "title": "熟鲑鱼",
+      "subtitle": "农夫主食，回复 3 格饥饿值并计入加血",
+      "icon": "minecraft:cooked_salmon",
+      "x": -0.625,
+      "y": -9.75,
+      "description": [
+        "熟鲑鱼属于农夫主食汤煲与甜点，食用回复 3 格饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000048",
+          "type": "item",
+          "item": "minecraft:cooked_salmon",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000049",
+      "title": "附魔金苹果",
+      "subtitle": "农夫主食，回复 2 格饥饿值并计入加血",
+      "icon": "minecraft:enchanted_golden_apple",
+      "x": 0.625,
+      "y": -9.75,
+      "description": [
+        "附魔金苹果属于农夫主食汤煲与甜点，食用回复 2 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000049",
+          "type": "item",
+          "item": "minecraft:enchanted_golden_apple",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000004A",
+      "title": "金苹果",
+      "subtitle": "农夫主食，回复 2 格饥饿值并计入加血",
+      "icon": "minecraft:golden_apple",
+      "x": 1.875,
+      "y": -9.75,
+      "description": [
+        "金苹果属于农夫主食汤煲与甜点，食用回复 2 格饥饿值并计入饮食加血里程碑。在匠魂铸造台或铸造盆中浇铸成型。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000004A",
+          "type": "item",
+          "item": "minecraft:golden_apple",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000004B",
+      "title": "金胡萝卜",
+      "subtitle": "农夫主食，回复 3 格饥饿值并计入加血",
+      "icon": "minecraft:golden_carrot",
+      "x": 3.125,
+      "y": -9.75,
+      "description": [
+        "金胡萝卜属于农夫主食汤煲与甜点，食用回复 3 格饥饿值并计入饮食加血里程碑。在匠魂铸造台或铸造盆中浇铸成型。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000004B",
+          "type": "item",
+          "item": "minecraft:golden_carrot",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000004C",
+      "title": "蜂蜜瓶",
+      "subtitle": "农夫主食，回复 3 格饥饿值并计入加血",
+      "icon": "minecraft:honey_bottle",
+      "x": 4.375,
+      "y": -9.75,
+      "description": [
+        "蜂蜜瓶属于农夫主食汤煲与甜点，食用回复 3 格饥饿值并计入饮食加血里程碑。在匠魂铸造台或铸造盆中浇铸成型。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000004C",
+          "type": "item",
+          "item": "minecraft:honey_bottle",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000004D",
+      "title": "蘑菇煲",
+      "subtitle": "农夫主食，回复 3 格饥饿值并计入加血",
+      "icon": "minecraft:mushroom_stew",
+      "x": 5.625,
+      "y": -9.75,
+      "description": [
+        "蘑菇煲属于农夫主食汤煲与甜点，食用回复 3 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000004D",
+          "type": "item",
+          "item": "minecraft:mushroom_stew",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000004E",
+      "title": "兔肉煲",
+      "subtitle": "农夫主食，回复 5 格饥饿值并计入加血",
+      "icon": "minecraft:rabbit_stew",
+      "x": 6.875,
+      "y": -9.75,
+      "description": [
+        "兔肉煲属于农夫主食汤煲与甜点，食用回复 5 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000004E",
+          "type": "item",
+          "item": "minecraft:rabbit_stew",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000004F",
+      "title": "谜之炖菜",
+      "subtitle": "农夫主食，回复 3 格饥饿值并计入加血",
+      "icon": "minecraft:suspicious_stew",
+      "x": 8.125,
+      "y": -9.75,
+      "description": [
+        "谜之炖菜属于农夫主食汤煲与甜点，食用回复 3 格饥饿值并计入饮食加血里程碑。工作台用红棕蘑菇、碗与任意花朵合成，亦可见于村落与沉船箱子。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000004F",
+          "type": "item",
+          "item": "minecraft:suspicious_stew",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000050",
+      "title": "炽烈芝士火锅",
+      "subtitle": "聚餐盛宴，回复 7 格饥饿值并计入加血",
+      "icon": "brewinandchewin:fiery_fondue",
+      "x": -9.375,
+      "y": -7.65,
+      "description": [
+        "炽烈芝士火锅属于聚餐盛宴与分食拼盘，食用回复 7 格饥饿值并计入饮食加血里程碑。摆放炽烈芝士火锅后持空碗分盛。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000050",
+          "type": "item",
+          "item": "brewinandchewin:fiery_fondue",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000051",
+      "title": "披萨切片",
+      "subtitle": "聚餐盛宴，回复 2 格半饥饿值并计入加血",
+      "icon": "brewinandchewin:pizza_slice",
+      "x": -8.125,
+      "y": -7.65,
+      "description": [
+        "披萨切片属于聚餐盛宴与分食拼盘，食用回复 2 格半饥饿值并计入饮食加血里程碑。将成品摆上砧板，持菜刀切分获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000051",
+          "type": "item",
+          "item": "brewinandchewin:pizza_slice",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000052",
+      "title": "法式咸派切片",
+      "subtitle": "聚餐盛宴，回复 2 格饥饿值并计入加血",
+      "icon": "brewinandchewin:quiche_slice",
+      "x": -6.875,
+      "y": -7.65,
+      "description": [
+        "法式咸派切片属于聚餐盛宴与分食拼盘，食用回复 2 格饥饿值并计入饮食加血里程碑。将成品摆上砧板，持菜刀切分获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000052",
+          "type": "item",
+          "item": "brewinandchewin:quiche_slice",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000053",
+      "title": "碗装闪亮沙拉",
+      "subtitle": "聚餐盛宴，回复 7 格饥饿值并计入加血",
+      "icon": "farmersdelight:gleaming_salad",
+      "x": -5.625,
+      "y": -7.65,
+      "description": [
+        "碗装闪亮沙拉属于聚餐盛宴与分食拼盘，食用回复 7 格饥饿值并计入饮食加血里程碑。摆放整盘闪亮沙拉后持空碗分盛。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000053",
+          "type": "item",
+          "item": "farmersdelight:gleaming_salad",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000054",
+      "title": "盘装蜜汁火腿",
+      "subtitle": "聚餐盛宴，回复 7 格饥饿值并计入加血",
+      "icon": "farmersdelight:honey_glazed_ham",
+      "x": -4.375,
+      "y": -7.65,
+      "description": [
+        "盘装蜜汁火腿属于聚餐盛宴与分食拼盘，食用回复 7 格饥饿值并计入饮食加血里程碑。摆放整盘蜜汁火腿后持空碗分盛。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000054",
+          "type": "item",
+          "item": "farmersdelight:honey_glazed_ham",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000055",
+      "title": "盘装烤鸡",
+      "subtitle": "聚餐盛宴，回复 7 格饥饿值并计入加血",
+      "icon": "farmersdelight:roast_chicken",
+      "x": -3.125,
+      "y": -7.65,
+      "description": [
+        "盘装烤鸡属于聚餐盛宴与分食拼盘，食用回复 7 格饥饿值并计入饮食加血里程碑。摆放整盘烤鸡后持空碗分盛。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000055",
+          "type": "item",
+          "item": "farmersdelight:roast_chicken",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000056",
+      "title": "盘装牧羊人派",
+      "subtitle": "聚餐盛宴，回复 7 格饥饿值并计入加血",
+      "icon": "farmersdelight:shepherds_pie",
+      "x": -1.875,
+      "y": -7.65,
+      "description": [
+        "盘装牧羊人派属于聚餐盛宴与分食拼盘，食用回复 7 格饥饿值并计入饮食加血里程碑。摆放整盘牧羊人派后持空碗分盛。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000056",
+          "type": "item",
+          "item": "farmersdelight:shepherds_pie",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000057",
+      "title": "碗装填馅南瓜",
+      "subtitle": "聚餐盛宴，回复 7 格饥饿值并计入加血",
+      "icon": "farmersdelight:stuffed_pumpkin",
+      "x": -0.625,
+      "y": -7.65,
+      "description": [
+        "碗装填馅南瓜属于聚餐盛宴与分食拼盘，食用回复 7 格饥饿值并计入饮食加血里程碑。摆放整颗填馅南瓜后持空碗分盛。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000057",
+          "type": "item",
+          "item": "farmersdelight:stuffed_pumpkin",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000058",
+      "title": "早餐拼盘",
+      "subtitle": "聚餐盛宴，回复 7 格半饥饿值并计入加血",
+      "icon": "mynethersdelight:breakfast_sampler",
+      "x": 0.625,
+      "y": -7.65,
+      "description": [
+        "早餐拼盘属于聚餐盛宴与分食拼盘，食用回复 7 格半饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000058",
+          "type": "item",
+          "item": "mynethersdelight:breakfast_sampler",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000059",
+      "title": "热辣鸡翅桶",
+      "subtitle": "聚餐盛宴，回复 9 格饥饿值并计入加血",
+      "icon": "mynethersdelight:hot_wings_bucket",
+      "x": 1.875,
+      "y": -7.65,
+      "description": [
+        "热辣鸡翅桶属于聚餐盛宴与分食拼盘，食用回复 9 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000059",
+          "type": "item",
+          "item": "mynethersdelight:hot_wings_bucket",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000005A",
+      "title": "盘装冷炽足兽肉卷",
+      "subtitle": "聚餐盛宴，回复 4 格半饥饿值并计入加血",
+      "icon": "mynethersdelight:plate_of_cold_striderloaf",
+      "x": 3.125,
+      "y": -7.65,
+      "description": [
+        "盘装冷炽足兽肉卷属于聚餐盛宴与分食拼盘，食用回复 4 格半饥饿值并计入饮食加血里程碑。摆放冷却炽足兽肉卷后持碗分盛。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000005A",
+          "type": "item",
+          "item": "mynethersdelight:plate_of_cold_striderloaf",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000005B",
+      "title": "盘装岩浆膏恶魂意面",
+      "subtitle": "聚餐盛宴，回复 4 格饥饿值并计入加血",
+      "icon": "mynethersdelight:plate_of_ghasta_with_cream",
+      "x": 4.375,
+      "y": -7.65,
+      "description": [
+        "盘装岩浆膏恶魂意面属于聚餐盛宴与分食拼盘，食用回复 4 格饥饿值并计入饮食加血里程碑。摆放岩浆膏恶魂意面后持碗分盛。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000005B",
+          "type": "item",
+          "item": "mynethersdelight:plate_of_ghasta_with_cream",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000005C",
+      "title": "盘装炽足兽肉卷",
+      "subtitle": "聚餐盛宴，回复 2 格半饥饿值并计入加血",
+      "icon": "mynethersdelight:plate_of_striderloaf",
+      "x": 5.625,
+      "y": -7.65,
+      "description": [
+        "盘装炽足兽肉卷属于聚餐盛宴与分食拼盘，食用回复 2 格半饥饿值并计入饮食加血里程碑。摆放热炽足兽肉卷后持碗分盛。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000005C",
+          "type": "item",
+          "item": "mynethersdelight:plate_of_striderloaf",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000005D",
+      "title": "盘装填馅疣猪兽",
+      "subtitle": "聚餐盛宴，回复 4 格饥饿值并计入加血",
+      "icon": "mynethersdelight:plate_of_stuffed_hoglin",
+      "x": 6.875,
+      "y": -7.65,
+      "description": [
+        "盘装填馅疣猪兽属于聚餐盛宴与分食拼盘，食用回复 4 格饥饿值并计入饮食加血里程碑。摆放填馅疣猪兽后须先持菜刀切下两只耳朵，再持空碗分盛获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000005D",
+          "type": "item",
+          "item": "mynethersdelight:plate_of_stuffed_hoglin",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000005E",
+      "title": "盘装填馅疣猪兽火腿",
+      "subtitle": "聚餐盛宴，回复 6 格饥饿值并计入加血",
+      "icon": "mynethersdelight:plate_of_stuffed_hoglin_ham",
+      "x": 8.125,
+      "y": -7.65,
+      "description": [
+        "盘装填馅疣猪兽火腿属于聚餐盛宴与分食拼盘，食用回复 6 格饥饿值并计入饮食加血里程碑。摆放填馅疣猪兽后须先持菜刀切下两只耳朵，再持空碗分盛火腿段获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000005E",
+          "type": "item",
+          "item": "mynethersdelight:plate_of_stuffed_hoglin_ham",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000005F",
+      "title": "盘装填馅疣猪兽鼻",
+      "subtitle": "聚餐盛宴，回复 7 格饥饿值并计入加血",
+      "icon": "mynethersdelight:plate_of_stuffed_hoglin_snout",
+      "x": 9.375,
+      "y": -7.65,
+      "description": [
+        "盘装填馅疣猪兽鼻属于聚餐盛宴与分食拼盘，食用回复 7 格饥饿值并计入饮食加血里程碑。摆放填馅疣猪兽后须先持菜刀切下两只耳朵，再持空碗分盛猪鼻段获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000005F",
+          "type": "item",
+          "item": "mynethersdelight:plate_of_stuffed_hoglin_snout",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000060",
+      "title": "烤疣猪兽耳",
+      "subtitle": "聚餐盛宴，回复 1 格饥饿值并计入加血",
+      "icon": "mynethersdelight:roast_ear",
+      "x": -5.0,
+      "y": -6.4,
+      "description": [
+        "烤疣猪兽耳属于聚餐盛宴与分食拼盘，食用回复 1 格饥饿值并计入饮食加血里程碑。摆放填馅疣猪兽后，先持菜刀切下两只耳朵即可获得，切完耳朵才可持碗分餐。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000060",
+          "type": "item",
+          "item": "mynethersdelight:roast_ear",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000061",
+      "title": "碗装守卫者浓汤",
+      "subtitle": "聚餐盛宴，回复 7 格半饥饿值并计入加血",
+      "icon": "oceansdelight:bowl_of_guardian_soup",
+      "x": -3.75,
+      "y": -6.4,
+      "description": [
+        "碗装守卫者浓汤属于聚餐盛宴与分食拼盘，食用回复 7 格半饥饿值并计入饮食加血里程碑。摆放整锅守卫者浓汤后持空碗分盛。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000061",
+          "type": "item",
+          "item": "oceansdelight:bowl_of_guardian_soup",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000062",
+      "title": "牛肉火锅",
+      "subtitle": "聚餐盛宴，回复 7 格饥饿值并计入加血",
+      "icon": "tinkers_delight:beef_hot_pot",
+      "x": -2.5,
+      "y": -6.4,
+      "description": [
+        "牛肉火锅属于聚餐盛宴与分食拼盘，食用回复 7 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000062",
+          "type": "item",
+          "item": "tinkers_delight:beef_hot_pot",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000063",
+      "title": "鸡肉火锅",
+      "subtitle": "聚餐盛宴，回复 8 格饥饿值并计入加血",
+      "icon": "tinkers_delight:chicken_hot_pot",
+      "x": -1.25,
+      "y": -6.4,
+      "description": [
+        "鸡肉火锅属于聚餐盛宴与分食拼盘，食用回复 8 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000063",
+          "type": "item",
+          "item": "tinkers_delight:chicken_hot_pot",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000064",
+      "title": "小吃拼盘",
+      "subtitle": "聚餐盛宴，回复 5 格饥饿值并计入加血",
+      "icon": "tinkers_delight:dessert_medley",
+      "x": 0.0,
+      "y": -6.4,
+      "description": [
+        "小吃拼盘属于聚餐盛宴与分食拼盘，食用回复 5 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000064",
+          "type": "item",
+          "item": "tinkers_delight:dessert_medley",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000065",
+      "title": "鱼肉火锅",
+      "subtitle": "聚餐盛宴，回复 6 格饥饿值并计入加血",
+      "icon": "tinkers_delight:fish_hot_pot",
+      "x": 1.25,
+      "y": -6.4,
+      "description": [
+        "鱼肉火锅属于聚餐盛宴与分食拼盘，食用回复 6 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000065",
+          "type": "item",
+          "item": "tinkers_delight:fish_hot_pot",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000066",
+      "title": "火锅",
+      "subtitle": "聚餐盛宴，回复 2 格半饥饿值并计入加血",
+      "icon": "tinkers_delight:hot_pot",
+      "x": 2.5,
+      "y": -6.4,
+      "description": [
+        "火锅属于聚餐盛宴与分食拼盘，食用回复 2 格半饥饿值并计入饮食加血里程碑。在匠魂铸造台或铸造盆中浇铸成型。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000066",
+          "type": "item",
+          "item": "tinkers_delight:hot_pot",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000067",
+      "title": "金华火腿",
+      "subtitle": "聚餐盛宴，回复 10 格饥饿值并计入加血",
+      "icon": "tinkers_delight:jinhua_ham",
+      "x": 3.75,
+      "y": -6.4,
+      "description": [
+        "金华火腿属于聚餐盛宴与分食拼盘，食用回复 10 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000067",
+          "type": "item",
+          "item": "tinkers_delight:jinhua_ham",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000068",
+      "title": "碗装生铁乱炖",
+      "subtitle": "聚餐盛宴，回复 10 格饥饿值并计入加血",
+      "icon": "tinkers_delight:pig_iron_simmered",
+      "x": 5.0,
+      "y": -6.4,
+      "description": [
+        "碗装生铁乱炖属于聚餐盛宴与分食拼盘，食用回复 10 格饥饿值并计入饮食加血里程碑。摆放整锅生铁乱炖后持空碗分盛。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000068",
+          "type": "item",
+          "item": "tinkers_delight:pig_iron_simmered",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000069",
+      "title": "苹果果冻",
+      "subtitle": "茶饮、奶，回复 5 格饥饿值并计入加血",
+      "icon": "brewinandchewin:apple_jelly",
+      "x": -9.375,
+      "y": -4.3,
+      "description": [
+        "苹果果冻属于茶饮、奶酪与发酵美食，食用回复 5 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000069",
+          "type": "item",
+          "item": "brewinandchewin:apple_jelly",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000006A",
+      "title": "奶酪意面",
+      "subtitle": "茶饮、奶，回复 7 格饥饿值并计入加血",
+      "icon": "brewinandchewin:cheesy_pasta",
+      "x": -8.125,
+      "y": -4.3,
+      "description": [
+        "奶酪意面属于茶饮、奶酪与发酵美食，食用回复 7 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000006A",
+          "type": "item",
+          "item": "brewinandchewin:cheesy_pasta",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000006B",
+      "title": "可可软糖",
+      "subtitle": "茶饮、奶，回复 2 格饥饿值并计入加血",
+      "icon": "brewinandchewin:cocoa_fudge",
+      "x": -6.875,
+      "y": -4.3,
+      "description": [
+        "可可软糖属于茶饮、奶酪与发酵美食，食用回复 2 格饥饿值并计入饮食加血里程碑。在发酵桶中控温发酵并装罐获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000006B",
+          "type": "item",
+          "item": "brewinandchewin:cocoa_fudge",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000006C",
+      "title": "奶油洋葱汤",
+      "subtitle": "茶饮、奶，回复 6 格饥饿值并计入加血",
+      "icon": "brewinandchewin:creamy_onion_soup",
+      "x": -5.625,
+      "y": -4.3,
+      "description": [
+        "奶油洋葱汤属于茶饮、奶酪与发酵美食，食用回复 6 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000006C",
+          "type": "item",
+          "item": "brewinandchewin:creamy_onion_soup",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000006D",
+      "title": "亚麻奶酪块",
+      "subtitle": "茶饮、奶，回复 2 格饥饿值并计入加血",
+      "icon": "brewinandchewin:flaxen_cheese_wedge",
+      "x": -4.375,
+      "y": -4.3,
+      "description": [
+        "亚麻奶酪块属于茶饮、奶酪与发酵美食，食用回复 2 格饥饿值并计入饮食加血里程碑。将成品摆上砧板，持菜刀切分获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000006D",
+          "type": "item",
+          "item": "brewinandchewin:flaxen_cheese_wedge",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000006E",
+      "title": "发光浆果酱",
+      "subtitle": "茶饮、奶，回复 3 格饥饿值并计入加血",
+      "icon": "brewinandchewin:glow_berry_marmalade",
+      "x": -3.125,
+      "y": -4.3,
+      "description": [
+        "发光浆果酱属于茶饮、奶酪与发酵美食，食用回复 3 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000006E",
+          "type": "item",
+          "item": "brewinandchewin:glow_berry_marmalade",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000006F",
+      "title": "火腿奶酪三明治",
+      "subtitle": "茶饮、奶，回复 4 格半饥饿值并计入加血",
+      "icon": "brewinandchewin:ham_and_cheese_sandwich",
+      "x": -1.875,
+      "y": -4.3,
+      "description": [
+        "火腿奶酪三明治属于茶饮、奶酪与发酵美食，食用回复 4 格半饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000006F",
+          "type": "item",
+          "item": "brewinandchewin:ham_and_cheese_sandwich",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000070",
+      "title": "惊悚千层面",
+      "subtitle": "茶饮、奶，回复 8 格饥饿值并计入加血",
+      "icon": "brewinandchewin:horror_lasagna",
+      "x": -0.625,
+      "y": -4.3,
+      "description": [
+        "惊悚千层面属于茶饮、奶酪与发酵美食，食用回复 8 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000070",
+          "type": "item",
+          "item": "brewinandchewin:horror_lasagna",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000071",
+      "title": "肉干",
+      "subtitle": "茶饮、奶，回复 1 格半饥饿值并计入加血",
+      "icon": "brewinandchewin:jerky",
+      "x": 0.625,
+      "y": -4.3,
+      "description": [
+        "肉干属于茶饮、奶酪与发酵美食，食用回复 1 格半饥饿值并计入饮食加血里程碑。在发酵桶中控温发酵并装罐获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000071",
+          "type": "item",
+          "item": "brewinandchewin:jerky",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000072",
+      "title": "泡菜",
+      "subtitle": "茶饮、奶，回复 1 格饥饿值并计入加血",
+      "icon": "brewinandchewin:kimchi",
+      "x": 1.875,
+      "y": -4.3,
+      "description": [
+        "泡菜属于茶饮、奶酪与发酵美食，食用回复 1 格饥饿值并计入饮食加血里程碑。在发酵桶中控温发酵并装罐获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000072",
+          "type": "item",
+          "item": "brewinandchewin:kimchi",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000073",
+      "title": "熏鱼",
+      "subtitle": "茶饮、奶，回复 3 格饥饿值并计入加血",
+      "icon": "brewinandchewin:kippers",
+      "x": 3.125,
+      "y": -4.3,
+      "description": [
+        "熏鱼属于茶饮、奶酪与发酵美食，食用回复 3 格饥饿值并计入饮食加血里程碑。在发酵桶中控温发酵并装罐获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000073",
+          "type": "item",
+          "item": "brewinandchewin:kippers",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000074",
+      "title": "腌海泡菜",
+      "subtitle": "茶饮、奶，回复 2 格饥饿值并计入加血",
+      "icon": "brewinandchewin:pickled_pickles",
+      "x": 4.375,
+      "y": -4.3,
+      "description": [
+        "腌海泡菜属于茶饮、奶酪与发酵美食，食用回复 2 格饥饿值并计入饮食加血里程碑。在发酵桶中控温发酵并装罐获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000074",
+          "type": "item",
+          "item": "brewinandchewin:pickled_pickles",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000075",
+      "title": "绯红奶酪块",
+      "subtitle": "茶饮、奶，回复 2 格饥饿值并计入加血",
+      "icon": "brewinandchewin:scarlet_cheese_wedge",
+      "x": 5.625,
+      "y": -4.3,
+      "description": [
+        "绯红奶酪块属于茶饮、奶酪与发酵美食，食用回复 2 格饥饿值并计入饮食加血里程碑。将成品摆上砧板，持菜刀切分获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000075",
+          "type": "item",
+          "item": "brewinandchewin:scarlet_cheese_wedge",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000076",
+      "title": "绯红饺子",
+      "subtitle": "茶饮、奶，回复 6 格饥饿值并计入加血",
+      "icon": "brewinandchewin:scarlet_pierogi",
+      "x": 6.875,
+      "y": -4.3,
+      "description": [
+        "绯红饺子属于茶饮、奶酪与发酵美食，食用回复 6 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000076",
+          "type": "item",
+          "item": "brewinandchewin:scarlet_pierogi",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000077",
+      "title": "甜浆果酱",
+      "subtitle": "茶饮、奶，回复 3 格饥饿值并计入加血",
+      "icon": "brewinandchewin:sweet_berry_jam",
+      "x": 8.125,
+      "y": -4.3,
+      "description": [
+        "甜浆果酱属于茶饮、奶酪与发酵美食，食用回复 3 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000077",
+          "type": "item",
+          "item": "brewinandchewin:sweet_berry_jam",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000078",
+      "title": "蔬菜煎蛋卷",
+      "subtitle": "茶饮、奶，回复 6 格饥饿值并计入加血",
+      "icon": "brewinandchewin:vegetable_omelet",
+      "x": 9.375,
+      "y": -4.3,
+      "description": [
+        "蔬菜煎蛋卷属于茶饮、奶酪与发酵美食，食用回复 6 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000078",
+          "type": "item",
+          "item": "brewinandchewin:vegetable_omelet",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000079",
+      "title": "红茶",
+      "subtitle": "茶饮、奶，回复 1 格饥饿值并计入加血",
+      "icon": "herbalbrews:black_tea",
+      "x": -5.0,
+      "y": -3.05,
+      "description": [
+        "红茶属于茶饮、奶酪与发酵美食，食用回复 1 格饥饿值并计入饮食加血里程碑。在热源上架起茶壶，加入水、茶叶与配料冲泡获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000079",
+          "type": "item",
+          "item": "herbalbrews:black_tea",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000007A",
+      "title": "咖啡",
+      "subtitle": "茶饮、奶，回复 1 格饥饿值并计入加血",
+      "icon": "herbalbrews:coffee",
+      "x": -3.75,
+      "y": -3.05,
+      "description": [
+        "咖啡属于茶饮、奶酪与发酵美食，食用回复 1 格饥饿值并计入饮食加血里程碑。在热源上架起茶壶，加入水、茶叶与配料冲泡获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000007A",
+          "type": "item",
+          "item": "herbalbrews:coffee",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000007B",
+      "title": "绿茶",
+      "subtitle": "茶饮、奶，回复 1 格饥饿值并计入加血",
+      "icon": "herbalbrews:green_tea",
+      "x": -2.5,
+      "y": -3.05,
+      "description": [
+        "绿茶属于茶饮、奶酪与发酵美食，食用回复 1 格饥饿值并计入饮食加血里程碑。在热源上架起茶壶，加入水、茶叶与配料冲泡获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000007B",
+          "type": "item",
+          "item": "herbalbrews:green_tea",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000007C",
+      "title": "木槿茶",
+      "subtitle": "茶饮、奶，回复 1 格饥饿值并计入加血",
+      "icon": "herbalbrews:hibiscus_tea",
+      "x": -1.25,
+      "y": -3.05,
+      "description": [
+        "木槿茶属于茶饮、奶酪与发酵美食，食用回复 1 格饥饿值并计入饮食加血里程碑。在热源上架起茶壶，加入水、茶叶与配料冲泡获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000007C",
+          "type": "item",
+          "item": "herbalbrews:hibiscus_tea",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000007D",
+      "title": "薰衣草茶",
+      "subtitle": "茶饮、奶，回复 1 格饥饿值并计入加血",
+      "icon": "herbalbrews:lavender_tea",
+      "x": 0.0,
+      "y": -3.05,
+      "description": [
+        "薰衣草茶属于茶饮、奶酪与发酵美食，食用回复 1 格饥饿值并计入饮食加血里程碑。在热源上架起茶壶，加入水、茶叶与配料冲泡获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000007D",
+          "type": "item",
+          "item": "herbalbrews:lavender_tea",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000007E",
+      "title": "牛奶咖啡",
+      "subtitle": "茶饮、奶，回复 1 格饥饿值并计入加血",
+      "icon": "herbalbrews:milk_coffee",
+      "x": 1.25,
+      "y": -3.05,
+      "description": [
+        "牛奶咖啡属于茶饮、奶酪与发酵美食，食用回复 1 格饥饿值并计入饮食加血里程碑。在热源上架起茶壶，加入水、茶叶与配料冲泡获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000007E",
+          "type": "item",
+          "item": "herbalbrews:milk_coffee",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000007F",
+      "title": "乌龙茶",
+      "subtitle": "茶饮、奶，回复 1 格饥饿值并计入加血",
+      "icon": "herbalbrews:oolong_tea",
+      "x": 2.5,
+      "y": -3.05,
+      "description": [
+        "乌龙茶属于茶饮、奶酪与发酵美食，食用回复 1 格饥饿值并计入饮食加血里程碑。在热源上架起茶壶，加入水、茶叶与配料冲泡获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000007F",
+          "type": "item",
+          "item": "herbalbrews:oolong_tea",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000080",
+      "title": "红灌木茶",
+      "subtitle": "茶饮、奶，回复 1 格饥饿值并计入加血",
+      "icon": "herbalbrews:rooibos_tea",
+      "x": 3.75,
+      "y": -3.05,
+      "description": [
+        "红灌木茶属于茶饮、奶酪与发酵美食，食用回复 1 格饥饿值并计入饮食加血里程碑。在热源上架起茶壶，加入水、茶叶与配料冲泡获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000080",
+          "type": "item",
+          "item": "herbalbrews:rooibos_tea",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000081",
+      "title": "马黛茶",
+      "subtitle": "茶饮、奶，回复 1 格饥饿值并计入加血",
+      "icon": "herbalbrews:yerba_mate_tea",
+      "x": 5.0,
+      "y": -3.05,
+      "description": [
+        "马黛茶属于茶饮、奶酪与发酵美食，食用回复 1 格饥饿值并计入饮食加血里程碑。在热源上架起茶壶，加入水、茶叶与配料冲泡获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000081",
+          "type": "item",
+          "item": "herbalbrews:yerba_mate_tea",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000082",
+      "title": "熟鱼排",
+      "subtitle": "水产与海，回复 1 格半饥饿值并计入加血",
+      "icon": "aquaculture:fish_fillet_cooked",
+      "x": -9.375,
+      "y": -0.95,
+      "description": [
+        "熟鱼排属于水产与海洋海鲜料理，食用回复 1 格半饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000082",
+          "type": "item",
+          "item": "aquaculture:fish_fillet_cooked",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000083",
+      "title": "寿司",
+      "subtitle": "水产与海，回复 2 格饥饿值并计入加血",
+      "icon": "aquaculture:sushi",
+      "x": -8.125,
+      "y": -0.95,
+      "description": [
+        "寿司属于水产与海洋海鲜料理，食用回复 2 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000083",
+          "type": "item",
+          "item": "aquaculture:sushi",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000084",
+      "title": "海龟汤",
+      "subtitle": "水产与海，回复 3 格饥饿值并计入加血",
+      "icon": "aquaculture:turtle_soup",
+      "x": -6.875,
+      "y": -0.95,
+      "description": [
+        "海龟汤属于水产与海洋海鲜料理，食用回复 3 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000084",
+          "type": "item",
+          "item": "aquaculture:turtle_soup",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000085",
+      "title": "胡萝卜烤狭鳕",
+      "subtitle": "水产与海，回复 5 格半饥饿值并计入加血",
+      "icon": "aquaculturedelight:baked_pollock_with_carrots",
+      "x": -5.625,
+      "y": -0.95,
+      "description": [
+        "胡萝卜烤狭鳕属于水产与海洋海鲜料理，食用回复 5 格半饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000085",
+          "type": "item",
+          "item": "aquaculturedelight:baked_pollock_with_carrots",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000086",
+      "title": "炖鲈鱼",
+      "subtitle": "水产与海，回复 4 格半饥饿值并计入加血",
+      "icon": "aquaculturedelight:bass_stew",
+      "x": -4.375,
+      "y": -0.95,
+      "description": [
+        "炖鲈鱼属于水产与海洋海鲜料理，食用回复 4 格半饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000086",
+          "type": "item",
+          "item": "aquaculturedelight:bass_stew",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000087",
+      "title": "熏鲱鱼",
+      "subtitle": "水产与海，回复 4 格饥饿值并计入加血",
+      "icon": "aquaculturedelight:buckling",
+      "x": -3.125,
+      "y": -0.95,
+      "description": [
+        "熏鲱鱼属于水产与海洋海鲜料理，食用回复 4 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000087",
+          "type": "item",
+          "item": "aquaculturedelight:buckling",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000088",
+      "title": "烤鲶鱼",
+      "subtitle": "水产与海，回复 3 格饥饿值并计入加血",
+      "icon": "aquaculturedelight:catfish_barbecue",
+      "x": -1.875,
+      "y": -0.95,
+      "description": [
+        "烤鲶鱼属于水产与海洋海鲜料理，食用回复 3 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000088",
+          "type": "item",
+          "item": "aquaculturedelight:catfish_barbecue",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000089",
+      "title": "熟龟肉片",
+      "subtitle": "水产与海，回复 1 格半饥饿值并计入加血",
+      "icon": "aquaculturedelight:cooked_small_turtle_meat",
+      "x": -0.625,
+      "y": -0.95,
+      "description": [
+        "熟龟肉片属于水产与海洋海鲜料理，食用回复 1 格半饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000089",
+          "type": "item",
+          "item": "aquaculturedelight:cooked_small_turtle_meat",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000008A",
+      "title": "香酥炸河鲈",
+      "subtitle": "水产与海，回复 1 格半饥饿值并计入加血",
+      "icon": "aquaculturedelight:crispy_fried_perch",
+      "x": 0.625,
+      "y": -0.95,
+      "description": [
+        "香酥炸河鲈属于水产与海洋海鲜料理，食用回复 1 格半饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000008A",
+          "type": "item",
+          "item": "aquaculturedelight:crispy_fried_perch",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000008B",
+      "title": "香脆海苔",
+      "subtitle": "水产与海，回复 2 格饥饿值并计入加血",
+      "icon": "aquaculturedelight:crispy_nori_kelp",
+      "x": 1.875,
+      "y": -0.95,
+      "description": [
+        "香脆海苔属于水产与海洋海鲜料理，食用回复 2 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000008B",
+          "type": "item",
+          "item": "aquaculturedelight:crispy_nori_kelp",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000008C",
+      "title": "炸鱼薯条",
+      "subtitle": "水产与海，回复 6 格饥饿值并计入加血",
+      "icon": "aquaculturedelight:fish_and_chips",
+      "x": 3.125,
+      "y": -0.95,
+      "description": [
+        "炸鱼薯条属于水产与海洋海鲜料理，食用回复 6 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000008C",
+          "type": "item",
+          "item": "aquaculturedelight:fish_and_chips",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000008D",
+      "title": "巴尔干鱼汤",
+      "subtitle": "水产与海，回复 6 格半饥饿值并计入加血",
+      "icon": "aquaculturedelight:fish_chorba",
+      "x": 4.375,
+      "y": -0.95,
+      "description": [
+        "巴尔干鱼汤属于水产与海洋海鲜料理，食用回复 6 格半饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000008D",
+          "type": "item",
+          "item": "aquaculturedelight:fish_chorba",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000008E",
+      "title": "炸河鲈卷",
+      "subtitle": "水产与海，回复 3 格半饥饿值并计入加血",
+      "icon": "aquaculturedelight:fried_perch_roll",
+      "x": 5.625,
+      "y": -0.95,
+      "description": [
+        "炸河鲈卷属于水产与海洋海鲜料理，食用回复 3 格半饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000008E",
+          "type": "item",
+          "item": "aquaculturedelight:fried_perch_roll",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000008F",
+      "title": "匈牙利渔夫汤",
+      "subtitle": "水产与海，回复 5 格半饥饿值并计入加血",
+      "icon": "aquaculturedelight:halaszle",
+      "x": 6.875,
+      "y": -0.95,
+      "description": [
+        "匈牙利渔夫汤属于水产与海洋海鲜料理，食用回复 5 格半饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000008F",
+          "type": "item",
+          "item": "aquaculturedelight:halaszle",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000090",
+      "title": "塔塔酱比目鱼",
+      "subtitle": "水产与海，回复 7 格饥饿值并计入加血",
+      "icon": "aquaculturedelight:halibut_with_tartar_sauce",
+      "x": 8.125,
+      "y": -0.95,
+      "description": [
+        "塔塔酱比目鱼属于水产与海洋海鲜料理，食用回复 7 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000090",
+          "type": "item",
+          "item": "aquaculturedelight:halibut_with_tartar_sauce",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000091",
+      "title": "水母冻",
+      "subtitle": "水产与海，回复 3 格饥饿值并计入加血",
+      "icon": "aquaculturedelight:jellyfish_jelly",
+      "x": 9.375,
+      "y": -0.95,
+      "description": [
+        "水母冻属于水产与海洋海鲜料理，食用回复 3 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000091",
+          "type": "item",
+          "item": "aquaculturedelight:jellyfish_jelly",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000092",
+      "title": "时蔬大鱼",
+      "subtitle": "水产与海，回复 6 格半饥饿值并计入加血",
+      "icon": "aquaculturedelight:large_fish_with_vegetables",
+      "x": -9.375,
+      "y": 0.3,
+      "description": [
+        "时蔬大鱼属于水产与海洋海鲜料理，食用回复 6 格半饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000092",
+          "type": "item",
+          "item": "aquaculturedelight:large_fish_with_vegetables",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000093",
+      "title": "倒霉渔夫浓汤",
+      "subtitle": "水产与海，回复 2 格半饥饿值并计入加血",
+      "icon": "aquaculturedelight:poor_fisher_chowder",
+      "x": -8.125,
+      "y": 0.3,
+      "description": [
+        "倒霉渔夫浓汤属于水产与海洋海鲜料理，食用回复 2 格半饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000093",
+          "type": "item",
+          "item": "aquaculturedelight:poor_fisher_chowder",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000094",
+      "title": "鱼柳卷",
+      "subtitle": "水产与海，回复 3 格半饥饿值并计入加血",
+      "icon": "aquaculturedelight:raw_fish_fillet_roll",
+      "x": -6.875,
+      "y": 0.3,
+      "description": [
+        "鱼柳卷属于水产与海洋海鲜料理，食用回复 3 格半饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000094",
+          "type": "item",
+          "item": "aquaculturedelight:raw_fish_fillet_roll",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000095",
+      "title": "烤黑鳍脂鲤",
+      "subtitle": "水产与海，回复 6 格饥饿值并计入加血",
+      "icon": "aquaculturedelight:roasted_tambaqui",
+      "x": -5.625,
+      "y": 0.3,
+      "description": [
+        "烤黑鳍脂鲤属于水产与海洋海鲜料理，食用回复 6 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000095",
+          "type": "item",
+          "item": "aquaculturedelight:roasted_tambaqui",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000096",
+      "title": "腌鲱鱼卷",
+      "subtitle": "水产与海，回复 5 格半饥饿值并计入加血",
+      "icon": "aquaculturedelight:rollmops",
+      "x": -4.375,
+      "y": 0.3,
+      "description": [
+        "腌鲱鱼卷属于水产与海洋海鲜料理，食用回复 5 格半饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000096",
+          "type": "item",
+          "item": "aquaculturedelight:rollmops",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000097",
+      "title": "鳟鱼排",
+      "subtitle": "水产与海，回复 7 格饥饿值并计入加血",
+      "icon": "aquaculturedelight:trout_steak",
+      "x": -3.125,
+      "y": 0.3,
+      "description": [
+        "鳟鱼排属于水产与海洋海鲜料理，食用回复 7 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000097",
+          "type": "item",
+          "item": "aquaculturedelight:trout_steak",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000098",
+      "title": "金枪鱼意面",
+      "subtitle": "水产与海，回复 6 格半饥饿值并计入加血",
+      "icon": "aquaculturedelight:tuna_spaghetti",
+      "x": -1.875,
+      "y": 0.3,
+      "description": [
+        "金枪鱼意面属于水产与海洋海鲜料理，食用回复 6 格半饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000098",
+          "type": "item",
+          "item": "aquaculturedelight:tuna_spaghetti",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000099",
+      "title": "龟肉拼盘",
+      "subtitle": "水产与海，回复 6 格半饥饿值并计入加血",
+      "icon": "aquaculturedelight:turtle_meat_dish",
+      "x": -0.625,
+      "y": 0.3,
+      "description": [
+        "龟肉拼盘属于水产与海洋海鲜料理，食用回复 6 格半饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000099",
+          "type": "item",
+          "item": "aquaculturedelight:turtle_meat_dish",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000009A",
+      "title": "怪味鱼汤",
+      "subtitle": "水产与海，回复 5 格半饥饿值并计入加血",
+      "icon": "aquaculturedelight:unusual_fish_soup",
+      "x": 0.625,
+      "y": 0.3,
+      "description": [
+        "怪味鱼汤属于水产与海洋海鲜料理，食用回复 5 格半饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000009A",
+          "type": "item",
+          "item": "aquaculturedelight:unusual_fish_soup",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000009B",
+      "title": "烤鱿鱼须串",
+      "subtitle": "水产与海，回复 3 格饥饿值并计入加血",
+      "icon": "oceansdelight:baked_tentacle_on_a_stick",
+      "x": 1.875,
+      "y": 0.3,
+      "description": [
+        "烤鱿鱼须串属于水产与海洋海鲜料理，食用回复 3 格饥饿值并计入饮食加血里程碑。在对应模组工作台或加工设备中按配方制作获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000009B",
+          "type": "item",
+          "item": "oceansdelight:baked_tentacle_on_a_stick",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000009C",
+      "title": "炖海泡菜",
+      "subtitle": "水产与海，回复 4 格饥饿值并计入加血",
+      "icon": "oceansdelight:braised_sea_pickle",
+      "x": 3.125,
+      "y": 0.3,
+      "description": [
+        "炖海泡菜属于水产与海洋海鲜料理，食用回复 4 格饥饿值并计入饮食加血里程碑。在对应模组工作台或加工设备中按配方制作获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000009C",
+          "type": "item",
+          "item": "oceansdelight:braised_sea_pickle",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000009D",
+      "title": "远古守卫者沙拉卷",
+      "subtitle": "水产与海，回复 7 格半饥饿值并计入加血",
+      "icon": "oceansdelight:cabbage_wrapped_elder_guardian",
+      "x": 4.375,
+      "y": 0.3,
+      "description": [
+        "远古守卫者沙拉卷属于水产与海洋海鲜料理，食用回复 7 格半饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000009D",
+          "type": "item",
+          "item": "oceansdelight:cabbage_wrapped_elder_guardian",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000009E",
+      "title": "熟远古守卫者肉片",
+      "subtitle": "水产与海，回复 1 格半饥饿值并计入加血",
+      "icon": "oceansdelight:cooked_elder_guardian_slice",
+      "x": 5.625,
+      "y": 0.3,
+      "description": [
+        "熟远古守卫者肉片属于水产与海洋海鲜料理，食用回复 1 格半饥饿值并计入饮食加血里程碑。在对应模组工作台或加工设备中按配方制作获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000009E",
+          "type": "item",
+          "item": "oceansdelight:cooked_elder_guardian_slice",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000009F",
+      "title": "熟守卫者尾",
+      "subtitle": "水产与海，回复 3 格饥饿值并计入加血",
+      "icon": "oceansdelight:cooked_guardian_tail",
+      "x": 6.875,
+      "y": 0.3,
+      "description": [
+        "熟守卫者尾属于水产与海洋海鲜料理，食用回复 3 格饥饿值并计入饮食加血里程碑。在对应模组工作台或加工设备中按配方制作获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000009F",
+          "type": "item",
+          "item": "oceansdelight:cooked_guardian_tail",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000A0",
+      "title": "熟填馅鳕鱼",
+      "subtitle": "水产与海，回复 3 格饥饿值并计入加血",
+      "icon": "oceansdelight:cooked_stuffed_cod",
+      "x": 8.125,
+      "y": 0.3,
+      "description": [
+        "熟填馅鳕鱼属于水产与海洋海鲜料理，食用回复 3 格饥饿值并计入饮食加血里程碑。在对应模组工作台或加工设备中按配方制作获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000A0",
+          "type": "item",
+          "item": "oceansdelight:cooked_stuffed_cod",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000A1",
+      "title": "远古守卫者寿司",
+      "subtitle": "水产与海，回复 3 格半饥饿值并计入加血",
+      "icon": "oceansdelight:elder_guardian_roll",
+      "x": 9.375,
+      "y": 0.3,
+      "description": [
+        "远古守卫者寿司属于水产与海洋海鲜料理，食用回复 3 格半饥饿值并计入饮食加血里程碑。在对应模组工作台或加工设备中按配方制作获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000A1",
+          "type": "item",
+          "item": "oceansdelight:elder_guardian_roll",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000A2",
+      "title": "河豚寿司",
+      "subtitle": "水产与海，回复 3 格半饥饿值并计入加血",
+      "icon": "oceansdelight:fugu_roll",
+      "x": -1.25,
+      "y": 1.55,
+      "description": [
+        "河豚寿司属于水产与海洋海鲜料理，食用回复 3 格半饥饿值并计入饮食加血里程碑。在对应模组工作台或加工设备中按配方制作获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000A2",
+          "type": "item",
+          "item": "oceansdelight:fugu_roll",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000A3",
+      "title": "蜂蜜煎海带",
+      "subtitle": "水产与海，回复 2 格饥饿值并计入加血",
+      "icon": "oceansdelight:honey_fried_kelp",
+      "x": 0.0,
+      "y": 1.55,
+      "description": [
+        "蜂蜜煎海带属于水产与海洋海鲜料理，食用回复 2 格饥饿值并计入饮食加血里程碑。在对应模组工作台或加工设备中按配方制作获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000A3",
+          "type": "item",
+          "item": "oceansdelight:honey_fried_kelp",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000A4",
+      "title": "海草沙拉",
+      "subtitle": "水产与海，回复 1 格饥饿值并计入加血",
+      "icon": "oceansdelight:seagrass_salad",
+      "x": 1.25,
+      "y": 1.55,
+      "description": [
+        "海草沙拉属于水产与海洋海鲜料理，食用回复 1 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000A4",
+          "type": "item",
+          "item": "oceansdelight:seagrass_salad",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000A5",
+      "title": "渗血塔塔",
+      "subtitle": "下界辛辣，回复 3 格饥饿值并计入加血",
+      "icon": "mynethersdelight:bleeding_tartar",
+      "x": -9.375,
+      "y": 3.65,
+      "description": [
+        "渗血塔塔属于下界辛辣与匠魂特色料理，食用回复 3 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000A5",
+          "type": "item",
+          "item": "mynethersdelight:bleeding_tartar",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000A6",
+      "title": "诡蓝里脊肉排",
+      "subtitle": "下界辛辣，回复 4 格半饥饿值并计入加血",
+      "icon": "mynethersdelight:blue_tenderloin_steak",
+      "x": -8.125,
+      "y": 3.65,
+      "description": [
+        "诡蓝里脊肉排属于下界辛辣与匠魂特色料理，食用回复 4 格半饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000A6",
+          "type": "item",
+          "item": "mynethersdelight:blue_tenderloin_steak",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000A7",
+      "title": "白煮蛋",
+      "subtitle": "下界辛辣，回复 2 格饥饿值并计入加血",
+      "icon": "mynethersdelight:boiled_egg",
+      "x": -6.875,
+      "y": 3.65,
+      "description": [
+        "白煮蛋属于下界辛辣与匠魂特色料理，食用回复 2 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000A7",
+          "type": "item",
+          "item": "mynethersdelight:boiled_egg",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000A8",
+      "title": "焦烧肉卷",
+      "subtitle": "下界辛辣，回复 5 格饥饿值并计入加血",
+      "icon": "mynethersdelight:burnt_roll",
+      "x": -5.625,
+      "y": 3.65,
+      "description": [
+        "焦烧肉卷属于下界辛辣与匠魂特色料理，食用回复 5 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000A8",
+          "type": "item",
+          "item": "mynethersdelight:burnt_roll",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000A9",
+      "title": "火辣热狗",
+      "subtitle": "下界辛辣，回复 5 格半饥饿值并计入加血",
+      "icon": "mynethersdelight:chilidog",
+      "x": -4.375,
+      "y": 3.65,
+      "description": [
+        "火辣热狗属于下界辛辣与匠魂特色料理，食用回复 5 格半饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000A9",
+          "type": "item",
+          "item": "mynethersdelight:chilidog",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000AA",
+      "title": "熟疣猪兽腰肉",
+      "subtitle": "下界辛辣，回复 3 格半饥饿值并计入加血",
+      "icon": "mynethersdelight:cooked_loin",
+      "x": -3.125,
+      "y": 3.65,
+      "description": [
+        "熟疣猪兽腰肉属于下界辛辣与匠魂特色料理，食用回复 3 格半饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000AA",
+          "type": "item",
+          "item": "mynethersdelight:cooked_loin",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000AB",
+      "title": "绯红菌奶油炖肉",
+      "subtitle": "下界辛辣，回复 5 格半饥饿值并计入加血",
+      "icon": "mynethersdelight:crimson_stroganoff",
+      "x": -1.875,
+      "y": 3.65,
+      "description": [
+        "绯红菌奶油炖肉属于下界辛辣与匠魂特色料理，食用回复 5 格半饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000AB",
+          "type": "item",
+          "item": "mynethersdelight:crimson_stroganoff",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000AC",
+      "title": "魔鬼蛋",
+      "subtitle": "下界辛辣，回复 2 格半饥饿值并计入加血",
+      "icon": "mynethersdelight:deviled_egg",
+      "x": -0.625,
+      "y": 3.65,
+      "description": [
+        "魔鬼蛋属于下界辛辣与匠魂特色料理，食用回复 2 格半饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000AC",
+          "type": "item",
+          "item": "mynethersdelight:deviled_egg",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000AD",
+      "title": "恶魂干泡奶",
+      "subtitle": "下界辛辣，回复 3 格饥饿值并计入加血",
+      "icon": "mynethersdelight:dried_ghast_with_milk",
+      "x": 0.625,
+      "y": 3.65,
+      "description": [
+        "恶魂干泡奶属于下界辛辣与匠魂特色料理，食用回复 3 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000AD",
+          "type": "item",
+          "item": "mynethersdelight:dried_ghast_with_milk",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000AE",
+      "title": "蛋汤",
+      "subtitle": "下界辛辣，回复 5 格饥饿值并计入加血",
+      "icon": "mynethersdelight:egg_soup",
+      "x": 1.875,
+      "y": 3.65,
+      "description": [
+        "蛋汤属于下界辛辣与匠魂特色料理，食用回复 5 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000AE",
+          "type": "item",
+          "item": "mynethersdelight:egg_soup",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000AF",
+      "title": "附魔金蛋",
+      "subtitle": "下界辛辣，回复 2 格饥饿值并计入加血",
+      "icon": "mynethersdelight:enchanted_golden_egg",
+      "x": 3.125,
+      "y": 3.65,
+      "description": [
+        "附魔金蛋属于下界辛辣与匠魂特色料理，食用回复 2 格饥饿值并计入饮食加血里程碑。探索对应维度地牢与遗迹宝箱获取。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000AF",
+          "type": "item",
+          "item": "mynethersdelight:enchanted_golden_egg",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000B0",
+      "title": "炸疣猪兽排",
+      "subtitle": "下界辛辣，回复 6 格饥饿值并计入加血",
+      "icon": "mynethersdelight:fried_hoglin_chop",
+      "x": 4.375,
+      "y": 3.65,
+      "description": [
+        "炸疣猪兽排属于下界辛辣与匠魂特色料理，食用回复 6 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000B0",
+          "type": "item",
+          "item": "mynethersdelight:fried_hoglin_chop",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000B1",
+      "title": "炸恶魂意面",
+      "subtitle": "下界辛辣，回复 4 格饥饿值并计入加血",
+      "icon": "mynethersdelight:fries_ghasta",
+      "x": 5.625,
+      "y": 3.65,
+      "description": [
+        "炸恶魂意面属于下界辛辣与匠魂特色料理，食用回复 4 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000B1",
+          "type": "item",
+          "item": "mynethersdelight:fries_ghasta",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000B2",
+      "title": "恶魂沙拉",
+      "subtitle": "下界辛辣，回复 4 格饥饿值并计入加血",
+      "icon": "mynethersdelight:ghast_salad",
+      "x": 6.875,
+      "y": 3.65,
+      "description": [
+        "恶魂沙拉属于下界辛辣与匠魂特色料理，食用回复 4 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000B2",
+          "type": "item",
+          "item": "mynethersdelight:ghast_salad",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000B3",
+      "title": "巨型章鱼烧",
+      "subtitle": "下界辛辣，回复 6 格饥饿值并计入加血",
+      "icon": "mynethersdelight:giant_takoyaki",
+      "x": 8.125,
+      "y": 3.65,
+      "description": [
+        "巨型章鱼烧属于下界辛辣与匠魂特色料理，食用回复 6 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000B3",
+          "type": "item",
+          "item": "mynethersdelight:giant_takoyaki",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000B4",
+      "title": "金蛋",
+      "subtitle": "下界辛辣，回复 2 格饥饿值并计入加血",
+      "icon": "mynethersdelight:golden_egg",
+      "x": 9.375,
+      "y": 3.65,
+      "description": [
+        "金蛋属于下界辛辣与匠魂特色料理，食用回复 2 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000B4",
+          "type": "item",
+          "item": "mynethersdelight:golden_egg",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000B5",
+      "title": "热淇淋填筒",
+      "subtitle": "下界辛辣，回复 2 格饥饿值并计入加血",
+      "icon": "mynethersdelight:hot_cream_cone",
+      "x": -9.375,
+      "y": 4.9,
+      "description": [
+        "热淇淋填筒属于下界辛辣与匠魂特色料理，食用回复 2 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000B5",
+          "type": "item",
+          "item": "mynethersdelight:hot_cream_cone",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000B6",
+      "title": "热辣鸡翅",
+      "subtitle": "下界辛辣，回复 3 格饥饿值并计入加血",
+      "icon": "mynethersdelight:hot_wings",
+      "x": -8.125,
+      "y": 4.9,
+      "description": [
+        "热辣鸡翅属于下界辛辣与匠魂特色料理，食用回复 3 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000B6",
+          "type": "item",
+          "item": "mynethersdelight:hot_wings",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000B7",
+      "title": "热狗",
+      "subtitle": "下界辛辣，回复 4 格饥饿值并计入加血",
+      "icon": "mynethersdelight:hotdog",
+      "x": -6.875,
+      "y": 4.9,
+      "description": [
+        "热狗属于下界辛辣与匠魂特色料理，食用回复 4 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000B7",
+          "type": "item",
+          "item": "mynethersdelight:hotdog",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000B8",
+      "title": "混合沙拉热狗",
+      "subtitle": "下界辛辣，回复 5 格饥饿值并计入加血",
+      "icon": "mynethersdelight:hotdog_with_mixed_salad",
+      "x": -5.625,
+      "y": 4.9,
+      "description": [
+        "混合沙拉热狗属于下界辛辣与匠魂特色料理，食用回复 5 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000B8",
+          "type": "item",
+          "item": "mynethersdelight:hotdog_with_mixed_salad",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000B9",
+      "title": "下界沙拉热狗",
+      "subtitle": "下界辛辣，回复 5 格饥饿值并计入加血",
+      "icon": "mynethersdelight:hotdog_with_nether_salad",
+      "x": -4.375,
+      "y": 4.9,
+      "description": [
+        "下界沙拉热狗属于下界辛辣与匠魂特色料理，食用回复 5 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000B9",
+          "type": "item",
+          "item": "mynethersdelight:hotdog_with_nether_salad",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000BA",
+      "title": "岩浆蛋糕切片",
+      "subtitle": "下界辛辣，回复 1 格饥饿值并计入加血",
+      "icon": "mynethersdelight:magma_cake_slice",
+      "x": -3.125,
+      "y": 4.9,
+      "description": [
+        "岩浆蛋糕切片属于下界辛辣与匠魂特色料理，食用回复 1 格饥饿值并计入饮食加血里程碑。将成品摆上砧板，持菜刀切分获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000BA",
+          "type": "item",
+          "item": "mynethersdelight:magma_cake_slice",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000BB",
+      "title": "下界汉堡",
+      "subtitle": "下界辛辣，回复 6 格饥饿值并计入加血",
+      "icon": "mynethersdelight:nether_burger",
+      "x": -1.875,
+      "y": 4.9,
+      "description": [
+        "下界汉堡属于下界辛辣与匠魂特色料理，食用回复 6 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000BB",
+          "type": "item",
+          "item": "mynethersdelight:nether_burger",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000BC",
+      "title": "赤红腰肉烤串",
+      "subtitle": "下界辛辣，回复 5 格饥饿值并计入加血",
+      "icon": "mynethersdelight:red_loin_on_a_stick",
+      "x": -0.625,
+      "y": 4.9,
+      "description": [
+        "赤红腰肉烤串属于下界辛辣与匠魂特色料理，食用回复 5 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000BC",
+          "type": "item",
+          "item": "mynethersdelight:red_loin_on_a_stick",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000BD",
+      "title": "烤疣猪兽香肠",
+      "subtitle": "下界辛辣，回复 2 格饥饿值并计入加血",
+      "icon": "mynethersdelight:roasted_sausage",
+      "x": 0.625,
+      "y": 4.9,
+      "description": [
+        "烤疣猪兽香肠属于下界辛辣与匠魂特色料理，食用回复 2 格饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000BD",
+          "type": "item",
+          "item": "mynethersdelight:roasted_sausage",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000BE",
+      "title": "岩壳汤",
+      "subtitle": "下界辛辣，回复 3 格半饥饿值并计入加血",
+      "icon": "mynethersdelight:rock_soup",
+      "x": 1.875,
+      "y": 4.9,
+      "description": [
+        "岩壳汤属于下界辛辣与匠魂特色料理，食用回复 3 格半饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000BE",
+          "type": "item",
+          "item": "mynethersdelight:rock_soup",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000BF",
+      "title": "香肠配土豆",
+      "subtitle": "下界辛辣，回复 5 格半饥饿值并计入加血",
+      "icon": "mynethersdelight:sausage_and_potatoes",
+      "x": 3.125,
+      "y": 4.9,
+      "description": [
+        "香肠配土豆属于下界辛辣与匠魂特色料理，食用回复 5 格半饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000BF",
+          "type": "item",
+          "item": "mynethersdelight:sausage_and_potatoes",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000C0",
+      "title": "苏格兰蛋",
+      "subtitle": "下界辛辣，回复 6 格饥饿值并计入加血",
+      "icon": "mynethersdelight:scotch_eggs",
+      "x": 4.375,
+      "y": 4.9,
+      "description": [
+        "苏格兰蛋属于下界辛辣与匠魂特色料理，食用回复 6 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000C0",
+          "type": "item",
+          "item": "mynethersdelight:scotch_eggs",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000C1",
+      "title": "嘶嘶布丁",
+      "subtitle": "下界辛辣，回复 4 格半饥饿值并计入加血",
+      "icon": "mynethersdelight:sizzling_pudding",
+      "x": 5.625,
+      "y": 4.9,
+      "description": [
+        "嘶嘶布丁属于下界辛辣与匠魂特色料理，食用回复 4 格半饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000C1",
+          "type": "item",
+          "item": "mynethersdelight:sizzling_pudding",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000C2",
+      "title": "辛辣面花串",
+      "subtitle": "下界辛辣，回复 1 格半饥饿值并计入加血",
+      "icon": "mynethersdelight:spicy_cotton",
+      "x": 6.875,
+      "y": 4.9,
+      "description": [
+        "辛辣面花串属于下界辛辣与匠魂特色料理，食用回复 1 格半饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000C2",
+          "type": "item",
+          "item": "mynethersdelight:spicy_cotton",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000C3",
+      "title": "辛辣咖喱",
+      "subtitle": "下界辛辣，回复 7 格半饥饿值并计入加血",
+      "icon": "mynethersdelight:spicy_curry",
+      "x": 8.125,
+      "y": 4.9,
+      "description": [
+        "辛辣咖喱属于下界辛辣与匠魂特色料理，食用回复 7 格半饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000C3",
+          "type": "item",
+          "item": "mynethersdelight:spicy_curry",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000C4",
+      "title": "辛辣疣猪兽肉炖",
+      "subtitle": "下界辛辣，回复 6 格饥饿值并计入加血",
+      "icon": "mynethersdelight:spicy_hoglin_stew",
+      "x": 9.375,
+      "y": 4.9,
+      "description": [
+        "辛辣疣猪兽肉炖属于下界辛辣与匠魂特色料理，食用回复 6 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000C4",
+          "type": "item",
+          "item": "mynethersdelight:spicy_hoglin_stew",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000C5",
+      "title": "辛辣面条汤",
+      "subtitle": "下界辛辣，回复 8 格饥饿值并计入加血",
+      "icon": "mynethersdelight:spicy_noodle_soup",
+      "x": -9.375,
+      "y": 6.15,
+      "description": [
+        "辛辣面条汤属于下界辛辣与匠魂特色料理，食用回复 8 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000C5",
+          "type": "item",
+          "item": "mynethersdelight:spicy_noodle_soup",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000C6",
+      "title": "辛辣烤串",
+      "subtitle": "下界辛辣，回复 3 格半饥饿值并计入加血",
+      "icon": "mynethersdelight:spicy_skewer",
+      "x": -8.125,
+      "y": 6.15,
+      "description": [
+        "辛辣烤串属于下界辛辣与匠魂特色料理，食用回复 3 格半饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000C6",
+          "type": "item",
+          "item": "mynethersdelight:spicy_skewer",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000C7",
+      "title": "炽足兽肉炖",
+      "subtitle": "下界辛辣，回复 4 格饥饿值并计入加血",
+      "icon": "mynethersdelight:strider_stew",
+      "x": -6.875,
+      "y": 6.15,
+      "description": [
+        "炽足兽肉炖属于下界辛辣与匠魂特色料理，食用回复 4 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000C7",
+          "type": "item",
+          "item": "mynethersdelight:strider_stew",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000C8",
+      "title": "炽足兽肉烤菌类",
+      "subtitle": "下界辛辣，回复 5 格饥饿值并计入加血",
+      "icon": "mynethersdelight:strider_with_grilled_fungus",
+      "x": -5.625,
+      "y": 6.15,
+      "description": [
+        "炽足兽肉烤菌类属于下界辛辣与匠魂特色料理，食用回复 5 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000C8",
+          "type": "item",
+          "item": "mynethersdelight:strider_with_grilled_fungus",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000C9",
+      "title": "填馅爆弹椒",
+      "subtitle": "下界辛辣，回复 4 格饥饿值并计入加血",
+      "icon": "mynethersdelight:stuffed_pepper",
+      "x": -4.375,
+      "y": 6.15,
+      "description": [
+        "填馅爆弹椒属于下界辛辣与匠魂特色料理，食用回复 4 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000C9",
+          "type": "item",
+          "item": "mynethersdelight:stuffed_pepper",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000CA",
+      "title": "眼泪冰棍",
+      "subtitle": "下界辛辣，回复 1 格半饥饿值并计入加血",
+      "icon": "mynethersdelight:tear_popsicle",
+      "x": -3.125,
+      "y": 6.15,
+      "description": [
+        "眼泪冰棍属于下界辛辣与匠魂特色料理，食用回复 1 格半饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000CA",
+          "type": "item",
+          "item": "mynethersdelight:tear_popsicle",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000CB",
+      "title": "吐司",
+      "subtitle": "下界辛辣，回复 3 格半饥饿值并计入加血",
+      "icon": "mynethersdelight:toasts",
+      "x": -1.875,
+      "y": 6.15,
+      "description": [
+        "吐司属于下界辛辣与匠魂特色料理，食用回复 3 格半饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000CB",
+          "type": "item",
+          "item": "mynethersdelight:toasts",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000CC",
+      "title": "缠怨恶魂意面",
+      "subtitle": "下界辛辣，回复 5 格饥饿值并计入加血",
+      "icon": "mynethersdelight:twisted_ghasta",
+      "x": -0.625,
+      "y": 6.15,
+      "description": [
+        "缠怨恶魂意面属于下界辛辣与匠魂特色料理，食用回复 5 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000CC",
+          "type": "item",
+          "item": "mynethersdelight:twisted_ghasta",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000CD",
+      "title": "培根",
+      "subtitle": "下界辛辣，回复 2 格饥饿值并计入加血",
+      "icon": "tconstruct:bacon",
+      "x": 0.625,
+      "y": 6.15,
+      "description": [
+        "培根属于下界辛辣与匠魂特色料理，食用回复 2 格饥饿值并计入饮食加血里程碑。使用生铁或美味特性工具击杀猪类或猪灵掉落。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000CD",
+          "type": "item",
+          "item": "tconstruct:bacon",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000CE",
+      "title": "奶酪块",
+      "subtitle": "下界辛辣，回复 1 格半饥饿值并计入加血",
+      "icon": "tconstruct:cheese_block",
+      "x": 1.875,
+      "y": 6.15,
+      "description": [
+        "奶酪块属于下界辛辣与匠魂特色料理，食用回复 1 格半饥饿值并计入饮食加血里程碑。在匠魂铸造台或铸造盆中浇铸成型。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000CE",
+          "type": "item",
+          "item": "tconstruct:cheese_block",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000CF",
+      "title": "奶酪",
+      "subtitle": "下界辛辣，回复 1 格半饥饿值并计入加血",
+      "icon": "tconstruct:cheese_ingot",
+      "x": 3.125,
+      "y": 6.15,
+      "description": [
+        "奶酪属于下界辛辣与匠魂特色料理，食用回复 1 格半饥饿值并计入饮食加血里程碑。在匠魂铸造台或铸造盆中浇铸成型。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000CF",
+          "type": "item",
+          "item": "tconstruct:cheese_ingot",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000D0",
+      "title": "宝钻苹果",
+      "subtitle": "下界辛辣，回复 2 格饥饿值并计入加血",
+      "icon": "tconstruct:jeweled_apple",
+      "x": 4.375,
+      "y": 6.15,
+      "description": [
+        "宝钻苹果属于下界辛辣与匠魂特色料理，食用回复 2 格饥饿值并计入饮食加血里程碑。在匠魂铸造台或铸造盆中浇铸成型。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000D0",
+          "type": "item",
+          "item": "tconstruct:jeweled_apple",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000D1",
+      "title": "肉汤",
+      "subtitle": "下界辛辣，回复 4 格饥饿值并计入加血",
+      "icon": "tconstruct:meat_soup",
+      "x": 5.625,
+      "y": 6.15,
+      "description": [
+        "肉汤属于下界辛辣与匠魂特色料理，食用回复 4 格饥饿值并计入饮食加血里程碑。在匠魂铸造台或铸造盆中浇铸成型。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000D1",
+          "type": "item",
+          "item": "tconstruct:meat_soup",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000D2",
+      "title": "芝士焗蔬菜",
+      "subtitle": "下界辛辣，回复 4 格饥饿值并计入加血",
+      "icon": "tinkers_delight:baked_vegetables_with_cheese",
+      "x": 6.875,
+      "y": 6.15,
+      "description": [
+        "芝士焗蔬菜属于下界辛辣与匠魂特色料理，食用回复 4 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000D2",
+          "type": "item",
+          "item": "tinkers_delight:baked_vegetables_with_cheese",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000D3",
+      "title": "大棉花糖",
+      "subtitle": "下界辛辣，回复 4 格饥饿值并计入加血",
+      "icon": "tinkers_delight:big_cotton_candy",
+      "x": 8.125,
+      "y": 6.15,
+      "description": [
+        "大棉花糖属于下界辛辣与匠魂特色料理，食用回复 4 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000D3",
+          "type": "item",
+          "item": "tinkers_delight:big_cotton_candy",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000D4",
+      "title": "烈焰之骨汤",
+      "subtitle": "下界辛辣，回复 4 格饥饿值并计入加血",
+      "icon": "tinkers_delight:blaze_bone_broth",
+      "x": 9.375,
+      "y": 6.15,
+      "description": [
+        "烈焰之骨汤属于下界辛辣与匠魂特色料理，食用回复 4 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000D4",
+          "type": "item",
+          "item": "tinkers_delight:blaze_bone_broth",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000D5",
+      "title": "烈焰粉丝汤",
+      "subtitle": "下界辛辣，回复 5 格饥饿值并计入加血",
+      "icon": "tinkers_delight:blazing_blood_noodles",
+      "x": -9.375,
+      "y": 7.4,
+      "description": [
+        "烈焰粉丝汤属于下界辛辣与匠魂特色料理，食用回复 5 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000D5",
+          "type": "item",
+          "item": "tinkers_delight:blazing_blood_noodles",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000D6",
+      "title": "钴苹果",
+      "subtitle": "下界辛辣，回复 2 格饥饿值并计入加血",
+      "icon": "tinkers_delight:cobalt_apple",
+      "x": -8.125,
+      "y": 7.4,
+      "description": [
+        "钴苹果属于下界辛辣与匠魂特色料理，食用回复 2 格饥饿值并计入饮食加血里程碑。在匠魂铸造台或铸造盆中浇铸成型。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000D6",
+          "type": "item",
+          "item": "tinkers_delight:cobalt_apple",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000D7",
+      "title": "钴子汤",
+      "subtitle": "下界辛辣，回复 6 格饥饿值并计入加血",
+      "icon": "tinkers_delight:cobalt_chicken_soup",
+      "x": -6.875,
+      "y": 7.4,
+      "description": [
+        "钴子汤属于下界辛辣与匠魂特色料理，食用回复 6 格饥饿值并计入饮食加血里程碑。在匠魂铸造台或铸造盆中浇铸成型。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000D7",
+          "type": "item",
+          "item": "tinkers_delight:cobalt_chicken_soup",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000D8",
+      "title": "棉花糖",
+      "subtitle": "下界辛辣，回复 1 格饥饿值并计入加血",
+      "icon": "tinkers_delight:cotton_candy",
+      "x": -5.625,
+      "y": 7.4,
+      "description": [
+        "棉花糖属于下界辛辣与匠魂特色料理，食用回复 1 格饥饿值并计入饮食加血里程碑。将成品摆上砧板，持菜刀切分获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000D8",
+          "type": "item",
+          "item": "tinkers_delight:cotton_candy",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000D9",
+      "title": "暗黑堡",
+      "subtitle": "下界辛辣，回复 6 格饥饿值并计入加血",
+      "icon": "tinkers_delight:dark_burger",
+      "x": -4.375,
+      "y": 7.4,
+      "description": [
+        "暗黑堡属于下界辛辣与匠魂特色料理，食用回复 6 格饥饿值并计入饮食加血里程碑。在匠魂铸造台或铸造盆中浇铸成型。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000D9",
+          "type": "item",
+          "item": "tinkers_delight:dark_burger",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000DA",
+      "title": "暗黑糖果",
+      "subtitle": "下界辛辣，回复 2 格饥饿值并计入加血",
+      "icon": "tinkers_delight:dark_candy",
+      "x": -3.125,
+      "y": 7.4,
+      "description": [
+        "暗黑糖果属于下界辛辣与匠魂特色料理，食用回复 2 格饥饿值并计入饮食加血里程碑。在匠魂铸造台或铸造盆中浇铸成型。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000DA",
+          "type": "item",
+          "item": "tinkers_delight:dark_candy",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000DB",
+      "title": "双黑堡",
+      "subtitle": "下界辛辣，回复 6 格饥饿值并计入加血",
+      "icon": "tinkers_delight:double_dark_burger",
+      "x": -1.875,
+      "y": 7.4,
+      "description": [
+        "双黑堡属于下界辛辣与匠魂特色料理，食用回复 6 格饥饿值并计入饮食加血里程碑。在匠魂铸造台或铸造盆中浇铸成型。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000DB",
+          "type": "item",
+          "item": "tinkers_delight:double_dark_burger",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000DC",
+      "title": "大地黏液苹果",
+      "subtitle": "下界辛辣，回复 2 格饥饿值并计入加血",
+      "icon": "tinkers_delight:earth_slime_apple",
+      "x": -0.625,
+      "y": 7.4,
+      "description": [
+        "大地黏液苹果属于下界辛辣与匠魂特色料理，食用回复 2 格饥饿值并计入饮食加血里程碑。使用农夫乐事菜刀等割草工具采集大地黏液树叶时有 20% 概率掉落。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000DC",
+          "type": "item",
+          "item": "tinkers_delight:earth_slime_apple",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000DD",
+      "title": "大地黏液意面",
+      "subtitle": "下界辛辣，回复 2 格饥饿值并计入加血",
+      "icon": "tinkers_delight:earth_slime_pasta",
+      "x": 0.625,
+      "y": 7.4,
+      "description": [
+        "大地黏液意面属于下界辛辣与匠魂特色料理，食用回复 2 格饥饿值并计入饮食加血里程碑。在匠魂铸造台或铸造盆中浇铸成型。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000DD",
+          "type": "item",
+          "item": "tinkers_delight:earth_slime_pasta",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000DE",
+      "title": "附魔宝钻苹果",
+      "subtitle": "下界辛辣，回复 2 格饥饿值并计入加血",
+      "icon": "tinkers_delight:enchanted_jeweled_apple",
+      "x": 1.875,
+      "y": 7.4,
+      "description": [
+        "附魔宝钻苹果属于下界辛辣与匠魂特色料理，食用回复 2 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000DE",
+          "type": "item",
+          "item": "tinkers_delight:enchanted_jeweled_apple",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000DF",
+      "title": "末影黏液苹果",
+      "subtitle": "下界辛辣，回复 2 格饥饿值并计入加血",
+      "icon": "tinkers_delight:ender_slime_apple",
+      "x": 3.125,
+      "y": 7.4,
+      "description": [
+        "末影黏液苹果属于下界辛辣与匠魂特色料理，食用回复 2 格饥饿值并计入饮食加血里程碑。使用农夫乐事菜刀等割草工具采集末影黏液树叶时有 20% 概率掉落。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000DF",
+          "type": "item",
+          "item": "tinkers_delight:ender_slime_apple",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000E0",
+      "title": "末影黏液意面",
+      "subtitle": "下界辛辣，回复 2 格饥饿值并计入加血",
+      "icon": "tinkers_delight:ender_slime_pasta",
+      "x": 4.375,
+      "y": 7.4,
+      "description": [
+        "末影黏液意面属于下界辛辣与匠魂特色料理，食用回复 2 格饥饿值并计入饮食加血里程碑。在匠魂铸造台或铸造盆中浇铸成型。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000E0",
+          "type": "item",
+          "item": "tinkers_delight:ender_slime_pasta",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000E1",
+      "title": "灵浆意面",
+      "subtitle": "下界辛辣，回复 2 格饥饿值并计入加血",
+      "icon": "tinkers_delight:ichor_slime_pasta",
+      "x": 5.625,
+      "y": 7.4,
+      "description": [
+        "灵浆意面属于下界辛辣与匠魂特色料理，食用回复 2 格饥饿值并计入饮食加血里程碑。在匠魂铸造台或铸造盆中浇铸成型。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000E1",
+          "type": "item",
+          "item": "tinkers_delight:ichor_slime_pasta",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000E2",
+      "title": "土豆泥",
+      "subtitle": "下界辛辣，回复 2 格饥饿值并计入加血",
+      "icon": "tinkers_delight:mashed_potato",
+      "x": 6.875,
+      "y": 7.4,
+      "description": [
+        "土豆泥属于下界辛辣与匠魂特色料理，食用回复 2 格饥饿值并计入饮食加血里程碑。将成品摆上砧板，持菜刀切分获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000E2",
+          "type": "item",
+          "item": "tinkers_delight:mashed_potato",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000E3",
+      "title": "肉汁土豆泥",
+      "subtitle": "下界辛辣，回复 4 格饥饿值并计入加血",
+      "icon": "tinkers_delight:mashed_potato_with_meat_soup",
+      "x": 8.125,
+      "y": 7.4,
+      "description": [
+        "肉汁土豆泥属于下界辛辣与匠魂特色料理，食用回复 4 格饥饿值并计入饮食加血里程碑。在匠魂铸造台或铸造盆中浇铸成型。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000E3",
+          "type": "item",
+          "item": "tinkers_delight:mashed_potato_with_meat_soup",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000E4",
+      "title": "牛奶土豆泥",
+      "subtitle": "下界辛辣，回复 3 格饥饿值并计入加血",
+      "icon": "tinkers_delight:mashed_potato_with_milk",
+      "x": 9.375,
+      "y": 7.4,
+      "description": [
+        "牛奶土豆泥属于下界辛辣与匠魂特色料理，食用回复 3 格饥饿值并计入饮食加血里程碑。在匠魂铸造台或铸造盆中浇铸成型。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000E4",
+          "type": "item",
+          "item": "tinkers_delight:mashed_potato_with_milk",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000E5",
+      "title": "辐射之骨汤",
+      "subtitle": "下界辛辣，回复 4 格饥饿值并计入加血",
+      "icon": "tinkers_delight:necronium_bone_broth",
+      "x": -9.375,
+      "y": 8.65,
+      "description": [
+        "辐射之骨汤属于下界辛辣与匠魂特色料理，食用回复 4 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000E5",
+          "type": "item",
+          "item": "tinkers_delight:necronium_bone_broth",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000E6",
+      "title": "生铁苹果",
+      "subtitle": "下界辛辣，回复 2 格饥饿值并计入加血",
+      "icon": "tinkers_delight:pig_iron_apple",
+      "x": -8.125,
+      "y": 8.65,
+      "description": [
+        "生铁苹果属于下界辛辣与匠魂特色料理，食用回复 2 格饥饿值并计入饮食加血里程碑。在匠魂铸造台或铸造盆中浇铸成型。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000E6",
+          "type": "item",
+          "item": "tinkers_delight:pig_iron_apple",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000E7",
+      "title": "生铁培根",
+      "subtitle": "下界辛辣，回复 2 格饥饿值并计入加血",
+      "icon": "tinkers_delight:pig_iron_bacon",
+      "x": -6.875,
+      "y": 8.65,
+      "description": [
+        "生铁培根属于下界辛辣与匠魂特色料理，食用回复 2 格饥饿值并计入饮食加血里程碑。将成品摆上砧板，持菜刀切分获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000E7",
+          "type": "item",
+          "item": "tinkers_delight:pig_iron_bacon",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000E8",
+      "title": "钢猪糖",
+      "subtitle": "下界辛辣，回复 2 格饥饿值并计入加血",
+      "icon": "tinkers_delight:pig_iron_candy",
+      "x": -5.625,
+      "y": 8.65,
+      "description": [
+        "钢猪糖属于下界辛辣与匠魂特色料理，食用回复 2 格饥饿值并计入饮食加血里程碑。在匠魂铸造台或铸造盆中浇铸成型。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000E8",
+          "type": "item",
+          "item": "tinkers_delight:pig_iron_candy",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000E9",
+      "title": "生铁火腿",
+      "subtitle": "下界辛辣，回复 8 格饥饿值并计入加血",
+      "icon": "tinkers_delight:pig_iron_ham",
+      "x": -4.375,
+      "y": 8.65,
+      "description": [
+        "生铁火腿属于下界辛辣与匠魂特色料理，食用回复 8 格饥饿值并计入饮食加血里程碑。在匠魂铸造台或铸造盆中浇铸成型。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000E9",
+          "type": "item",
+          "item": "tinkers_delight:pig_iron_ham",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000EA",
+      "title": "生铁猪排",
+      "subtitle": "下界辛辣，回复 4 格饥饿值并计入加血",
+      "icon": "tinkers_delight:pig_iron_porkchop",
+      "x": -3.125,
+      "y": 8.65,
+      "description": [
+        "生铁猪排属于下界辛辣与匠魂特色料理，食用回复 4 格饥饿值并计入饮食加血里程碑。将成品摆上砧板，持菜刀切分获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000EA",
+          "type": "item",
+          "item": "tinkers_delight:pig_iron_porkchop",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000EB",
+      "title": "凉拌猪灵头肉",
+      "subtitle": "下界辛辣，回复 6 格饥饿值并计入加血",
+      "icon": "tinkers_delight:piglins_head_meat",
+      "x": -1.875,
+      "y": 8.65,
+      "description": [
+        "凉拌猪灵头肉属于下界辛辣与匠魂特色料理，食用回复 6 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000EB",
+          "type": "item",
+          "item": "tinkers_delight:piglins_head_meat",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000EC",
+      "title": "皇后史莱姆焖饭",
+      "subtitle": "下界辛辣，回复 9 格饥饿值并计入加血",
+      "icon": "tinkers_delight:queens_slime_braised_rice",
+      "x": -0.625,
+      "y": 8.65,
+      "description": [
+        "皇后史莱姆焖饭属于下界辛辣与匠魂特色料理，食用回复 9 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000EC",
+          "type": "item",
+          "item": "tinkers_delight:queens_slime_braised_rice",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000ED",
+      "title": "碧空黏液苹果",
+      "subtitle": "下界辛辣，回复 2 格饥饿值并计入加血",
+      "icon": "tinkers_delight:sky_slime_apple",
+      "x": 0.625,
+      "y": 8.65,
+      "description": [
+        "碧空黏液苹果属于下界辛辣与匠魂特色料理，食用回复 2 格饥饿值并计入饮食加血里程碑。使用农夫乐事菜刀等割草工具采集碧空黏液树叶时有 20% 概率掉落。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000ED",
+          "type": "item",
+          "item": "tinkers_delight:sky_slime_apple",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000EE",
+      "title": "碧空黏液意面",
+      "subtitle": "下界辛辣，回复 2 格饥饿值并计入加血",
+      "icon": "tinkers_delight:sky_slime_pasta",
+      "x": 1.875,
+      "y": 8.65,
+      "description": [
+        "碧空黏液意面属于下界辛辣与匠魂特色料理，食用回复 2 格饥饿值并计入饮食加血里程碑。在匠魂铸造台或铸造盆中浇铸成型。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000EE",
+          "type": "item",
+          "item": "tinkers_delight:sky_slime_pasta",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000EF",
+      "title": "大地黏液蛋糕切片",
+      "subtitle": "下界辛辣，回复 1 格饥饿值并计入加血",
+      "icon": "tinkers_delight:slice_of_earth_cake",
+      "x": 3.125,
+      "y": 8.65,
+      "description": [
+        "大地黏液蛋糕切片属于下界辛辣与匠魂特色料理，食用回复 1 格饥饿值并计入饮食加血里程碑。将成品摆上砧板，持菜刀切分获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000EF",
+          "type": "item",
+          "item": "tinkers_delight:slice_of_earth_cake",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000F0",
+      "title": "末影黏液蛋糕切片",
+      "subtitle": "下界辛辣，回复 1 格饥饿值并计入加血",
+      "icon": "tinkers_delight:slice_of_ender_cake",
+      "x": 4.375,
+      "y": 8.65,
+      "description": [
+        "末影黏液蛋糕切片属于下界辛辣与匠魂特色料理，食用回复 1 格饥饿值并计入饮食加血里程碑。将成品摆上砧板，持菜刀切分获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000F0",
+          "type": "item",
+          "item": "tinkers_delight:slice_of_ender_cake",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000F1",
+      "title": "灵浆蛋糕切片",
+      "subtitle": "下界辛辣，回复 1 格饥饿值并计入加血",
+      "icon": "tinkers_delight:slice_of_ichor_cake",
+      "x": 5.625,
+      "y": 8.65,
+      "description": [
+        "灵浆蛋糕切片属于下界辛辣与匠魂特色料理，食用回复 1 格饥饿值并计入饮食加血里程碑。将成品摆上砧板，持菜刀切分获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000F1",
+          "type": "item",
+          "item": "tinkers_delight:slice_of_ichor_cake",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000F2",
+      "title": "岩浆蛋糕切片",
+      "subtitle": "下界辛辣，回复 1 格饥饿值并计入加血",
+      "icon": "tinkers_delight:slice_of_magma_cake",
+      "x": 6.875,
+      "y": 8.65,
+      "description": [
+        "岩浆蛋糕切片属于下界辛辣与匠魂特色料理，食用回复 1 格饥饿值并计入饮食加血里程碑。将成品摆上砧板，持菜刀切分获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000F2",
+          "type": "item",
+          "item": "tinkers_delight:slice_of_magma_cake",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000F3",
+      "title": "玛玉灵派切片",
+      "subtitle": "下界辛辣，回复 2 格饥饿值并计入加血",
+      "icon": "tinkers_delight:slice_of_manyullyn_pie",
+      "x": 8.125,
+      "y": 8.65,
+      "description": [
+        "玛玉灵派切片属于下界辛辣与匠魂特色料理，食用回复 2 格饥饿值并计入饮食加血里程碑。将成品摆上砧板，持菜刀切分获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000F3",
+          "type": "item",
+          "item": "tinkers_delight:slice_of_manyullyn_pie",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000F4",
+      "title": "玫瑰金派切片",
+      "subtitle": "下界辛辣，回复 2 格饥饿值并计入加血",
+      "icon": "tinkers_delight:slice_of_rose_gold_pie",
+      "x": 9.375,
+      "y": 8.65,
+      "description": [
+        "玫瑰金派切片属于下界辛辣与匠魂特色料理，食用回复 2 格饥饿值并计入饮食加血里程碑。将成品摆上砧板，持菜刀切分获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000F4",
+          "type": "item",
+          "item": "tinkers_delight:slice_of_rose_gold_pie",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000F5",
+      "title": "碧空黏液蛋糕切片",
+      "subtitle": "下界辛辣，回复 1 格饥饿值并计入加血",
+      "icon": "tinkers_delight:slice_of_sky_cake",
+      "x": -1.875,
+      "y": 9.9,
+      "description": [
+        "碧空黏液蛋糕切片属于下界辛辣与匠魂特色料理，食用回复 1 格饥饿值并计入饮食加血里程碑。将成品摆上砧板，持菜刀切分获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000F5",
+          "type": "item",
+          "item": "tinkers_delight:slice_of_sky_cake",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000F6",
+      "title": "黏黏油鱼",
+      "subtitle": "下界辛辣，回复 10 格饥饿值并计入加血",
+      "icon": "tinkers_delight:slime_fish",
+      "x": -0.625,
+      "y": 9.9,
+      "description": [
+        "黏黏油鱼属于下界辛辣与匠魂特色料理，食用回复 10 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000F6",
+          "type": "item",
+          "item": "tinkers_delight:slime_fish",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000F7",
+      "title": "毒之骨汤",
+      "subtitle": "下界辛辣，回复 4 格饥饿值并计入加血",
+      "icon": "tinkers_delight:venombone_broth",
+      "x": 0.625,
+      "y": 9.9,
+      "description": [
+        "毒之骨汤属于下界辛辣与匠魂特色料理，食用回复 4 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000F7",
+          "type": "item",
+          "item": "tinkers_delight:venombone_broth",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000F8",
+      "title": "噬生之骨汤",
+      "subtitle": "下界辛辣，回复 4 格饥饿值并计入加血",
+      "icon": "tinkers_delight:wither_bone_broth",
+      "x": 1.875,
+      "y": 9.9,
+      "description": [
+        "噬生之骨汤属于下界辛辣与匠魂特色料理，食用回复 4 格饥饿值并计入饮食加血里程碑。在炉灶或营火上的厨锅中炖煮烹制。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000F8",
+          "type": "item",
+          "item": "tinkers_delight:wither_bone_broth",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000F9",
+      "title": "天蓝史维特果冻",
+      "subtitle": "异界风味，回复 10 格饥饿值并计入加血",
+      "icon": "aether:blue_gummy_swet",
+      "x": -9.375,
+      "y": 12.0,
+      "description": [
+        "天蓝史维特果冻属于异界风味与远征美食，食用回复 10 格饥饿值并计入饮食加血里程碑。探索对应维度地牢与遗迹宝箱获取。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000F9",
+          "type": "item",
+          "item": "aether:blue_gummy_swet",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000FA",
+      "title": "神饯蓝莓",
+      "subtitle": "异界风味，回复 3 格饥饿值并计入加血",
+      "icon": "aether:enchanted_berry",
+      "x": -8.125,
+      "y": 12.0,
+      "description": [
+        "神饯蓝莓属于异界风味与远征美食，食用回复 3 格饥饿值并计入饮食加血里程碑。在天境祭坛消耗神能晶片附魔转化获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000FA",
+          "type": "item",
+          "item": "aether:enchanted_berry",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000FB",
+      "title": "金黄史维特果冻",
+      "subtitle": "异界风味，回复 10 格饥饿值并计入加血",
+      "icon": "aether:golden_gummy_swet",
+      "x": -6.875,
+      "y": 12.0,
+      "description": [
+        "金黄史维特果冻属于异界风味与远征美食，食用回复 10 格饥饿值并计入饮食加血里程碑。探索对应维度地牢与遗迹宝箱获取。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000FB",
+          "type": "item",
+          "item": "aether:golden_gummy_swet",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000FC",
+      "title": "受祝福的紫水晶蟹肉",
+      "subtitle": "异界风味，回复 3 格饥饿值并计入加血",
+      "icon": "cataclysm:blessed_amethyst_crab_meat",
+      "x": -5.625,
+      "y": 12.0,
+      "description": [
+        "受祝福的紫水晶蟹肉属于异界风味与远征美食，食用回复 3 格饥饿值并计入饮食加血里程碑。在对应模组工作台或加工设备中按配方制作获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000FC",
+          "type": "item",
+          "item": "cataclysm:blessed_amethyst_crab_meat",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000FD",
+      "title": "渊海果",
+      "subtitle": "异界风味，回复 2 格饥饿值并计入加血",
+      "icon": "eternal_starlight:abyssal_fruit",
+      "x": -4.375,
+      "y": 12.0,
+      "description": [
+        "渊海果属于异界风味与远征美食，食用回复 2 格饥饿值并计入饮食加血里程碑。在对应维度野外采集植株或收获方块获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000FD",
+          "type": "item",
+          "item": "eternal_starlight:abyssal_fruit",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000FE",
+      "title": "攀岩菇煲",
+      "subtitle": "异界风味，回复 3 格饥饿值并计入加血",
+      "icon": "eternal_starlight:bouldershroom_stew",
+      "x": -3.125,
+      "y": 12.0,
+      "description": [
+        "攀岩菇煲属于异界风味与远征美食，食用回复 3 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000FE",
+          "type": "item",
+          "item": "eternal_starlight:bouldershroom_stew",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "40300000000000FF",
+      "title": "熟极光鹿肉排",
+      "subtitle": "异界风味，回复 4 格饥饿值并计入加血",
+      "icon": "eternal_starlight:cooked_aurora_deer_steak",
+      "x": -1.875,
+      "y": 12.0,
+      "description": [
+        "熟极光鹿肉排属于异界风味与远征美食，食用回复 4 格饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "40310000000000FF",
+          "type": "item",
+          "item": "eternal_starlight:cooked_aurora_deer_steak",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000100",
+      "title": "熟光角食人鱼",
+      "subtitle": "异界风味，回复 3 格饥饿值并计入加血",
+      "icon": "eternal_starlight:cooked_luminaris",
+      "x": -0.625,
+      "y": 12.0,
+      "description": [
+        "熟光角食人鱼属于异界风味与远征美食，食用回复 3 格饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000100",
+          "type": "item",
+          "item": "eternal_starlight:cooked_luminaris",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000101",
+      "title": "熟光鲀",
+      "subtitle": "异界风味，回复 3 格饥饿值并计入加血",
+      "icon": "eternal_starlight:cooked_luminofish",
+      "x": 0.625,
+      "y": 12.0,
+      "description": [
+        "熟光鲀属于异界风味与远征美食，食用回复 3 格饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000101",
+          "type": "item",
+          "item": "eternal_starlight:cooked_luminofish",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000102",
+      "title": "熟硕鼠兽肉",
+      "subtitle": "异界风味，回复 3 格饥饿值并计入加血",
+      "icon": "eternal_starlight:cooked_ratlin_meat",
+      "x": 1.875,
+      "y": 12.0,
+      "description": [
+        "熟硕鼠兽肉属于异界风味与远征美食，食用回复 3 格饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000102",
+          "type": "item",
+          "item": "eternal_starlight:cooked_ratlin_meat",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000103",
+      "title": "熟高塔乌贼",
+      "subtitle": "异界风味，回复 3 格半饥饿值并计入加血",
+      "icon": "eternal_starlight:cooked_rookfish",
+      "x": 3.125,
+      "y": 12.0,
+      "description": [
+        "熟高塔乌贼属于异界风味与远征美食，食用回复 3 格半饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000103",
+          "type": "item",
+          "item": "eternal_starlight:cooked_rookfish",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000104",
+      "title": "熟黯影蜗牛肉",
+      "subtitle": "异界风味，回复 2 格半饥饿值并计入加血",
+      "icon": "eternal_starlight:cooked_shadow_snail_meat",
+      "x": 4.375,
+      "y": 12.0,
+      "description": [
+        "熟黯影蜗牛肉属于异界风味与远征美食，食用回复 2 格半饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000104",
+          "type": "item",
+          "item": "eternal_starlight:cooked_shadow_snail_meat",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000105",
+      "title": "晶壳麦饭团",
+      "subtitle": "异界风味，回复 3 格饥饿值并计入加血",
+      "icon": "eternal_starlight:crinoa_ball",
+      "x": 5.625,
+      "y": 12.0,
+      "description": [
+        "晶壳麦饭团属于异界风味与远征美食，食用回复 3 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000105",
+          "type": "item",
+          "item": "eternal_starlight:crinoa_ball",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000106",
+      "title": "晶壳麦粥",
+      "subtitle": "异界风味，回复 4 格饥饿值并计入加血",
+      "icon": "eternal_starlight:crinoa_porridge",
+      "x": 6.875,
+      "y": 12.0,
+      "description": [
+        "晶壳麦粥属于异界风味与远征美食，食用回复 4 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000106",
+          "type": "item",
+          "item": "eternal_starlight:crinoa_porridge",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000107",
+      "title": "海铃脆片",
+      "subtitle": "异界风味，回复 2 格饥饿值并计入加血",
+      "icon": "eternal_starlight:jinglestem_crisp",
+      "x": 8.125,
+      "y": 12.0,
+      "description": [
+        "海铃脆片属于异界风味与远征美食，食用回复 2 格饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000107",
+          "type": "item",
+          "item": "eternal_starlight:jinglestem_crisp",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000108",
+      "title": "海铃三明治",
+      "subtitle": "异界风味，回复 3 格半饥饿值并计入加血",
+      "icon": "eternal_starlight:jinglestem_sandwich",
+      "x": 9.375,
+      "y": 12.0,
+      "description": [
+        "海铃三明治属于异界风味与远征美食，食用回复 3 格半饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000108",
+          "type": "item",
+          "item": "eternal_starlight:jinglestem_sandwich",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000109",
+      "title": "月螟果瓣",
+      "subtitle": "异界风味，回复 2 格饥饿值并计入加血",
+      "icon": "eternal_starlight:lunaris_cactus_fruit",
+      "x": -9.375,
+      "y": 13.25,
+      "description": [
+        "月螟果瓣属于异界风味与远征美食，食用回复 2 格饥饿值并计入饮食加血里程碑。在对应维度野外采集植株或收获方块获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000109",
+          "type": "item",
+          "item": "eternal_starlight:lunaris_cactus_fruit",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000010A",
+      "title": "月螟膏",
+      "subtitle": "异界风味，回复 1 格半饥饿值并计入加血",
+      "icon": "eternal_starlight:lunaris_cactus_gel",
+      "x": -8.125,
+      "y": 13.25,
+      "description": [
+        "月螟膏属于异界风味与远征美食，食用回复 1 格半饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000010A",
+          "type": "item",
+          "item": "eternal_starlight:lunaris_cactus_gel",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000010B",
+      "title": "爆裂乌黍桶",
+      "subtitle": "异界风味，回复 2 格半饥饿值并计入加血",
+      "icon": "eternal_starlight:popped_nocturnal_millet_bucket",
+      "x": -6.875,
+      "y": 13.25,
+      "description": [
+        "爆裂乌黍桶属于异界风味与远征美食，食用回复 2 格半饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000010B",
+          "type": "item",
+          "item": "eternal_starlight:popped_nocturnal_millet_bucket",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000010C",
+      "title": "辛果",
+      "subtitle": "异界风味，回复 2 格饥饿值并计入加血",
+      "icon": "eternal_starlight:pungency_fruit",
+      "x": -5.625,
+      "y": 13.25,
+      "description": [
+        "辛果属于异界风味与远征美食，食用回复 2 格饥饿值并计入饮食加血里程碑。在对应维度野外采集植株或收获方块获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000010C",
+          "type": "item",
+          "item": "eternal_starlight:pungency_fruit",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000010D",
+      "title": "辛辣炖肉",
+      "subtitle": "异界风味，回复 3 格饥饿值并计入加血",
+      "icon": "eternal_starlight:pungency_stew",
+      "x": -4.375,
+      "y": 13.25,
+      "description": [
+        "辛辣炖肉属于异界风味与远征美食，食用回复 3 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000010D",
+          "type": "item",
+          "item": "eternal_starlight:pungency_stew",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000010E",
+      "title": "烤遗忘乌黍",
+      "subtitle": "异界风味，回复 5 格饥饿值并计入加血",
+      "icon": "eternal_starlight:roasted_forgotten_nocturnal_millet",
+      "x": -3.125,
+      "y": 13.25,
+      "description": [
+        "烤遗忘乌黍属于异界风味与远征美食，食用回复 5 格饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000010E",
+          "type": "item",
+          "item": "eternal_starlight:roasted_forgotten_nocturnal_millet",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000010F",
+      "title": "高塔乌贼串",
+      "subtitle": "异界风味，回复 1 格半饥饿值并计入加血",
+      "icon": "eternal_starlight:rookfish_skewer",
+      "x": -1.875,
+      "y": 13.25,
+      "description": [
+        "高塔乌贼串属于异界风味与远征美食，食用回复 1 格半饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000010F",
+          "type": "item",
+          "item": "eternal_starlight:rookfish_skewer",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000110",
+      "title": "焗黯影蜗牛",
+      "subtitle": "异界风味，回复 5 格饥饿值并计入加血",
+      "icon": "eternal_starlight:shadow_escargot",
+      "x": -0.625,
+      "y": 13.25,
+      "description": [
+        "焗黯影蜗牛属于异界风味与远征美食，食用回复 5 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000110",
+          "type": "item",
+          "item": "eternal_starlight:shadow_escargot",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000111",
+      "title": "黯影蜗牛派",
+      "subtitle": "异界风味，回复 4 格半饥饿值并计入加血",
+      "icon": "eternal_starlight:shadow_snail_pie",
+      "x": 0.625,
+      "y": 13.25,
+      "description": [
+        "黯影蜗牛派属于异界风味与远征美食，食用回复 4 格半饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000111",
+          "type": "item",
+          "item": "eternal_starlight:shadow_snail_pie",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000112",
+      "title": "银辛果",
+      "subtitle": "异界风味，回复 3 格半饥饿值并计入加血",
+      "icon": "eternal_starlight:silver_pungency_fruit",
+      "x": 1.875,
+      "y": 13.25,
+      "description": [
+        "银辛果属于异界风味与远征美食，食用回复 3 格半饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000112",
+          "type": "item",
+          "item": "eternal_starlight:silver_pungency_fruit",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000113",
+      "title": "熟青蛙脚",
+      "subtitle": "异界风味，回复 2 格半饥饿值并计入加血",
+      "icon": "goety:cooked_feet_of_frog",
+      "x": 3.125,
+      "y": 13.25,
+      "description": [
+        "熟青蛙脚属于异界风味与远征美食，食用回复 2 格半饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000113",
+          "type": "item",
+          "item": "goety:cooked_feet_of_frog",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000114",
+      "title": "牛头人肉排",
+      "subtitle": "异界风味，回复 3 格饥饿值并计入加血",
+      "icon": "twilightforest:cooked_meef",
+      "x": 4.375,
+      "y": 13.25,
+      "description": [
+        "牛头人肉排属于异界风味与远征美食，食用回复 3 格饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000114",
+          "type": "item",
+          "item": "twilightforest:cooked_meef",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000115",
+      "title": "鹿肉排",
+      "subtitle": "异界风味，回复 4 格饥饿值并计入加血",
+      "icon": "twilightforest:cooked_venison",
+      "x": 5.625,
+      "y": 13.25,
+      "description": [
+        "鹿肉排属于异界风味与远征美食，食用回复 4 格饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000115",
+          "type": "item",
+          "item": "twilightforest:cooked_venison",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000116",
+      "title": "试验物品115",
+      "subtitle": "异界风味，回复 2 格饥饿值并计入加血",
+      "icon": "twilightforest:experiment_115",
+      "x": 6.875,
+      "y": 13.25,
+      "description": [
+        "试验物品115属于异界风味与远征美食，食用回复 2 格饥饿值并计入饮食加血里程碑。探索对应维度地牢与遗迹宝箱获取。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000116",
+          "type": "item",
+          "item": "twilightforest:experiment_115",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000117",
+      "title": "九头蛇肉排",
+      "subtitle": "异界风味，回复 9 格饥饿值并计入加血",
+      "icon": "twilightforest:hydra_chop",
+      "x": 8.125,
+      "y": 13.25,
+      "description": [
+        "九头蛇肉排属于异界风味与远征美食，食用回复 9 格饥饿值并计入饮食加血里程碑。击败对应维度生物或首领战利品掉落。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000117",
+          "type": "item",
+          "item": "twilightforest:hydra_chop",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000118",
+      "title": "迷宫薄饼",
+      "subtitle": "异界风味，回复 2 格饥饿值并计入加血",
+      "icon": "twilightforest:maze_wafer",
+      "x": 9.375,
+      "y": 13.25,
+      "description": [
+        "迷宫薄饼属于异界风味与远征美食，食用回复 2 格饥饿值并计入饮食加血里程碑。探索对应维度地牢与遗迹宝箱获取。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000118",
+          "type": "item",
+          "item": "twilightforest:maze_wafer",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000119",
+      "title": "牛头人沙拉酱肉",
+      "subtitle": "异界风味，回复 4 格饥饿值并计入加血",
+      "icon": "twilightforest:meef_stroganoff",
+      "x": -6.25,
+      "y": 14.5,
+      "description": [
+        "牛头人沙拉酱肉属于异界风味与远征美食，食用回复 4 格饥饿值并计入饮食加血里程碑。击败对应维度生物或首领战利品掉落。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000119",
+          "type": "item",
+          "item": "twilightforest:meef_stroganoff",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000011A",
+      "title": "浆血煲",
+      "subtitle": "异界风味，回复 2 格饥饿值并计入加血",
+      "icon": "undergarden:bloody_stew",
+      "x": -5.0,
+      "y": 14.5,
+      "description": [
+        "浆血煲属于异界风味与远征美食，食用回复 2 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000011A",
+          "type": "item",
+          "item": "undergarden:bloody_stew",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000011B",
+      "title": "熟微深鱼",
+      "subtitle": "异界风味，回复 2 格半饥饿值并计入加血",
+      "icon": "undergarden:cooked_gwibling",
+      "x": -3.75,
+      "y": 14.5,
+      "description": [
+        "熟微深鱼属于异界风味与远征美食，食用回复 2 格半饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000011B",
+          "type": "item",
+          "item": "undergarden:cooked_gwibling",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000011C",
+      "title": "熟居存者肉排",
+      "subtitle": "异界风味，回复 4 格饥饿值并计入加血",
+      "icon": "undergarden:dweller_steak",
+      "x": -2.5,
+      "y": 14.5,
+      "description": [
+        "熟居存者肉排属于异界风味与远征美食，食用回复 4 格饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000011C",
+          "type": "item",
+          "item": "undergarden:dweller_steak",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000011D",
+      "title": "黯瓜派",
+      "subtitle": "异界风味，回复 4 格饥饿值并计入加血",
+      "icon": "undergarden:gloomgourd_pie",
+      "x": -1.25,
+      "y": 14.5,
+      "description": [
+        "黯瓜派属于异界风味与远征美食，食用回复 4 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000011D",
+          "type": "item",
+          "item": "undergarden:gloomgourd_pie",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000011E",
+      "title": "熟困跳者大腿",
+      "subtitle": "异界风味，回复 3 格饥饿值并计入加血",
+      "icon": "undergarden:gloomper_leg",
+      "x": 0.0,
+      "y": 14.5,
+      "description": [
+        "熟困跳者大腿属于异界风味与远征美食，食用回复 3 格饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000011E",
+          "type": "item",
+          "item": "undergarden:gloomper_leg",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000011F",
+      "title": "靛蓝煲",
+      "subtitle": "异界风味，回复 2 格饥饿值并计入加血",
+      "icon": "undergarden:indigo_stew",
+      "x": 1.25,
+      "y": 14.5,
+      "description": [
+        "靛蓝煲属于异界风味与远征美食，食用回复 2 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000011F",
+          "type": "item",
+          "item": "undergarden:indigo_stew",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000120",
+      "title": "墨黑煲",
+      "subtitle": "异界风味，回复 2 格饥饿值并计入加血",
+      "icon": "undergarden:inky_stew",
+      "x": 2.5,
+      "y": 14.5,
+      "description": [
+        "墨黑煲属于异界风味与远征美食，食用回复 2 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000120",
+          "type": "item",
+          "item": "undergarden:inky_stew",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000121",
+      "title": "烤深暗豆",
+      "subtitle": "异界风味，回复 3 格饥饿值并计入加血",
+      "icon": "undergarden:roasted_underbeans",
+      "x": 3.75,
+      "y": 14.5,
+      "description": [
+        "烤深暗豆属于异界风味与远征美食，食用回复 3 格饥饿值并计入饮食加血里程碑。在熔炉、烟熏炉或营火上烤熟获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000121",
+          "type": "item",
+          "item": "undergarden:roasted_underbeans",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000122",
+      "title": "浆糊碗",
+      "subtitle": "异界风味，回复 3 格饥饿值并计入加血",
+      "icon": "undergarden:slop_bowl",
+      "x": 5.0,
+      "y": 14.5,
+      "description": [
+        "浆糊碗属于异界风味与远征美食，食用回复 3 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000122",
+          "type": "item",
+          "item": "undergarden:slop_bowl",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4030000000000123",
+      "title": "纱障煲",
+      "subtitle": "异界风味，回复 2 格饥饿值并计入加血",
+      "icon": "undergarden:veiled_stew",
+      "x": 6.25,
+      "y": 14.5,
+      "description": [
+        "纱障煲属于异界风味与远征美食，食用回复 2 格饥饿值并计入饮食加血里程碑。在工作台按配方手工合成获得。"
+      ],
+      "tasks": [
+        {
+          "id": "4031000000000123",
+          "type": "item",
+          "item": "undergarden:veiled_stew",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "403000000000F001",
+      "title": "美食收集 25%",
+      "subtitle": "美食图鉴累计收集达到 25% 共 73 道领纪念奖",
+      "icon": "minecraft:flower_pot",
+      "shape": "hexagon",
+      "x": -4.5,
+      "y": 17.0,
+      "description": [
+        "累计点亮全图鉴 25% 共 73 道美食后自动解锁对应收集进度，可手动领取一份纪念装饰花盆。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000F001",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:collection/c03_25",
+          "title": "美食图鉴收集达到 25%"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "403200000000F001",
+          "type": "item",
+          "item": "minecraft:flower_pot",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "403000000000F002",
+      "title": "美食收集 50%",
+      "subtitle": "美食图鉴累计收集达到 50% 共 145 道领纪念奖",
+      "icon": "minecraft:flower_pot",
+      "shape": "hexagon",
+      "x": -1.5,
+      "y": 17.0,
+      "description": [
+        "累计点亮全图鉴 50% 共 145 道美食后自动解锁对应收集进度，可手动领取一份纪念装饰花盆。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000F002",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:collection/c03_50",
+          "title": "美食图鉴收集达到 50%"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "403200000000F002",
+          "type": "item",
+          "item": "minecraft:flower_pot",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "403000000000F003",
+      "title": "美食收集 75%",
+      "subtitle": "美食图鉴累计收集达到 75% 共 218 道领纪念奖",
+      "icon": "minecraft:flower_pot",
+      "shape": "hexagon",
+      "x": 1.5,
+      "y": 17.0,
+      "description": [
+        "累计点亮全图鉴 75% 共 218 道美食后自动解锁对应收集进度，可手动领取一份纪念装饰花盆。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000F003",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:collection/c03_75",
+          "title": "美食图鉴收集达到 75%"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "403200000000F003",
+          "type": "item",
+          "item": "minecraft:flower_pot",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "403000000000F004",
+      "title": "美食收集 100%",
+      "subtitle": "美食图鉴累计收集达到 100% 共 290 道领纪念奖",
+      "icon": "minecraft:flower_pot",
+      "shape": "hexagon",
+      "x": 4.5,
+      "y": 17.0,
+      "description": [
+        "累计点亮全图鉴 100% 共 290 道美食后自动解锁对应收集进度，可手动领取一份纪念装饰花盆。"
+      ],
+      "tasks": [
+        {
+          "id": "403100000000F004",
+          "type": "advancement",
+          "advancement": "wintertown_adventure:collection/c03_100",
+          "title": "美食图鉴收集达到 100%"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "403200000000F004",
+          "type": "item",
+          "item": "minecraft:flower_pot",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    }
+  ],
+  "quest_links": [
+    {
+      "id": "4033000000000001",
+      "linked_quest": "2000000000000001",
+      "x": -4.0,
+      "y": -17.0
+    },
+    {
+      "id": "4033000000000002",
+      "linked_quest": "2010000000000001",
+      "x": -2.0,
+      "y": -17.0
+    },
+    {
+      "id": "4033000000000003",
+      "linked_quest": "6000000000000001",
+      "x": 2.0,
+      "y": -17.0
+    }
+  ],
+  "tags": [
+    "wintertown_quest_art"
+  ],
+  "images": [
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 80.0,
+      "height": 45.0,
+      "rotation": 0.0,
+      "image": "wintertown:textures/quests/bg/bg_c03_cuisine.png",
+      "alpha": 125,
+      "order": -10
+    }
+  ]
+}

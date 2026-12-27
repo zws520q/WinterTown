@@ -1,0 +1,27 @@
+{
+  "values": [
+    "#wintertown_fx:aether_bosses",
+    "twilightforest:naga",
+    "twilightforest:lich",
+    "twilightforest:minoshroom",
+    "twilightforest:hydra",
+    "twilightforest:knight_phantom",
+    "twilightforest:ur_ghast",
+    "twilightforest:alpha_yeti",
+    "twilightforest:snow_queen",
+    "undergarden:forgotten_guardian",
+    "cataclysm:ignis",
+    "cataclysm:netherite_monstrosity",
+    "cataclysm:ender_guardian",
+    "cataclysm:ancient_remnant",
+    "cataclysm:the_leviathan",
+    "cataclysm:maledictus",
+    "cataclysm:scylla",
+    "cataclysm:the_harbinger",
+    "goety:apostle",
+    "goety:vizier",
+    "goety:ender_keeper",
+    "goety:minister",
+    "goety:hostile_redstone_monstrosity"
+  ]
+}

@@ -1,0 +1,391 @@
+[Villagers]
+villagerHate = false
+traderConvertReprobateUnholy = true
+traderConvertMaverick = true
+villagerConvertToWarlock = true
+villagerConvertToHeretic = false
+villagerHateRavager = false
+villagerConvertToHereticUnholy = true
+villagerHateSpells = 0
+traderConvertReprobate = true
+traderConvertMaverickUnholy = true
+villagerConvertWarlockUnholy = true
+[Spawning]
+[Spawning.Rattled]
+rattledSpawnMaxCount = 4
+rattledSpawnWeight = 80
+rattledSpawnMinCount = 4
+[Spawning.Frayed]
+frayedSpawnMinCount = 4
+frayedSpawnMaxCount = 4
+frayedSpawnWeight = 80
+[Spawning.Reprobate]
+reprobateSpawnMaxCount = 1
+reprobateSpawnWeight = 5
+reprobateSpawnMinCount = 1
+[Spawning.Reaper]
+reaperSpawnMinCount = 1
+reaperSpawnMaxCount = 1
+reaperSpawnWeight = 10
+[Spawning."Muck Wraith"]
+muckWraithSpawnWeight = 20
+muckWraithSpawnMinCount = 1
+muckWraithSpawnMaxCount = 1
+[Spawning.Warlock]
+warlockSpawnMinCount = 1
+warlockSpawnWeight = 5
+warlockSpawnMaxCount = 1
+[Spawning.Heretic]
+hereticSpawnWeight = 5
+hereticSpawnMinCount = 1
+hereticSpawnMaxCount = 1
+[Spawning.Maverick]
+maverickSpawnMaxCount = 1
+maverickSpawnWeight = 5
+maverickSpawnMinCount = 1
+[Spawning.Wight]
+wightSpawnFreq = 24000
+wightSpawnChance = 10
+wightSpawn = true
+[Spawning."Web Spider"]
+webSpiderSpawnMinCount = 4
+webSpiderSpawnMaxCount = 4
+webSpiderSpawnWeight = 40
+[Spawning.Necromancer]
+necromancerSpawnMaxCount = 1
+necromancerSpawnWeight = 1
+necromancerSpawnMinCount = 1
+necromancerSpawnStructure = false
+[Spawning."Icy Spider"]
+icySpiderSpawnMaxCount = 4
+icySpiderSpawnMinCount = 4
+icySpiderSpawnWeight = 40
+[Spawning.Wraith]
+wraithSpawnMaxCount = 1
+wraithSpawnWeight = 20
+wraithSpawnMinCount = 1
+[Misc]
+wraithAggressiveTeleport = true
+hostileTerminalEnder = true
+hellfireFireProtection = true
+skeletonConvertRattled = true
+hostileCryptUndead = true
+tallSkullDrop = true
+hellfireFireImmune = true
+bossInvulnerabilityTime = 15
+zombieConvertFrayed = true
+[Misc.Heresiarch]
+heresiarchAfterImage = true
+[Misc.Damned]
+damnedShootIndicator = true
+[Misc.Vizier]
+vizierPersistent = false
+vizierMinion = false
+[Misc.Crone]
+croneThornDefense = true
+[Misc."Ender Keeper"]
+enderKeeperAfterImage = true
+[Misc."Obsidian Monolith"]
+obsidianMonolithStartUpTime = 3
+obsidianMonolithSpread = true
+obsidianMonolithSpawner = true
+obsidianMonolithBiome = true
+obsidianMonolithBlackList = ["minecraft:slime", "minecraft:ghast", "minecraft:piglin", "minecraft:piglin_brute", "minecraft:hoglin"]
+[Misc.Apostle]
+apostleDelayedTeleport = true
+apostleQuickerRegen = true
+apostleConvertsVillagers = false
+apostleBoilsWater = false
+apostleSmiteDamageReduction = 25
+apostlePersistent = true
+apostleNetherFancyDeath = true
+apostleTornado = false
+apostleHardMagicResistance = false
+apostleShootIndicator = true
+apostleResistance = true
+apostleHalvedArmor = true
+fancierApostleDeath = false
+apocalypseMode = false
+apostleCritArrows = true
+apostleHellCloud = true
+apostleNetherDamageReduction = 50
+[Servants]
+ownerAttackCancel = true
+compatNightmareStalker = true
+vexTeleport = true
+necroSetDebuff = false
+variousRobeWitch = false
+ravagerHostileConvert = true
+playerRavagerArmorDrop = true
+compatMinionHeal = true
+servantTeleport = false
+ravagerRoarCooldown = 10
+servantsAttackCreepers = true
+servantsHarmEffectApply = false
+servantGuardingRange = 16
+monstrositySoulCost = 50000
+stayingServantChunkLoad = true
+followingServantChunkLoad = true
+RedstoneCubeBlockFind = true
+mobSense = true
+servantRideAutonomous = false
+monstrosityLeafBreak = false
+servantsMasterImmune = true
+redstoneGolemHostileConvert = true
+maxSlimeSize = 4
+redstoneMonstrosityHostileConvert = true
+raiderServantWearArmor = true
+guardingServantChunkLoad = true
+servantOwnedServantPlayerBenefit = true
+servantHealHalt = 5
+servantsAlwaysGiveSE = true
+namelessSetDebuff = false
+servantsCanWearPumpkin = false
+tramplerHostileConvert = true
+[Servants."Geo Servants"]
+geoMinionHealCost = 1
+geoMinionHeal = true
+geoMinionHealAmount = 1.0
+geoMinionHealTime = 1
+[Servants."Illager Servants"]
+illagerServantAllBreed = true
+illagerServantChestRange = 16
+illagerServantGhostArrows = true
+evokerServantRavagedCooldown = 1200
+illagerServantPickUpDrops = true
+illagerServantChunkLoadRaid = false
+illagerServantCollectLoot = true
+illagerServantAllOpenDoors = true
+illagerServantChunkLoadMark = true
+illagerServantMaxMentors = 2
+illagerServantLootVillagers = true
+illagerServantLootTraders = true
+illagerServantTrainArmor = true
+illagerServantTrainTime = 1200
+illagerServantAutoTrain = false
+mountaineerClimb = true
+[Servants."Natural Servants"]
+naturalMinionHealAmount = 1.0
+naturalMinionHealTime = 1
+blackBeastDayTimeBase = false
+blackBeastDayStrength = true
+blackBeastHowlingSoul = true
+naturalMinionHeal = true
+naturalMinionHealCost = 1
+blackBeastChunkLoad = true
+[Servants."Undead Servants"]
+undeadServantSunlightBurn = true
+zombieVindicatorHostileConvert = true
+skeletonPillagerHostileConvert = true
+undeadServantsHealTime = 1
+undeadServantSunlightHelmet = true
+undeadServantsHeal = true
+undeadServantsHealAmount = 1.0
+necromancerSoulJar = true
+zombieServantChickenJockeyChance = 0.05
+zombieServantBabyChance = 0.05
+necroRobeUndead = false
+necromancerSummonsLife = true
+undeadServantsHealCost = 1
+zombieMountaineerHostileConvert = true
+[Servants."Storm Servants"]
+stormMinionHealCost = 1
+stormMinionHeal = true
+stormMinionHealAmount = 1.0
+stormMinionHealTime = 1
+[Servants."Water Servants"]
+waterMinionHealTime = 1
+waterMinionHeal = true
+waterMinionHealAmount = 1.0
+waterMinionHealCost = 1
+[Servants."Nether Servants"]
+netherMinionHealAmount = 1.0
+wildfireSummonsLife = true
+netherMinionHealTime = 1
+netherMinionHealCost = 1
+wildfireBlazingHelm = true
+netherMinionHeal = true
+[Servants."Wind Servants"]
+windMinionHeal = true
+windMinionHealCost = 1
+windMinionHealAmount = 1.0
+windMinionHealTime = 1
+[Servants."Void Servants"]
+voidMinionHealTime = 1
+voidMinionHealCost = 1
+voidMinionHeal = true
+voidMinionHealAmount = 1.0
+[Servants."Frost Servants"]
+frostMinionHeal = true
+frostMinionHealCost = 1
+frostMinionHealAmount = 1.0
+frostMinionHealTime = 1
+[Servants.Prisoners]
+prisonerMiningBreakBlocks = false
+prisonerMiningRareChance = 10
+prisonerMiningMiningFatigue = true
+prisonerMiningRange = 4
+prisonerMiningSwings = 5
+prisonerMiningHaste = true
+prisonerMiningChance = 0
+prisonerHunger = true
+prisonerMiningHungerChance = 50
+prisonerMiningDurability = 1
+prisonerUnshackleDamage = true
+prisonerMiningSeeBlocks = true
+prisonerPickUpPickaxe = false
+prisonerMining = true
+[Illagers]
+illagerSteal = false
+sorcererHPIncrease = true
+illagueSpread = true
+cryologerIceChunk = false
+[Illagers."Illager Assaults"]
+illagerAssaultRestDeath = 2
+illagerAssaultSpawnFreq = 12000
+illagerAssaultLimit = 30000
+illagerAssaultRestMinister = 10
+illagerAssaultSpawnChance = 5
+soulEnergyBadOmen = true
+illagerAssault = false
+illagerAssaultThreshold = 2500
+[Illagers.Raid]
+specialIllagerRaid = true
+armoredRavagerRaid = true
+armoredTramplerRaid = true
+[Illagers.Raid.Reprobate]
+reprobateRaid = true
+reprobateRaidCount = [0, 0, 1, 0, 0, 0, 1, 2]
+[Illagers.Raid.Piker]
+pikerRaid = true
+pikerRaidCount = [0, 0, 0, 2, 0, 3, 3, 5]
+[Illagers.Raid.Sorcerer]
+sorcererRaid = true
+sorcererRaidCount = [0, 0, 1, 0, 1, 0, 1, 1]
+[Illagers.Raid."Hostile Redstone Golem"]
+hostileRedstoneGolemRaidCount = [0, 0, 0, 0, 0, 1, 1, 0]
+hostileRedstoneGolemRaid = false
+[Illagers.Raid.Ripper]
+ripperRaid = true
+ripperRaidCount = [0, 0, 0, 4, 0, 6, 6, 10]
+[Illagers.Raid.Inquillager]
+inquillagerRaidCount = [0, 0, 2, 0, 1, 2, 2, 3]
+inquillagerRaid = true
+[Illagers.Raid.Warlock]
+warlockRaid = true
+warlockRaidCount = [0, 0, 0, 0, 1, 2, 0, 1]
+[Illagers.Raid.Heretic]
+hereticRaid = true
+hereticRaidCount = [0, 0, 0, 1, 0, 0, 2, 1]
+[Illagers.Raid.Preacher]
+preacherRaid = true
+preacherRaidCount = [0, 0, 1, 1, 0, 0, 0, 2]
+[Illagers.Raid.Envioker]
+enviokerRaidCount = [0, 0, 0, 1, 0, 1, 1, 2]
+enviokerRaid = true
+[Illagers.Raid."Hostile Redstone Monstrosity"]
+hostileRedstoneMonstrosityRaid = false
+hRMSpawnNoRaiders = true
+hostileRedstoneMonstrosityRaidCount = [0, 0, 0, 0, 0, 0, 0, 1]
+[Illagers.Raid.Maverick]
+maverickRaidCount = [0, 1, 0, 1, 0, 0, 0, 1]
+maverickRaid = true
+[Illagers.Raid."Storm Caster"]
+stormCasterRaid = true
+stormCasterRaidCount = [0, 0, 0, 0, 1, 1, 0, 2]
+[Illagers.Raid.Crusher]
+crusherRaid = true
+crusherRaidCount = [0, 0, 0, 0, 2, 2, 0, 2]
+[Illagers.Raid.Conquillager]
+conquillagerRaid = true
+conquillagerRaidCount = [0, 4, 3, 3, 4, 4, 4, 2]
+[Illagers.Raid.Cryologer]
+cryologerRaid = true
+cryologerRaidCount = [0, 0, 1, 1, 0, 0, 0, 2]
+[Illagers.Raid.Minister]
+ministerRaidCount = [0, 0, 0, 0, 0, 0, 0, 1]
+ministerRaid = true
+[Textures]
+hierarchicalArmorTrim = true
+holidaySkins = true
+[Textures."Summoned Mobs"]
+[Textures."Summoned Mobs"."Wraith Servants"]
+wraithServantTexture = true
+[Textures."Summoned Mobs"."Phantom Servants"]
+phantomServantTexture = true
+phantomServantTranslucent = true
+[Textures."Summoned Mobs"."Zombie Servants"]
+jungleZombieServantTexture = true
+huskServantTexture = true
+zombieServantTexture = true
+drownedServantTexture = true
+frayedServantTexture = true
+frozenZombieServantTexture = true
+[Textures."Summoned Mobs"."Slime Servants"]
+cryptSlimeServantTexture = true
+magmaCubeServantTexture = true
+slimeServantTexture = true
+[Textures."Summoned Mobs"."Illager Servants"]
+stormCasterServantTexture = true
+excavatorServantTexture = true
+pikerServantTexture = true
+pillagerServantTexture = true
+vindicatorServantTexture = true
+evokerServantTexture = true
+geomancerServantTexture = true
+cryologerServantTexture = true
+mountaineerServantTexture = true
+iceologerServantTexture = true
+crusherServantTexture = true
+windCallerServantTexture = true
+[Textures."Summoned Mobs"."Ghast Servants"]
+ghastServantTexture = true
+[Textures."Summoned Mobs"."Spider Servants"]
+icySpiderServantTexture = true
+spiderServantTexture = true
+boneSpiderServantTexture = true
+webSpiderServantTexture = true
+caveSpiderServantTexture = true
+[Textures."Summoned Mobs"."Void Servants"]
+watchlingServantTexture = true
+blastlingServantTexture = true
+snarelingServantTexture = true
+[Textures."Summoned Mobs"."Wild Servants"]
+poisonQuillVineTexture = true
+whispererTexture = true
+quickGrowingVineTexture = true
+leapleafTexture = true
+[Textures."Summoned Mobs"."Blaze Servants"]
+blazeServantTexture = true
+wildfireTexture = true
+[Textures."Summoned Mobs"."Raider Servants"]
+hereticServantTexture = true
+witchServantTexture = true
+warlockServantTexture = true
+reprobateServantTexture = true
+ripperServantTexture = true
+maverickServantTexture = true
+[Textures."Summoned Mobs"."Squall Golem"]
+squallGolemTexture = true
+[Textures."Summoned Mobs"."Guardian Servants"]
+guardianServantTexture = true
+[Textures."Summoned Mobs"."Skeleton Servants"]
+sunkenSkeletonServantTexture = true
+rattledServantTexture = true
+vanguardServantTexture = true
+skeletonServantTexture = true
+necromancerServantTexture = true
+witherSkeletonServantTexture = true
+mossySkeletonServantTexture = true
+strayServantTexture = true
+[Textures."Summoned Mobs"."Reaper Servants"]
+reaperServantTexture = true
+[Textures."Summoned Mobs".Vexes]
+vexTexture = true
+[Textures."Summoned Mobs"."Zombified Piglin Servants"]
+zPiglinServantTexture = true
+[Textures."Summoned Mobs"."Redstone Golem"]
+redstoneGolemCrack = true
+redstoneGolemTexture = true
+[Textures."Summoned Mobs"."Redstone Monstrosity"]
+redstoneMonstrosityTexture = true

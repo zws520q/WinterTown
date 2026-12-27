@@ -1,0 +1,7 @@
+[lightEffectFilter]
+all_item = false
+only_rare = true
+only_equipment = false
+whitelist_by_name = ["cataclysm:ignitium_ingot","goety:unholy_blood","twilightforest:naga_trophy","eternal_starlight:oxidized_golem_steel_ingot"]
+whitelist_by_modid = ["relics","artifacts"]
+blacklist_by_name = ["minecraft:cobblestone","minecraft:dirt","minecraft:stone"]

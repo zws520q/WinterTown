@@ -1,0 +1,942 @@
+{
+  "source": "Minecraft 1.20.1 / Forge 47.4.32 / LifeProbe v052-gate/s6",
+  "registry_sha512": "d3c98464796157be97a2e250f740ea4064a700081ec01fb5dcb6261198aa870cbd5c8416fee4996150a6d5bfaafaac1eea639535b318e738e09f855ece520efe",
+  "blocks": {
+    "minecraft:polished_andesite": {
+      "default": {},
+      "domains": {}
+    },
+    "minecraft:grass_block": {
+      "default": {
+        "snowy": "false"
+      },
+      "domains": {
+        "snowy": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "minecraft:cobblestone": {
+      "default": {},
+      "domains": {}
+    },
+    "minecraft:oak_planks": {
+      "default": {},
+      "domains": {}
+    },
+    "minecraft:spruce_planks": {
+      "default": {},
+      "domains": {}
+    },
+    "minecraft:water": {
+      "default": {
+        "level": "0"
+      },
+      "domains": {
+        "level": [
+          "0",
+          "1",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ]
+      }
+    },
+    "minecraft:spruce_log": {
+      "default": {
+        "axis": "y"
+      },
+      "domains": {
+        "axis": [
+          "x",
+          "y",
+          "z"
+        ]
+      }
+    },
+    "minecraft:stripped_spruce_log": {
+      "default": {
+        "axis": "y"
+      },
+      "domains": {
+        "axis": [
+          "x",
+          "y",
+          "z"
+        ]
+      }
+    },
+    "minecraft:spruce_leaves": {
+      "default": {
+        "distance": "7",
+        "persistent": "false",
+        "waterlogged": "false"
+      },
+      "domains": {
+        "distance": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "persistent": [
+          "false",
+          "true"
+        ],
+        "waterlogged": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "minecraft:glass": {
+      "default": {},
+      "domains": {}
+    },
+    "minecraft:red_bed": {
+      "default": {
+        "facing": "north",
+        "occupied": "false",
+        "part": "foot"
+      },
+      "domains": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "occupied": [
+          "false",
+          "true"
+        ],
+        "part": [
+          "foot",
+          "head"
+        ]
+      }
+    },
+    "minecraft:white_wool": {
+      "default": {},
+      "domains": {}
+    },
+    "minecraft:cyan_wool": {
+      "default": {},
+      "domains": {}
+    },
+    "minecraft:red_wool": {
+      "default": {},
+      "domains": {}
+    },
+    "minecraft:black_wool": {
+      "default": {},
+      "domains": {}
+    },
+    "minecraft:oxeye_daisy": {
+      "default": {},
+      "domains": {}
+    },
+    "minecraft:gold_block": {
+      "default": {},
+      "domains": {}
+    },
+    "minecraft:bricks": {
+      "default": {},
+      "domains": {}
+    },
+    "minecraft:bookshelf": {
+      "default": {},
+      "domains": {}
+    },
+    "minecraft:chest": {
+      "default": {
+        "facing": "north",
+        "type": "single",
+        "waterlogged": "false"
+      },
+      "domains": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "type": [
+          "left",
+          "right",
+          "single"
+        ],
+        "waterlogged": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "minecraft:crafting_table": {
+      "default": {},
+      "domains": {}
+    },
+    "minecraft:wheat": {
+      "default": {
+        "age": "0"
+      },
+      "domains": {
+        "age": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ]
+      }
+    },
+    "minecraft:farmland": {
+      "default": {
+        "moisture": "0"
+      },
+      "domains": {
+        "moisture": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ]
+      }
+    },
+    "minecraft:furnace": {
+      "default": {
+        "facing": "north",
+        "lit": "false"
+      },
+      "domains": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "lit": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "minecraft:glowstone": {
+      "default": {},
+      "domains": {}
+    },
+    "minecraft:purple_stained_glass": {
+      "default": {},
+      "domains": {}
+    },
+    "minecraft:oak_trapdoor": {
+      "default": {
+        "facing": "north",
+        "half": "bottom",
+        "open": "false",
+        "powered": "false",
+        "waterlogged": "false"
+      },
+      "domains": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "bottom",
+          "top"
+        ],
+        "open": [
+          "false",
+          "true"
+        ],
+        "powered": [
+          "false",
+          "true"
+        ],
+        "waterlogged": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "minecraft:spruce_trapdoor": {
+      "default": {
+        "facing": "north",
+        "half": "bottom",
+        "open": "false",
+        "powered": "false",
+        "waterlogged": "false"
+      },
+      "domains": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "bottom",
+          "top"
+        ],
+        "open": [
+          "false",
+          "true"
+        ],
+        "powered": [
+          "false",
+          "true"
+        ],
+        "waterlogged": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "minecraft:stone_bricks": {
+      "default": {},
+      "domains": {}
+    },
+    "minecraft:chiseled_stone_bricks": {
+      "default": {},
+      "domains": {}
+    },
+    "minecraft:iron_bars": {
+      "default": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "waterlogged": "false",
+        "west": "false"
+      },
+      "domains": {
+        "east": [
+          "false",
+          "true"
+        ],
+        "north": [
+          "false",
+          "true"
+        ],
+        "south": [
+          "false",
+          "true"
+        ],
+        "waterlogged": [
+          "false",
+          "true"
+        ],
+        "west": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "minecraft:chain": {
+      "default": {
+        "axis": "y",
+        "waterlogged": "false"
+      },
+      "domains": {
+        "axis": [
+          "x",
+          "y",
+          "z"
+        ],
+        "waterlogged": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "minecraft:glass_pane": {
+      "default": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "waterlogged": "false",
+        "west": "false"
+      },
+      "domains": {
+        "east": [
+          "false",
+          "true"
+        ],
+        "north": [
+          "false",
+          "true"
+        ],
+        "south": [
+          "false",
+          "true"
+        ],
+        "waterlogged": [
+          "false",
+          "true"
+        ],
+        "west": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "minecraft:stone_brick_stairs": {
+      "default": {
+        "facing": "north",
+        "half": "bottom",
+        "shape": "straight",
+        "waterlogged": "false"
+      },
+      "domains": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "bottom",
+          "top"
+        ],
+        "shape": [
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right",
+          "straight"
+        ],
+        "waterlogged": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "minecraft:enchanting_table": {
+      "default": {},
+      "domains": {}
+    },
+    "minecraft:water_cauldron": {
+      "default": {
+        "level": "1"
+      },
+      "domains": {
+        "level": [
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    },
+    "minecraft:spruce_stairs": {
+      "default": {
+        "facing": "north",
+        "half": "bottom",
+        "shape": "straight",
+        "waterlogged": "false"
+      },
+      "domains": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "bottom",
+          "top"
+        ],
+        "shape": [
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right",
+          "straight"
+        ],
+        "waterlogged": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "minecraft:anvil": {
+      "default": {
+        "facing": "north"
+      },
+      "domains": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ]
+      }
+    },
+    "minecraft:white_terracotta": {
+      "default": {},
+      "domains": {}
+    },
+    "minecraft:coal_block": {
+      "default": {},
+      "domains": {}
+    },
+    "minecraft:spruce_slab": {
+      "default": {
+        "type": "bottom",
+        "waterlogged": "false"
+      },
+      "domains": {
+        "type": [
+          "bottom",
+          "double",
+          "top"
+        ],
+        "waterlogged": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "minecraft:smooth_stone": {
+      "default": {},
+      "domains": {}
+    },
+    "minecraft:smooth_sandstone": {
+      "default": {},
+      "domains": {}
+    },
+    "minecraft:spruce_fence": {
+      "default": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "waterlogged": "false",
+        "west": "false"
+      },
+      "domains": {
+        "east": [
+          "false",
+          "true"
+        ],
+        "north": [
+          "false",
+          "true"
+        ],
+        "south": [
+          "false",
+          "true"
+        ],
+        "waterlogged": [
+          "false",
+          "true"
+        ],
+        "west": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "minecraft:spruce_door": {
+      "default": {
+        "facing": "north",
+        "half": "lower",
+        "hinge": "left",
+        "open": "false",
+        "powered": "false"
+      },
+      "domains": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "lower",
+          "upper"
+        ],
+        "hinge": [
+          "left",
+          "right"
+        ],
+        "open": [
+          "false",
+          "true"
+        ],
+        "powered": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "minecraft:smooth_sandstone_slab": {
+      "default": {
+        "type": "bottom",
+        "waterlogged": "false"
+      },
+      "domains": {
+        "type": [
+          "bottom",
+          "double",
+          "top"
+        ],
+        "waterlogged": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "minecraft:barrel": {
+      "default": {
+        "facing": "north",
+        "open": "false"
+      },
+      "domains": {
+        "facing": [
+          "down",
+          "east",
+          "north",
+          "south",
+          "up",
+          "west"
+        ],
+        "open": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "minecraft:smoker": {
+      "default": {
+        "facing": "north",
+        "lit": "false"
+      },
+      "domains": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "lit": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "minecraft:blast_furnace": {
+      "default": {
+        "facing": "north",
+        "lit": "false"
+      },
+      "domains": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "lit": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "minecraft:cartography_table": {
+      "default": {},
+      "domains": {}
+    },
+    "minecraft:grindstone": {
+      "default": {
+        "face": "wall",
+        "facing": "north"
+      },
+      "domains": {
+        "face": [
+          "ceiling",
+          "floor",
+          "wall"
+        ],
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ]
+      }
+    },
+    "minecraft:lectern": {
+      "default": {
+        "facing": "north",
+        "has_book": "false",
+        "powered": "false"
+      },
+      "domains": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "has_book": [
+          "false",
+          "true"
+        ],
+        "powered": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "minecraft:smithing_table": {
+      "default": {},
+      "domains": {}
+    },
+    "minecraft:bell": {
+      "default": {
+        "attachment": "floor",
+        "facing": "north",
+        "powered": "false"
+      },
+      "domains": {
+        "attachment": [
+          "ceiling",
+          "double_wall",
+          "floor",
+          "single_wall"
+        ],
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "powered": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "minecraft:lantern": {
+      "default": {
+        "hanging": "false",
+        "waterlogged": "false"
+      },
+      "domains": {
+        "hanging": [
+          "false",
+          "true"
+        ],
+        "waterlogged": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "minecraft:soul_lantern": {
+      "default": {
+        "hanging": "false",
+        "waterlogged": "false"
+      },
+      "domains": {
+        "hanging": [
+          "false",
+          "true"
+        ],
+        "waterlogged": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "minecraft:campfire": {
+      "default": {
+        "facing": "north",
+        "lit": "true",
+        "signal_fire": "false",
+        "waterlogged": "false"
+      },
+      "domains": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "lit": [
+          "false",
+          "true"
+        ],
+        "signal_fire": [
+          "false",
+          "true"
+        ],
+        "waterlogged": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "minecraft:composter": {
+      "default": {
+        "level": "0"
+      },
+      "domains": {
+        "level": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ]
+      }
+    },
+    "minecraft:amethyst_block": {
+      "default": {},
+      "domains": {}
+    },
+    "minecraft:cut_copper": {
+      "default": {},
+      "domains": {}
+    },
+    "minecraft:cut_copper_stairs": {
+      "default": {
+        "facing": "north",
+        "half": "bottom",
+        "shape": "straight",
+        "waterlogged": "false"
+      },
+      "domains": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "bottom",
+          "top"
+        ],
+        "shape": [
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right",
+          "straight"
+        ],
+        "waterlogged": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "minecraft:lightning_rod": {
+      "default": {
+        "facing": "up",
+        "powered": "false",
+        "waterlogged": "false"
+      },
+      "domains": {
+        "facing": [
+          "down",
+          "east",
+          "north",
+          "south",
+          "up",
+          "west"
+        ],
+        "powered": [
+          "false",
+          "true"
+        ],
+        "waterlogged": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "minecraft:deepslate_tiles": {
+      "default": {},
+      "domains": {}
+    },
+    "minecraft:deepslate_tile_stairs": {
+      "default": {
+        "facing": "north",
+        "half": "bottom",
+        "shape": "straight",
+        "waterlogged": "false"
+      },
+      "domains": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "bottom",
+          "top"
+        ],
+        "shape": [
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right",
+          "straight"
+        ],
+        "waterlogged": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "minecraft:deepslate_tile_slab": {
+      "default": {
+        "type": "bottom",
+        "waterlogged": "false"
+      },
+      "domains": {
+        "type": [
+          "bottom",
+          "double",
+          "top"
+        ],
+        "waterlogged": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    "minecraft:deepslate_bricks": {
+      "default": {},
+      "domains": {}
+    }
+  }
+}

@@ -31,6 +31,10 @@ Thumbs.db
 
 # Only the project's source packs belong in the client tree.
 /client/*
+!/client/schematics/
+/client/schematics/*
+!/client/schematics/wintertown_starter/
+!/client/schematics/wintertown_create/
 !/client/resourcepacks/
 /client/resourcepacks/*
 !/client/resourcepacks/WinterTown-ZH/

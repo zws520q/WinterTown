@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "event": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "eternal_starlight:starlight_golem"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "wintertown_adventure:fx/golem/kill"
+  }
+}

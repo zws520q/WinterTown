@@ -1,0 +1,219 @@
+{
+  "version": "0.5.1",
+  "dependencies": {
+    "minecraft": "1.20.1",
+    "forge": "47.4.32"
+  },
+  "mods": [
+    {
+      "title": "Spice of Life: Carrot Edition",
+      "id": "solcarrot",
+      "number": "1.15.1",
+      "filename": "solcarrot-1.20.1-1.15.1.jar",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/spice-of-life-carrot-edition/files/4888575",
+      "download": "https://edge.forgecdn.net/files/4888/575/solcarrot-1.20.1-1.15.1.jar",
+      "license": "LGPL-2.1",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "fileSize": 104185,
+      "sha512": "fe329c46c6877924e02f88af125d0c3ca9638e6477cf71d3b398c2bcab7998808e4715c234782c0ffafd9a77b50f0915773d7731e8190375d2fd244e6a37921d",
+      "providers": {
+        "solcarrot": "1.15.1"
+      },
+      "dependencies": {
+        "solcarrot": [
+          {
+            "modId": "forge",
+            "mandatory": true,
+            "versionRange": "[47,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Aquaculture Delight",
+      "id": "aquaculturedelight",
+      "number": "1.1.1",
+      "filename": "aquaculturedelight-1.1.1-forge-1.20.1.jar",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/aquaculture-delight/files/6259758",
+      "download": "https://edge.forgecdn.net/files/6259/758/aquaculturedelight-1.1.1-forge-1.20.1.jar",
+      "license": "All Rights Reserved",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "fileSize": 225149,
+      "sha512": "aa1557f2ce91c9a3e9e2f06685231417451a443d87a064a6424e7b80e3afabcb9a5208e4916a1665f56a95be5c64ebcd04ba98db3077b39c4f53ceca8c95cafe",
+      "providers": {
+        "aquaculturedelight": "1.1.1"
+      },
+      "dependencies": {
+        "aquaculturedelight": [
+          {
+            "modId": "minecraft",
+            "mandatory": true,
+            "versionRange": "[1.20.1]",
+            "ordering": "AFTER",
+            "side": "BOTH"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Aquaculture 2",
+      "id": "aquaculture",
+      "number": "2.5.7",
+      "filename": "Aquaculture-1.20.1-2.5.7.jar",
+      "source": "https://modrinth.com/mod/aquaculture/version/wNiFoROs",
+      "download": "https://cdn.modrinth.com/data/Vl1uNAuy/versions/wNiFoROs/Aquaculture-1.20.1-2.5.7.jar",
+      "license": "All Rights Reserved",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "fileSize": 601839,
+      "sha512": "0ce772a8c8379ab5c38b6a6db05d57d5c1764c97d66102ea1ca57e98011dcc6294f38523f0b34ba9f571ff591c9c6e40c5f6ddcaea32b60dac6bd570093b4ed3",
+      "providers": {
+        "aquaculture": "2.5.7"
+      },
+      "dependencies": {
+        "aquaculture": [
+          {
+            "modId": "forge",
+            "mandatory": true,
+            "versionRange": "[47.0.18,)",
+            "ordering": "AFTER",
+            "side": "BOTH"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Stardew Fishing",
+      "id": "stardew_fishing",
+      "number": "3.9",
+      "filename": "stardew_fishing-3.9-1.20.1.jar",
+      "source": "https://modrinth.com/mod/stardew-fishing/version/yE0jg55A",
+      "download": "https://cdn.modrinth.com/data/Rw1Ylmn4/versions/yE0jg55A/stardew_fishing-3.9-1.20.1.jar",
+      "license": "MIT",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "fileSize": 1337415,
+      "sha512": "dc935ef33b22067138986bec5edb23981b80c8f31b8af90776f66e3df4450010ad177f8de236be42c702392420185fab1ef6904f61ddf629f51f0b723b6207df",
+      "providers": {
+        "stardew_fishing": "3.9"
+      },
+      "dependencies": {
+        "stardew_fishing": [
+          {
+            "modId": "forge",
+            "mandatory": true,
+            "versionRange": "[47,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "minecraft",
+            "mandatory": true,
+            "versionRange": "[1.20.1,1.20.2)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          }
+        ]
+      }
+    },
+    {
+      "title": "[Let's Do] HerbalBrews",
+      "id": "herbalbrews",
+      "number": "1.0.11",
+      "filename": "letsdo-herbalbrews-forge-1.0.11.jar",
+      "source": "https://modrinth.com/mod/lets-do-herbalbrews/version/w0bErJ5e",
+      "download": "https://cdn.modrinth.com/data/Eh11TaTm/versions/w0bErJ5e/letsdo-herbalbrews-forge-1.0.11.jar",
+      "license": "Custom",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "fileSize": 735852,
+      "sha512": "bc5379b6dd0b2baa89c2edcd75e42c54de5b100ef8f310f5b38101b7fab40972d0c666bfd873fb99a68aa67393dd1fe5ec21336af6e0ce77a082c018f4e0a2db",
+      "providers": {
+        "herbalbrews": "1.0.11"
+      },
+      "dependencies": {
+        "herbalbrews": [
+          {
+            "modId": "forge",
+            "mandatory": true,
+            "versionRange": "[47,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "minecraft",
+            "mandatory": true,
+            "versionRange": "[1.20.1,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "architectury",
+            "mandatory": true,
+            "versionRange": "[9.1.12,)",
+            "ordering": "AFTER",
+            "side": "BOTH"
+          }
+        ]
+      }
+    },
+    {
+      "title": "[Let's Do] API",
+      "id": "doapi",
+      "number": "1.2.15",
+      "filename": "letsdo-API-forge-1.2.15-forge.jar",
+      "source": "https://modrinth.com/mod/do-api/version/uEaTMht9",
+      "download": "https://cdn.modrinth.com/data/4XJZeZbM/versions/uEaTMht9/letsdo-API-forge-1.2.15-forge.jar",
+      "license": "LGPL-3.0-only",
+      "sides": [
+        "client",
+        "server"
+      ],
+      "fileSize": 1440591,
+      "sha512": "36bb6b923d7f4c774372eb90e81bbdf43c6629cbb4e38d4439575175b4ac197bf218c4d64b3595ff92735ed8943269a7891cf24c8c10f4e3d55269d8d7cf5c2c",
+      "providers": {
+        "doapi": "1.2.15",
+        "terraform": "7.0.1"
+      },
+      "dependencies": {
+        "doapi": [
+          {
+            "modId": "forge",
+            "mandatory": true,
+            "versionRange": "[47.0.19,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "minecraft",
+            "mandatory": true,
+            "versionRange": "[1.20,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "architectury",
+            "mandatory": true,
+            "versionRange": "[9.0.8,)",
+            "ordering": "AFTER",
+            "side": "BOTH"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "fx.warn": {
+    "sounds": [
+      "wintertown:fx/warn"
+    ]
+  },
+  "fx.guard_break": {
+    "sounds": [
+      "wintertown:fx/guard_break"
+    ]
+  },
+  "fx.boss_slain": {
+    "sounds": [
+      "wintertown:fx/boss_slain"
+    ]
+  },
+  "fx.player_death": {
+    "sounds": [
+      "wintertown:fx/player_death"
+    ]
+  },
+  "fx.chest_gather": {
+    "sounds": [
+      "wintertown:fx/chest_gather"
+    ]
+  },
+  "fx.grove": {
+    "sounds": [
+      "wintertown:fx/grove"
+    ]
+  },
+  "fx.grotto": {
+    "sounds": [
+      "wintertown:fx/grotto"
+    ]
+  },
+  "fx.halo": {
+    "sounds": [
+      "wintertown:fx/halo"
+    ]
+  },
+  "fx.cinder": {
+    "sounds": [
+      "wintertown:fx/cinder"
+    ]
+  },
+  "fx.orbit": {
+    "sounds": [
+      "wintertown:fx/orbit"
+    ]
+  },
+  "fx.horn": {
+    "sounds": [
+      "wintertown:fx/horn"
+    ]
+  },
+  "fx.chime": {
+    "sounds": [
+      "wintertown:fx/chime"
+    ]
+  },
+  "fx.hex": {
+    "sounds": [
+      "wintertown:fx/hex"
+    ]
+  },
+  "fx.veil": {
+    "sounds": [
+      "wintertown:fx/veil"
+    ]
+  },
+  "fx.surge": {
+    "sounds": [
+      "wintertown:fx/surge"
+    ]
+  },
+  "fx.fracture": {
+    "sounds": [
+      "wintertown:fx/fracture"
+    ]
+  },
+  "fx.zenith": {
+    "sounds": [
+      "wintertown:fx/zenith"
+    ]
+  }
+}
