@@ -1,0 +1,8 @@
+observe = true
+scaleVerifiedTargets = true
+notices = true
+protection = "OFF"
+transitionTicks = 20
+rollingBudgetFraction = 0.12
+rollingOverflowFraction = 0.35
+dodgeEnabled = true

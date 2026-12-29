@@ -1,0 +1,54 @@
+{
+    "minecraft":  "1.20.1",
+    "forge":  "47.4.32",
+    "mods":  [
+                 {
+                     "project":  "Wq5SjeWM",
+                     "versionId":  "YdGxmiXW",
+                     "version":  "3.11.2-1.20.1-forge",
+                     "filename":  "fancymenu_forge_3.11.2_MC_1.20.1.jar",
+                     "url":  "https://cdn.modrinth.com/data/Wq5SjeWM/versions/YdGxmiXW/fancymenu_forge_3.11.2_MC_1.20.1.jar",
+                     "fileSize":  38146862,
+                     "sha512":  "ad847d8002a10650fe82d6c9d2054f973d616a5d10dc9c9b2210083fc9da0855ae8d3ce8a937da38bc1c218e7c725c6d76b20fb108b18b7bb55211c41d323010",
+                     "side":  "client",
+                     "license":  "LicenseRef-DSMSLv3.1",
+                     "embed":  false
+                 },
+                 {
+                     "project":  "CVT4pFB2",
+                     "versionId":  "lJlW5r8R",
+                     "version":  "1.0.3-1.20.1-1.20.4-forge",
+                     "filename":  "melody_forge_1.0.3_MC_1.20.1-1.20.4.jar",
+                     "url":  "https://cdn.modrinth.com/data/CVT4pFB2/versions/lJlW5r8R/melody_forge_1.0.3_MC_1.20.1-1.20.4.jar",
+                     "fileSize":  37178,
+                     "sha512":  "43c60d0cb98b1642d663e3cea68d50c01e9be82361851bf40c5c869e6593499aaf4b410d891d07a083f3c4b2df7fc06b2f8fbaa3c661a5061d46e250c017d30f",
+                     "side":  "client",
+                     "license":  "MIT",
+                     "embed":  true
+                 },
+                 {
+                     "project":  "J81TRJWm",
+                     "versionId":  "skYziQQL",
+                     "version":  "1.8.0-1.20-1.20.1-forge",
+                     "filename":  "konkrete_forge_1.8.0_MC_1.20-1.20.1.jar",
+                     "url":  "https://cdn.modrinth.com/data/J81TRJWm/versions/skYziQQL/konkrete_forge_1.8.0_MC_1.20-1.20.1.jar",
+                     "fileSize":  625185,
+                     "sha512":  "df79a0c64da14ca2b27dc04a72d85ce5c8e7c498e7b72da4d7bfddd592bb4bac165e70afe33fac97446e4996fffd8003350df07ede2a77233dddec77b8ff0ee7",
+                     "side":  "client",
+                     "license":  "Apache-2.0",
+                     "embed":  true
+                 },
+                 {
+                     "project":  "LQ3K71Q1",
+                     "versionId":  "EjdIWWqG",
+                     "version":  "3.11.4",
+                     "filename":  "dynamic-fps-3.11.4+minecraft-1.20.0-forge.jar",
+                     "url":  "https://cdn.modrinth.com/data/LQ3K71Q1/versions/EjdIWWqG/dynamic-fps-3.11.4%2Bminecraft-1.20.0-forge.jar",
+                     "fileSize":  402345,
+                     "sha512":  "a8234d0c1b4c7a75c7b05b280a5a120dc090be2c252bf4235e34f53751aa74ea2c23614913f1fd7b43d4a841e96e178c8fd935a7630634316821139a056b3237",
+                     "side":  "client",
+                     "license":  "MIT",
+                     "embed":  true
+                 }
+             ]
+}

@@ -1,0 +1,165 @@
+type = fancymenu_layout
+
+layout-meta {
+  identifier = title_screen
+  is_enabled = true
+  layout_index = 0
+  widget_identifier_revision = 2
+  render_custom_elements_behind_vanilla = false
+}
+
+menu_background {
+  background_type = image
+  instance_identifier = wintertown_snow_town
+  source = [source:local]config/fancymenu/assets/snow-town.png
+  parallax = false
+}
+
+customization {
+  action = backgroundoptions
+  keepaspectratio = true
+}
+
+element {
+  element_type = image
+  instance_identifier = wintertown_wordmark
+  source = [source:local]config/fancymenu/assets/wordmark.png
+  anchor_point = mid-centered
+  x = -110
+  y = -113
+  width = 220
+  height = 44
+}
+
+element {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_singleplayer_button
+  anchor_point = mid-centered
+  x = -96
+  y = -57
+  width = 192
+  height = 20
+  backgroundnormal = [source:local]config/fancymenu/assets/main-normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/main-focus.png
+  backgroundinactive = [source:local]config/fancymenu/assets/main-disabled.png
+  label_base_color = #F4F9FF
+  label_hover_color = #FFDB93
+  label_shadow = false
+}
+
+element {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_multiplayer_button
+  anchor_point = mid-centered
+  x = -96
+  y = -33
+  width = 192
+  height = 20
+  backgroundnormal = [source:local]config/fancymenu/assets/main-normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/main-focus.png
+  backgroundinactive = [source:local]config/fancymenu/assets/main-disabled.png
+  label_base_color = #F4F9FF
+  label_hover_color = #FFDB93
+  label_shadow = false
+}
+
+element {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_options_button
+  anchor_point = mid-centered
+  x = -96
+  y = -9
+  width = 192
+  height = 20
+  backgroundnormal = [source:local]config/fancymenu/assets/main-normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/main-focus.png
+  backgroundinactive = [source:local]config/fancymenu/assets/main-disabled.png
+  label_base_color = #F4F9FF
+  label_hover_color = #FFDB93
+  label_shadow = false
+}
+
+element {
+  element_type = vanilla_button
+  instance_identifier = titlescreen_mods_button
+  anchor_point = mid-centered
+  x = -96
+  y = 15
+  width = 192
+  height = 20
+  backgroundnormal = [source:local]config/fancymenu/assets/main-normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/main-focus.png
+  backgroundinactive = [source:local]config/fancymenu/assets/main-disabled.png
+  label_base_color = #F4F9FF
+  label_hover_color = #FFDB93
+  label_shadow = false
+}
+
+element {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_quit_button
+  anchor_point = mid-centered
+  x = -96
+  y = 39
+  width = 192
+  height = 20
+  backgroundnormal = [source:local]config/fancymenu/assets/main-normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/main-focus.png
+  backgroundinactive = [source:local]config/fancymenu/assets/main-disabled.png
+  label_base_color = #F4F9FF
+  label_hover_color = #FFDB93
+  label_shadow = false
+}
+
+element {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_language_button
+  anchor_point = mid-centered
+  x = -96
+  y = 67
+  width = 94
+  height = 20
+  backgroundnormal = [source:local]config/fancymenu/assets/tool-normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/tool-focus.png
+  backgroundinactive = [source:local]config/fancymenu/assets/tool-disabled.png
+  label_base_color = #F4F9FF
+  label_hover_color = #FFDB93
+  label_shadow = false
+}
+
+element {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_accessibility_button
+  anchor_point = mid-centered
+  x = 2
+  y = 67
+  width = 94
+  height = 20
+  backgroundnormal = [source:local]config/fancymenu/assets/tool-normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/tool-focus.png
+  backgroundinactive = [source:local]config/fancymenu/assets/tool-disabled.png
+  label_base_color = #F4F9FF
+  label_hover_color = #FFDB93
+  label_shadow = false
+}
+
+element {
+  element_type = vanilla_button
+  instance_identifier = minecraft_logo_widget
+  is_hidden = true
+  anchor_point = vanilla
+}
+
+element {
+  element_type = vanilla_button
+  instance_identifier = minecraft_splash_widget
+  is_hidden = true
+  anchor_point = vanilla
+}
+
+element {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_realms_button
+  is_hidden = true
+  anchor_point = vanilla
+}

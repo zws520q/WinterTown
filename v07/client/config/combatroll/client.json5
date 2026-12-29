@@ -1,0 +1,8 @@
+{
+  "playCooldownSound": false,
+  "playCooldownFlash": false,
+  "playRollSound": true,
+  "showWhenFull": false,
+  "showHUDInCreative": false,
+  "showKeybinding": false
+}

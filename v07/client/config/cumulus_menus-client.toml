@@ -1,0 +1,4 @@
+[Menu]
+"Enable Menu API" = false
+"Active Menu" = "cumulus_menus:minecraft"
+"Enables menu selection button" = false

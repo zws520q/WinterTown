@@ -1,0 +1,5 @@
+[client]
+mainMenuConfigButtonRow = 0
+mainMenuConfigButtonOffsetX = -4
+ingameMenuConfigButtonRow = 3
+ingameMenuConfigButtonOffsetX = -4
