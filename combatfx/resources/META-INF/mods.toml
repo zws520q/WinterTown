@@ -1,0 +1,38 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="wintertown_combatfx"
+version="0.1.0"
+displayName="WinterTown CombatFX"
+description="Optional rescue and combat feedback for WinterTown 0.6.0."
+displayTest="IGNORE_ALL_VERSION"
+
+[[dependencies.wintertown_combatfx]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1]"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.wintertown_combatfx]]
+modId="forge"
+mandatory=true
+versionRange="[47.4.32,47.4.33)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.wintertown_combatfx]]
+modId="hardcorerevival"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.wintertown_combatfx]]
+modId="twilightforest"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"

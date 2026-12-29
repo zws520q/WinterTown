@@ -1,0 +1,14 @@
+{
+  "combatfx.rescue": "+ Reviving teammate %s%%",
+  "combatfx.rescued": "+ Teammate revived",
+  "combatfx.lich_chip": "Shield chipped · %s layers left",
+  "combatfx.lich_break": "Lich shield shattered",
+  "combatfx.ignis": "Ignis lost its shield",
+  "combatfx.whale": "Aerwhale King stunned",
+  "combatfx.minister": "Minister's staff broken",
+  "combatfx.guardian": "Ender Guardian armor broken",
+  "combatfx.hydra": "Hydra head severed",
+  "combatfx.shake": "Camera shake · %s%%",
+  "combatfx.muted": "Combat prompts disabled",
+  "combatfx.unmuted": "Combat prompts enabled"
+}
