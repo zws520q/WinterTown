@@ -35,6 +35,8 @@ public final class BossFeedback {
         final Map<UUID, Long> participants = new HashMap<>();
         long previousTick = Long.MIN_VALUE;
         int state;
+        int animationFrame = -1;
+        boolean ignisEmitted;
     }
 
     @SubscribeEvent
@@ -52,11 +54,18 @@ public final class BossFeedback {
         int current = data.m_128451_(adapter.stateKey);
         int previous = observed.state;
         long previousTick = observed.previousTick;
+        int previousFrame = observed.animationFrame;
+        observed.animationFrame = adapter == BossTransitions.WARMONGER ? IgnisAnimation.frame(boss) : -1;
         observed.state = current;
         observed.previousTick = tick;
         observed.participants.values().removeIf(expiry -> expiry < tick);
         if (previousTick != tick - 1) return;
         int kind = adapter.transition(previous, current);
+        if (adapter == BossTransitions.WARMONGER) {
+            if (observed.ignisEmitted) return;
+            if (BossTransitions.ignisBlastFrame(previousFrame, observed.animationFrame)) kind = CombatNetwork.IGNIS;
+            if (kind >= 0) observed.ignisEmitted = true;
+        }
         if (kind < 0) return;
         var signal = new CombatNetwork.Signal(kind, boss.m_19879_(), adapter.payload(previous, current));
         for (ServerPlayer player : level.m_6907_()) {

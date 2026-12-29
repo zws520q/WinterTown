@@ -35,7 +35,10 @@ public final class CombatFxTest {
         equal(HYDRA, BossTransitions.HYDRA_HEADS.transition(4, 3));
         equal(2, BossTransitions.HYDRA_HEADS.payload(5, 3));
         equal(-1, BossTransitions.HYDRA_HEADS.transition(3, 4));
-        System.out.println("CombatFX motion, colors, fade and six boss edges passed (32 assertions)");
+        equal(1, BossTransitions.ignisBlastFrame(24, 25) ? 1 : 0);
+        equal(0, BossTransitions.ignisBlastFrame(25, 26) ? 1 : 0);
+        equal(0, BossTransitions.ignisBlastFrame(-1, 28) ? 1 : 0);
+        System.out.println("CombatFX motion, colors, fade and six boss edges passed (35 assertions)");
     }
 
     private static void near(double expected, double actual) {
