@@ -191,7 +191,7 @@ class Architecture(unittest.TestCase):
             with self.subTest(plan=p.name):
                 self.verify(i, p)
 
-    def verify(self, i, p):
+    def verify(self, i, p, *, profile=None):
         c = {pos: key.split(":")[1] for pos, (key, _) in p.cells.items()}
         size = self.manifest[p.name]["尺寸（宽高深）"]
         self.assertTrue(all(all(0 <= v < m for v, m in zip(pos, size)) for pos in c))
@@ -251,7 +251,7 @@ class Architecture(unittest.TestCase):
                 (11, 16, 6, 5, "west"),
             ],
         }
-        for a, j, b, count, direction in runs.get(i, []):
+        for a, j, b, count, direction in (profile["runs"] if profile else runs.get(i, [])):
             dx, dz = arch.DIR[direction]
             for n in range(count):
                 pos = a + n * dx, j + n, b + n * dz
@@ -267,8 +267,9 @@ class Architecture(unittest.TestCase):
         self.assertIn((x, y - 1, z), solid)
         self.assertFalse(any((x, j, z) in c for j in (y, y + 1)))
         path = walk(c, p.entry)
-        self.assertTrue(set(GOALS[i]) <= path, (set(GOALS[i]) - path, len(path)))
-        h = 5 if i in (3, 7) else 3
+        goals = set(profile["goals"] if profile else GOALS[i])
+        self.assertTrue(goals <= path, (goals - path, len(path)))
+        h = profile["height"] if profile else (5 if i in (3, 7) else 3)
         useful = {t for t in path if t[1] == y and all((t[0], j, t[2]) not in c for j in range(y, y + h))}
         # Only count tiles inside the functional footprint, never adjacent roads.
         bounds = [
@@ -283,15 +284,17 @@ class Architecture(unittest.TestCase):
             (3, 6, 9, 11),
             (9, 19, 15, 23),
         ]
-        a, b, u, w = bounds[i]
+        a, b, u, w = profile["bounds"] if profile else bounds[i]
         useful = {t for t in useful if a <= t[0] <= u and b <= t[2] <= w}
-        self.assertGreaterEqual(len(useful), [18, 26, 65, 180, 14, 52, 40, 130, 20, 16][i])
+        minimum = profile["minimum"] if profile else [18, 26, 65, 180, 14, 52, 40, 130, 20, 16][i]
+        self.assertGreaterEqual(len(useful), minimum)
         # At least 3 levels of roofing and a real projection beyond supports.
         roof = {
             (a, j, b)
             for (a, j, b), block in c.items()
             if j >= p.cut
-            and (block.endswith("_stairs") or block in (arch.T, arch.G, "cut_copper", arch.W))
+            and (block.endswith("_stairs") or block in (arch.T, arch.G, "cut_copper", arch.W)
+                 or (profile and block in profile["roof"]))
         }
         self.assertGreaterEqual(len({t[1] for t in roof}), 3)
         self.assertGreaterEqual(
@@ -300,10 +303,11 @@ class Architecture(unittest.TestCase):
         light = lighting(c, size)
         lamps = [pos for pos, b in c.items() if b in LIGHT]
         self.assertGreaterEqual(len(lamps), 4)
+        levels = profile["levels"] if profile else FLOORS[i]
         floors = {
             (a, j + 1, b)
             for (a, j, b), block in c.items()
-            if j in FLOORS[i]
+            if j in levels
             and block
             in (
                 arch.P,

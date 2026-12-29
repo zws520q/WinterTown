@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def checks(out, lab):
     for suite in ("pack", "v04", "v05", "v051", "v06", "quest_layout", "v06_create_blueprints",
-                  "v06_arch_blueprints", "v06_vfx", "residents", "friend_pack",
+                  "v06_arch_blueprints", "v075_blueprints", "v06_vfx", "residents", "friend_pack",
                   "order_releases", "resident_orders", "visitors"):
         name = "test_" + suite
         args = ["-v"]
