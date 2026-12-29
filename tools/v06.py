@@ -11,6 +11,7 @@ from urllib.parse import unquote
 
 import v05
 import v051
+import v06_loot_rewards
 import v06_templates
 from pack import ROOT, read_json, require
 from prepare import verify
@@ -139,6 +140,7 @@ def stage(side, dest, *, combatfx_jar=None):
         rows[artifact.name] = (combatfx.digest(artifact), artifact.stat().st_size)
     report = v05.verify_folder(side, dest / "mods", rows=rows)
     report["loot"] = read_json(dest / "verification.json")["loot"]
+    report["loot_rewards"] = v06_loot_rewards.stage(dest)
     v05.dump(dest / "verification.json", report)
     v05.dump(dest / "sha512.json", report["sha512"])
     print(side, len(rows), dest)

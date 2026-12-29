@@ -13,9 +13,63 @@ import v06_templates as blueprints
 import v051_schematics as starter
 import quest_policy as policy
 import v06
+import v06_loot_rewards as loot_rewards
 import v06_boss as boss
 import v051
 from pack import read_json
+
+
+class SchemeARewards(unittest.TestCase):
+    def test_book_preserves_every_non_reward_field(self):
+        design = read_json(loot_rewards.DESIGN)
+        plan = loot_rewards.book_plan(alpha.BOOK, design)
+        changed = set()
+        counts = {}
+        coin_units = {"numismatics:" + name: value for value, name in loot_rewards.COINS.items()}
+        copper = 0
+        quests = 0
+        chapters = sorted((alpha.BOOK / "chapters").glob("*.snbt"))
+        for path in chapters:
+            before = read_json(path)
+            after = plan.get(path, read_json(path))
+            for old, new in zip(before["quests"], after["quests"], strict=True):
+                old_rewards = old.pop("rewards", [])
+                new_rewards = new.pop("rewards", [])
+                quests += 1
+                if old_rewards != new_rewards:
+                    changed.add(old["id"])
+                    [crate] = [r["item"] for r in new_rewards if isinstance(r["item"], dict)]
+                    self.assertEqual(crate["id"], "ftbquests:lootcrate")
+                    box = crate["tag"]["type"]
+                    counts[box] = counts.get(box, 0) + 1
+                copper += sum(coin_units.get(r["item"], 0) * r["count"] for r in new_rewards
+                              if isinstance(r["item"], str))
+            self.assertEqual(before, after, path.name)
+        self.assertEqual((len(chapters), quests, len(changed), copper), (18, 1074, 57, 2312))
+        self.assertEqual(counts, {"wt_daily_v1": 5, "wt_expedition_v1": 13,
+                                  "wt_curio_v1": 5, "wt_boss_v2": 34})
+        self.assertLessEqual(design["bosses"].keys(), changed)
+        for name, row in design["boxes"].items():
+            table = plan[alpha.BOOK / "reward_tables" / (name + ".snbt")]
+            self.assertRegex(table["title"], r"^[\u4e00-\u9fff]+$")
+            self.assertEqual(table["loot_crate"]["item_name"], table["title"])
+            self.assertEqual(table["empty_weight"], 0)
+            self.assertEqual([(r["item"], r["count"], r["weight"]) for r in table["rewards"]],
+                             list(map(tuple, row["entries"])))
+
+    def test_added_pool_keeps_authored_content_and_rejects_duplicate(self):
+        table = {"type": "minecraft:chest", "random_sequence": "minecraft:chests/test",
+                 "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:paper"}]}]}
+        original = json.loads(json.dumps(table))
+        target = "wintertown_adventure:accessory/low"
+        result = loot_rewards.append_pool(table, target, 0.24)
+        self.assertEqual(result["pools"][:-1], original["pools"])
+        self.assertEqual(result["random_sequence"], original["random_sequence"])
+        self.assertEqual(result["pools"][-1]["conditions"],
+                         [{"condition": "minecraft:random_chance", "chance": 0.24}])
+        self.assertEqual(result["pools"][-1]["entries"], [{"type": "minecraft:loot_table", "name": target}])
+        with self.assertRaises(ValueError):
+            loot_rewards.append_pool(result, target, 0.24)
 
 
 class ClientStructures(unittest.TestCase):
