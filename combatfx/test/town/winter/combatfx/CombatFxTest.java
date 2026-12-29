@@ -5,6 +5,7 @@ import town.winter.combatfx.server.BossTransitions;
 import static town.winter.combatfx.CombatNetwork.*;
 
 public final class CombatFxTest {
+    private static int assertions;
     public static void main(String[] args) {
         near(.5, FxMath.amplitude(0));
         near(.5, FxMath.amplitude(.4));
@@ -38,14 +39,16 @@ public final class CombatFxTest {
         equal(1, BossTransitions.ignisBlastFrame(24, 25) ? 1 : 0);
         equal(0, BossTransitions.ignisBlastFrame(25, 26) ? 1 : 0);
         equal(0, BossTransitions.ignisBlastFrame(-1, 28) ? 1 : 0);
-        System.out.println("CombatFX motion, colors, fade and six boss edges passed (35 assertions)");
+        System.out.println("CombatFX motion, colors, fade and six boss edges passed (" + assertions + " assertions)");
     }
 
     private static void near(double expected, double actual) {
+        assertions++;
         if (!(Math.abs(expected - actual) < 1e-6)) throw new AssertionError(expected + " != " + actual);
     }
 
     private static void equal(int expected, int actual) {
+        assertions++;
         if (expected != actual) throw new AssertionError(expected + " != " + actual);
     }
 }
