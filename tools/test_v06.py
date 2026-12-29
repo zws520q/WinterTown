@@ -96,7 +96,8 @@ class TrackOne(unittest.TestCase):
             expected_removed = {"Loot Beams Refork-forge-1.20.1-3.4.7.jar"} if side == "client" else set()
             self.assertEqual(removed, expected_removed)
             self.assertEqual(len(rows), total)
-            self.assertTrue(v051.inventory(side).items() <= rows.items())
+            self.assertTrue({name: row for name, row in v051.inventory(side).items()
+                             if name not in expected_removed}.items() <= rows.items())
             for m in read_json(v06.LOCK)["mods"]:
                 self.assertEqual(m["filename"] in rows, side == "client" or m["id"] in v06.SHARED)
                 self.assertRegex(m["sha512"], r"^[a-f0-9]{128}$")
