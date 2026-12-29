@@ -73,7 +73,13 @@ def shape(block, p):
             return bar(0, base, lo, 1, top, hi, b)
         return bar(lo, base, 0, hi, top, 1, b)
 
-    if block == "track":
+    if block == "armor_stand":
+        yield bar(0.1, 0, 0.1, 0.9, 0.08, 0.9, "stone_bricks")
+        for x in (0.28, 0.62):
+            yield bar(x, 0.08, 0.43, x+0.10, 1.45, 0.57, "oak_planks")
+        yield bar(0.05, 1.40, 0.42, 0.95, 1.54, 0.58, "oak_planks")
+        yield bar(0.44, 1.54, 0.44, 0.56, 1.92, 0.56, "oak_planks")
+    elif block == "track":
         for offset in (0.12, 0.68):
             yield bar(-0.65, 0, offset, 1.65, 0.13, offset+0.18, "spruce_planks")
         for offset in (-0.5, 1.38):
@@ -133,7 +139,7 @@ def shape(block, p):
         yield bar(0, 0, 0, 1, 1, 1)
 
 
-def view(c, angle, w, h):
+def view(c, angle, w, h, *, floor=None):
     # Orthographic camera at opposite corners; south (+Z) points down on the plan.
     top = angle == 0
 
@@ -223,6 +229,8 @@ def view(c, angle, w, h):
             shape(block, props), key=lambda q: q[1] + q[4] + angle * (q[0] + q[2] + q[3] + q[5])
         ):
             rgb = tint(RGB[b], 1 + (((x * 67 + y * 43 + z * 17) % 11) - 5) * 0.009)
+            if top and y == floor:
+                rgb = tuple(round(0.54*v + 0.46*242) for v in rgb)
             a, d, g = x + i, y + j, z + k
             e, f, r = x + u, y + v, z + l
             if not top:

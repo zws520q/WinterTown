@@ -46,17 +46,31 @@ def render(source, out, reference):
         plan = {k:v for k,v in cells.items() if low <= k[1] <= high and v[0] != "chain"}
         second = cells
         desc = "东南立面"
+        second_angle = 1
+        if key in ("A11", "A13", "A15", "C16"):
+            cutoff, desc = {"A11": (5, "钟亭与来客广场"), "A13": (4, "塔底书房剖视"),
+                            "A15": (4, "首层酒廊剖视"), "C16": (4, "补给区剖视")}[key]
+            second = {k:v for k,v in cells.items() if k[1] <= cutoff and v[0] != "chain"}
+            second_angle = -1
         if key in ("A14", "C13", "C15"):
             low_cut = 5 if key == "A14" else 0
             second = {k:v for k,v in cells.items() if low_cut <= k[1] <= low_cut+4 and
                       (k[1] == low_cut or (2 < k[0] < 2*p.mid-2 and 3 < k[2] < obj["size"][2]-3))}
             desc = "二层展厅剖视" if low_cut else "生产线剖视"
-        for i, (subset, angle, label) in enumerate(((cells,-1,"西北立面"), (second,1,desc),
+            if key != "C15":
+                second_angle = -1
+            for entity in obj["entities"]:
+                second[tuple(entity["blockPos"])] = (entity["nbt"]["id"].split(":")[1], {})
+        if second is not cells:
+            # A section removes ceiling fixings. Hide the suspended luminaires too.
+            second = {k:v for k,v in second.items() if v[1].get("hanging") != "true"
+                      and (key != "A14" or k[2] >= 3)}
+        for i, (subset, angle, label) in enumerate(((cells,-1,"西北立面"), (second,second_angle,desc),
                     (plan,0,("上层" if upper else "首层")+"平面   ·   上北下南"))):
             x = 36+i*1060
             d.rounded_rectangle((x, 250, x+1026, 1355), radius=26, fill="#e1eceb" if i!=1 else "#ede5d7")
             text(im, x+30, 307, f"0{i+1}     {label}", 36, art.TEAL, True)
-            img = art.view(subset, angle, 2020, 1960).resize((1010, 980), Image.Resampling.LANCZOS)
+            img = art.view(subset, angle, 2020, 1960, floor=low).resize((1010, 980), Image.Resampling.LANCZOS)
             im.paste(img, (x+8, 360), img)
             if i == 0:
                 bx, by = 28+n%5*672, 185+n//5*762
