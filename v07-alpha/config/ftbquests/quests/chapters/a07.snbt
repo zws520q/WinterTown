@@ -1,0 +1,534 @@
+{
+  "id": "6C65AD3179DF456F",
+  "filename": "a07",
+  "group": "7000000000000001",
+  "title": "冒险七 · 蔚蓝浩空与星光兵器",
+  "subtitle": [
+    "寻访守门人踏入永昼与恒晓双维度，讨伐四座地牢首领，并掌握星光九材斯巴达兵器与作物厨房联动。"
+  ],
+  "icon": "blue_skies:zeal_lighter",
+  "order_index": 7,
+  "tags": [
+    "wintertown_quest_art"
+  ],
+  "images": [
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 22.0,
+      "height": 12.375,
+      "rotation": 0.0,
+      "image": "wintertown:textures/quests/bg/bg_a01_starlight.png",
+      "alpha": 125,
+      "order": -10
+    }
+  ],
+  "quests": [
+    {
+      "id": "6F390B43D2632467",
+      "title": "1 · 寻访守门人小屋",
+      "subtitle": "找主世界守门人买下蔚蓝旅记与御风火石",
+      "description": [
+        "在主世界平原、雪原或山地寻找蔚蓝浩空守门人小屋，进屋找守门人交易买下蔚蓝旅记与御风火石。",
+        "蔚蓝旅记只需右键打开一次即可解锁随时翻阅，里面记录了双维度的矿脉、地牢机关与首领弱点。",
+        "小屋院内通常自带一座未点亮的传送门框，顺手记下路径点方便往返。"
+      ],
+      "icon": "blue_skies:blue_journal",
+      "x": -7.0,
+      "y": 0.0,
+      "shape": "hexagon",
+      "size": 1.35,
+      "tasks": [
+        {
+          "id": "62AA5512F5022D07",
+          "type": "item",
+          "item": "blue_skies:blue_journal",
+          "consume_items": false
+        },
+        {
+          "id": "6458E421E311C625",
+          "type": "item",
+          "item": "blue_skies:zeal_lighter",
+          "consume_items": false
+        }
+      ],
+      "rewards": [
+        {
+          "id": "619AE76FF0987D76",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_daily_v1"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "6579158A3FADBBBE",
+      "title": "2 · 踏入永昼之地",
+      "subtitle": "点燃绿松石砖门框，进入恒久白昼的冰原天地",
+      "description": [
+        "用绿松石砖搭好传送门框，手持御风火石右键点亮即可踏入永昼之地。",
+        "这里常年白昼、气候清冷，落脚后先用路径点标好回程门位置再往外探索。",
+        "随身多带基础食物与木头，方便在雪原上随时搭建临时补给点。"
+      ],
+      "icon": "blue_skies:turquoise_stonebrick",
+      "x": -4.5,
+      "y": -2.0,
+      "shape": "circle",
+      "size": 1.0,
+      "tasks": [
+        {
+          "id": "6B71DFB303C08873",
+          "type": "checkmark",
+          "title": "确认已进入永昼之地"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6E98767F7DC2D2D5",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_daily_v1"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "dependencies": [
+        "6F390B43D2632467"
+      ]
+    },
+    {
+      "id": "65443EC17F8FFD67",
+      "title": "3 · 永昼矿脉与本土兵器",
+      "subtitle": "就地开采本土矿石，避开外来装备压制",
+      "description": [
+        "蔚蓝浩空双维度会对主世界等外来武器工具施加明显压制，直接拿外头带进来的镐剑挖矿砍怪会非常吃力。",
+        "入界后先砍当地树木做本土基础工具，再下矿开采天闪石、透辉石、谬铁与镰鼬铁换装。",
+        "利用当地工具箱可以把谬铁融入工具提升耐久，雪帽熔炉能稳定熔炼双维度矿石。"
+      ],
+      "icon": "blue_skies:ventium_ingot",
+      "x": -2.0,
+      "y": -3.5,
+      "shape": "circle",
+      "size": 1.0,
+      "tasks": [
+        {
+          "id": "665F1E5EA4958BCF",
+          "type": "item",
+          "item": "blue_skies:ventium_ingot",
+          "consume_items": false
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6F49447EBBAA3E33",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_expedition_v1"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "dependencies": [
+        "6579158A3FADBBBE"
+      ]
+    },
+    {
+      "id": "6E4934BFDB522ACC",
+      "title": "4 · 惑乱高塔与召唤师",
+      "subtitle": "攀塔集齐四把惑乱钥匙，登顶迎战召唤师",
+      "description": [
+        "在永昼之地找到惑乱高塔，逐层清理守卫并解开箱房机关，攒齐四把惑乱钥匙打开顶层锁门。",
+        "顶层首领召唤师擅长落雷、召唤傀儡与幻象分身，出招前摇明显，善用翻滚与掩体躲开连击后再贴身输出。",
+        "击败后可获得召唤师奖杯、战利品袋与强力本土饰品，同时解锁后续高阶地牢路线。"
+      ],
+      "icon": "blue_skies:summoner_trophy",
+      "x": 0.5,
+      "y": -3.5,
+      "shape": "circle",
+      "size": 1.0,
+      "tasks": [
+        {
+          "id": "6AC09513D32D45E1",
+          "type": "item",
+          "item": "blue_skies:summoner_trophy",
+          "consume_items": false
+        }
+      ],
+      "rewards": [
+        {
+          "id": "67B9C20B6D2DF177",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_boss_v2"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "dependencies": [
+        "65443EC17F8FFD67"
+      ]
+    },
+    {
+      "id": "66FEF8CFE12EFEF8",
+      "title": "5 · 自然城堡与星熠破灭之树",
+      "subtitle": "集齐四把自然钥匙，抓后摇用斧与长矛破防",
+      "description": [
+        "深入永昼之地的自然城堡，沿走廊搜寻四个侧厅集齐四把自然钥匙，开启中央自然钥匙孔进入首领厅。",
+        "星熠破灭之树外壳坚硬，多数常规挥砍无法伤到本体，须等待它举矛或重击露出破绽时用本土斧类与长矛猛攻。",
+        "注意躲开地面钻出的尖刺与震退，击败可得星熠破灭之树奖杯、战利品袋与自然饰品。"
+      ],
+      "icon": "blue_skies:starlit_crusher_trophy",
+      "x": 3.0,
+      "y": -3.5,
+      "shape": "circle",
+      "size": 1.0,
+      "tasks": [
+        {
+          "id": "6889F4F67637CEAC",
+          "type": "item",
+          "item": "blue_skies:starlit_crusher_trophy",
+          "consume_items": false
+        }
+      ],
+      "rewards": [
+        {
+          "id": "63FE47355EEE9B53",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_boss_v2"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "dependencies": [
+        "6E4934BFDB522ACC"
+      ]
+    },
+    {
+      "id": "6E6730588A665D22",
+      "title": "6 · 踏入恒晓之地",
+      "subtitle": "点燃望舒石砖门框，进入永夜微明的暗暮林海",
+      "description": [
+        "用望舒石砖搭好传送门框，持御风火石点燃即可进入恒晓之地。",
+        "这里天色长留永夜破晓前的微暗，林间视线偏低且多毒虫怪物，出发前带足火把、牛奶与热汤补给。",
+        "入界后尽早开采炙铁、绛紫晶与榴石，搭建炙铁熔炉与炼金台为恒晓两座地牢做准备。"
+      ],
+      "icon": "blue_skies:lunar_stonebrick",
+      "x": -4.5,
+      "y": 2.0,
+      "shape": "circle",
+      "size": 1.0,
+      "tasks": [
+        {
+          "id": "6EA49D234A7DE2F1",
+          "type": "checkmark",
+          "title": "确认已进入恒晓之地"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6DC6659ED31D70B3",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_expedition_v1"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "dependencies": [
+        "6F390B43D2632467"
+      ]
+    },
+    {
+      "id": "67122938313F9DF7",
+      "title": "7 · 暗暮高塔与炼金术士",
+      "subtitle": "恒晓惑乱高塔集钥匙，避开药雾与失重阵",
+      "description": [
+        "在恒晓之地寻找惑乱高塔，照样逐层解谜集齐四把惑乱钥匙解锁顶层首领房。",
+        "炼金术士会轮流投掷伤害药水、召唤悬浮碎石并布下改变重力的法阵，不要原地硬站，利用翻滚绕开毒雾与碎石弹道。",
+        "击败后掉落炼金术士奖杯、战利品袋与暮光饰品，可大幅增强暗暮探索续航。"
+      ],
+      "icon": "blue_skies:alchemist_trophy",
+      "x": -2.0,
+      "y": 3.5,
+      "shape": "circle",
+      "size": 1.0,
+      "tasks": [
+        {
+          "id": "663270EF31549020",
+          "type": "item",
+          "item": "blue_skies:alchemist_trophy",
+          "consume_items": false
+        }
+      ],
+      "rewards": [
+        {
+          "id": "647760858109F42D",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_boss_v2"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "dependencies": [
+        "6E6730588A665D22"
+      ]
+    },
+    {
+      "id": "6452AA7E99CF04A3",
+      "title": "8 · 猛毒地牢与幽咽蛛王",
+      "subtitle": "深地集齐四把猛毒钥匙，举本土盾牌反震蛛王",
+      "description": [
+        "定位恒晓之地的地下猛毒地牢，穿过蛛网回廊收齐四把猛毒钥匙开启底层猛毒钥匙孔。",
+        "幽咽蛛王常爬上洞顶吐毒并高速扑击，普通木铁盾牌很难招架，务必提前备好蔚蓝浩空本土坚固盾牌与解毒牛奶。",
+        "趁它俯冲撞来瞬间举盾震晕，立刻上前集中输出，击败可获幽咽蛛王奖杯与强力饰品。"
+      ],
+      "icon": "blue_skies:arachnarch_trophy",
+      "x": 0.5,
+      "y": 3.5,
+      "shape": "circle",
+      "size": 1.0,
+      "tasks": [
+        {
+          "id": "6413F6112FE28F73",
+          "type": "item",
+          "item": "blue_skies:arachnarch_trophy",
+          "consume_items": false
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6F23076CDF4613A7",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_boss_v2"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "dependencies": [
+        "67122938313F9DF7"
+      ]
+    },
+    {
+      "id": "68774B6630D6A97E",
+      "title": "9 · 星光九材与斯巴达兵器起步",
+      "subtitle": "备好木柄与长杆，开启二百一十六款星光兵器锻造",
+      "description": [
+        "新版本已打通永恒星光九种材料与斯巴达冷兵器联动，每种材料都可打造全套二十四类武器，总计二百一十六条配方。",
+        "先在工作台合成木柄与长杆作为通用握把，前期用好收集的深银锭、绯夜脂锭或瘴紫石即可锻造匕首、太刀、长矛与长戟。",
+        "在右侧配方列表搜索材料中文名，就能直接看到对应全系斯巴达兵器的合成表与攻击特性。"
+      ],
+      "icon": "spartanweaponry:handle",
+      "x": 1.5,
+      "y": 0.0,
+      "shape": "hexagon",
+      "size": 1.35,
+      "tasks": [
+        {
+          "id": "6F775D3D3CBAC1E3",
+          "type": "item",
+          "item": "spartanweaponry:handle",
+          "consume_items": false
+        },
+        {
+          "id": "6B2CB1F05E8969E1",
+          "type": "item",
+          "item": "spartanweaponry:pole",
+          "consume_items": false
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6A606C87601A5B9F",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_daily_v1"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "6A4C2586E9D796B1",
+      "title": "10 · 进阶星光神兵锻造",
+      "subtitle": "集齐六种高阶星光材，按职业手感打造毕业冷兵器",
+      "description": [
+        "深入永恒星光各群系与锻造厂后，可陆续收集热泉石锭、永冻石碎片、星钻、流璃、星火与虚素锭六种中高阶材料。",
+        "近战破甲推荐大剑、战锤与长刀，中距拉扯适合长戟、战镰与长矛，游侠和猎人则可配投掷标枪与回旋镖。",
+        "锻造完成后记得上附魔台补足锋利与耐久，再回双维度地牢与各线首领战检验手感。"
+      ],
+      "icon": "eternal_starlight:unrealium_ingot",
+      "x": 4.0,
+      "y": -1.0,
+      "shape": "circle",
+      "size": 1.0,
+      "tasks": [
+        {
+          "id": "6861CBC3457B93EC",
+          "type": "checkmark",
+          "title": "确认九种星光材料斯巴达锻造路线"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6E8AD3FCD5DC0B36",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_curio_v1"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "dependencies": [
+        "68774B6630D6A97E"
+      ]
+    },
+    {
+      "id": "609A6F73328F5B53",
+      "title": "11 · 星光作物与自动砧板切配",
+      "subtitle": "带回星光种子入田种植，配自动砧板解放双手",
+      "description": [
+        "探索永恒星光时顺手收齐晶壳麦种子、乌黍种子、辛果种子、月辉浆果与渊海果，带回小镇种进沃土农田或自动农田方块。",
+        "合成自动砧板并放入任意菜刀，通料后即可免手动自动切配星光作物、鱼类与肉块。",
+        "若已铺好机械动力产线，也可接上机械切割器与传送带，把农田收成一路送进后厨备料箱。"
+      ],
+      "icon": "easyfarmersdelightcompat:cutter",
+      "x": 4.0,
+      "y": 1.5,
+      "shape": "circle",
+      "size": 1.0,
+      "tasks": [
+        {
+          "id": "6DF670EAF37AB721",
+          "type": "item",
+          "item": "easyfarmersdelightcompat:cutter",
+          "consume_items": false
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6793BF2455C3E3F3",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_daily_v1"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "dependencies": [
+        "68774B6630D6A97E"
+      ]
+    },
+    {
+      "id": "6BF3CC51B32E1DA8",
+      "title": "12 · 星光佳肴与全维远征补给",
+      "subtitle": "农夫厨锅炖煮星光食材，涨血上限兼备出征口粮",
+      "description": [
+        "把切配好的星光作物、光鲀、高塔乌贼、硕鼠兽肉与黯影蜗牛肉送入厨锅，可做出攀岩菇煲、辛辣炖肉、高塔乌贼串与黯影蜗牛派。",
+        "首次品尝各类星光成品菜肴同样计入美食品种里程碑，帮助尽早把基础生命上限吃满。",
+        "下地牢前把高饱食热汤塞进精妙背包喂食槽，配合农田自动化即可实现全队无限续餐。"
+      ],
+      "icon": "eternal_starlight:pungency_stew",
+      "x": 6.5,
+      "y": 1.5,
+      "shape": "circle",
+      "size": 1.0,
+      "tasks": [
+        {
+          "id": "6A5936EA74DBCA8B",
+          "type": "checkmark",
+          "title": "确认星光作物烹饪与补给联动"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "63D8F01CA18B8249",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_expedition_v1"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "dependencies": [
+        "609A6F73328F5B53"
+      ]
+    }
+  ]
+}
