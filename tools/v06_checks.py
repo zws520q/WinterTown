@@ -28,6 +28,7 @@ def checks(out, lab):
                               "--report", str(out / "schematics.json")]
     yield "v06_create_blueprints", ["tools/v06_create_blueprints.py", "check", *(["--live"] if lab else [])]
     yield "art", ["docs/wintertown/quest-art/verify.py"]
+    yield "test_combatfx", ["tools/test_combatfx.py", "-v"]
     yield "build", ["tools/pack.py", "build", "--out-dir", str(out / "dist")]
     if lab:
         yield "v06_gate", ["tools/v06_gate.py", "--report", str(out / "gate.json")]
