@@ -12,6 +12,7 @@ import v07_quests
 
 NAME = "WinterTown-0.7.5"
 PREVIOUS = "WinterTown-0.7.0"
+SERVER_SHELL = "start-server.sh"
 TOTAL = {"client": 143, "server": 128}
 SHARED = Path("config/ftbquests/quests")
 FX = Path("resourcepacks/WinterTown-Boss-FX")
@@ -126,10 +127,9 @@ def assemble(lab, old, artifact, versions):
     for name in ("fancymenu","dynamic_fps","konkrete","melody"):
         require(name in mod_ids["client"] and name not in mod_ids["server"], f"Client-only: {name}")
     save(server/"SERVER_MODS.lock.json",{"mods":locked["server"]})
-    for name in ("start-server.bat","start-server.sh"):
-        copy(ROOT/"v07/server"/name,server/name)
-    readme(ROOT/"v07/server/README_SERVER.md",server/"README_SERVER.md")
-    (server/"start-server.sh").chmod(0o755)
+    copy(ROOT/"v07/server/start-server.bat", server/"start-server.bat")
+    stage_server_launcher(ROOT/"v07/server"/SERVER_SHELL, server/SERVER_SHELL)
+    readme(ROOT/"v07/server/README_SERVER.md", server/"README_SERVER.md")
     portable=stage/"friends"
     portable.mkdir()
     copy_tree(runtime,portable/NAME,skip={f"mods/{external['filename']}",f"{NAME}.jar"})
@@ -139,14 +139,25 @@ def assemble(lab, old, artifact, versions):
     save(stage/"pack-audit.json",{"locked":locked,"mods":mod_ids,"external":external,"oldBlueprints":old_blueprints})
 
 
+def stage_server_launcher(source, target):
+    target.write_bytes(source.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n"))
+    target.chmod(0o755)
+
+
+def archive_server(source, target):
+    receipt = archive(source, target, unix_executables={SERVER_SHELL})
+    with zipfile.ZipFile(target) as package:
+        require(b"\r" not in package.read(SERVER_SHELL), "Server shell launcher must use LF in the ZIP")
+    return receipt
+
+
 def zip_packs(lab):
-    stage=lab/"staging"
-    result={}
-    for side,source,file in (("server","server",f"{NAME}-server.zip"),
-                             ("client","friends",f"{NAME}-client-pcl2.zip")):
-        target=stage/file
-        result[side]=archive(stage/source,target,client=side=="client")
-    save(stage/"zip-audit.json",result)
+    stage = lab/"staging"
+    result = {
+        "server": archive_server(stage/"server", stage/f"{NAME}-server.zip"),
+        "client": archive(stage/"friends", stage/f"{NAME}-client-pcl2.zip", client=True),
+    }
+    save(stage/"zip-audit.json", result)
 
 
 def install(lab, versions):

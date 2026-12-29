@@ -1,15 +1,46 @@
 """Regression checks for the reviewed WinterTown 0.7.5 release content."""
 import hashlib
+from pathlib import Path
+import stat
 import struct
+import tempfile
 import unittest
+import zipfile
 
 from v070_release import ROOT, read
 import v07_quests
-from v075_release import ART, FX, MENU
+from v075_release import ART, FX, MENU, SERVER_SHELL, archive_server, stage_server_launcher
 from v06_sound import COMBAT_CUES
 
 
 class ReleaseContent(unittest.TestCase):
+    def test_server_zip_launcher_has_lf_and_unix_permissions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root/"checkout.sh"
+            source.write_bytes(b"#!/bin/sh\r\nset -eu\rprintf 'ready'\r\n")
+            stage = root/"server"
+            stage.mkdir()
+            stage_server_launcher(source, stage/SERVER_SHELL)
+            destination = root/"server.zip"
+            archive_server(stage, destination)
+            with zipfile.ZipFile(destination) as package:
+                payload = package.read(SERVER_SHELL)
+                self.assertNotIn(b"\r", payload)
+                self.assertEqual(payload, b"#!/bin/sh\nset -eu\nprintf 'ready'\n")
+                entry = package.getinfo(SERVER_SHELL)
+                self.assertEqual(entry.create_system, 3)
+                self.assertEqual(stat.S_IMODE(entry.external_attr >> 16), 0o755)
+
+    def test_server_zip_rejects_carriage_return(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            stage = root/"server"
+            stage.mkdir()
+            (stage/SERVER_SHELL).write_bytes(b"#!/bin/sh\nset -eu\r\n")
+            with self.assertRaisesRegex(ValueError, "must use LF in the ZIP"):
+                archive_server(stage, root/"server.zip")
+
     def test_story_manifest(self):
         path = ROOT/"combatfx/resources/assets/wintertown_combatfx/story/cinematic_subtitles.json"
         self.assertFalse(path.read_bytes().startswith(b"\xef\xbb\xbf"))

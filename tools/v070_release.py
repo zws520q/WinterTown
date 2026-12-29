@@ -244,7 +244,7 @@ def mods_audit(root):
     return sorted(seen)
 
 
-def archive(source, target, client=False, skip=()):
+def archive(source, target, client=False, skip=(), *, unix_executables=()):
     paths = {}
     for file in sorted(source.rglob("*")):
         require(not file.is_symlink() and not file.is_junction(), "Unsafe pack link")
@@ -257,8 +257,15 @@ def archive(source, target, client=False, skip=()):
     with zipfile.ZipFile(target, "x", allowZip64=True) as zip_file:
         for relative in sorted(paths):
             path = source/relative
-            zip_file.write(path, relative, zipfile.ZIP_STORED if path.suffix.lower() in {".jar", ".zip", ".png", ".ogg"}
+            compression = (zipfile.ZIP_STORED if path.suffix.lower() in {".jar", ".zip", ".png", ".ogg"}
                            else zipfile.ZIP_DEFLATED)
+            if relative in unix_executables:
+                entry = zipfile.ZipInfo.from_file(path, relative)
+                entry.create_system = 3
+                entry.external_attr = (stat.S_IFREG | 0o755) << 16
+                zip_file.writestr(entry, path.read_bytes(), compress_type=compression)
+            else:
+                zip_file.write(path, relative, compression)
     with zipfile.ZipFile(target) as reader:
         files = reader.namelist()
         require(len(set(name.casefold() for name in files)) == len(files) and set(files) == paths.keys(), "Archive manifest")
