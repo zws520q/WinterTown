@@ -47,6 +47,12 @@ def inventory(side, lock=None):
             "Release drift")
     require({"aether-1.20.1-1.5.2-neoforge.jar", "create-1.20.1-6.0.8.jar",
              "kotlinforforge-4.13.0-all.jar"} <= rows.keys(), "Baseline drift")
+    excluded = lock["excluded_client_mods"]
+    require(excluded == ["lootbeams"], "Unexpected client mod exclusions")
+    if side == "client":
+        for name in excluded_client_jars(lock):
+            require(name in rows, f"Missing excluded client JAR: {name}")
+            del rows[name]
     expected = CLIENT_ONLY | SHARED
     require(len(lock["mods"]) == len(expected) and {m["id"] for m in lock["mods"]} == expected,
             "Wrong delta")
@@ -60,9 +66,17 @@ def inventory(side, lock=None):
                 name)
         if side in mod["sides"]:
             rows[name] = mod["sha512"], mod["fileSize"]
-    require(len(rows) == v051.TOTAL[side] + len(SHARED) + (len(CLIENT_ONLY) if side == "client" else 0),
+    require(len(rows) == v051.TOTAL[side] + len(SHARED) + (len(CLIENT_ONLY) - len(excluded) if side == "client" else 0),
             "Unexpected JAR count")
     return rows
+
+
+def excluded_client_jars(lock):
+    excluded = set(lock["excluded_client_mods"])
+    return {
+        mod["filename"] for mod in read_json(v05.LOCK)["mods"]
+        if mod["sides"] == ["client"] and set(mod["ids"]) <= excluded
+    }
 
 
 def compat(dest, redux):
@@ -98,9 +112,11 @@ def compat(dest, redux):
 
 
 def stage(side, dest):
-    rows = inventory(side)
-    v051.stage(side, dest, gate=GATE)
-    for m in read_json(LOCK)["mods"]:
+    lock = read_json(LOCK)
+    rows = inventory(side, lock)
+    excluded = excluded_client_jars(lock) if side == "client" else ()
+    v051.stage(side, dest, gate=GATE, excluded=excluded)
+    for m in lock["mods"]:
         if side not in m["sides"]:
             continue
         name = m["filename"]

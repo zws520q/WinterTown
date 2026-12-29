@@ -1,5 +1,6 @@
 {
   "version": "0.6.0",
+  "excluded_client_mods": ["lootbeams"],
   "dependencies": {
     "minecraft": "1.20.1",
     "forge": "47.4.32"
