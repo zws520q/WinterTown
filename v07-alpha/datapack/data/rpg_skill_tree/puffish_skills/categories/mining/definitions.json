@@ -1,0 +1,266 @@
+{
+  "+10coal": {
+    "title": {
+      "translate": "wintertown.rpg.mining.+10coal.title",
+      "fallback": "获得 10 个煤炭"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "coal"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @s coal 10"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.mining.+10coal.description",
+      "fallback": "获得 10 个煤炭\n需要已投入 3 点"
+    },
+    "size": 1,
+    "cost": 1,
+    "required_points": 3
+  },
+  "+20gold": {
+    "title": {
+      "translate": "wintertown.rpg.mining.+20gold.title",
+      "fallback": "获得 20 个金锭"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "gold_ingot"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @s gold_ingot 20"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.mining.+20gold.description",
+      "fallback": "获得 20 个金锭\n消耗 2 点"
+    },
+    "cost": 2
+  },
+  "+12iron": {
+    "title": {
+      "translate": "wintertown.rpg.mining.+12iron.title",
+      "fallback": "获得 12 个铁锭"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "iron_ingot"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @s iron_ingot 12"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.mining.+12iron.description",
+      "fallback": "获得 12 个铁锭\n消耗 2 点"
+    },
+    "size": 1,
+    "cost": 2
+  },
+  "+2.5%fortune": {
+    "title": {
+      "translate": "wintertown.rpg.mining.+2.5%fortune.title",
+      "fallback": "时运 +2.5%"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fortune",
+          "value": 0.025,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.mining.+2.5%fortune.description",
+      "fallback": "收获作物或开采矿石等材料时时运提高百分之二点五"
+    },
+    "size": 1,
+    "cost": 1
+  },
+  "+2.5%mining": {
+    "title": {
+      "translate": "wintertown.rpg.mining.+2.5%mining.title",
+      "fallback": "采掘速度 +2.5%"
+    },
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "haste"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:mining_speed",
+          "value": 0.025,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.mining.+2.5%mining.description",
+      "fallback": "徒手或使用任意工具时采掘速度提高百分之二点五"
+    },
+    "size": 1,
+    "cost": 1
+  },
+  "+5%pickaxe": {
+    "title": {
+      "translate": "wintertown.rpg.mining.+5%pickaxe.title",
+      "fallback": "镐具采掘速度 +5%"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "iron_pickaxe"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:pickaxe_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.mining.+5%pickaxe.description",
+      "fallback": "使用镐时采掘速度提高百分之五"
+    },
+    "size": 1,
+    "cost": 1
+  },
+  "+64copper": {
+    "title": {
+      "translate": "wintertown.rpg.mining.+64copper.title",
+      "fallback": "获得 64 个铜锭"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "copper_ingot"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @s copper_ingot 64"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.mining.+64copper.description",
+      "fallback": "获得 64 个铜锭\n需要已投入 6 点\n消耗 2 点"
+    },
+    "size": 1,
+    "cost": 2,
+    "required_points": 6
+  },
+  "5diamonds": {
+    "title": {
+      "translate": "wintertown.rpg.mining.5diamonds.title",
+      "fallback": "获得 5 个钻石"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "diamond"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @s diamond 5"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.mining.5diamonds.description",
+      "fallback": "获得 5 个钻石\n需要已投入 5 点\n消耗 2 点"
+    },
+    "size": 1,
+    "cost": 2,
+    "required_points": 5
+  }
+}

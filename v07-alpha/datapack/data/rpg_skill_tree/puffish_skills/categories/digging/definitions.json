@@ -1,0 +1,136 @@
+{
+  "+128dirt": {
+    "title": {
+      "translate": "wintertown.rpg.digging.+128dirt.title",
+      "fallback": "获得 128 个泥土"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "dirt"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @s dirt 128"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.digging.+128dirt.description",
+      "fallback": "立即获得两组泥土"
+    },
+    "size": 1,
+    "cost": 2
+  },
+  "+2.5%miningspeed": {
+    "title": {
+      "translate": "wintertown.rpg.digging.+2.5%miningspeed.title",
+      "fallback": "采掘速度 +2.5%"
+    },
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "haste"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:mining_speed",
+          "value": 0.025,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.digging.+2.5%miningspeed.description",
+      "fallback": "使用任意工具时采掘速度提高百分之二点五"
+    },
+    "size": 1,
+    "cost": 1
+  },
+  "+5%shovel": {
+    "title": {
+      "translate": "wintertown.rpg.digging.+5%shovel.title",
+      "fallback": "铲具采掘速度 +5%"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "iron_shovel"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:shovel_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.digging.+5%shovel.description",
+      "fallback": "使用铲时采掘速度提高百分之五"
+    },
+    "size": 1,
+    "cost": 1
+  },
+  "+5%stamina": {
+    "title": {
+      "translate": "wintertown.rpg.digging.+5%stamina.title",
+      "fallback": "耐力 +5%"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "cooked_porkchop"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:stamina",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.digging.+5%stamina.description",
+      "fallback": "提高耐力，减慢行动时饥饿值的消耗。"
+    },
+    "size": 1,
+    "cost": 1
+  }
+}

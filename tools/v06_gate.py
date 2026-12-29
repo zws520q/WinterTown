@@ -81,7 +81,16 @@ def audit(gate, report_path=None):
     snapshot = read_json(v06.LOCK.with_name("registry.json"))
     summary = dict(releases=verify_release(gate), static=client_static(client), runs={}, inventories={})
     for side, dest in (("client", client), ("server", server)):
-        actual = v05.verify_folder(side, dest / "mods", rows=v06.inventory(side))["sha512"]
+        rows = v06.inventory(side)
+        # The archived client was staged before the drop-rendering hotfix.
+        if side == "client":
+            legacy = v06.excluded_client_jars(read_json(v06.LOCK))
+            original = v06.v051.inventory("client")
+            old_files = {path.name for path in (dest / "mods").glob("*.jar")}
+            if old_files == rows.keys() | legacy:
+                rows.update({name: original[name] for name in legacy})
+                summary["historical_client_only"] = sorted(legacy)
+        actual = v05.verify_folder(side, dest / "mods", rows=rows)["sha512"]
         require(actual == read_json(dest / "sha512.json"), side)
         if side == "server":
             require(actual == snapshot["server"], "Probe and installed JARs differ")

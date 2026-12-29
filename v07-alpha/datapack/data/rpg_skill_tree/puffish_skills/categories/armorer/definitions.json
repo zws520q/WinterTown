@@ -1,0 +1,100 @@
+{
+  "-2.5%anvil": {
+    "title": {
+      "translate": "wintertown.rpg.armorer.-2.5%anvil.title",
+      "fallback": "铁砧消耗 -2.5%"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "anvil"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:repair_cost",
+          "value": -0.025,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.armorer.-2.5%anvil.description",
+      "fallback": "铁砧消耗降低百分之二点五"
+    }
+  },
+  "2.5%resistance": {
+    "title": {
+      "translate": "wintertown.rpg.armorer.2.5%resistance.title",
+      "fallback": "伤害抗性 +2.5%"
+    },
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "resistance"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:resistance",
+          "value": 0.025,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.armorer.2.5%resistance.description",
+      "fallback": "永久提高百分之二点五伤害抗性"
+    },
+    "cost": 1
+  },
+  "-2.5%speed": {
+    "title": {
+      "translate": "wintertown.rpg.armorer.-2.5%speed.title",
+      "fallback": "疾跑速度 -2.5%"
+    },
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "slowness"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": -0.025,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.armorer.-2.5%speed.description",
+      "fallback": "此技能降低疾跑速度，后续节点可提供额外收益。\n此技能无需消耗技能点。"
+    },
+    "cost": 0
+  }
+}

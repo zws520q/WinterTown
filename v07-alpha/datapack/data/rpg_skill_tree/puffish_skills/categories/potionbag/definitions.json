@@ -1,0 +1,724 @@
+{
+  "instanthealth1": {
+    "title": {
+      "translate": "wintertown.rpg.potionbag.instanthealth1.title",
+      "fallback": "获得喷溅型治疗药水"
+    },
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "instant_health"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @s potion [potion_contents={potion:\"healing\"}] 1"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @s splash_potion{Potion:\"minecraft:healing\"} 1"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.potionbag.instanthealth1.description",
+      "fallback": "立即获得喷溅型治疗药水"
+    },
+    "size": 1,
+    "cost": 1
+  },
+  "instanthealth2": {
+    "title": {
+      "translate": "wintertown.rpg.potionbag.instanthealth2.title",
+      "fallback": "获得治疗药水二级"
+    },
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "instant_health"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion{Potion:\"minecraft:strong_healing\"} 1"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion[potion_contents={potion:\"strong_healing\"}] 1"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.potionbag.instanthealth2.description",
+      "fallback": "立即获得治疗药水二级"
+    },
+    "size": 1,
+    "cost": 2
+  },
+  "fireres": {
+    "title": {
+      "translate": "wintertown.rpg.potionbag.fireres.title",
+      "fallback": "获得抗火药水"
+    },
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "fire_resistance"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion{Potion:\"minecraft:fire_resistance\"} 1"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion[potion_contents={potion:\"fire_resistance\"}] 1"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.potionbag.fireres.description",
+      "fallback": "立即获得抗火药水"
+    },
+    "size": 1,
+    "cost": 1
+  },
+  "firereslong": {
+    "title": {
+      "translate": "wintertown.rpg.potionbag.firereslong.title",
+      "fallback": "获得延时抗火药水"
+    },
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "fire_resistance"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion{Potion:\"minecraft:long_fire_resistance\"} 1"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "/give @p potion[potion_contents={potion:\"long_fire_resistance\"}] 1"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.potionbag.firereslong.description",
+      "fallback": "立即获得延时抗火药水"
+    },
+    "size": 1,
+    "cost": 2
+  },
+  "invis": {
+    "title": {
+      "translate": "wintertown.rpg.potionbag.invis.title",
+      "fallback": "获得隐身药水"
+    },
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "invisibility"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion{Potion:\"minecraft:invisibility\"} 1"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion[potion_contents={potion:\"invisibility\"}] 1"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.potionbag.invis.description",
+      "fallback": "立即获得隐身药水"
+    },
+    "size": 1,
+    "cost": 1
+  },
+  "invislong": {
+    "title": {
+      "translate": "wintertown.rpg.potionbag.invislong.title",
+      "fallback": "获得延时隐身药水"
+    },
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "invisibility"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion{Potion:\"minecraft:long_invisibility\"} 1"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "/give @p potion[potion_contents={potion:\"long_invisibility\"}] 1"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.potionbag.invislong.description",
+      "fallback": "立即获得延时隐身药水"
+    },
+    "size": 1,
+    "cost": 2
+  },
+  "strength": {
+    "title": {
+      "translate": "wintertown.rpg.potionbag.strength.title",
+      "fallback": "获得力量药水"
+    },
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "strength"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion{Potion:\"minecraft:strength\"} 1"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion[potion_contents={potion:\"strength\"}] 1"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.potionbag.strength.description",
+      "fallback": "立即获得力量药水"
+    },
+    "size": 1,
+    "cost": 1
+  },
+  "strengthlong": {
+    "title": {
+      "translate": "wintertown.rpg.potionbag.strengthlong.title",
+      "fallback": "获得延时力量药水"
+    },
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "strength"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion{Potion:\"minecraft:long_strength\"} 1"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "/give @p potion[potion_contents={potion:\"long_strength\"}] 1"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.potionbag.strengthlong.description",
+      "fallback": "立即获得延时力量药水"
+    },
+    "size": 1,
+    "cost": 2
+  },
+  "strength2": {
+    "title": {
+      "translate": "wintertown.rpg.potionbag.strength2.title",
+      "fallback": "获得力量药水二级"
+    },
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "strength"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "/give @p potion{Potion:\"minecraft:strong_strength\"} 1"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion[potion_contents={potion:\"strong_strength\"}] 1"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.potionbag.strength2.description",
+      "fallback": "立即获得力量药水二级"
+    },
+    "size": 1,
+    "cost": 2
+  },
+  "nightvision": {
+    "title": {
+      "translate": "wintertown.rpg.potionbag.nightvision.title",
+      "fallback": "获得夜视药水"
+    },
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "night_vision"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion{Potion:\"minecraft:night_vision\"} 1"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion[potion_contents={potion:\"night_vision\"}] 1"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.potionbag.nightvision.description",
+      "fallback": "立即获得夜视药水"
+    },
+    "size": 1,
+    "cost": 1
+  },
+  "nightvisionlong": {
+    "title": {
+      "translate": "wintertown.rpg.potionbag.nightvisionlong.title",
+      "fallback": "获得延时夜视药水"
+    },
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "night_vision"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion{Potion:\"minecraft:long_night_vision\"} 1"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion[potion_contents={potion:\"long_night_vision\"}] 1"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.potionbag.nightvisionlong.description",
+      "fallback": "立即获得延时夜视药水"
+    },
+    "size": 1,
+    "cost": 2
+  },
+  "speed": {
+    "title": {
+      "translate": "wintertown.rpg.potionbag.speed.title",
+      "fallback": "获得迅捷药水"
+    },
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "speed"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion{Potion:\"minecraft:swiftness\"} 1"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion[potion_contents={potion:\"swiftness\"}] 1"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.potionbag.speed.description",
+      "fallback": "立即获得迅捷药水"
+    },
+    "size": 1,
+    "cost": 1
+  },
+  "speedloing": {
+    "title": {
+      "translate": "wintertown.rpg.potionbag.speedloing.title",
+      "fallback": "获得延时迅捷药水"
+    },
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "speed"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion{Potion:\"minecraft:long_swiftness\"} 1"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion[potion_contents={potion:\"long_swiftness\"}] 1"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.potionbag.speedloing.description",
+      "fallback": "立即获得延时迅捷药水"
+    },
+    "size": 1,
+    "cost": 2
+  },
+  "speed2": {
+    "title": {
+      "translate": "wintertown.rpg.potionbag.speed2.title",
+      "fallback": "获得迅捷药水二级"
+    },
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "speed"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion{Potion:\"minecraft:strong_swiftness\"} 1"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion[potion_contents={potion:\"strong_swiftness\"}] 1"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.potionbag.speed2.description",
+      "fallback": "立即获得迅捷药水二级"
+    },
+    "size": 1,
+    "cost": 2
+  },
+  "leaping": {
+    "title": {
+      "translate": "wintertown.rpg.potionbag.leaping.title",
+      "fallback": "获得跳跃药水"
+    },
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "jump_boost"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion{Potion:\"minecraft:leaping\"} 1"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion[potion_contents={potion:\"leaping\"}] 1"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.potionbag.leaping.description",
+      "fallback": "立即获得跳跃药水"
+    },
+    "size": 1,
+    "cost": 1
+  },
+  "leapinglong": {
+    "title": {
+      "translate": "wintertown.rpg.potionbag.leapinglong.title",
+      "fallback": "获得延时跳跃药水"
+    },
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "jump_boost"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion{Potion:\"minecraft:long_leaping\"} 1"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion[potion_contents={potion:\"long_leaping\"}] 1"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.potionbag.leapinglong.description",
+      "fallback": "立即获得延时跳跃药水"
+    },
+    "size": 1,
+    "cost": 2
+  },
+  "leaping2": {
+    "title": {
+      "translate": "wintertown.rpg.potionbag.leaping2.title",
+      "fallback": "获得跳跃药水二级"
+    },
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "jump_boost"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion{Potion:\"minecraft:strong_leaping\"} 1"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion[potion_contents={potion:\"strong_leaping\"}] 1"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.potionbag.leaping2.description",
+      "fallback": "立即获得跳跃药水二级"
+    },
+    "size": 1,
+    "cost": 2
+  },
+  "waterbreathing": {
+    "title": {
+      "translate": "wintertown.rpg.potionbag.waterbreathing.title",
+      "fallback": "获得水肺药水"
+    },
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "water_breathing"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion{Potion:\"minecraft:water_breathing\"} 1"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion[potion_contents={potion:\"water_breathing\"}] 1"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.potionbag.waterbreathing.description",
+      "fallback": "立即获得水肺药水"
+    },
+    "size": 1,
+    "cost": 1
+  },
+  "waterbreathinglong": {
+    "title": {
+      "translate": "wintertown.rpg.potionbag.waterbreathinglong.title",
+      "fallback": "获得延时水肺药水"
+    },
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "water_breathing"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion{Potion:\"minecraft:long_water_breathing\"} 1"
+        }
+      },
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @p potion[potion_contents={potion:\"long_water_breathing\"}] 1"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.potionbag.waterbreathinglong.description",
+      "fallback": "立即获得延时水肺药水"
+    },
+    "size": 1,
+    "cost": 2
+  }
+}

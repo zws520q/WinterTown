@@ -1,0 +1,132 @@
+{
+  "+2.5%miningspeed": {
+    "title": {
+      "translate": "wintertown.rpg.chopping_wood.+2.5%miningspeed.title",
+      "fallback": "采掘速度 +2.5%"
+    },
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "haste"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:mining_speed",
+          "value": 0.025,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.chopping_wood.+2.5%miningspeed.description",
+      "fallback": "使用任意工具时采掘速度提高百分之二点五"
+    },
+    "cost": 1
+  },
+  "+5%axe": {
+    "title": {
+      "translate": "wintertown.rpg.chopping_wood.+5%axe.title",
+      "fallback": "斧具采掘速度 +5%"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "iron_axe"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:axe_speed",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.chopping_wood.+5%axe.description",
+      "fallback": "使用斧时采掘速度提高百分之五"
+    },
+    "cost": 1
+  },
+  "5%knockback": {
+    "title": {
+      "translate": "wintertown.rpg.chopping_wood.5%knockback.title",
+      "fallback": "击退强度 +5%"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "golden_axe"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:knockback",
+          "value": 0.05,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.chopping_wood.5%knockback.description",
+      "fallback": "对生物的击退强度提高百分之五"
+    },
+    "cost": 1
+  },
+  "+32oak": {
+    "title": {
+      "translate": "wintertown.rpg.chopping_wood.+32oak.title",
+      "fallback": "获得 32 个橡木原木"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "oak_log"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @s oak_log 32"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.chopping_wood.+32oak.description",
+      "fallback": "获得 32 个橡木原木"
+    },
+    "cost": 2
+  }
+}
