@@ -1,0 +1,19 @@
+{
+  "title": {
+    "translate": "wintertown.rpg.potionbag.title",
+    "fallback": "药水袋"
+  },
+  "exclusive_root": false,
+  "background": {
+    "texture": "minecraft:textures/block/quartz_block_top.png",
+    "width": 32,
+    "height": 32,
+    "position": "tile"
+  },
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "brewing_stand"
+    }
+  }
+}

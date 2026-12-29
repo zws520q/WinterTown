@@ -1,0 +1,102 @@
+{
+  "+10bonemeal": {
+    "title": {
+      "translate": "wintertown.rpg.farming.+10bonemeal.title",
+      "fallback": "获得 10 个骨粉"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "bone_meal"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "goal"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:command",
+        "data": {
+          "command": "give @s bone_meal 10"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.farming.+10bonemeal.description",
+      "fallback": "获得 10 个骨粉"
+    },
+    "size": 1,
+    "cost": 1
+  },
+  "+2.5%fortune": {
+    "title": {
+      "translate": "wintertown.rpg.farming.+2.5%fortune.title",
+      "fallback": "时运 +2.5%"
+    },
+    "icon": {
+      "type": "item",
+      "data": {
+        "item": "amethyst_shard"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:fortune",
+          "value": 0.025,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.farming.+2.5%fortune.description",
+      "fallback": "收获作物或开采矿石等材料时时运提高百分之二点五"
+    },
+    "size": 1,
+    "cost": 1
+  },
+  "+2.5%sprint": {
+    "title": {
+      "translate": "wintertown.rpg.farming.+2.5%sprint.title",
+      "fallback": "疾跑速度 +2.5%"
+    },
+    "icon": {
+      "type": "effect",
+      "data": {
+        "effect": "speed"
+      }
+    },
+    "frame": {
+      "type": "advancement",
+      "data": {
+        "frame": "task"
+      }
+    },
+    "rewards": [
+      {
+        "type": "puffish_skills:attribute",
+        "data": {
+          "attribute": "puffish_attributes:sprinting_speed",
+          "value": 0.025,
+          "operation": "multiply_base"
+        }
+      }
+    ],
+    "description": {
+      "translate": "wintertown.rpg.farming.+2.5%sprint.description",
+      "fallback": "提高疾跑速度"
+    },
+    "size": 1,
+    "cost": 1
+  }
+}

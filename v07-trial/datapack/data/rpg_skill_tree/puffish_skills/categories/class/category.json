@@ -1,0 +1,16 @@
+{
+  "unlocked_by_default": true,
+  "title": {
+    "translate": "wintertown.rpg.class.title",
+    "fallback": "职业"
+  },
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "diamond_sword"
+    }
+  },
+  "background": "textures/gui/advancements/backgrounds/adventure.png",
+  "exclusive_root": true,
+  "spent_points_limit": 8
+}

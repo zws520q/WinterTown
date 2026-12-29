@@ -1,0 +1,41 @@
+[hook_stats.wood]
+count = 1
+range = 16.0
+travelSpeed = 12.0
+pullSpeed = 6.0
+creativeFlight = false
+
+[hook_stats.iron]
+count = 1
+range = 32.0
+travelSpeed = 24.0
+pullSpeed = 12.0
+creativeFlight = false
+
+[hook_stats.diamond]
+count = 1
+range = 64.0
+travelSpeed = 48.0
+pullSpeed = 24.0
+creativeFlight = false
+
+[hook_stats.red]
+count = 1
+range = 16.0
+travelSpeed = 8.0
+pullSpeed = 6.0
+creativeFlight = false
+
+[hook_stats.blaze]
+count = 1
+range = 64.0
+travelSpeed = 1920.0
+pullSpeed = 36.0
+creativeFlight = false
+
+[hook_stats.ender]
+count = 1
+range = 96.0
+travelSpeed = 1920.0
+pullSpeed = 48.0
+creativeFlight = false
