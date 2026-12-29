@@ -1,4 +1,6 @@
 {
+  "combatfx.boss_scale": "多人强化 · %s 人参战",
+  "combatfx.boss_scale.six": "多人强化 · 6 人以上参战",
   "combatfx.rescue": "✚ 正在救援队友 %s%%",
   "combatfx.rescued": "✚ 救援成功",
   "combatfx.lich_chip": "护盾碎裂 · 剩余 %s 层",

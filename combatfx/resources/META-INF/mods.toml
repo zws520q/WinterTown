@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="wintertown_combatfx"
-version="0.1.0"
+version="0.2.0"
 displayName="WinterTown CombatFX"
 description="Optional rescue and combat feedback for WinterTown 0.6.0."
 displayTest="IGNORE_ALL_VERSION"
