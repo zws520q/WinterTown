@@ -1,6 +1,7 @@
 """Stage the Forge 1.20.1 release from verified local caches only."""
 import argparse
 import json
+from pathlib import Path
 import re
 import shutil
 import tomllib
@@ -97,7 +98,7 @@ def compat(dest, redux):
     v05.dump(order, {"loadOrder": packs + [folder.name]})
 
 
-def stage(side, dest):
+def stage(side, dest, *, combatfx_jar=None):
     rows = inventory(side)
     v051.stage(side, dest, gate=GATE)
     for m in read_json(LOCK)["mods"]:
@@ -116,6 +117,10 @@ def stage(side, dest):
     compat(dest, dest / "mods" / redux["filename"])
     if side == "client":
         v06_templates.stage(dest)
+    if combatfx_jar is not None:
+        import combatfx
+        artifact = combatfx.install(combatfx_jar, dest)
+        rows[artifact.name] = (combatfx.digest(artifact), artifact.stat().st_size)
     report = v05.verify_folder(side, dest / "mods", rows=rows)
     report["loot"] = read_json(dest / "verification.json")["loot"]
     v05.dump(dest / "verification.json", report)
@@ -127,9 +132,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("side", choices=["client", "server", "check"])
     parser.add_argument("--name")
+    parser.add_argument("--combat-fx", type=Path, help="Install the locally built and locked CombatFX JAR")
     args = parser.parse_args()
     if args.side == "check":
         for side in v051.TOTAL:
             print(side, len(inventory(side)))
     else:
-        stage(args.side, GATE / (args.name or args.side))
+        stage(args.side, GATE / (args.name or args.side), combatfx_jar=args.combat_fx)
