@@ -19,6 +19,17 @@ from pack import read_json
 
 
 class ClientStructures(unittest.TestCase):
+    def test_compass_names_match_quest_search_terms(self):
+        chapter = read_json(pack.ROOT / "alpha/config/ftbquests/quests/chapters/l04.snbt")
+        quest = next(quest for quest in chapter["quests"] if quest["id"] == "2040000000000401")
+        for mod, name, alias in (("naturescompass", "自然指南针", "自然罗盘"),
+                                 ("explorerscompass", "结构指南针", "结构罗盘")):
+            translations = read_json(pack.LANG / "assets" / mod / "lang/zh_cn.json")
+            label = translations[f"item.{mod}.{mod}"]
+            for term in (name, alias):
+                self.assertIn(term, label)
+                self.assertTrue(any(f"「{term}」" in line for line in quest["description"]))
+
     def test_archive_and_staging(self):
         sources = list(blueprints.ROOT.glob("wintertown_create/*.nbt"))
         sources += list(blueprints.ROOT.glob("wintertown_arch/*.nbt"))
