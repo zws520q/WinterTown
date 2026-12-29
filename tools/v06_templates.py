@@ -18,9 +18,10 @@ def files(root=ROOT):
     for folder, count, field, digest in (
         ("wintertown_create", 12, "sha512", hashlib.sha512),
         ("wintertown_arch", 10, "文件校验值（SHA256）", hashlib.sha256),
+        ("", 10, "sha512", hashlib.sha512),
     ):
         source = root / folder
-        manifest = source / "manifest.json"
+        manifest = source / ("manifest.json" if folder else "v075.json")
         safe(manifest)
         expected = json.loads(manifest.read_text("utf8"))
         actual = {p.name for p in source.iterdir() if p.suffix.casefold() == ".nbt"}

@@ -161,7 +161,7 @@ def verify(root, side, pins):
                     for translations in skills for value in translations.values()), "RPG language values")
         require(len(list((root/"resourcepacks/WinterTown-Boss-FX/assets/wintertown/sounds/fx").glob("*.ogg"))) == 25,
                 "Boss sounds")
-        require(len(list((root/"schematics").glob("*.nbt"))) == 22
+        require(len(list((root/"schematics").glob("*.nbt"))) == 32
                 and len(list((root/"schematics/wintertown_starter").glob("*.nbt"))) == 6, "Blueprints")
         options = dict(line.split(":",1) for line in (root/"options.txt").read_text(encoding="utf-8").splitlines() if ":" in line)
         require(options["lang"] == "zh_cn" and options["key_key.ftbquests.quests"] == "key.keyboard.k",
