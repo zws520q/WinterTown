@@ -81,10 +81,19 @@ def check_fx():
             print(f"U+{code:04X} {path.name} {im.width}x{im.height} {path.stat().st_size} B")
     assert len(glyphs) == 4
     for name in (event.removeprefix("fx.") for event in sounds):
-        assert sounds[f"fx.{name}"] == {"sounds": [f"wintertown:fx/{name}"]}
         path = assets / "sounds/fx" / f"{name}.ogg"
         assert path.name in credits
-        check_sound(path)
+        event = sounds[f"fx.{name}"]
+        if "subtitle" in event:
+            # The 0.3 short cues use peak and duration limits instead of integrated LUFS.
+            # Their per-cue thresholds and all original hashes are checked by test_v06_vfx.
+            assert set(event) == {"subtitle", "sounds"}
+            assert event["sounds"] == [f"wintertown:fx/{name}"]
+            assert event["subtitle"].startswith("subtitles.wintertown.")
+            assert path.is_file()
+        else:
+            assert event == {"sounds": [f"wintertown:fx/{name}"]}
+            check_sound(path)
     for scene in ("dark", "light"):
         with Image.open(DOC / "previews" / f"fx_{scene}.png") as im:
             assert im.size == (1280, 720) and im.mode == "RGB"

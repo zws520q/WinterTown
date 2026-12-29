@@ -25,3 +25,8 @@ Original material effects synthesized in `tools/v06_sound.py` for the shield upd
 ## CombatFX 0.3.0
 
 Ten original procedural mono cues by WinterTown, generated with tools/v06_sound.py --combat03. No sampled source audio.
+
+- `dodge_jade_a.ogg`, `dodge_jade_b.ogg`
+- `parry_iron_a.ogg`, `parry_iron_b.ogg`
+- `hit_lacquer_a.ogg`, `hit_lacquer_b.ogg`, `crit_crystal.ogg`
+- `victory_bell.ogg`, `peril_heart.ogg`, `peril_charge.ogg`
