@@ -1,0 +1,137 @@
+{
+  "boxes": {
+    "wt_daily_v1": {
+      "title": "日常丰收箱",
+      "rolls": 1,
+      "entries": [
+        ["minecraft:lantern", 6, 30],
+        ["minecraft:paper", 16, 25],
+        ["minecraft:leather", 6, 25],
+        ["numismatics:bevel", 1, 20]
+      ],
+      "coins": 8,
+      "quests": ["2010000000000701", "2020000000000401", "2030000000000201", "2040000000000401", "2050000000000001"]
+    },
+    "wt_expedition_v1": {
+      "title": "秘境精良箱",
+      "rolls": 2,
+      "entries": [
+        ["minecraft:arrow", 32, 30],
+        ["minecraft:experience_bottle", 12, 25],
+        ["minecraft:leather", 12, 25],
+        ["numismatics:sprocket", 1, 20]
+      ],
+      "coins": 24,
+      "quests": [
+        "101000000000000D", "102000000000000B", "1030000000000005", "104000000000000C", "1050000000000006", "1060000000000009",
+        "2010000000001001", "2020000000000E01", "2030000000000401", "2050000000000003",
+        "402000000000F004", "403000000000F004", "404000000000F004"
+      ]
+    },
+    "wt_curio_v1": {
+      "title": "珍稀饰品盲盒",
+      "rolls": 1,
+      "entries": [
+        ["artifacts:golden_hook", 1, 30],
+        ["artifacts:universal_attractor", 1, 30],
+        ["relics:arrow_quiver", 1, 25],
+        ["relics:holy_locket", 1, 15]
+      ],
+      "coins": 32,
+      "quests": ["2010000000001B01", "2020000000001A01", "2030000000000801", "2040000000000501", "2050000000000005"]
+    },
+    "wt_boss_v2": {
+      "title": "首领珍宝盒",
+      "rolls": 2,
+      "entries": [
+        ["minecraft:experience_bottle", 32, 60],
+        ["minecraft:arrow", 64, 40]
+      ]
+    }
+  },
+  "bosses": {
+    "3000000000000002": ["artifacts:lucky_scarf", 1],
+    "3000000000000003": ["eternal_starlight:warhammer_pendant", 2],
+    "3000000000000004": ["eternal_starlight:fungus_amulet", 3],
+    "3000000000000005": ["relics:ice_skates", 2],
+    "3000000000000006": ["artifacts:digging_claws", 1],
+    "3000000000000007": ["aether:shield_of_repulsion", 2],
+    "3000000000000008": ["aether:phoenix_gloves", 3],
+    "300000000000000A": ["artifacts:night_vision_goggles", 2],
+    "300000000000000B": ["artifacts:running_shoes", 1],
+    "300000000000000C": ["artifacts:cross_necklace", 2],
+    "300000000000000D": ["artifacts:feral_claws", 2],
+    "300000000000000E": ["artifacts:obsidian_skull", 3],
+    "300000000000000F": ["artifacts:steadfast_spikes", 2],
+    "3000000000000010": ["artifacts:cloud_in_a_bottle", 3],
+    "3000000000000011": ["relics:wool_mitten", 2],
+    "3000000000000012": ["aether:ice_pendant", 3],
+    "3000000000000013": ["artifacts:crystal_heart", 4],
+    "3000000000000014": ["relics:enders_hand", 3],
+    "3000000000000015": ["ancient_aether:warrior_ring", 2],
+    "3000000000000016": ["deep_aether:skyjade_ring", 3],
+    "3000000000000017": ["lost_aether_content:phoenix_cape", 4],
+    "3000000000000020": ["artifacts:power_glove", 3],
+    "3000000000000021": ["relics:magma_walker", 3],
+    "3000000000000022": ["cataclysm:vitality_ankh", 3],
+    "3000000000000023": ["artifacts:shock_pendant", 3],
+    "3000000000000024": ["artifacts:fire_gauntlet", 4, "cataclysm:ignitium_ingot"],
+    "3000000000000025": ["relics:jellyfish_necklace", 4],
+    "3000000000000026": ["cataclysm:berserker_soul_amulet", 4, "cataclysm:cursium_ingot"],
+    "3000000000000027": ["artifacts:vampiric_glove", 4],
+    "3000000000000030": ["goety:amethyst_necklace", 2],
+    "3000000000000031": ["goety:wayfarers_belt", 2],
+    "3000000000000032": ["goety:ring_of_the_forge", 4],
+    "3000000000000033": ["goety:thrash_glove", 3],
+    "3000000000000034": ["goety:star_amulet", 4]
+  },
+  "exploration": {
+    "low": {
+      "chance": 0.24,
+      "targets": [
+        "betterdungeons:skeleton_dungeon/chests/common",
+        "betterdungeons:zombie_dungeon/chests/common",
+        "betterdeserttemples:chests/storage",
+        "betterdeserttemples:chests/library"
+      ],
+      "entries": [
+        ["majruszsaccessories:metal_lure", 30],
+        ["majruszsaccessories:tool_scraps", 30],
+        ["artifacts:snorkel", 25],
+        ["artifacts:anglers_hat", 15]
+      ]
+    },
+    "mid": {
+      "chance": 0.4,
+      "targets": [
+        "betterdungeons:zombie_dungeon/chests/special",
+        "betterdungeons:skeleton_dungeon/chests/middle",
+        "betterjungletemples:chests/treasure",
+        "betterstrongholds:chests/grand_library",
+        "undergarden:chests/catacombs"
+      ],
+      "entries": [
+        ["artifacts:flippers", 30],
+        ["relics:hunter_belt", 30],
+        ["artifacts:panic_necklace", 25],
+        ["relics:leather_belt", 15]
+      ]
+    },
+    "high": {
+      "chance": 0.6,
+      "targets": [
+        "betterstrongholds:chests/treasure",
+        "betterfortresses:chests/keep",
+        "betterdeserttemples:chests/pharaoh_hidden",
+        "cataclysm:chests/acropolis_treasure",
+        "goety:chests/dark_manor_treasure"
+      ],
+      "entries": [
+        ["artifacts:flame_pendant", 30],
+        ["relics:rage_glove", 30],
+        ["artifacts:thorn_pendant", 25],
+        ["relics:reflection_necklace", 15]
+      ]
+    }
+  }
+}
