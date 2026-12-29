@@ -65,7 +65,10 @@ def build(jdk, libraries, client, mods, out):
     for folder in (classes, SOURCE / "resources"):
         for path in folder.rglob("*"):
             if path.is_file():
-                entries[path.relative_to(folder).as_posix()] = path.read_bytes()
+                data = path.read_bytes()
+                if path.suffix in {".json", ".toml", ".mcmeta"}:
+                    data = data.replace(b"\r\n", b"\n")
+                entries[path.relative_to(folder).as_posix()] = data
     product = out / JAR
     with zipfile.ZipFile(product, "x") as archive:
         for name, data in sorted(entries.items()):
