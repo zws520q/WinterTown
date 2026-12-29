@@ -21,3 +21,7 @@ Original material effects synthesized in `tools/v06_sound.py` for the shield upd
 - `shield_slag.ogg` and `shield_slag_end.ogg` (Ignis slag and shield-loss confirmation).
 - `guard_gust.ogg`, `guard_staff.ogg`, `guard_helmet.ogg`, and `guard_hydra.ogg`
   (air impact, breaking wood, armor fragments, and hydra impact).
+
+## CombatFX 0.3.0
+
+Ten original procedural mono cues by WinterTown, generated with tools/v06_sound.py --combat03. No sampled source audio.

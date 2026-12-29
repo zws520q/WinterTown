@@ -15,7 +15,7 @@ import numpy as np
 from extract_catalog import registry
 from v06_vfx import DATA, NS, BOSSES, PALETTE, GATES, Pack, BUDGET, AETHER
 from v06_shield import BOSSES as SHIELD_BOSSES
-from v06_sound import ASSETS, BREAK_CUES, CUES, RATE
+from v06_sound import ASSETS, BREAK_CUES, COMBAT_CUES, CUES, RATE
 
 LAB = Path.home() / "WinterTownLab/v06-gate"
 CLIENT = Path(os.getenv("WT_VFX_CLIENT", LAB / "client"))
@@ -350,7 +350,10 @@ class Vfx(unittest.TestCase):
         self.assertEqual(hashlib.sha256(b"".join(p.read_bytes() for p in old)).hexdigest(),
                          "3d7cd107693ebbc94ecab9ea02f528be7fd18b861c0586a15c582af500439aac")
         events = read(ASSETS/"sounds.json")
-        self.assertEqual(events, {"fx."+s: {"sounds": ["wintertown:fx/"+s]} for s in [*LEGACY, *CUES, *BREAK_CUES]})
+        expected = {"fx."+s: {"sounds": ["wintertown:fx/"+s]} for s in [*LEGACY, *CUES, *BREAK_CUES]}
+        expected.update({"fx."+s: {"subtitle": "subtitles.wintertown."+cue[4],
+                                   "sounds": ["wintertown:fx/"+s]} for s, cue in COMBAT_CUES.items()})
+        self.assertEqual(events, expected)
         for name in CUES:
             path = ASSETS/f"sounds/fx/{name}.ogg"
             self.assertTrue(10240 <= path.stat().st_size <= 35000)
@@ -361,10 +364,30 @@ class Vfx(unittest.TestCase):
             self.assertTrue(len(samples) > 44100 and .05 < abs(samples).max() < 1, name)
 
 
+    def test_combat_audio(self):
+        baseline = read(ASSETS.parents[4] / "tools/v070_audio_baseline.json")
+        self.assertEqual(len(baseline), 25)
+        files = {p.name: p for p in (ASSETS / "sounds/fx").glob("*.ogg")}
+        self.assertEqual(files.keys(), baseline.keys() | {name + ".ogg" for name in COMBAT_CUES})
+        for name, digest in baseline.items():
+            self.assertEqual(hashlib.sha256(files[name].read_bytes()).hexdigest(), digest, name)
+        for name, (duration, _, _, ceiling, _) in COMBAT_CUES.items():
+            path = files[name + ".ogg"]
+            info = json.loads(subprocess.check_output([
+                "ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_name,channels,sample_rate",
+                "-of", "json", str(path)]))
+            self.assertEqual(info["streams"], [dict(codec_name="vorbis", channels=1, sample_rate=str(RATE))])
+            self.assertAlmostEqual(float(info["format"]["duration"]), duration, delta=.005)
+            pcm = subprocess.check_output(["ffmpeg", "-loglevel", "error", "-xerror", "-i", str(path),
+                                           "-ar", str(4*RATE), "-f", "f32le", "-"])
+            peak = 20*np.log10(abs(np.frombuffer(pcm, "<f4")).max())
+            self.assertLessEqual(peak, ceiling, name)
+            self.assertGreaterEqual(peak, ceiling - 1.5, name)
+
     def test_shield_audio(self):
         # Includes all 17 prior cues plus the legacy font and its textures.
         old = sorted(p for p in ASSETS.rglob("*") if p.is_file()
-                     and p.name != "sounds.json" and p.stem not in BREAK_CUES)
+                     and p.name != "sounds.json" and p.stem not in BREAK_CUES and p.stem not in COMBAT_CUES)
         self.assertEqual(len([p for p in old if p.suffix == ".ogg"]), 17)
         self.assertEqual(hashlib.sha256(b"".join(p.read_bytes() for p in old)).hexdigest(),
                          "0f34974735d9f99378903dfb60e0a3ad5fd146f799894508a574f8e524eb07e8")

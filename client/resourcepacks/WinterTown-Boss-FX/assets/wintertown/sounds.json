@@ -123,5 +123,65 @@
     "sounds": [
       "wintertown:fx/guard_hydra"
     ]
+  },
+  "fx.dodge_jade_a": {
+    "subtitle": "subtitles.wintertown.dodge",
+    "sounds": [
+      "wintertown:fx/dodge_jade_a"
+    ]
+  },
+  "fx.dodge_jade_b": {
+    "subtitle": "subtitles.wintertown.dodge",
+    "sounds": [
+      "wintertown:fx/dodge_jade_b"
+    ]
+  },
+  "fx.parry_iron_a": {
+    "subtitle": "subtitles.wintertown.parry",
+    "sounds": [
+      "wintertown:fx/parry_iron_a"
+    ]
+  },
+  "fx.parry_iron_b": {
+    "subtitle": "subtitles.wintertown.parry",
+    "sounds": [
+      "wintertown:fx/parry_iron_b"
+    ]
+  },
+  "fx.hit_lacquer_a": {
+    "subtitle": "subtitles.wintertown.hit",
+    "sounds": [
+      "wintertown:fx/hit_lacquer_a"
+    ]
+  },
+  "fx.hit_lacquer_b": {
+    "subtitle": "subtitles.wintertown.hit",
+    "sounds": [
+      "wintertown:fx/hit_lacquer_b"
+    ]
+  },
+  "fx.crit_crystal": {
+    "subtitle": "subtitles.wintertown.crit",
+    "sounds": [
+      "wintertown:fx/crit_crystal"
+    ]
+  },
+  "fx.victory_bell": {
+    "subtitle": "subtitles.wintertown.victory",
+    "sounds": [
+      "wintertown:fx/victory_bell"
+    ]
+  },
+  "fx.peril_heart": {
+    "subtitle": "subtitles.wintertown.peril",
+    "sounds": [
+      "wintertown:fx/peril_heart"
+    ]
+  },
+  "fx.peril_charge": {
+    "subtitle": "subtitles.wintertown.charge",
+    "sounds": [
+      "wintertown:fx/peril_charge"
+    ]
   }
 }
