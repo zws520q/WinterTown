@@ -1,0 +1,14 @@
+{
+  "combatfx.rescue": "✚ 正在救援队友 %s%%",
+  "combatfx.rescued": "✚ 救援成功",
+  "combatfx.lich_chip": "护盾碎裂 · 剩余 %s 层",
+  "combatfx.lich_break": "巫妖护盾全破",
+  "combatfx.ignis": "焰魔护盾破裂",
+  "combatfx.whale": "天鲸王眩晕",
+  "combatfx.minister": "灾厄教父断杖",
+  "combatfx.guardian": "末影守卫破甲",
+  "combatfx.hydra": "九头蛇断头",
+  "combatfx.shake": "镜头震动强度 · %s%%",
+  "combatfx.muted": "破盾提示已关闭",
+  "combatfx.unmuted": "破盾提示已开启"
+}
