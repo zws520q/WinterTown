@@ -1,5 +1,6 @@
 scoreboard players add #ritual wt_seen 1
 title @a[distance=..48,tag=!wt_quiet] times 2 12 4
+scoreboard players set @a[distance=..48,tag=!wt_quiet] wb_hud 100
 title @a[distance=..48,tag=!wt_quiet] title {"font": "wintertown:fx", "text": "\ue001"}
 playsound wintertown:fx.warn master @a[distance=..48,tag=!wt_mute] ~ ~ ~ 1 1 0.65
 particle witch ~3.000 ~0.2 ~0.000 0 0 0 0 1 normal @a[distance=..48,tag=!wt_quiet]

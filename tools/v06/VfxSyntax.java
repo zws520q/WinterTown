@@ -43,7 +43,7 @@ public final class VfxSyntax {
                 for (String line : Files.readAllLines(path)) {
                     // Substitute registry arguments only. Mod entity IDs are checked separately.
                     lines.add(line.replace("eternal_starlight:energy_block", "minecraft:redstone_lamp")
-                            .replaceAll("(type=!?)(?:twilightforest|goety|cataclysm|undergarden|aether|eternal_starlight):[a-z_]+",
+                            .replaceAll("(type=!?)(?:twilightforest|goety|cataclysm|undergarden|aether|lost_aether_content|eternal_starlight):[a-z_]+",
                                     "$1minecraft:pig")
                             .replace("twilightforest:violet_force_field", "minecraft:stone")
                             .replace("lootr:lootr_chest", "minecraft:chest"));

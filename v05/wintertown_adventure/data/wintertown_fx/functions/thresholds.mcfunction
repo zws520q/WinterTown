@@ -11,5 +11,5 @@ scoreboard players operation #line wf_math *= #8 wf_math
 scoreboard players operation #loss wf_math = @s wf_prev
 scoreboard players operation #loss wf_math -= @s wf_hp
 scoreboard players operation #loss wf_math *= #100 wf_math
-execute if score @s wf_prev matches 1..21474836 unless score @s wf_cd matches 1.. if score #loss wf_math >= #line wf_math run function wintertown_fx:hit
+execute if score @s wf_prev matches 1..21474836 unless score @s wf_cd matches 1.. if score #loss wf_math >= #line wf_math unless score @s wb_hit = #now wf_time run function wintertown_fx:hit
 scoreboard players operation @s wf_prev = @s wf_hp

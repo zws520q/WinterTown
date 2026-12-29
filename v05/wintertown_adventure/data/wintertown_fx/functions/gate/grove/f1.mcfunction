@@ -1,3 +1,4 @@
+scoreboard players set @s[tag=!wt_quiet] wb_hud 34
 title @s[tag=!wt_quiet] times 2 24 6
 title @s[tag=!wt_quiet] subtitle {"text": "\u8424\u706b\u5f15\u8def\uff0c\u6797\u6d77\u542c\u661f", "color": "#35e4a6"}
 title @s[tag=!wt_quiet] title {"text": "\u66ae\u8272\u68ee\u6797", "color": "#35e4a6"}

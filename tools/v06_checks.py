@@ -20,7 +20,8 @@ def checks(out, lab):
             # Vanilla Brigadier, installed mod classes and level.dat require the isolated lab.
             name += "_portable"
             args += ["Vfx.test_" + test for test in ("compiler_and_hooks", "sky_dispatch",
-                     "commands_and_call_graph", "budgets", "lifetimes_and_phases", "audio_and_legacy_hashes")]
+                     "commands_and_call_graph", "budgets", "lifetimes_and_phases", "audio_and_legacy_hashes",
+                     "shield_dispatch", "shield_transitions", "shield_budgets", "shield_audio")]
         yield name, [f"tools/test_{suite}.py", *args]
     for name in ("pack", "v05", "v051", "v06"):
         yield name, [f"tools/{name}.py", "check"]

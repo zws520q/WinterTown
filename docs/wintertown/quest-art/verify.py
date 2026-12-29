@@ -47,7 +47,9 @@ def check_sound(path):
         "-af", "ebur128=peak=true:framelog=verbose", "-f", "f32le", "-",
     ], capture_output=True, check=True)
     pcm = np.frombuffer(decode.stdout, dtype="<f4")
-    assert abs(len(pcm) / 44100 - duration) < .01 and np.isfinite(pcm).all(), path
+    # Short Vorbis clips can retain a final half-block after the declared granule.
+    tolerance = 1024 if duration < 1 else 441
+    assert abs(len(pcm) - round(duration * 44100)) <= tolerance and np.isfinite(pcm).all(), path
     report = decode.stderr.decode(errors="replace").rsplit("Summary:", 1)[-1]
     loudness = float(re.search(r"I:\s+([-\d.]+) LUFS", report)[1])
     peak = float(re.search(r"Peak:\s+([-\d.]+) dBFS", report)[1])

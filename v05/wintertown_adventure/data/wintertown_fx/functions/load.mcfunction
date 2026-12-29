@@ -16,6 +16,21 @@ scoreboard objectives add wf_math dummy
 scoreboard objectives add wf_id dummy
 scoreboard objectives add wf_stamp dummy
 scoreboard objectives add wf_age dummy
+scoreboard objectives add wb_tick dummy
+scoreboard objectives add wb_hp dummy
+scoreboard objectives add wb_now dummy
+scoreboard objectives add wb_old dummy
+scoreboard objectives add wb_ok dummy
+scoreboard objectives add wb_aux dummy
+scoreboard objectives add wb_prev_aux dummy
+scoreboard objectives add wb_valid dummy
+scoreboard objectives add wb_tail dummy
+scoreboard objectives add wb_hit dummy
+scoreboard objectives add wb_notice dummy
+scoreboard objectives add wb_hud dummy
+scoreboard players reset * wb_tick
+scoreboard players reset * wb_hit
+scoreboard players reset * wb_notice
 scoreboard players set #8 wf_math 8
 scoreboard players set #33 wf_math 33
 scoreboard players set #66 wf_math 66

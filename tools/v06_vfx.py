@@ -4,6 +4,8 @@ import json
 from math import cos, sin, sqrt, tau
 from pathlib import Path
 
+from v06_shield import OBJECTIVES as SHIELD_OBJECTIVES, compile_break, reserve_hud
+
 DATA = Path(__file__).resolve().parents[1] / "v05/wintertown_adventure/data"
 NS = "wintertown_fx"
 # Primary, highlight, accent particle, entrance voice
@@ -217,7 +219,7 @@ def title(main, sub, color, local=False):
     data = {"text": main, "color": "#"+color}
     if main in ("\ue001", "\ue003"):
         data["font"] = "wintertown:fx"
-    return [f"title {target} times 2 24 6",
+    return [reserve_hud(target, 34), f"title {target} times 2 24 6",
             f"title {target} subtitle " + json.dumps({"text": sub, "color": "#"+color}),
             f"title {target} title " + json.dumps(data)]
 
@@ -424,7 +426,7 @@ class Pack:
                 P+"operation #loss wf_math = @s wf_prev", P+"operation #loss wf_math -= @s wf_hp",
                 P+"operation #loss wf_math *= #100 wf_math",
                 "execute if score @s wf_prev matches 1..21474836 unless score @s wf_cd matches 1.. "
-                "if score #loss wf_math >= #line wf_math run "+F+"hit",
+                "if score #loss wf_math >= #line wf_math unless score @s wb_hit = #now wf_time run "+F+"hit",
                 P+"operation @s wf_prev = @s wf_hp")
         self.fn("high", "tag @s add wf_66", F+"phase")
         self.fn("low", "tag @s add wf_33", P+"set @s wf_queue 1",
@@ -436,6 +438,7 @@ class Pack:
         self.roster()
         self.anchors()
         self.combat()
+        compile_break(self, dust, spark, polar, relative)
         for idx, s in enumerate(PALETTE, 1):
             self.style(s, idx)
         for idx, s in enumerate(GATES, 1):
@@ -443,6 +446,8 @@ class Pack:
         objectives = ("time dim entry budget seen style kind intro wave queue cd hp max prev "
                       "math id stamp age").split()
         self.fn("load", *(f"scoreboard objectives add wf_{k} dummy" for k in objectives),
+                *(f"scoreboard objectives add wb_{k} dummy" for k in SHIELD_OBJECTIVES),
+                P+"reset * wb_tick", P+"reset * wb_hit", P+"reset * wb_notice",
                 *(P+f"set #{k} wf_math {k}" for k in (8, 33, 66, 100)))
         self.fn("tick",
                 P+"operation #last wf_time = #now wf_time",
@@ -452,11 +457,15 @@ class Pack:
                 "execute if score #beat wf_time matches 0 run "+P+"add #arc wf_time 1",
                 "execute if score #arc wf_time matches 3.. run "+P+"set #arc wf_time 0",
                 P+f"set @a[tag=!wt_quiet] wf_budget {BUDGET}",
+                P+"add @a wb_hud 0", P+"remove @a[scores={wb_hud=1..}] wb_hud 1",
+                "execute as @a[tag=!wt_mute,gamemode=!spectator] at @s "
+                "unless dimension eternal_starlight:starlight "
+                "as @e[type=#wintertown_fx:shield_bosses,distance=..48] at @s run "+F+"break/visit",
                 *(f"execute as @a[scores={{wf_dim={i}}}] at @s run {F}gate/{s}/check"
                   for i, s in enumerate(GATES, 1)),
                 *("execute as @a[tag=!wt_mute,gamemode=!spectator] at @s unless dimension eternal_starlight:starlight "
                   f"as @e[type={kind},distance=..48] at @s run "+F+"visit" for kind in (TRACK, CROWN)),
-                F+"cleanup")
+                F+"cleanup", F+"break/hud")
         return self.files
 
 

@@ -1,0 +1,11 @@
+scoreboard players remove @s wf_budget 20
+particle minecraft:poof ^-0.9 ^2.65 ^2.4 .15 .22 .18 0.08 2 normal @s[tag=!wt_quiet]
+particle minecraft:poof ^-0.45 ^2.65 ^2.9 .15 .22 .18 0.08 2 normal @s[tag=!wt_quiet]
+particle minecraft:poof ^0 ^2.65 ^3.4 .15 .22 .18 0.08 2 normal @s[tag=!wt_quiet]
+particle minecraft:poof ^0.45 ^2.65 ^2.9 .15 .22 .18 0.08 2 normal @s[tag=!wt_quiet]
+particle minecraft:poof ^0.9 ^2.65 ^2.4 .15 .22 .18 0.08 2 normal @s[tag=!wt_quiet]
+particle minecraft:smoke ^-1.1 ^2.35 ^2.8 .2 .17 .2 0.06 2 normal @s[tag=!wt_quiet]
+particle minecraft:smoke ^-0.55 ^2.35 ^3.5 .2 .17 .2 0.06 2 normal @s[tag=!wt_quiet]
+particle minecraft:smoke ^0 ^2.35 ^3.9 .2 .17 .2 0.06 2 normal @s[tag=!wt_quiet]
+particle minecraft:smoke ^0.55 ^2.35 ^3.5 .2 .17 .2 0.06 2 normal @s[tag=!wt_quiet]
+particle minecraft:smoke ^1.1 ^2.35 ^2.8 .2 .17 .2 0.06 2 normal @s[tag=!wt_quiet]
