@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import operator
 import re
 import subprocess
 import tempfile
@@ -13,7 +14,8 @@ import numpy as np
 
 from extract_catalog import registry
 from v06_vfx import DATA, NS, BOSSES, PALETTE, GATES, Pack, BUDGET, AETHER
-from v06_sound import ASSETS, CUES
+from v06_shield import BOSSES as SHIELD_BOSSES
+from v06_sound import ASSETS, BREAK_CUES, CUES, RATE
 
 LAB = Path.home() / "WinterTownLab/v06-gate"
 CLIENT = Path(os.getenv("WT_VFX_CLIENT", LAB / "client"))
@@ -119,7 +121,8 @@ class Vfx(unittest.TestCase):
         self.assertEqual(tracked.count(AETHER), 1)
         self.assertFalse(set(sky) & set(tracked))
         self.assertIn("type=#wintertown_fx:tracked_bosses", fn("tick"))
-        self.assertEqual(sum(k.startswith(NS + ":") for k in FUNCTIONS), 291)
+        self.assertEqual(sum(k.startswith(NS + ":") and ":break/" not in k
+                             and ":draw/break/" not in k for k in FUNCTIONS), 291)
         slay = read(NEW / "advancements/slay/sky.json")
         self.assertEqual(slay["criteria"]["kill"]["conditions"]["entity"], {"type": AETHER})
         self.assertEqual(slay["rewards"]["function"], NS + ":slay/sky")
@@ -324,7 +327,8 @@ class Vfx(unittest.TestCase):
         self.assertIn("summon minecraft:marker run function wintertown_fx:pin", fn("follow"))
         self.assertIn("tag @s add wf_pin", fn("pin"))
         self.assertIn("tag @s remove wf_pin\ntag @s add wf_burst", fn("finish"))
-        self.assertTrue(fn("tick").endswith("function wintertown_fx:cleanup\n"))
+        self.assertTrue(fn("tick").endswith("function wintertown_fx:cleanup\n"
+                                            "function wintertown_fx:break/hud\n"))
         self.assertIn("wf_pin] unless score @s wf_stamp = #now wf_time run kill @s", fn("cleanup"))
         self.assertIn("wf_burst] at @s run function wintertown_fx:age", fn("cleanup"))
         self.assertIn("unless score @s wf_age matches 0..15 run kill @s", fn("age"))
@@ -346,7 +350,7 @@ class Vfx(unittest.TestCase):
         self.assertEqual(hashlib.sha256(b"".join(p.read_bytes() for p in old)).hexdigest(),
                          "3d7cd107693ebbc94ecab9ea02f528be7fd18b861c0586a15c582af500439aac")
         events = read(ASSETS/"sounds.json")
-        self.assertEqual(events, {"fx."+s: {"sounds": ["wintertown:fx/"+s]} for s in [*LEGACY, *CUES]})
+        self.assertEqual(events, {"fx."+s: {"sounds": ["wintertown:fx/"+s]} for s in [*LEGACY, *CUES, *BREAK_CUES]})
         for name in CUES:
             path = ASSETS/f"sounds/fx/{name}.ogg"
             self.assertTrue(10240 <= path.stat().st_size <= 35000)
@@ -355,6 +359,123 @@ class Vfx(unittest.TestCase):
                                            "-f", "f32le", "-"])
             samples = np.frombuffer(pcm, "<f4")
             self.assertTrue(len(samples) > 44100 and .05 < abs(samples).max() < 1, name)
+
+
+    def test_shield_audio(self):
+        # Includes all 17 prior cues plus the legacy font and its textures.
+        old = sorted(p for p in ASSETS.rglob("*") if p.is_file()
+                     and p.name != "sounds.json" and p.stem not in BREAK_CUES)
+        self.assertEqual(len([p for p in old if p.suffix == ".ogg"]), 17)
+        self.assertEqual(hashlib.sha256(b"".join(p.read_bytes() for p in old)).hexdigest(),
+                         "0f34974735d9f99378903dfb60e0a3ad5fd146f799894508a574f8e524eb07e8")
+        rendered = set()
+        for name, (duration, *_) in BREAK_CUES.items():
+            path = ASSETS / f"sounds/fx/{name}.ogg"
+            self.assertTrue(path.read_bytes().startswith(b"OggS"))
+            info = json.loads(subprocess.check_output([
+                "ffprobe", "-v", "error", "-show_entries",
+                "format=duration:stream=codec_name,channels,sample_rate", "-of", "json", str(path)]))
+            self.assertEqual(info["streams"], [dict(codec_name="vorbis", channels=1, sample_rate=str(RATE))])
+            self.assertAlmostEqual(float(info["format"]["duration"]), duration, delta=.01)
+            pcm = subprocess.check_output(["ffmpeg", "-loglevel", "error", "-xerror", "-i", str(path),
+                                           "-f", "f32le", "-"])
+            samples = np.frombuffer(pcm, "<f4")
+            self.assertTrue(np.isfinite(samples).all())
+            self.assertTrue(.05 < abs(samples).max() < .92, name)
+            rendered.add(hashlib.sha256(pcm).hexdigest())
+        self.assertEqual(len(rendered), len(BREAK_CUES))
+
+    def test_shield_dispatch(self):
+        tick = fn("tick")
+        poll = next(l for l in tick.splitlines() if "function wintertown_fx:break/visit" in l)
+        self.assertIn("unless dimension eternal_starlight:starlight", poll)
+        self.assertIn("tag=!wt_mute,gamemode=!spectator", poll)
+        self.assertLess(tick.index("break/visit"), tick.index("run function wintertown_fx:visit"))
+        self.assertIn("nbt=!{ShadowClone:0b}", fn("break/visit"))
+        self.assertIn("unless score @s wb_tick = #now wf_time", fn("break/visit"))
+        self.assertIn("#last wf_time run function wintertown_fx:break/invalidate", fn("break/watch"))
+        self.assertIn("reset * wb_tick", fn("load"))
+        self.assertIn("unless score @s wb_hp matches 1..", fn("break/watch"))
+        self.assertIn("reset @s wb_prev_aux", fn("break/invalidate"))
+        self.assertIn("set @s wb_tail 0", fn("break/invalidate"))
+        self.assertIn("unless score @s wb_hit = #now wf_time", fn("thresholds"))
+        self.assertCountEqual(read(NEW/"tags/entity_types/shield_bosses.json")["values"],
+                              [entity for _, entity, _, _ in SHIELD_BOSSES])
+        for boss, entity, field, bounds in SHIELD_BOSSES:
+            self.assertIn(f"type={entity}] run function wintertown_fx:break/{boss}/sample", fn("break/watch"))
+            sample = fn(f"break/{boss}/sample")
+            self.assertIn(f"data get entity @s {field} 1", sample)
+            self.assertIn(f"if score @s wb_ok matches 1 if score @s wb_now matches {bounds}", sample)
+            self.assertIn("if score @s wb_valid matches 0 run function wintertown_fx:break/invalidate", sample)
+        self.assertIn("data get entity @s Is_Shield_Break 1", fn("break/ignis/sample"))
+        self.assertLess(tick.index("wintertown_fx:cleanup"), tick.index("wintertown_fx:break/hud"))
+        self.assertIn("tag=!wt_quiet,scores={wb_notice=1,wb_hud=0}", fn("break/hud"))
+        self.assertIn("wb_hud 34", fn("orbit/phase"))
+        for body in FUNCTIONS.values():
+            for line in body.splitlines():
+                if " run data " in line and "wb_" in line:
+                    self.assertIn(" run data get ", line)
+
+    def test_shield_transitions(self):
+        def dispatched(boss, old, now, prev_aux=None, aux=None):
+            scores = {"old": old, "now": now, "prev_aux": prev_aux, "aux": aux}
+            result = []
+            for command in fn(f"break/{boss}/update").splitlines():
+                if not command.startswith("execute ") or "run function wintertown_fx:break/" not in command:
+                    continue
+                conditions, event = command.split(" run function wintertown_fx:break/")
+                if event == "lich/tail":
+                    continue
+                matched = []
+                for field, op, value in re.findall(r"if score @s wb_(\w+) (matches|[<>]) ((?:@s wb_\w+)|[\d.]+)",
+                                                   conditions):
+                    score = scores[field]
+                    if op == "matches":
+                        low, separator, high = value.partition("..")
+                        matched.append(score is not None and int(low) <= score and
+                                       (not separator and score == int(low)
+                                        or separator and (not high or score <= int(high))))
+                    else:
+                        other = scores[value.removeprefix("@s wb_")]
+                        compare = operator.lt if op == "<" else operator.gt
+                        matched.append(score is not None and other is not None and compare(score, other))
+                self.assertEqual(len(matched), conditions.count("if score"), command)
+                if all(matched):
+                    result.append(event)
+            return result
+
+        def expect(boss, old, now, event=None, *, previous_flag=None, flag=None):
+            self.assertEqual(dispatched(boss, old, now, previous_flag, flag),
+                             [f"{boss}/{event}"] if event else [], (boss, old, now, previous_flag, flag))
+
+        for layer in range(6, 1, -1):
+            expect("lich", layer, layer-1, "chip")
+        for old, now, event in ((1, 0, "final"), (4, 2, "chip"), (2, 0, "final"),
+                                (None, 4, None), (2, 6, None), (0, 0, None)):
+            expect("lich", old, now, event)
+        for old, now in ((0, 1), (1, 2), (2, 3)):
+            expect("ignis", old, now, "chip", previous_flag=0, flag=0)
+        expect("ignis", 0, 3, "down", previous_flag=0, flag=1)
+        expect("ignis", 3, 3, "down", previous_flag=0, flag=1)
+        expect("ignis", 1, 2, previous_flag=None, flag=0)
+        expect("ignis", 3, 3, previous_flag=1, flag=1)
+        for boss, old, now in (("whale", 0, 60), ("staff", 1, 0), ("helmet", 0, 1), ("hydra", 5, 3)):
+            expect(boss, old, now, "react")
+            expect(boss, now, now)
+            expect(boss, None, now)
+            expect(boss, now, old)
+
+    def test_shield_budgets(self):
+        def cost(path):
+            return sum(particles(line)[1] for line in fn(f"draw/break/{path}").splitlines()
+                       if line.startswith("particle "))
+
+        for layer in range(1, 6):
+            self.assertLessEqual(cost(f"lich/chip{layer}") + cost("lich/extra"), 24)
+        self.assertLessEqual(cost("lich/final") + cost("lich/final_extra"), 48)
+        self.assertLessEqual(max(cost("lich/rings"), cost("lich/embers")), 32)
+        for effect in ("ignis/chip", "ignis/full_crack", "whale", "staff", "helmet", "hydra"):
+            self.assertLessEqual(cost(effect), 24)
 
 
 if __name__ == "__main__":

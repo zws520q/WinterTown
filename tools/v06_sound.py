@@ -2,6 +2,7 @@
 import argparse
 import json
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -52,22 +53,62 @@ def design(name):
     return y.astype("<f4").tobytes()
 
 
+# Duration, body frequency, body decay, material frequency, scatter, impact.
+BREAK_CUES = {
+    "shield_glass": (.51, 620, .057, 3100, .58, .16),
+    "shield_collapse": (.88, 57, .164, 2600, .71, .79),
+    "shield_slag": (.60, 148, .097, 973, .36, .53),
+    "shield_slag_end": (.49, 113, .112, 691, .19, .43),
+    "guard_gust": (.76, 66, .158, 370, .33, .68),
+    "guard_staff": (.54, 215, .059, 827, .68, .39),
+    "guard_helmet": (.68, 174, .103, 1510, .55, .51),
+    "guard_hydra": (.65, 83, .098, 541, .48, .69),
+}
+
+
+def break_design(name):
+    duration, frequency, decay, material, scatter, impact = BREAK_CUES[name]
+    t = np.arange(round(RATE * duration)) / RATE
+    rng = np.random.default_rng(sum(name.encode()))
+    noise = rng.normal(size=t.size)
+    air = np.convolve(noise, np.hanning(35)/17, mode="same")
+    attack = -np.expm1(-t/.006)
+    sweep = t + decay*.45*(-np.expm1(-t/(decay*.45)))
+    body = (np.sin(2*np.pi*frequency*sweep) + .30*np.sin(2*np.pi*2.07*frequency*sweep))
+    y = attack * np.exp(-t/decay) * (impact*body + .75*scatter*air)
+    for index, onset in enumerate((.008, .034, .066, .105, .153, .218)):
+        age = np.maximum(t-onset, 0)
+        envelope = -np.expm1(-age/.004)*np.exp(-age/(decay*.60))
+        tone = np.sin(2*np.pi*material*(1+.17*index)*age)
+        texture = air if material < 600 else (noise-air)*.32
+        y += scatter/(1+index*.36)*envelope*(.72*tone+.45*texture)
+    y = np.tanh(1.9*y) * np.minimum(1, (t[-1]-t)/.042)
+    # Pad the analysis only. Sub-400-ms hits still need an integrated LUFS value.
+    report = subprocess.run(["ffmpeg", "-hide_banner", "-f", "f32le", "-ar", str(RATE),
+                             "-ac", "1", "-i", "-", "-af", "apad=pad_dur=0.4,ebur128=peak=true",
+                             "-f", "null", "-"], input=y.astype("<f4").tobytes(),
+                            stderr=subprocess.PIPE, check=True).stderr.decode(errors="replace")
+    level = float(re.findall(r"I:\s+([-\d.]+) LUFS", report)[-1])
+    y *= min(.82 / abs(y).max(), 10**((-20.8-level)/20))
+    return y.astype("<f4").tobytes()
+
+
 def build(out):
+    # Old OGGs are canonical assets. The new encoder only owns the eight new keys.
     events = json.loads((ASSETS / "sounds.json").read_text("utf8"))
     folder = out / "sounds/fx"
     folder.mkdir(parents=True, exist_ok=True)
-    for name in CUES:
-        path = folder / (name + ".ogg")
-        for q in (5, 8, 10, 3):
-            ogg = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(RATE),
-                                  "-ac", "1", "-i", "-", "-c:a", "libvorbis", "-q:a", str(q),
-                                  "-fflags", "+bitexact", "-f", "ogg", "-"],
-                                 input=design(name), stdout=subprocess.PIPE, check=True).stdout
-            if 10240 <= len(ogg) <= 35000:
-                break
-        else:
-            raise ValueError((name, len(ogg)))
-        path.write_bytes(ogg)
+    if out.resolve() != ASSETS.resolve():
+        for key in events:
+            name = key.removeprefix("fx.")
+            if name not in BREAK_CUES:
+                shutil.copy2(ASSETS / "sounds/fx" / (name + ".ogg"), folder)
+    for name in BREAK_CUES:
+        ogg = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(RATE),
+                              "-ac", "1", "-i", "-", "-c:a", "libvorbis", "-q:a", "6",
+                              "-fflags", "+bitexact", "-f", "ogg", "-"],
+                             input=break_design(name), stdout=subprocess.PIPE, check=True).stdout
+        (folder / (name + ".ogg")).write_bytes(ogg)
         print(name, len(ogg))
         events["fx." + name] = {"sounds": ["wintertown:fx/" + name]}
     (out / "sounds.json").write_text(json.dumps(events, indent=2) + "\n", encoding="utf8")

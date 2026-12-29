@@ -83,5 +83,45 @@
     "sounds": [
       "wintertown:fx/zenith"
     ]
+  },
+  "fx.shield_glass": {
+    "sounds": [
+      "wintertown:fx/shield_glass"
+    ]
+  },
+  "fx.shield_collapse": {
+    "sounds": [
+      "wintertown:fx/shield_collapse"
+    ]
+  },
+  "fx.shield_slag": {
+    "sounds": [
+      "wintertown:fx/shield_slag"
+    ]
+  },
+  "fx.shield_slag_end": {
+    "sounds": [
+      "wintertown:fx/shield_slag_end"
+    ]
+  },
+  "fx.guard_gust": {
+    "sounds": [
+      "wintertown:fx/guard_gust"
+    ]
+  },
+  "fx.guard_staff": {
+    "sounds": [
+      "wintertown:fx/guard_staff"
+    ]
+  },
+  "fx.guard_helmet": {
+    "sounds": [
+      "wintertown:fx/guard_helmet"
+    ]
+  },
+  "fx.guard_hydra": {
+    "sounds": [
+      "wintertown:fx/guard_hydra"
+    ]
   }
 }

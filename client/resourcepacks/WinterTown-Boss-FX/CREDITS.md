@@ -13,3 +13,11 @@ WinterTown 项目原创。四张字形用自定笔画路径、变宽笔触、像
 资源路径均相对于 `assets/wintertown/`。本包只提供素材，触发、持续时间与个人开关由调用端控制。
 
 v0.6 由 tools/v06_sound.py 以振荡器、噪声包络和延时合成，无外部采样。入维使用 grove.ogg、grotto.ogg、halo.ogg、cinder.ogg、orbit.ogg。登场使用 horn.ogg、chime.ogg、hex.ogg，领域起音使用 veil.ogg，转阶段、重创、讨伐分别使用 surge.ogg、fracture.ogg、zenith.ogg。各事件名为 fx. 加文件主名。
+
+
+Original material effects synthesized in `tools/v06_sound.py` for the shield update.
+
+- `shield_glass.ogg` and `shield_collapse.ogg` (lich glass shards and collapse).
+- `shield_slag.ogg` and `shield_slag_end.ogg` (Ignis slag and shield-loss confirmation).
+- `guard_gust.ogg`, `guard_staff.ogg`, `guard_helmet.ogg`, and `guard_hydra.ogg`
+  (air impact, breaking wood, armor fragments, and hydra impact).
