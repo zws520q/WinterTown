@@ -1,0 +1,50 @@
+{
+  "inputs": {
+    "NEW_CHAPTERS_070.json": "f4e66a28c6bda99f382377d6c88185f555a01ed0f63fc98af6c15e3bd5d0ad7e",
+    "NEW_BLUEPRINTS_QUESTS.json": "aa5b0ec4b140f4798f0137f52050571ab0c54a5dc8c0bc8e4e2b33538e8a83e6",
+    "registry_v070.txt": "a58d12466af3219a38dc13e11e9f89d6295bc7076f4fcedc8f3ba0ac0980a4cb"
+  },
+  "registry_size": 15593,
+  "items": [
+    "artifacts:crystal_heart",
+    "blue_skies:alchemist_trophy",
+    "blue_skies:arachnarch_trophy",
+    "blue_skies:blue_journal",
+    "blue_skies:lunar_stonebrick",
+    "blue_skies:starlit_crusher_trophy",
+    "blue_skies:summoner_trophy",
+    "blue_skies:turquoise_stonebrick",
+    "blue_skies:ventium_ingot",
+    "blue_skies:zeal_lighter",
+    "contact:red_mailbox",
+    "create:stock_ticker",
+    "create:track_station",
+    "easyfarmersdelightcompat:cutter",
+    "eternal_starlight:pungency_stew",
+    "eternal_starlight:unrealium_ingot",
+    "explorerscompass:explorerscompass",
+    "ftbquests:lootcrate",
+    "minecraft:amethyst_shard",
+    "minecraft:anvil",
+    "minecraft:bell",
+    "minecraft:experience_bottle",
+    "minecraft:feather",
+    "minecraft:golden_apple",
+    "minecraft:nether_star",
+    "minecraft:obsidian",
+    "minecraft:phantom_membrane",
+    "minecraft:red_bed",
+    "minecraft:shield",
+    "minecraft:writable_book",
+    "rehooked:wood_hook",
+    "sliceanddice:slicer",
+    "spartanweaponry:handle",
+    "spartanweaponry:pole"
+  ],
+  "chapters": {
+    "a07": "bae7488c7fe6d7138b25dcc1459421dc6e92538cfdda6d42ab2277901cc1852f",
+    "l06": "8d1064b3834f563787dc7165d1e53e11dd3ddb1a2239d478a60cbcabf4c71119",
+    "l03": "62f3c201fd7100c312ad92f150415d2192efb0e2b1544aac14b8305e0581e345",
+    "l02": "347d9396e341d9841277662d9919fb18bbaa63ad4ca877402477dacf41d6f76e"
+  }
+}

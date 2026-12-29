@@ -1,0 +1,677 @@
+{
+  "id": "2030000000000000",
+  "filename": "l03",
+  "group": "7000000000000002",
+  "title": "生活三 · 建筑与储物",
+  "icon": "minecraft:lantern",
+  "order_index": 3,
+  "subtitle": [
+    "修路照明、大容量抽屉收纳、徒手搬箱、建造工具与室内家具。"
+  ],
+  "quests": [
+    {
+      "id": "2030000000000001",
+      "title": "1 · 铺设连接道路",
+      "subtitle": "填平落差连通主干道与住处，铺路不限材质",
+      "icon": "minecraft:oak_planks",
+      "x": -2.5,
+      "y": -1.5,
+      "description": [
+        "从镇口向住处铺设道路并填平坑洼或架设简易木桥。实际铺路可用任意石砖、木板或土径。",
+        "合成切石机可同时完成对应原版进度，获得 10 经验。"
+      ],
+      "tasks": [
+        {
+          "id": "2030000000000102",
+          "type": "item",
+          "item": "minecraft:oak_planks",
+          "consume_items": false
+        },
+        {
+          "id": "2030000000000103",
+          "type": "checkmark",
+          "title": "确认已铺设道路"
+        }
+      ]
+    },
+    {
+      "id": "2030000000000201",
+      "title": "2 · 道路与院落照明",
+      "subtitle": "沿路与墙角插火把或挂灯笼防止刷怪",
+      "icon": "minecraft:lantern",
+      "x": 0,
+      "y": -1.5,
+      "description": [
+        "沿道路、屋檐和庭院暗处间隔放置火把或灯笼，保持光照充足防止夜间刷怪。"
+      ],
+      "tasks": [
+        {
+          "id": "2030000000000202",
+          "type": "item",
+          "item": "minecraft:torch",
+          "consume_items": false
+        },
+        {
+          "id": "2030000000000203",
+          "type": "checkmark",
+          "title": "确认已布置照明"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "62D12E721F0F6ED4",
+          "type": "item",
+          "item": "numismatics:bevel",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        },
+        {
+          "id": "68011D6713D59D0A",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_daily_v1"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "2030000000000301",
+      "title": "3 · 设置指路告示牌",
+      "subtitle": "在岔路口与各设施前标明方向与名称",
+      "x": 2.5,
+      "y": -1.5,
+      "description": [
+        "在路口、共享厨房、工坊和住处前放置告示牌标明地名与方向，实际建造可用任意木种告示牌。",
+        "合成物品展示框可同时完成对应原版进度，获得 20 经验。"
+      ],
+      "tasks": [
+        {
+          "id": "2030000000000302",
+          "type": "item",
+          "item": "minecraft:oak_sign",
+          "consume_items": false
+        },
+        {
+          "id": "2030000000000303",
+          "type": "checkmark",
+          "title": "确认已立好路牌"
+        }
+      ]
+    },
+    {
+      "id": "2030000000000401",
+      "title": "4 · 储物抽屉批量收纳",
+      "subtitle": "右键单存、双击右键全存，搭配管理器一键归类",
+      "x": -2.5,
+      "y": 1.5,
+      "description": [
+        "储物抽屉适合集中存放大量同类方块。右键存入 1 组，双击右键存入背包全部同类物品，左键取 1 个，Shift 加左键取 1 组；可用容量升级扩容、绑定钥匙锁格，双击抽屉管理器自动归入全部相连抽屉。"
+      ],
+      "tasks": [
+        {
+          "id": "2030000000000402",
+          "type": "item",
+          "item": "storagedrawers:oak_full_drawers_1",
+          "consume_items": false
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6DA521ED15021F03",
+          "type": "item",
+          "item": "numismatics:sprocket",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        },
+        {
+          "id": "611528B064A37536",
+          "type": "item",
+          "item": "numismatics:bevel",
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        },
+        {
+          "id": "60E94618D05E5495",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_expedition_v1"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "2030000000000501",
+      "title": "5 · 制作基础实用家具",
+      "subtitle": "合成桌椅、橱柜与床头柜，持锤子切换外观",
+      "x": 0,
+      "y": 1.5,
+      "description": [
+        "用木板、木棍、台阶与箱子可合成可坐的椅子、桌子及带储物格的橱柜和床头柜。放上软垫或床单可换配色，持专属锤子右键可切换衔接外观。"
+      ],
+      "tasks": [
+        {
+          "id": "2030000000000502",
+          "type": "item",
+          "item": "handcrafted:oak_chair",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "2030000000000601",
+      "title": "6 · 空手搬运容器与小型动物",
+      "subtitle": "双手空置时 Shift 加右键直接抱起箱子、熔炉或家畜",
+      "icon": "minecraft:chest",
+      "x": 2.5,
+      "y": 1.5,
+      "description": [
+        "主副手均空置时，按住 Shift 对箱子、木桶、熔炉或鸡猪羊等小型动物右键可直接抱起移动，再次右键放下且箱内物品不掉落。"
+      ],
+      "tasks": [
+        {
+          "id": "2030000000000602",
+          "type": "checkmark",
+          "title": "确认已掌握空手搬运"
+        }
+      ]
+    },
+    {
+      "id": "2030000000000701",
+      "title": "7 · 建造手杖批量铺设",
+      "subtitle": "消耗背包方块一次延展铺地筑墙，四档最大 1024 格",
+      "icon": "constructionwand:iron_wand",
+      "x": -5.0,
+      "y": -1.5,
+      "description": [
+        "持建造手杖右键已有方块表面，按背包实际存量一次铺出一片。容量分四档：石制 9 格、铁制 27 格、钻石 128 格、无尽 1024 格；可安装天使核心凌空放置或破坏核心批量拆除。"
+      ],
+      "tasks": [
+        {
+          "id": "2030000000000702",
+          "type": "item",
+          "item": "constructionwand:iron_wand",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "2030000000000801",
+      "title": "8 · 建筑小帮手复制与替换",
+      "subtitle": "耗电进行拉墙、材质替换、复制粘贴与撤销",
+      "icon": "buildinggadgets2:gadget_building",
+      "x": -5.0,
+      "y": 1.5,
+      "description": [
+        "建筑小帮手系列含建筑、更替、复制粘贴、剪切粘贴、破坏五款工具，可批量换墙面、复制建筑并撤销上一步。工具消耗 FE 电力，可用机械动力交流发电机充电。"
+      ],
+      "tasks": [
+        {
+          "id": "2030000000000802",
+          "type": "item",
+          "item": "buildinggadgets2:gadget_building",
+          "consume_items": false
+        }
+      ],
+      "rewards": [
+        {
+          "id": "62739DB8DD5F52AB",
+          "type": "item",
+          "item": "numismatics:sprocket",
+          "count": 2,
+          "team_reward": false,
+          "auto": "disabled"
+        },
+        {
+          "id": "639B8E8E78519558",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_curio_v1"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "2030000000000901",
+      "title": "9 · 彩灯与补充装饰方块",
+      "subtitle": "右键开关彩灯挂灯，搭配路标、玻璃罐与黑板",
+      "icon": "nightlights:fairy_lights_default",
+      "x": 5.0,
+      "y": -1.5,
+      "description": [
+        "夜灯模组提供彩灯、挂灯与壁灯，右键可直接开关。补充装饰模组提供壁挂加固火把、木路标、可装物品的玻璃罐、绳索、黑板与地球仪。"
+      ],
+      "tasks": [
+        {
+          "id": "2030000000000902",
+          "type": "item",
+          "item": "nightlights:fairy_lights_default",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "2030000000000A01",
+      "title": "10 · 麦考家具与桌面摆件",
+      "subtitle": "制作全木种衣柜书桌及各类室内杂物摆件",
+      "icon": "mcwfurnitures:oak_wardrobe",
+      "x": 5.0,
+      "y": 1.5,
+      "description": [
+        "麦考家具提供各木种衣柜、书桌、咖啡桌与书架；温馨小物模组提供花盆、茶具、书堆、挂画、厨房秤与绒毛摆件，均可在右侧配方栏直接按中文名检索。"
+      ],
+      "tasks": [
+        {
+          "id": "2030000000000A02",
+          "type": "item",
+          "item": "mcwfurnitures:oak_wardrobe",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "2030000000000C01",
+      "title": "大投影 · 从选图到落地",
+      "subtitle": "在按键设置里找到投影主菜单，先检查按键冲突",
+      "icon": "minecraft:spyglass",
+      "x": 0,
+      "y": 3.5,
+      "description": [
+        "22 套蓝图已放在蓝图根目录，机械动力蓝图桌和大投影都能直接选，无需手动复制。",
+        "打开投影主菜单，点「加载原理图」，按下列文件名选图，勾选「创建放置」后加载。对齐地面和入口，照虚影从底层往上搭。重进世界若投影消失，重新加载即可。"
+      ],
+      "tasks": [
+        {
+          "id": "2030000000000C02",
+          "type": "checkmark",
+          "title": "已选图并对齐地面"
+        }
+      ],
+      "dependencies": [
+        "2030000000000501"
+      ]
+    },
+    {
+      "id": "2030000000000D01",
+      "title": "居家 · 林间与水岸",
+      "subtitle": "把入户石阶接上村道，栈桥朝向湖面",
+      "icon": "minecraft:spruce_log",
+      "x": -2.5,
+      "y": 3.5,
+      "description": [
+        "北欧原木暖冬木屋，石基陡顶，双人安家。 wt_a01_nordic_cabin.nbt",
+        "湖畔高脚钓鱼小屋与栈桥，木桩架高，垂钓歇脚。 wt_a09_lakeside_fishing_pier.nbt"
+      ],
+      "tasks": [
+        {
+          "id": "2030000000000D02",
+          "type": "checkmark",
+          "title": "已选好蓝图和建造地点"
+        }
+      ],
+      "dependencies": [
+        "2030000000000C01"
+      ]
+    },
+    {
+      "id": "2030000000000E01",
+      "title": "生产 · 农床与灶火",
+      "subtitle": "让暖房和酒馆共用一条送菜小径",
+      "icon": "minecraft:campfire",
+      "x": -5.0,
+      "y": 3.5,
+      "description": [
+        "拱顶冬日玻璃暖房，云杉拱肋，双排育苗。 wt_a02_winter_greenhouse.nbt",
+        "小镇暖冬酒馆与厨房，半木白墙，围桌聚餐。 wt_a03_tavern_kitchen.nbt"
+      ],
+      "tasks": [
+        {
+          "id": "2030000000000E02",
+          "type": "checkmark",
+          "title": "已选好蓝图和建造地点"
+        }
+      ],
+      "dependencies": [
+        "2030000000000D01"
+      ]
+    },
+    {
+      "id": "2030000000000F01",
+      "title": "生产 · 工匠街",
+      "subtitle": "先留检修通道，再把工坊和货廊连起来",
+      "icon": "minecraft:anvil",
+      "x": 2.5,
+      "y": 3.5,
+      "description": [
+        "红砖蒸汽机械工坊，锯齿铜顶，安放产线。 wt_a04_steampunk_workshop.nbt",
+        "匠魂红砖铁匠锻造铺，砖烟道，预留锻造区。 wt_a06_tinkers_smithy.nbt",
+        "城镇中央大仓与交易大厅，彩篷货廊，存货摆摊。 wt_a08_central_warehouse.nbt"
+      ],
+      "tasks": [
+        {
+          "id": "2030000000000F02",
+          "type": "checkmark",
+          "title": "已选好蓝图和建造地点"
+        }
+      ],
+      "dependencies": [
+        "2030000000000C01"
+      ]
+    },
+    {
+      "id": "2030000000001001",
+      "title": "地标 · 从站台到广场",
+      "subtitle": "站台迎客，广场集合，塔尖指路",
+      "icon": "minecraft:bell",
+      "x": 5.0,
+      "y": 3.5,
+      "description": [
+        "冬日时钟列车站台，铜钟雨棚，候车换乘。 wt_a05_clock_train_station.nbt",
+        "星穹尖顶魔法塔，紫晶尖顶，登高观星。 wt_a07_starlight_magic_tower.nbt",
+        "冬日小镇中心广场与钟楼喷泉，八角叠泉，集合认路。 wt_a10_town_plaza_fountain.nbt"
+      ],
+      "tasks": [
+        {
+          "id": "2030000000001002",
+          "type": "checkmark",
+          "title": "已选好蓝图和建造地点"
+        }
+      ],
+      "dependencies": [
+        "2030000000000F01"
+      ]
+    },
+    {
+      "id": "61F65A091C54BA8F",
+      "title": "地标 · 冬日钟楼与来客广场",
+      "subtitle": "落成即带接待钟与石砖广场，拿纸潜行右键登记小镇来客",
+      "description": [
+        "冬日钟楼顶悬铜钟，前方石砖广场直接预留接待钟台与四通村道接口，落成后就是雪镇最醒目的集合认路地标。",
+        "广场放好后，直接手拿纸潜行右键接待钟就能登记小镇来客、安排居民约访，开服初期先把这座立起来最省事。",
+        "可在蓝图根目录用大投影加载对应原理图，或在机械动力蓝图桌选中写入空白蓝图，对齐广场主干道与入口朝向后从底层逐层搭起。"
+      ],
+      "icon": "minecraft:bell",
+      "x": 7.5,
+      "y": 3.5,
+      "shape": "circle",
+      "size": 1.0,
+      "tasks": [
+        {
+          "id": "60F334F78FFE26B2",
+          "type": "checkmark",
+          "title": "已选好蓝图并规划好广场位置"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "611D1CB1DA915053",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_daily_v1"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "dependencies": [
+        "2030000000001001"
+      ]
+    },
+    {
+      "id": "639698D55663F001",
+      "title": "市政 · 红砖雪顶小镇邮局",
+      "subtitle": "内置邮筒柜台与信件墙，集中收发好友离线包裹与居民委托",
+      "description": [
+        "红砖外墙配厚雪斜顶与暖光廊灯，屋内设好邮筒、打包分拣台与信件收纳墙，方便全镇集中处理往来邮件。",
+        "建好后用来给离线好友寄送物资、统一交付许棠等小镇居民的共享委托单，多寄错寄退回的包裹也能一目了然。",
+        "在蓝图根目录用大投影加载或通过机械动力蓝图桌直接取用，正门廊柱朝向村道摆正，落成后记得拿绑定卡潜行右键绑定队伍邮箱。"
+      ],
+      "icon": "contact:red_mailbox",
+      "x": 7.5,
+      "y": 1.0,
+      "shape": "circle",
+      "size": 1.0,
+      "tasks": [
+        {
+          "id": "6921DB286615E51C",
+          "type": "checkmark",
+          "title": "已选好蓝图并规划好邮局位置"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "628D88B61E575E65",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_daily_v1"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "dependencies": [
+        "61F65A091C54BA8F"
+      ]
+    },
+    {
+      "id": "666B5E3A93C262D1",
+      "title": "居所 · 薇薇安占星小塔",
+      "subtitle": "紫水晶尖顶配观星露台，为薇薇安备好静谧居所与观星去处",
+      "description": [
+        "以紫水晶点缀深色原木筑成的尖顶小塔，底层留出温暖起居室与待客茶桌，顶层则是视野开阔的夜空观星露台。",
+        "专为薇薇安入住准备的贴心小屋，平时来找她送曲奇、丁香或紫水晶碎片读故事，或是收藏星光战利品都非常契合。",
+        "直接从蓝图根目录用大投影加载或在机械动力蓝图桌选用，优先挑小镇高坡或靠林安静处对齐门阶，照虚影逐层搭建即可。"
+      ],
+      "icon": "minecraft:amethyst_shard",
+      "x": -7.5,
+      "y": 1.0,
+      "shape": "circle",
+      "size": 1.0,
+      "tasks": [
+        {
+          "id": "657CC00AB846DCBD",
+          "type": "checkmark",
+          "title": "已选好蓝图并规划好占星塔位置"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6D5B00A18EF38A8E",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_daily_v1"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "dependencies": [
+        "63E568068C6736EE"
+      ]
+    },
+    {
+      "id": "618662509A917677",
+      "title": "远征 · 冒险家工会大厅",
+      "subtitle": "挑高大厅配奖杯墙与整备桌，全队出征集合晒战利品",
+      "description": [
+        "宽敞木石挑高大厅内划分了委托公告墙、首领奖杯陈列架、盔甲展示位与团队议事长桌，专为多人远征集结设计。",
+        "每次讨伐完暮色、天境、星光或蔚蓝浩空首领回来，直接把奖杯挂上墙，下次下本前全队围桌分药水、换饰品井井有条。",
+        "从蓝图根目录打开大投影加载或用机械动力蓝图桌写入，大厅占地较大，请先挑平坦空地对齐正门石阶再从地基往上建。"
+      ],
+      "icon": "minecraft:nether_star",
+      "x": 7.5,
+      "y": -1.5,
+      "shape": "circle",
+      "size": 1.0,
+      "tasks": [
+        {
+          "id": "680744E7DE2D7E2F",
+          "type": "checkmark",
+          "title": "已选好蓝图并规划好工会大厅位置"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6799401CB7415F90",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_expedition_v1"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "dependencies": [
+        "639698D55663F001"
+      ]
+    },
+    {
+      "id": "63E568068C6736EE",
+      "title": "居所 · 暖炉双层旅馆",
+      "subtitle": "一层壁炉歇脚，二层四间客房一次搞定四位居民床位",
+      "description": [
+        "一层围绕暖炉设有长桌与热汤歇脚区，二层整齐隔出四间独立暖木客房，每间采光与床位空间一步到位。",
+        "盖好这一座就能一次搞定四位小镇居民的入住床位，直接手拿纸潜行右键空床再找居民当面确认，很快就能让街区热闹起来。",
+        "在蓝图根目录通过大投影加载或于蓝图桌选用，对齐主路入户台阶放平地基，搭完顺手确认二层四张床旁通行无阻即可。"
+      ],
+      "icon": "minecraft:red_bed",
+      "x": -7.5,
+      "y": 3.5,
+      "shape": "circle",
+      "size": 1.0,
+      "tasks": [
+        {
+          "id": "66EE75EA6A6262CF",
+          "type": "checkmark",
+          "title": "已选好蓝图并规划好双层旅馆位置"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "662717F7118B2AD9",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_daily_v1"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "dependencies": [
+        "2030000000000E01"
+      ]
+    },
+    {
+      "id": "6E33D92171A3EA8D",
+      "title": "枢纽 · 跨维度传送门圣殿",
+      "subtitle": "环形石殿收纳全维度传送门，告别满世界找门奔波",
+      "description": [
+        "环形石柱与拱顶围合的跨界神殿，内部对称预留了多组独立门座与清晰路牌位，兼顾美观与安全防刷怪。",
+        "可以把下界、暮色森林、天境、深暗之园、永恒星光以及永昼之地、恒晓之地传送门统一收拢在一处，全队跑图省时省力。",
+        "从蓝图根目录用大投影加载或通过机械动力蓝图桌打印，建议建在小镇外缘空地或传送石碑旁，主体落成后按各维度材质逐一补门点亮。"
+      ],
+      "icon": "minecraft:obsidian",
+      "x": -7.5,
+      "y": -1.5,
+      "shape": "circle",
+      "size": 1.0,
+      "tasks": [
+        {
+          "id": "62C6FF7EF5EA7EEC",
+          "type": "checkmark",
+          "title": "已选好蓝图并规划好传送门圣殿位置"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "617873230B11F42D",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_expedition_v1"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "dependencies": [
+        "666B5E3A93C262D1"
+      ]
+    }
+  ],
+  "tags": [
+    "wintertown_quest_art"
+  ],
+  "images": [
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 22.0,
+      "height": 12.375,
+      "rotation": 0.0,
+      "image": "wintertown:textures/quests/bg/bg_l03_furniture.png",
+      "alpha": 125,
+      "order": -10
+    }
+  ],
+  "quest_links": [
+    {
+      "id": "2030000000000B01",
+      "linked_quest": "2000000000000001",
+      "x": 0.0,
+      "y": -3.5
+    }
+  ]
+}

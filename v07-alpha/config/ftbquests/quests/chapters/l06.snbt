@@ -1,0 +1,516 @@
+{
+  "id": "65B3117A054DBFC9",
+  "filename": "l06",
+  "group": "7000000000000002",
+  "title": "生活六 · 动作博弈、八职业与开服同行",
+  "subtitle": [
+    "一章看懂连滚闪避、完美格挡、钩索位移、八大职业加点、中文检索与联机互助规则。"
+  ],
+  "icon": "rehooked:wood_hook",
+  "order_index": 9,
+  "tags": [
+    "wintertown_quest_art"
+  ],
+  "images": [
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 24.0,
+      "height": 13.5,
+      "rotation": 0.0,
+      "image": "wintertown:textures/quests/bg/bg_l00_town_life.png",
+      "alpha": 125,
+      "order": -10
+    }
+  ],
+  "quests": [
+    {
+      "id": "68A5C0F50759708E",
+      "title": "1 · 三格连滚与土狼时间宽容闪避",
+      "subtitle": "按翻滚键朝移动方向翻滚，踩边压哨也能顺滑脱身",
+      "description": [
+        "移动时按翻滚键即可朝当前方向翻滚位移，支持三格连续翻滚，快速穿出敌人的顺劈或落雷范围。",
+        "翻滚附带土狼时间宽容判定，哪怕刚踏出方块边缘或被逼到墙角压哨按键，也能顺利滚开不被卡停。",
+        "先在镇外空地练熟前后左右四向连滚的节奏，再进地牢打首领会轻松一大截。"
+      ],
+      "icon": "minecraft:feather",
+      "x": -6.0,
+      "y": -0.5,
+      "shape": "hexagon",
+      "size": 1.35,
+      "tasks": [
+        {
+          "id": "6670CD99D189E5EE",
+          "type": "checkmark",
+          "title": "已在空地练习过翻滚"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "653187E77E19DDBD",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_daily_v1"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "6FEECA9615565C02",
+      "title": "2 · 完美闪避残影与提示音",
+      "subtitle": "卡准攻击落点起手翻滚，借短免伤帧无伤反打",
+      "description": [
+        "翻滚起手瞬间附带短暂免伤窗口，看清首领抬手并在招式命中前的一刹那按翻滚键滚出，就能触发完美闪避。",
+        "成功擦锋避开时身后会浮现轻盈残影并响起清脆提示音，帮助你凭听觉立刻判断有没有躲掉伤害。",
+        "切忌见怪就乱交完三次翻滚，留至少一次应对首领连段第二击或范围砸地。"
+      ],
+      "icon": "minecraft:phantom_membrane",
+      "x": -3.0,
+      "y": -2.25,
+      "shape": "circle",
+      "size": 1.0,
+      "tasks": [
+        {
+          "id": "6C8D6CDAF8A18754",
+          "type": "checkmark",
+          "title": "已了解完美闪避时机与听觉反馈"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6B5F394BC9D8451D",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_daily_v1"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "dependencies": [
+        "68A5C0F50759708E"
+      ]
+    },
+    {
+      "id": "625A30CECF0ECB5B",
+      "title": "3 · 举盾起手与完美格挡",
+      "subtitle": "迎着落点瞬间举盾，稳接重击并打断冲锋首领",
+      "description": [
+        "长按举盾虽然保险，但在敌人攻击落下的瞬间起手举盾触发完美格挡，更能稳稳吃下重击并借势打断冲锋节奏。",
+        "面对娜迦直冲、月藤巨物撕咬与幽咽蛛王俯冲时，提前站稳面向正面卡点举盾，把首领震晕后再切重武器猛攻。",
+        "遇到破盾重斧类招式会令盾牌短暂进入冷却，此时立刻按翻滚键拉开距离。"
+      ],
+      "icon": "minecraft:shield",
+      "x": -3.0,
+      "y": 1.25,
+      "shape": "circle",
+      "size": 1.0,
+      "tasks": [
+        {
+          "id": "6C51FB9E1D94BBA1",
+          "type": "item",
+          "item": "minecraft:shield",
+          "consume_items": false
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6A4DDF15A75D04E5",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_daily_v1"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "dependencies": [
+        "68A5C0F50759708E"
+      ]
+    },
+    {
+      "id": "65EB59CF9D4ED39E",
+      "title": "4 · 破盾打击感与震屏开关",
+      "subtitle": "八类首领破盾配专属音画反馈，镜头震动随时可调",
+      "description": [
+        "击碎巫妖护盾、焰魔护盾、灾厄教父手杖、末影守卫护甲、九头蛇断头或击晕帝王云鲸时，会触发专属碎盾音效与镜头震动反馈。",
+        "如果你容易晕镜头或偏爱安静画面，可以在客户端设置里按需调低镜头震动百分比，甚至彻底关闭震屏与破盾提示。",
+        "单人与多人同场触发破盾时，全队附近成员都能同步看到清晰的阶段提示。"
+      ],
+      "icon": "minecraft:amethyst_shard",
+      "x": 0.0,
+      "y": -0.5,
+      "shape": "circle",
+      "size": 1.0,
+      "tasks": [
+        {
+          "id": "665D3409BBA08764",
+          "type": "checkmark",
+          "title": "已了解破盾反馈与震屏调节方法"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6210FA8D424AFA0C",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_expedition_v1"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "dependencies": [
+        "6FEECA9615565C02",
+        "625A30CECF0ECB5B"
+      ]
+    },
+    {
+      "id": "689E5AA4F92FA3C8",
+      "title": "5 · 钩索饰品槽直拉位移",
+      "subtitle": "装入饰品栏按甩钩键，翻越地形或秒躲首领大招",
+      "description": [
+        "合成木钩起步，后续可按材料升级铁钩、钻石钩、红石钩、烈焰钩或末影钩，按饰品栏快捷键装进通用饰品栏的钩爪槽位即可免占快捷栏。",
+        "本服所有钩爪统一设定为单钩且禁止创造飞行，瞄准墙面、树冠或柱子按甩钩键发射就能瞬间把人拉过去，再按收回键松钩。",
+        "跑图过峡谷、爬天境浮岛，以及在首领蓄力范围技时往场地边缘拉身位都极其顺手。"
+      ],
+      "icon": "rehooked:wood_hook",
+      "x": -6.0,
+      "y": -3.5,
+      "shape": "circle",
+      "size": 1.0,
+      "tasks": [
+        {
+          "id": "6BF422EC69AC7DC0",
+          "type": "item",
+          "item": "rehooked:wood_hook",
+          "consume_items": false
+        }
+      ],
+      "rewards": [
+        {
+          "id": "61C12DC8198722F9",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_expedition_v1"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "dependencies": [
+        "68A5C0F50759708E"
+      ]
+    },
+    {
+      "id": "6C3AB76963923A87",
+      "title": "6 · 八大职业天赋树选根",
+      "subtitle": "按技能键打开职业界面，从八条职业根中择一启程",
+      "description": [
+        "按技能键打开技能界面进入职业分页，共有战士、野蛮人、狂战士、盗贼、弓手、游侠、猎人与治疗者八条职业根。",
+        "每人只能选定一条职业根，不同路线各有鲜明长短板，例如野蛮人高血高近战但偏慢，弓手远程翻倍但身板偏脆，治疗者大幅强化回血与击退。",
+        "点下前先逐条看完每条根的属性增减，结合你常用的武器类型与队友分工慎重落子。"
+      ],
+      "icon": "minecraft:nether_star",
+      "x": 0.0,
+      "y": -3.5,
+      "shape": "hexagon",
+      "size": 1.35,
+      "tasks": [
+        {
+          "id": "672B000764FF0D85",
+          "type": "checkmark",
+          "title": "已按技能键查看八大职业根属性"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6C3D1E5620B07604",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_daily_v1"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "6667892B9CF1EE88",
+      "title": "7 · 八点成长路线规划",
+      "subtitle": "总计投入八点技能点，把属性精准堆到核心强项",
+      "description": [
+        "职业树最多可投入八点技能点，随冒险与成长积累经验自动解锁点数，可沿着所选职业根向外点出生命、耐力、近远伤、双抗、破甲、箭速或治疗。",
+        "八点上限意味着无法全能点满，建议近战主堆生命、近战抗性与护甲削减，远程主堆箭矢速度与移速，辅助优先强化治疗与生存。",
+        "多人同行时四人错开前排、近战、远程与治疗，比全队扎堆同一条路线强得多。"
+      ],
+      "icon": "minecraft:experience_bottle",
+      "x": 3.0,
+      "y": -3.5,
+      "shape": "circle",
+      "size": 1.0,
+      "tasks": [
+        {
+          "id": "67E7FFC709C80542",
+          "type": "checkmark",
+          "title": "已规划好八点职业成长方向"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "6A2FCA8B26AF91B7",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_curio_v1"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "dependencies": [
+        "6C3AB76963923A87"
+      ]
+    },
+    {
+      "id": "6F23A5121E337FBE",
+      "title": "8 · 输入法自动切换与拼音检索",
+      "subtitle": "走位自动切英文防卡键，搜配方支持全拼与首字母",
+      "description": [
+        "客户端已内置输入法自动切换功能：日常移动、翻滚和战斗时自动保持英文状态，不再因为误开中文输入法导致走不动或弹候选框。",
+        "打开聊天栏、写告示牌或点进搜索框时会自动切回中文，打字沟通顺畅无阻。",
+        "背包右侧配方列表全面支持汉语全拼与声母首字母检索，搜中文名或拼音缩写都能立刻定位配方与用途。"
+      ],
+      "icon": "minecraft:writable_book",
+      "x": -3.0,
+      "y": 3.5,
+      "shape": "hexagon",
+      "size": 1.35,
+      "tasks": [
+        {
+          "id": "6C10C8D65D358B0D",
+          "type": "checkmark",
+          "title": "已试过自动输入法与拼音搜配方"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "657A8FB0A22AD6D0",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_daily_v1"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ]
+    },
+    {
+      "id": "6F6AE5EFFC714938",
+      "title": "9 · 双指南针查结构与找群系",
+      "subtitle": "结构指南针找地牢遗迹，自然指南针寻特色群系",
+      "description": [
+        "出门探险随身备齐两支指南针：结构指南针专找高塔、城堡、地牢与守门人小屋，自然指南针专找雪原、花海与各维度稀有群系。",
+        "在右侧配方列表搜索结构指南针或自然指南针即可查看合成材料，手持右键输入中文名称就能锁定方向与直线距离。",
+        "寻找异界目标时务必先踏入对应维度再右键搜索，查到位置后顺手用快捷键标记路径点。"
+      ],
+      "icon": "explorerscompass:explorerscompass",
+      "x": 0.0,
+      "y": 3.5,
+      "shape": "circle",
+      "size": 1.0,
+      "tasks": [
+        {
+          "id": "696486630593D4AC",
+          "type": "item",
+          "item": "explorerscompass:explorerscompass",
+          "consume_items": false
+        }
+      ],
+      "rewards": [
+        {
+          "id": "61715D514E227EF2",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_daily_v1"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "dependencies": [
+        "6F23A5121E337FBE"
+      ]
+    },
+    {
+      "id": "698B21E5D7C7E685",
+      "title": "10 · 四档奖励箱与地牢饰品刷新",
+      "subtitle": "完成节点领四档宝箱，十四类地牢箱独立掉饰品",
+      "description": [
+        "任务书现配备日常丰收箱、秘境精良箱、珍稀饰品盲盒与首领珍宝盒四档奖励箱，且三十四处核心首领节点额外配有主题保底奖励。",
+        "主世界神殿、要塞、地牢、下界堡垒、深暗巢穴、灾变与诡厄等十四类探索宝箱均已接入低中高三档饰品池。",
+        "所有遗迹宝箱均为每人独立战利品，跟朋友一起下本开箱互不抢占，人人都能摸出专属饰品。"
+      ],
+      "icon": "artifacts:crystal_heart",
+      "x": 3.0,
+      "y": 3.5,
+      "shape": "circle",
+      "size": 1.0,
+      "tasks": [
+        {
+          "id": "6DE972F0D15BE217",
+          "type": "checkmark",
+          "title": "已了解四档奖励箱与独立饰品箱规则"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "627FCA5CAC9949F8",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_curio_v1"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "dependencies": [
+        "6F6AE5EFFC714938"
+      ]
+    },
+    {
+      "id": "6B9F30DA836117F9",
+      "title": "11 · 倒地救援与多人首领动态强度",
+      "subtitle": "队友倒地按住右键拉起，多人首领讲究分工莫围殴",
+      "description": [
+        "队友生命归零后会进入倒地濒死状态并隔墙发光提示，只要不是掉进熔岩，赶到三格内按住右键持续读条即可把人拉起，随身装备完好保留。",
+        "多人同时挑战首领时，系统会按参战人数动态上调首领强度并启用防围殴保护，避免一窝蜂贴脸秒杀破坏节奏。",
+        "组队打本推荐前排举盾引仇恨、输出轮流卡破盾窗口、队友倒地一人拉怪一人救人，稳扎稳打胜率最高。"
+      ],
+      "icon": "minecraft:golden_apple",
+      "x": 3.0,
+      "y": -0.5,
+      "shape": "circle",
+      "size": 1.0,
+      "tasks": [
+        {
+          "id": "6AA86A1CCF081DF6",
+          "type": "checkmark",
+          "title": "已熟悉倒地救援与多人首领配合规则"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "632A0859D665A345",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_expedition_v1"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "dependencies": [
+        "65EB59CF9D4ED39E",
+        "6667892B9CF1EE88"
+      ]
+    },
+    {
+      "id": "68F745B62CFFA28E",
+      "title": "12 · 好友离线邮箱与开服礼仪",
+      "subtitle": "绑定邮箱跨时段寄件，爱护公共设施与共享产线",
+      "description": [
+        "在任务书邮件记录领取绑定卡后，手持卡片潜行右键自家邮箱即可完成绑定；把物资用包装纸打好包，在邮筒选择好友或小镇居民名字就能随时寄出，对方离线也能上线收件。",
+        "开服同行请遵守小镇默契：私人抽屉与箱子先问再拿，公共农田、大仓与机械产线取完物资顺手补种补料，不用时关停机器减轻服务器负担。",
+        "想给全镇添置公用建筑或新产线，优先去蓝图桌选现成原理图并和队友商量好地段再动工。"
+      ],
+      "icon": "contact:red_mailbox",
+      "x": 6.0,
+      "y": -0.5,
+      "shape": "circle",
+      "size": 1.0,
+      "tasks": [
+        {
+          "id": "6DE2ABCF06515364",
+          "type": "checkmark",
+          "title": "已准备任意颜色的邮箱并了解好友寄件方法"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "62A0B03CA2C4C427",
+          "type": "item",
+          "item": {
+            "id": "ftbquests:lootcrate",
+            "Count": 1,
+            "tag": {
+              "type": "wt_daily_v1"
+            }
+          },
+          "count": 1,
+          "team_reward": false,
+          "auto": "disabled"
+        }
+      ],
+      "dependencies": [
+        "6B9F30DA836117F9"
+      ]
+    }
+  ]
+}
