@@ -1,0 +1,10 @@
+{
+  "required": false,
+  "minVersion": "0.8.5",
+  "package": "town.winter.combatfx.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "plugin": "town.winter.combatfx.mixin.CombatMixinPlugin",
+  "mixins": ["LifedrainTargetMixin"],
+  "client": ["RevivalOverlayMixin"],
+  "injectors": {"defaultRequire": 0}
+}
