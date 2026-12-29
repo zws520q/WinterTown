@@ -18,7 +18,7 @@ import v05
 import v06
 
 LOCK = ROOT / "residents/versions.lock.json"
-TOTAL = {"client": 120, "server": 110}
+TOTAL = {"client": 119, "server": 110}
 REPLACE = {"ftb-quests-forge-2001.4.18.jar", "ftb-library-forge-2001.2.9.jar"}
 PROVIDERS = {"ftb-teams-forge-2001.3.2.jar", "architectury-9.2.14-forge.jar",
              "kotlinforforge-4.13.0-all.jar", "create-1.20.1-6.0.8.jar"}
