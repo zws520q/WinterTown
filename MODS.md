@@ -2,7 +2,7 @@
 
 ## 0.6.0 可选居民与好友互动
 
-按[试住指南](residents/README.md)从干净的 0.6.0 生成试装副本，客户端 126 个 JAR，专服 116 个。常规 0.6.0 构建保持原样。两端各替换两个 FTB 文件，增加六个模组。第三方文件见[居民锁表](residents/versions.lock.json)、[好友互动锁表](residents/friends.lock.json)和[订单锁表](residents/orders.lock.json)。
+按[试住指南](residents/README.md)从干净的 0.6.0 生成试装副本，客户端 125 个 JAR，专服 116 个。常规 0.6.0 构建保持原样。两端各替换两个 FTB 文件，增加六个模组。第三方文件见[居民锁表](residents/versions.lock.json)、[好友互动锁表](residents/friends.lock.json)和[订单锁表](residents/orders.lock.json)。
 
 | 模组与作者发布页 | 用途和前置 |
 |---|---|
