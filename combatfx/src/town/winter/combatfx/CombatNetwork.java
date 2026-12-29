@@ -21,6 +21,7 @@ public final class CombatNetwork {
     public static final int MINISTER = 7;
     public static final int GUARDIAN = 8;
     public static final int HYDRA = 9;
+    public static final int BOSS_SCALE = 10;
     private static SimpleChannel channel;
     private static volatile Consumer<Signal> clientReceiver = signal -> {};
 
@@ -38,7 +39,7 @@ public final class CombatNetwork {
         }, buffer -> new Signal(buffer.m_130242_(), buffer.m_130242_(), buffer.m_130242_()),
                 (signal, context) -> {
                     var ctx = context.get();
-                    if (signal.kind() >= RESCUE && signal.kind() <= HYDRA) {
+                    if (signal.kind() >= RESCUE && signal.kind() <= BOSS_SCALE) {
                         ctx.enqueueWork(() -> clientReceiver.accept(signal));
                     }
                     ctx.setPacketHandled(true);

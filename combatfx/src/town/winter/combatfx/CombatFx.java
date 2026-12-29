@@ -17,6 +17,14 @@ public final class CombatFx {
 
     public CombatFx() {
         MinecraftForge.EVENT_BUS.register(new BossFeedback());
+        MinecraftForge.EVENT_BUS.register(new town.winter.combatfx.server.scaling.BossScaling());
+        var loading = net.minecraftforge.fml.ModLoadingContext.get();
+        loading.registerConfig(net.minecraftforge.fml.config.ModConfig.Type.SERVER,
+                town.winter.combatfx.server.scaling.ScalingConfig.SPEC, "wintertown_combatfx-server.toml");
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient()) {
+            loading.registerConfig(net.minecraftforge.fml.config.ModConfig.Type.CLIENT,
+                    town.winter.combatfx.client.ClientOptions.SPEC, "wintertown_combatfx-client.toml");
+        }
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
     }
 
@@ -34,6 +42,8 @@ public final class CombatFx {
             if (revival) RevivalHooks.install(twilight);
             LOG.info("CombatFX ready: protocol {}, revival {}, lifedrain {}",
                     CombatNetwork.VERSION, revival, revival && twilight);
+            LOG.info("CombatFX boss scaling ready: {} writable production profiles",
+                    town.winter.combatfx.server.scaling.BossScaling.writableProductionProfiles());
         });
     }
 }

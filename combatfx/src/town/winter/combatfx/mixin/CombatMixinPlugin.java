@@ -18,6 +18,7 @@ public final class CombatMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String target, String mixin) {
+        if (mixin.endsWith(".ScalingDamageMixin")) return true;
         if (!version("hardcorerevival", "20.1.19") || !version("balm", "7.3.44")) return false;
         return !mixin.endsWith(".LifedrainTargetMixin") || version("twilightforest", "4.3.2508");
     }
@@ -29,6 +30,20 @@ public final class CombatMixinPlugin implements IMixinConfigPlugin {
     @Override public void preApply(String name, ClassNode target, String mixin, IMixinInfo info) {}
     @Override
     public void postApply(String name, ClassNode target, String mixin, IMixinInfo info) {
+        if (mixin.endsWith(".ScalingDamageMixin")) {
+            boolean ready = java.util.stream.Stream.of("combatfx$accepted", "combatfx$settled", "combatfx$release")
+                    .allMatch(marker -> target.methods.stream().anyMatch(method -> {
+                        for (var instruction : method.instructions) {
+                            if (instruction instanceof org.objectweb.asm.tree.MethodInsnNode call
+                                    && call.name.contains(marker)) return true;
+                        }
+                        return false;
+                    }));
+            town.winter.combatfx.server.scaling.ScalingHookStatus.complete = ready;
+            if (ready) town.winter.combatfx.CombatFx.LOG.info("CombatFX scaled damage settlement hooks attached");
+            else town.winter.combatfx.CombatFx.LOG.warn("CombatFX damage settlement unavailable; scaling disabled");
+            return;
+        }
         if (!mixin.endsWith(".LifedrainTargetMixin")) return;
         boolean applied = target.methods.stream().anyMatch(method -> method.name.contains("combatfx$skipKnockedOut"));
         if (applied) town.winter.combatfx.CombatFx.LOG.info("CombatFX lifedrain target guard attached");

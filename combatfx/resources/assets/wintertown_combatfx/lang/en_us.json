@@ -1,4 +1,6 @@
 {
+  "combatfx.boss_scale": "Boss reinforced · %s fighters",
+  "combatfx.boss_scale.six": "Boss reinforced · 6+ fighters",
   "combatfx.rescue": "+ Reviving teammate %s%%",
   "combatfx.rescued": "+ Teammate revived",
   "combatfx.lich_chip": "Shield chipped · %s layers left",

@@ -42,6 +42,7 @@ public final class RevivalHooks {
             Balm.getEvents().onEvent(PlayerRescuedEvent.class, adapter::finished);
             MinecraftForge.EVENT_BUS.register(adapter);
             lifedrain = twilightPresent;
+            town.winter.combatfx.server.scaling.BossScaling.registerRevivalState(HardcoreRevivalAPI::isKnockedOut);
         } catch (LinkageError | RuntimeException error) {
             rescue = false;
             CombatFx.LOG.warn("CombatFX Revival adapter unavailable", error);
@@ -119,7 +120,11 @@ public final class RevivalHooks {
     }
 
     private void finished(PlayerRescuedEvent event) {
-        if (!rescue || !(event.getRescuer() instanceof ServerPlayer player)) return;
+        if (!(event.getRescuer() instanceof ServerPlayer player)) return;
+        if (event.getPlayer() instanceof ServerPlayer victim) {
+            town.winter.combatfx.server.scaling.BossScaling.rescued(victim, player);
+        }
+        if (!rescue) return;
         active.remove(player);
         CombatNetwork.send(player, new CombatNetwork.Signal(CombatNetwork.RESCUED, event.getPlayer().m_19879_(), 1000));
     }
