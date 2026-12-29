@@ -49,9 +49,10 @@ def inventory(side, lock=None):
     return rows
 
 
-def audit(side, dest):
+def audit(side, dest, *, excluded=()):
     folder = dest / "mods"
-    report = v05.verify_folder(side, folder, rows=inventory(side))
+    rows = {name: row for name, row in inventory(side).items() if name not in excluded}
+    report = v05.verify_folder(side, folder, rows=rows)
     for m in read_json(LOCK)["mods"]:
         with zipfile.ZipFile(folder / m["filename"]) as z:
             meta = tomllib.loads(z.read("META-INF/mods.toml").decode("utf-8-sig"))
@@ -63,10 +64,10 @@ def audit(side, dest):
     return report
 
 
-def stage(side, dest, *, gate=GATE):
+def stage(side, dest, *, gate=GATE, excluded=()):
     isolated(dest, gate)
     tempfile.tempdir = str(gate)
-    v05._stage_base(side, dest)
+    v05._stage_base(side, dest, excluded=excluded)
     for m in read_json(LOCK)["mods"]:
         src = isolated(gate / "jars" / m["filename"], gate)
         verify(src, "sha512", m["sha512"], m["fileSize"])
@@ -80,7 +81,7 @@ def stage(side, dest, *, gate=GATE):
     else:
         from v051_schematics import stage as install_templates
         install_templates(dest)
-    report = audit(side, dest)
+    report = audit(side, dest, excluded=excluded)
     report["loot"] = read_json(dest / "verification.json")["loot"]
     v05.dump(dest / "verification.json", report)
     v05.dump(dest / "sha512.json", report["sha512"])
