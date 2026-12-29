@@ -29,6 +29,10 @@ public enum BossTransitions {
         };
     }
 
+    public static boolean ignisBlastFrame(int previous, int current) {
+        return previous >= 0 && previous < 25 && current >= 25;
+    }
+
     public int payload(int before, int after) {
         return this == LICH ? after : this == HYDRA_HEADS ? before - after : 0;
     }
