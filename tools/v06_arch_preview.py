@@ -139,7 +139,7 @@ def shape(block, p):
         yield bar(0, 0, 0, 1, 1, 1)
 
 
-def view(c, angle, w, h, *, floor=None):
+def projection(c, angle, w, h):
     # Orthographic camera at opposite corners; south (+Z) points down on the plan.
     top = angle == 0
 
@@ -162,6 +162,12 @@ def view(c, angle, w, h, *, floor=None):
         a, b = project(x, y, z)
         return round(ox + a * scale), round(oy + b * scale)
 
+    return xy, scale
+
+
+def view(c, angle, w, h, *, floor=None):
+    top = angle == 0
+    xy, scale = projection(c, angle, w, h)
     canvas = Image.new("RGBA", (w, h))
     draw = ImageDraw.Draw(canvas)
 
