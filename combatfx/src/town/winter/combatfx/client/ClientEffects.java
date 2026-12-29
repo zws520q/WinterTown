@@ -38,6 +38,7 @@ public final class ClientEffects {
     private static final List<Pulse> PULSES = new ArrayList<>();
     private static Object world;
     private static Notice notice;
+    private static Notice scalingNotice;
     private static int bossBottom;
     private static int promptBottom;
     private static java.lang.reflect.Field titleTime;
@@ -81,6 +82,7 @@ public final class ClientEffects {
         PULSES.clear();
         COOLDOWNS.clear();
         notice = null;
+        scalingNotice = null;
         rescueTarget = -1;
         endTime = 0;
         phase = 0;
@@ -112,6 +114,12 @@ public final class ClientEffects {
             return;
         }
         if (!ClientOptions.PROMPTS.get()) return;
+        if (signal.kind() == BOSS_SCALE) {
+            if (signal.data() >= 2 && signal.data() <= 6) {
+                scalingNotice = new Notice(signal.kind(), signal.subject(), signal.data(), time);
+            }
+            return;
+        }
         if (notice != null && notice.subject() == signal.subject() && notice.kind() != LICH_CHIP
                 && signal.kind() == LICH_CHIP && time - notice.start() < 350) return;
         notice = new Notice(signal.kind(), signal.subject(), signal.data(), time);
@@ -211,7 +219,12 @@ public final class ClientEffects {
         int w = graphics.m_280182_();
         int h = graphics.m_280206_();
         long time = now();
-        if (notice != null && ClientOptions.PROMPTS.get()) drawNotice(graphics, w, h, time);
+        if (notice != null && time - notice.start() >= 1000) notice = null;
+        if (scalingNotice != null && time - scalingNotice.start() >= 1600) scalingNotice = null;
+        if (ClientOptions.PROMPTS.get()) {
+            if (notice != null) drawNotice(graphics, w, h, time);
+            else if (scalingNotice != null) drawScalingNotice(graphics, w, h, time);
+        }
         if (replacesNativeRescue()) drawRescue(graphics, w, h, time);
     }
 
@@ -265,6 +278,19 @@ public final class ClientEffects {
                 0x77cecd, (chip ? 36 : 54) * alpha);
         text(graphics, Component.m_237110_("combatfx." + key, notice.data()), w / 2,
                 position.y() + (position.decoration() ? 6 : 0), chip ? 0xd2f2e7 : 0xe4ffff, alpha);
+        promptBottom = position.y() + (position.decoration() ? 24 : 13);
+    }
+
+    private static void drawScalingNotice(GuiGraphics graphics, int w, int h, long time) {
+        double alpha = FxMath.fade(time - scalingNotice.start(), 100, 1150, 350);
+        var position = place((int) Math.round(h * .4) - 10, safeTop(), h - 48, 20, h);
+        if (position.y() < 0 || alpha <= 0) return;
+        if (position.decoration()) fog(graphics, w / 2, position.y(), Math.min(160, w - 8), 20,
+                0x77cecd, 36 * alpha);
+        int people = scalingNotice.data();
+        var label = people == 6 ? Component.m_237115_("combatfx.boss_scale.six")
+                : Component.m_237110_("combatfx.boss_scale", people);
+        text(graphics, label, w / 2, position.y() + (position.decoration() ? 6 : 0), 0xd2f2e7, alpha);
         promptBottom = position.y() + (position.decoration() ? 24 : 13);
     }
 
@@ -374,6 +400,7 @@ public final class ClientEffects {
         ClientOptions.SPEC.save();
         if (value) {
             notice = null;
+            scalingNotice = null;
             PULSES.removeIf(p -> p.motion() != HEART);
         }
         message(Component.m_237115_(value ? "combatfx.muted" : "combatfx.unmuted"));
