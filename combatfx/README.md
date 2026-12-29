@@ -10,10 +10,18 @@ Minecraft 1.20.1 / Forge 47.4.32，Java 17 同一 JAR 用于客户端及专服�
 
 `server/BossTransitions` 只观察六个已查证的服务端状态，按当刻变化生成反馈。新的 Boss 事件从该边界接入。未来的多人难度逻辑需要单独服务端规则和验收。
 
+## 0.3.0 正式联动
+
+WinterTown 0.7.0 在双端使用同一个 0.3.0 工件。服务器世界的 `wintertown_combatfx-server.toml` 开启 `dodgeEnabled` 后，独立的 `dodge` 通道协商起滚、格数与剩余动作。服务端接管 Combat Roll 1.3.3 的起滚许可和一次权威水平速度同步。关闭联动时，配套恢复原生 Combat Roll 配置并重启双端。
+
+新增了以实扣血、真实挡伤和闪避拦截为依据的短反馈。兼容的连接单独接收 `cue` 通道，原有破盾与救援继续使用 `feedback` v1。常规版启用米诺菇和遗忆守卫扩血，锁定原有参战计数和血量比例算法。灾变和永恒星光实体不进可写名单。正式包没有打开额外的阶段限伤。
+
+构建输入来自锁表中的 Combat Roll、Rehooked、暮色森林、Balm 和 Hardcore Revival。构建工具会执行旧回归及新增的充能、时序、连击音高与低血警兆断言。镜头、旁观视听与多人时延需要随实际客户端复核。
+
 ## 0.2.0 多人首领试点
 
 服务端配置位于世界的 `serverconfig/wintertown_combatfx-server.toml`。`observe` 控制观察，`scaleVerifiedTargets` 是扩血的总开关，`notices` 控制一次性淡雾提示。保护默认 `OFF`。经验证的必演首领才可选 `TRANSITION`（1–20 刻），无必演阶段才可选 `ROLLING`（20 刻窗口，默认 12% 预算、超额保留 35%）。观察及版本受限的首领维持原生战斗。冷热更改时，保护期参数在下场采样，紧急关闭扩血会撤回自有修饰。
 
-按定稿，生产写入白名单为空。米诺菇及遗忆守卫先观察已接受伤害、真实格挡及明确归属的完成救援。所有未知贡献、无主伤害及机制来源保持原生处理。运行 `tools/combatfx.py build` 会执行生命比例、独立资格、软限和阶段窗口的测试。隔离验证可显式使用 JVM 参数 `-Dwintertown.combatfx.labFixtures=true` 和标记 `combatfx_fixture` 的原版巨人。附加 `combatfx_phase_fixture` 选择 50% 测试血线。使用 `combatfx_phase_active` 和 `combatfx_phase_complete` 模拟已知阶段。正式服及其他首领无需设置这些标记。
+0.2.0 的生产写入白名单为空。该版先观察米诺菇和遗忆守卫的已接受伤害、真实格挡及明确归属的完成救援。所有未知贡献、无主伤害及机制来源保持原生处理。运行 `tools/combatfx.py build` 会执行生命比例、独立资格、软限和阶段窗口的测试。隔离验证可显式使用 JVM 参数 `-Dwintertown.combatfx.labFixtures=true` 和标记 `combatfx_fixture` 的原版巨人。附加 `combatfx_phase_fixture` 选择 50% 测试血线。使用 `combatfx_phase_active` 和 `combatfx_phase_complete` 模拟已知阶段。正式服及其他首领无需设置这些标记。
 
 扩血只改自有的最大生命乘总值修饰。关闭扩血后核查隔离测试实体脱战、卸载及属性恢复，再卸载模组。无可靠会话证据的载入实例停止新增写入，安全脱战或关闭扩血时清理。联机强度、原生阶段和镜头表现需要真人复核。

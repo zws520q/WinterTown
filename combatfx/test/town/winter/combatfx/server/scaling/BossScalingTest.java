@@ -175,14 +175,18 @@ public final class BossScalingTest {
     }
 
     private static void exemptions() {
-        is(BossProfiles.verifiedCount() == 0);
+        is(BossProfiles.verifiedCount() == 2);
+        is(BossProfiles.find("twilightforest:minoshroom").writesAllowed());
+        is(BossProfiles.find("undergarden:forgotten_guardian").writesAllowed());
+        is(BossProfiles.find("cataclysm:ignis") == null);
+        is(BossProfiles.find("eternal_starlight:lunar_monstrosity") == null);
         for (String id : new String[] {"cataclysm:ignis", "cataclysm:ender_guardian",
                 "eternal_starlight:starlight_golem", "goety:minister", "twilightforest:lich",
                 "twilightforest:hydra", "aether:slider", "minecraft:ender_dragon", "unknown:boss"}) {
             is(BossProfiles.find(id) == null);
         }
-        is(!BossProfiles.find("twilightforest:minoshroom").writesAllowed());
-        is(!BossProfiles.find("undergarden:forgotten_guardian").writesAllowed());
+        is(!BossProfiles.find("twilightforest:minoshroom").phase());
+        is(!BossProfiles.find("undergarden:forgotten_guardian").phase());
         is(DamageRules.select(DamageRules.Mode.ROLLING, true, true, 20, .12, .35).mode() == DamageRules.Mode.OFF);
         is(DamageRules.select(DamageRules.Mode.TRANSITION, true, false, 20, .12, .35).mode() == DamageRules.Mode.OFF);
         is(DamageRules.select(DamageRules.Mode.ROLLING, false, false, 20, .12, .35).mode() == DamageRules.Mode.OFF);

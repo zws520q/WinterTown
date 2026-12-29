@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import town.winter.combatfx.server.scaling.BossScaling;
+import town.winter.combatfx.server.CombatCues;
 
 @Mixin(value = LivingEntity.class, remap = false)
 abstract class ScalingDamageMixin {
@@ -25,7 +26,9 @@ abstract class ScalingDamageMixin {
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;m_21153_(F)V"),
             require = 0, allow = 1)
     private void combatfx$settled(LivingEntity entity, float health, DamageSource source, float damage) {
+        float before = entity.m_21223_();
         entity.m_21153_(health);
+        CombatCues.settled(entity, source, before, entity.m_21223_());
         BossScaling.committed(entity, source);
     }
 
@@ -39,7 +42,10 @@ abstract class ScalingDamageMixin {
             require = 0, allow = 1)
     private ShieldBlockEvent combatfx$block(LivingEntity entity, DamageSource source, float amount) {
         var result = ForgeHooks.onShieldBlock(entity, source, amount);
-        if (!result.isCanceled()) BossScaling.blocked(entity, source, result.getBlockedDamage());
+        if (!result.isCanceled()) {
+            BossScaling.blocked(entity, source, result.getBlockedDamage());
+            CombatCues.blocked(entity, source, result.getBlockedDamage());
+        }
         return result;
     }
 }

@@ -18,6 +18,13 @@ public final class CombatMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String target, String mixin) {
+        if (mixin.endsWith(".RehookedRollMixin")) return version("rehooked", "1.8.3-1.20.1");
+        if (mixin.endsWith(".SimplySwordsRollMixin")) return version("simplyswords", "1.70.2-1.20.1");
+        if (mixin.endsWith(".CombatActionMixin") || mixin.endsWith(".PlayerAttackMixin")
+                || mixin.endsWith(".CueDeliveryMixin") || mixin.endsWith(".LegacyVictoryTitleMixin")) return true;
+        if (mixin.endsWith(".LateMeleeMixin") || mixin.endsWith(".DodgePublishMixin")
+                || mixin.endsWith(".NativeRollHudMixin") || mixin.endsWith(".RollManagerMixin"))
+            return version("combatroll", "1.3.3+1.20.1");
         if (mixin.endsWith(".ScalingDamageMixin")) return true;
         if (!version("hardcorerevival", "20.1.19") || !version("balm", "7.3.44")) return false;
         return !mixin.endsWith(".LifedrainTargetMixin") || version("twilightforest", "4.3.2508");
@@ -30,6 +37,11 @@ public final class CombatMixinPlugin implements IMixinConfigPlugin {
     @Override public void preApply(String name, ClassNode target, String mixin, IMixinInfo info) {}
     @Override
     public void postApply(String name, ClassNode target, String mixin, IMixinInfo info) {
+        if (mixin.endsWith(".LateMeleeMixin")) {
+            town.winter.combatfx.dodge.DodgeServer.lateHook = target.methods.stream()
+                    .anyMatch(method -> method.name.contains("combatfx$lateStrike"));
+            return;
+        }
         if (mixin.endsWith(".ScalingDamageMixin")) {
             boolean ready = java.util.stream.Stream.of("combatfx$accepted", "combatfx$settled", "combatfx$release")
                     .allMatch(marker -> target.methods.stream().anyMatch(method -> {

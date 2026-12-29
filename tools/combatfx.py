@@ -11,13 +11,15 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "combatfx"
 LOCK = SOURCE / "artifact.lock.json"
-JAR = "wintertown-combatfx-1.20.1-0.2.0.jar"
+JAR = "wintertown-combatfx-1.20.1-0.3.0.jar"
 CLIENT = "client-1.20.1-20230612.114412-srg.jar"
 REQUIRED = {
     "server-1.20.1-20230612.114412-srg.jar",
     "forge-1.20.1-47.4.32-universal.jar", "forge-1.20.1-47.4.32-server.jar", "mixin-0.8.5.jar",
 }
-APIS = ("hardcorerevival-forge-1.20.1-20.1.19.jar", "balm-forge-1.20.1-7.3.44.jar")
+APIS = ("hardcorerevival-forge-1.20.1-20.1.19.jar", "balm-forge-1.20.1-7.3.44.jar",
+        "combatroll-forge-1.3.3+1.20.1.jar", "rehooked-1.8.3-1.20.1.jar",
+        "twilightforest-1.20.1-4.3.2508-universal.jar")
 MANIFEST = b"Manifest-Version: 1.0\r\nMixinConfigs: wintertown_combatfx.mixins.json\r\n\r\n"
 
 
@@ -40,7 +42,7 @@ def build(jdk, libraries, client, mods, out):
         raise ValueError(f"Missing pinned Forge libraries: {sorted(missing)}")
     apis = [mods / name for name in APIS]
     if not all(path.is_file() for path in apis):
-        raise ValueError("Hardcore Revival 20.1.19 and Balm 7.3.44 are compile-time inputs")
+        raise ValueError("Missing pinned compile-time mod APIs")
     out.mkdir(parents=True, exist_ok=False)
     classes = out / "classes"
     tests = out / "tests"
@@ -63,6 +65,10 @@ def build(jdk, libraries, client, mods, out):
     subprocess.run(run_tests, check=True)
     run_scaling_tests = [*run_tests[:-1], "town.winter.combatfx.server.scaling.BossScalingTest"]
     subprocess.run(run_scaling_tests, check=True)
+    run_dodge_tests = [*run_tests[:-1], "town.winter.combatfx.DodgeStateTest"]
+    subprocess.run(run_dodge_tests, check=True)
+    run_cue_tests = [*run_tests[:-1], "town.winter.combatfx.CueStateTest"]
+    subprocess.run(run_cue_tests, check=True)
     entries = {"META-INF/MANIFEST.MF": MANIFEST}
     for folder in (classes, SOURCE / "resources"):
         for path in folder.rglob("*"):
@@ -78,8 +84,9 @@ def build(jdk, libraries, client, mods, out):
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             archive.writestr(info, data)
-    receipt = {"version": version, "commands": [compile_cmd, test_cmd, run_tests, run_scaling_tests],
-               "exitCodes": [0, 0, 0, 0], "name": JAR, "sha512": digest(product)}
+    commands = [compile_cmd, test_cmd, run_tests, run_scaling_tests, run_dodge_tests, run_cue_tests]
+    receipt = {"version": version, "commands": commands, "exitCodes": [0] * len(commands),
+               "name": JAR, "sha512": digest(product)}
     (out / "build.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf8")
     print(f"{JAR} {receipt['sha512']}")
     return product

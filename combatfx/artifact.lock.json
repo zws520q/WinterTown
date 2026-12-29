@@ -1,9 +1,9 @@
 {
-    "name":  "wintertown-combatfx-1.20.1-0.2.0.jar",
+    "name":  "wintertown-combatfx-1.20.1-0.3.0.jar",
     "modId":  "wintertown_combatfx",
-    "version":  "0.2.0",
+    "version":  "0.3.0",
     "minecraft":  "1.20.1",
     "forge":  "47.4.32",
-    "sha512":  "e2b4167d470853eb43521f15bea7d6b17524907effb6e35584d7bcb2136721c15c75729afff57d7a7acd0016e3040ee9c61262d7353c8e0bd4de4301d35e91ef",
-    "size":  158807
+    "sha512":  "a59b0b59767c13d8a6ad233a8bd4e11ed77daadb7222205f27206896ada6907c6d8daccec9d2d137fee1ad4ba96829705cccc2ba9f0dd51e7030d672c5f2d813",
+    "size":  304312
 }

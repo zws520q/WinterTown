@@ -12,5 +12,21 @@
   "combatfx.hydra": "Hydra head severed",
   "combatfx.shake": "Camera shake · %s%%",
   "combatfx.muted": "Combat prompts disabled",
-  "combatfx.unmuted": "Combat prompts enabled"
+  "combatfx.unmuted": "Combat prompts enabled",
+  "key.categories.wintertown_combatfx": "WinterTown Combat Feedback",
+  "key.wintertown_combatfx.combo": "Toggle combo feedback",
+  "hud.wintertown.dodge": "Dodge",
+  "hud.wintertown.perfect_dodge": "Perfect dodge",
+  "hud.wintertown.perfect_parry": "Perfect block",
+  "hud.wintertown.crit": "Critical hit",
+  "hud.wintertown.combo": "Combo ×%s",
+  "hud.wintertown.crit_combo": "Critical · Combo ×%s",
+  "hud.wintertown.victory": "Boss defeated",
+  "subtitles.wintertown.dodge": "Dodge chimes",
+  "subtitles.wintertown.parry": "Shield rings",
+  "subtitles.wintertown.hit": "Weapon hits",
+  "subtitles.wintertown.crit": "Critical hit",
+  "subtitles.wintertown.victory": "Victory bell",
+  "subtitles.wintertown.peril": "Urgent heartbeat",
+  "subtitles.wintertown.charge": "Boss charges"
 }

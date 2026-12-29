@@ -10,8 +10,8 @@ final class BossProfiles {
     }
 
     private static final Map<String, Profile> PROFILES = Map.of(
-            "twilightforest:minoshroom", new Profile("twilightforest", "4.3.2508", Readiness.OBSERVE, false),
-            "undergarden:forgotten_guardian", new Profile("undergarden", "0.8.14", Readiness.OBSERVE, false));
+            "twilightforest:minoshroom", new Profile("twilightforest", "4.3.2508", Readiness.VERIFIED, false),
+            "undergarden:forgotten_guardian", new Profile("undergarden", "0.8.14", Readiness.VERIFIED, false));
 
     private BossProfiles() {}
 

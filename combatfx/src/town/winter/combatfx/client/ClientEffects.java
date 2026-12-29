@@ -70,6 +70,8 @@ public final class ClientEffects {
                     // Access is optional. The regular safe zones still apply.
                 }
                 CombatNetwork.receiveOnClient(ClientEffects::receive);
+                DodgeClient.initialize();
+                CueClient.initialize();
             });
         }
     }
@@ -150,8 +152,10 @@ public final class ClientEffects {
     }
 
     private static double shakeScale() {
-        return reduceMotion ? 0 : ClientOptions.SHAKE.get().scale;
+        return motionReduced() ? 0 : ClientOptions.SHAKE.get().scale;
     }
+
+    static boolean motionReduced() { return reduceMotion || ClientOptions.REDUCE_MOTION.get(); }
 
     private static int offsetX() {
         return shakeScale() > 0 ? (int) Math.round(FxMath.amplitude(progress) * Math.sin(phase)) : 0;
@@ -197,6 +201,10 @@ public final class ClientEffects {
             yaw += motion.yaw() * FxMath.wave(elapsed, motion.duration(), motion.hz(), 0);
             pitch += motion.pitch() * FxMath.wave(elapsed, motion.duration(), motion.hz(), Math.PI / 2);
         }
+        if (Math.abs(yaw) < .16 && rescueTarget < 0) {
+            double parry = CueClient.parryWave(time);
+            if (Math.abs(parry) > Math.abs(yaw)) { yaw = parry; pitch = parry*.5; }
+        }
         event.setYaw(event.getYaw() + (float) Math.max(-.5, Math.min(.5, yaw * scale)));
         event.setPitch(event.getPitch() + (float) Math.max(-.25, Math.min(.25, pitch * scale)));
     }
@@ -226,6 +234,10 @@ public final class ClientEffects {
             else if (scalingNotice != null) drawScalingNotice(graphics, w, h, time);
         }
         if (replacesNativeRescue()) drawRescue(graphics, w, h, time);
+        if (!Minecraft.m_91087_().f_91066_.f_92062_) {
+            DodgeClient.render(graphics, event.getPartialTick(), reduceMotion || ClientOptions.REDUCE_MOTION.get());
+            CueClient.render(graphics, bossBottom, promptBottom, titleShowing(), replacesNativeRescue());
+        }
     }
 
     private static boolean titleShowing() {

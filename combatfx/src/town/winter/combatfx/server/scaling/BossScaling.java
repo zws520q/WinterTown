@@ -47,7 +47,13 @@ public final class BossScaling {
     private static final Map<Mob, Fight> FIGHTS = new WeakHashMap<>();
     private static Predicate<ServerPlayer> revivalState;
 
+    public static boolean participant(Mob mob, ServerPlayer p) {
+        var fight = FIGHTS.get(mob);
+        return fight != null && fight.members.hasCredit(p.m_20148_());
+    }
+
     public static void registerRevivalState(Predicate<ServerPlayer> predicate) { revivalState = predicate; }
+    public static boolean isKnockedOut(ServerPlayer player) { return knockedOut(player); }
 
     private static boolean knockedOut(ServerPlayer player) {
         if (revivalState == null) return false;

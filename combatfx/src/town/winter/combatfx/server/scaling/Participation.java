@@ -27,6 +27,7 @@ final class Participation {
     Participation(long now) { idle = now; }
 
     int peak() { return peak; }
+    boolean hasCredit(UUID player) { return seats.containsKey(player) && !seats.get(player).frozen(); }
 
     boolean eligible(UUID player, Position current) {
         var seat = seats.get(player);

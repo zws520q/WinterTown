@@ -12,5 +12,21 @@
   "combatfx.hydra": "九头蛇断头",
   "combatfx.shake": "镜头震动强度 · %s%%",
   "combatfx.muted": "破盾提示已关闭",
-  "combatfx.unmuted": "破盾提示已开启"
+  "combatfx.unmuted": "破盾提示已开启",
+  "key.categories.wintertown_combatfx": "冬日小镇战斗反馈",
+  "key.wintertown_combatfx.combo": "切换连击反馈",
+  "hud.wintertown.dodge": "闪避",
+  "hud.wintertown.perfect_dodge": "完美闪避",
+  "hud.wintertown.perfect_parry": "完美格挡",
+  "hud.wintertown.crit": "暴击",
+  "hud.wintertown.combo": "连击 ×%s",
+  "hud.wintertown.crit_combo": "暴击 · 连击 ×%s",
+  "hud.wintertown.victory": "讨伐成功",
+  "subtitles.wintertown.dodge": "闪避玉鸣",
+  "subtitles.wintertown.parry": "盾上金铁清鸣",
+  "subtitles.wintertown.hit": "武器命中",
+  "subtitles.wintertown.crit": "武器暴击",
+  "subtitles.wintertown.victory": "讨伐钟声",
+  "subtitles.wintertown.peril": "危急心跳",
+  "subtitles.wintertown.charge": "首领蓄力"
 }

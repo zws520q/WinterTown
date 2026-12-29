@@ -1,0 +1,410 @@
+package town.winter.combatfx.client;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import java.util.ArrayDeque;
+import java.util.Comparator;
+import java.util.Deque;
+import java.util.HashMap;
+import java.util.Map;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.client.event.RenderLevelStageEvent;
+import net.minecraftforge.client.event.ViewportEvent;
+import net.minecraftforge.client.event.sound.PlaySoundEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import town.winter.combatfx.CombatFx;
+import town.winter.combatfx.CueNetwork;
+import town.winter.combatfx.server.CombatCueState;
+
+import static town.winter.combatfx.CueNetwork.*;
+
+@Mod.EventBusSubscriber(modid = CombatFx.ID, value = Dist.CLIENT)
+public final class CueClient {
+    private record Playback(SimpleSoundInstance sound, long start, int priority, boolean remote, boolean hit) {}
+    private record Text(Component message, int color, long born) {}
+    private record Shadow(Vec3 pos, int yaw, int pose, long at, boolean remote) {}
+    private record Spark(Vec3 pos, double yaw, long at, boolean remote) {}
+    private static final Map<Integer, Shadow> SHADOWS = new HashMap<>();
+    private static final Deque<Spark> SPARKS = new ArrayDeque<>();
+    private static final Deque<Playback> PLAYING = new ArrayDeque<>();
+    private static final Deque<Long> ONSETS = new ArrayDeque<>();
+    private static final long[] LAST = new long[7];
+    private static final boolean[] ALT = new boolean[3];
+    private static final KeyMapping COMBO_KEY = new KeyMapping("key.wintertown_combatfx.combo",
+            InputConstants.f_84822_.m_84873_(), "key.categories.wintertown_combatfx");
+    private static Object world;
+    private static long token;
+    private static boolean hasSequence;
+    private static int sequence;
+    private static int clock;
+    private static int mode;
+    private static int vital;
+    private static int vitalAt;
+    private static int heartCount;
+    private static long nextHeart;
+    private static long parry;
+    private static int parrySign = 1;
+    private static long fov;
+    private static double fovPower;
+    private static long victory;
+    private static long tell;
+    private static long oldTitleUntil;
+    private static long oldSoundUntil;
+    private static int oldSoundRoute;
+    private static Text defense;
+    private static Text impact;
+
+    private CueClient() {}
+
+    static void initialize() { CueNetwork.onClient(CueClient::receive); }
+    private static long now() { return System.nanoTime()/1_000_000; }
+    private static Minecraft game() { return Minecraft.m_91087_(); }
+    private static boolean reduced() { return ClientEffects.motionReduced(); }
+
+    @Mod.EventBusSubscriber(modid = CombatFx.ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
+    public static final class Keys {
+        @SubscribeEvent public static void register(RegisterKeyMappingsEvent event) { event.register(COMBO_KEY); }
+    }
+
+    private static boolean available() {
+        var mc = game();
+        return mc.f_91073_ != null && mc.f_91074_ != null && mc.f_91080_ == null && !mc.m_91104_()
+                && mc.m_91396_();
+    }
+
+    private static boolean visible() { return available() && !game().f_91066_.f_92062_; }
+
+    private static void clearEffects() {
+        SHADOWS.clear();
+        SPARKS.clear();
+        var sounds = game().m_91106_();
+        PLAYING.forEach(item -> sounds.m_120399_(item.sound()));
+        PLAYING.clear();
+        defense = impact = null;
+        parry = fov = victory = tell = oldTitleUntil = oldSoundUntil = 0;
+        vital = heartCount = 0;
+    }
+
+    private static void prepareWorld() {
+        var mc = game();
+        if (world == mc.f_91073_) return;
+        clearEffects();
+        world = mc.f_91073_;
+        token = world == null ? 0 : CueNetwork.dimension(mc.f_91073_.m_46472_().m_135782_());
+        hasSequence = false;
+        mode = 0;
+        ONSETS.clear();
+        java.util.Arrays.fill(LAST, 0);
+    }
+
+    private static ResourceLocation sound(String key) { return new ResourceLocation("wintertown", "fx." + key); }
+    private static boolean hasSound(String key) { return game().m_91106_().m_120384_(sound(key)) != null; }
+
+    private static void play(String name, String alternate, int kind, float volume, float pitch, long gap,
+                             int priority, Vec3 pos, int radius) {
+        if (!ClientOptions.SOUNDS.get() || ClientOptions.GAIN.get() == 0) return;
+        boolean remote = pos != null;
+        long time = now();
+        if (time - LAST[kind] < gap) return;
+        var manager = game().m_91106_();
+        PLAYING.removeIf(item -> time - item.start() > 100 && !manager.m_120403_(item.sound()));
+        ONSETS.removeIf(start -> time - start >= 1000);
+        if (ONSETS.size() >= (priority >= 5 ? 12 : 10)
+                || remote && PLAYING.stream().anyMatch(Playback::remote)
+                || kind == HIT && PLAYING.stream().filter(Playback::hit).count() >= 2) return;
+        String cueName = name;
+        if (!hasSound(cueName)) {
+            if (alternate == null || !hasSound(alternate)) return;
+            cueName = alternate;
+        }
+        if (remote) {
+            double fade = Math.max(0, 1-Math.sqrt(game().f_91074_.m_20182_().m_82557_(pos))/radius);
+            volume *= (float)(.4 * fade * fade);
+        }
+        if (volume <= 0) return;
+        if (PLAYING.size() >= 4) {
+            var least = PLAYING.stream().min(Comparator.comparingInt(Playback::priority)).orElseThrow();
+            if (least.priority() >= priority) return;
+            manager.m_120399_(least.sound());
+            PLAYING.remove(least);
+        }
+        Vec3 origin = pos == null ? Vec3.f_82478_ : pos;
+        var instance = new SimpleSoundInstance(sound(cueName), kind == VICTORY || kind == TELL
+                ? SoundSource.HOSTILE : SoundSource.PLAYERS, (float)(volume * ClientOptions.GAIN.get()),
+                pitch, SoundInstance.m_235150_(), false, 0, SoundInstance.Attenuation.NONE,
+                origin.f_82479_, origin.f_82480_, origin.f_82481_, !remote);
+        manager.m_120367_(instance);
+        PLAYING.addLast(new Playback(instance, time, priority, remote, kind == HIT));
+        ONSETS.addLast(time);
+        LAST[kind] = time;
+    }
+
+    private static void pair(String name, int group, int kind, float volume, float pitch, long gap,
+                             int priority, Vec3 pos, int radius) {
+        String one = name+(ALT[group] ? "_a" : "_b");
+        String two = name+(ALT[group] ? "_b" : "_a");
+        long before = LAST[kind];
+        play(one, two, kind, volume, pitch, gap, priority, pos, radius);
+        if (before != LAST[kind]) ALT[group] = !ALT[group];
+    }
+
+    private static void receive(CueNetwork.Cue cue) {
+        prepareWorld();
+        if (world == null || cue.dimension() != token || hasSequence && cue.sequence() - sequence <= 0) return;
+        if (cue.kind() != MODE && !hasSequence) return;
+        hasSequence = true;
+        sequence = cue.sequence();
+        if (cue.kind() == MODE) {
+            mode = cue.flags();
+            clearEffects();
+            return;
+        }
+        if (cue.kind() == VITAL && cue.detail() == 0) { vital = 0; heartCount = 0; return; }
+        int age = (int) game().f_91073_.m_46467_() - cue.tick();
+        if (age < -8 || age > (cue.kind() == VICTORY ? 40 : cue.kind() == TELL ? 6 : 8)) return;
+        if (!available()) return;
+        var mc = game();
+        Entity subject = mc.f_91073_.m_6815_(cue.subject());
+        boolean remote = (cue.flags() & REMOTE) != 0;
+        if (remote && (!ClientOptions.REMOTE.get() || subject == null) || !remote && subject != mc.f_91074_) return;
+        int flags = cue.flags() & mode;
+        boolean visual = (flags & VISUAL) != 0 && visible();
+        boolean audio = (flags & SOUND) != 0;
+        long time = now();
+        switch (cue.kind()) {
+            case DODGE -> {
+                if (!ClientOptions.DODGE.get()) return;
+                BlockPos block = BlockPos.m_122022_(cue.pos());
+                Vec3 origin = new Vec3(block.m_123341_()+cue.x()/256., block.m_123342_()+cue.y()/256.,
+                        block.m_123343_()+cue.z()/256.);
+                if (subject.m_20182_().m_82557_(origin) > 64
+                        || !mc.f_91073_.m_6857_().m_61937_(block)) return;
+                if (visual && !reduced() && ClientOptions.AFTERIMAGE.get()) {
+                    if (SHADOWS.size() >= 6 && !SHADOWS.containsKey(cue.subject())) {
+                        var far = SHADOWS.entrySet().stream().filter(item -> item.getValue().remote())
+                                .max(Comparator.comparingDouble(item -> item.getValue().pos().m_82557_(mc.f_91074_.m_20182_())));
+                        far.ifPresent(item -> SHADOWS.remove(item.getKey()));
+                    }
+                    if (SHADOWS.size() < 6 || SHADOWS.containsKey(cue.subject()))
+                        SHADOWS.put(cue.subject(), new Shadow(origin, cue.yaw(), cue.detail(), time, remote));
+                }
+                if (!remote && visual) {
+                    defense = new Text(Component.m_237115_("hud.wintertown.perfect_dodge"), 0xC2DBD8, time);
+                    pulseFov(time, .55);
+                }
+                if (audio) pair("dodge_jade", 0, DODGE, .52f, 1, 350, remote ? 1 : 6, remote ? origin : null, 24);
+            }
+            case PARRY -> {
+                if (!ClientOptions.PARRY.get()) return;
+                if (!remote && visual) {
+                    defense = new Text(Component.m_237115_("hud.wintertown.perfect_parry"), 0xF1D9A4, time);
+                    parry = time;
+                    parrySign = ((cue.detail()-cue.yaw()+128)&255) >= 128 ? 1 : -1;
+                }
+                if (visual && !reduced() && ClientOptions.SPARKS.get() && SPARKS.size() < 4)
+                    SPARKS.addLast(new Spark(subject.m_20182_(), cue.yaw()*Math.PI/128, time, remote));
+                if (audio) pair("parry_iron", 1, PARRY, .49f, 1, 350, remote ? 1 : 6,
+                        remote ? subject.m_20182_() : null, 16);
+            }
+            case HIT -> {
+                boolean critical = (cue.flags() & CRITICAL) != 0 && ClientOptions.CRITICAL.get();
+                if (!critical && !ClientOptions.COMBO.get()) return;
+                int n = ClientOptions.COMBO.get() ? cue.detail() : 1;
+                if (visual && (critical || n > 1)) {
+                    var message = n == 1 ? Component.m_237115_("hud.wintertown.crit")
+                            : Component.m_237110_(critical ? "hud.wintertown.crit_combo" : "hud.wintertown.combo",
+                                    n == 999 ? "999+" : n);
+                    impact = new Text(message, critical ? 0xEAD3A0 : 0xC4D9D3, time);
+                }
+                if (critical && visual) pulseFov(time, .28);
+                if (audio && critical) play("crit_crystal", null, HIT, .38f, CombatCueState.pitch(n), 140, 4, null, 0);
+                if (audio && !critical) pair("hit_lacquer", 2, HIT, .27f, CombatCueState.pitch(n), 100, 2, null, 0);
+            }
+            case VICTORY -> {
+                if (!ClientOptions.VICTORY.get() || !hasSound("victory_bell")) return;
+                if (cue.x() == 1) {
+                    oldTitleUntil = time + 500;
+                    if (visual && time-victory >= 2200) victory = time;
+                } else {
+                    oldSoundUntil = time + 500;
+                    oldSoundRoute = cue.x();
+                    if (audio) play("victory_bell", null, VICTORY, .56f, 1, 2200, 5, null, 0);
+                }
+            }
+            case VITAL -> {
+                if (!ClientOptions.PERIL.get()) return;
+                if (vital == 0) { heartCount = 0; nextHeart = 0; }
+                vital = cue.detail();
+                vitalAt = clock;
+            }
+            case TELL -> {
+                if (!ClientOptions.PERIL.get()) return;
+                if (visual) tell = time;
+                nextHeart = Math.max(nextHeart, time+800);
+                if (audio) play("peril_charge", null, TELL, .43f, 1, 1200, 7, null, 0);
+            }
+            default -> { }
+        }
+    }
+
+    private static void pulseFov(long time, double power) {
+        if (time - fov >= 300 && !reduced() && ClientOptions.FOV.get()) { fov = time; fovPower = power; }
+    }
+
+    public static boolean consumeTitle(Component title) {
+        if (title == null || now() > oldTitleUntil || !title.getString().equals("\ue003")
+                || !title.m_7383_().m_131192_().equals(new ResourceLocation("wintertown", "fx"))) return false;
+        oldTitleUntil = 0;
+        return true;
+    }
+
+    @SubscribeEvent
+    public static void legacySound(PlaySoundEvent event) {
+        if (now() > oldSoundUntil || event.getSound() == null) return;
+        var id = event.getSound().m_7904_();
+        if (id.equals(sound(oldSoundRoute == 2 ? "boss_slain" : "zenith"))) {
+            oldSoundUntil = 0;
+            event.setSound(null);
+        }
+    }
+
+    @SubscribeEvent
+    public static void tick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
+        ++clock;
+        prepareWorld();
+        if (!available()) { clearEffects(); return; }
+        if (COMBO_KEY.m_90859_()) {
+            ClientOptions.COMBO.set(!ClientOptions.COMBO.get());
+            ClientOptions.SPEC.save();
+            impact = null;
+            PLAYING.removeIf(item -> {
+                if (item.hit()) game().m_91106_().m_120399_(item.sound());
+                return item.hit();
+            });
+        }
+        if (vital == 0 || clock - vitalAt > 60
+                || game().f_91074_.m_21223_() / Math.max(1, game().f_91074_.m_21233_()) >= .32) {
+            vital = 0;
+            return;
+        }
+        long now = now();
+        if (heartCount < 3 && nextHeart <= now && (mode & SOUND) != 0 && ClientOptions.PERIL.get()) {
+            play("peril_heart", null, VITAL, vital == 2 ? .33f : .28f, 1, 1100, 3, null, 0);
+            nextHeart = now + (vital == 2 ? 1200 : 1800);
+            ++heartCount;
+        }
+    }
+
+    static double parryWave(long time) {
+        if (!visible() || reduced() || time-parry >= 90) return 0;
+        double u = (time-parry)/90.0;
+        return parrySign*.16*Math.sin(2*Math.PI*u)*(1-u)*(1-u);
+    }
+
+    @SubscribeEvent
+    public static void camera(ViewportEvent.ComputeFov event) {
+        long time = now();
+        if (!visible() || reduced() || !ClientOptions.FOV.get() || !event.usedConfiguredFov()
+                || time-fov >= 90 || game().f_91074_.m_6117_() || ClientEffects.replacesNativeRescue()) return;
+        double elapsed = time-fov;
+        double envelope = elapsed < 20 ? smooth(elapsed/20) : 1-smooth((elapsed-20)/70);
+        event.setFOV(event.getFOV() + fovPower*envelope*ClientOptions.SHAKE.get().scale);
+    }
+
+    static void render(GuiGraphics gui, int bossBottom, int promptBottom, boolean title, boolean rescue) {
+        if (!visible()) return;
+        int w = gui.m_280182_(), h = gui.m_280206_(), c = (w+1)/2;
+        int safeTop = Math.max(48, bossBottom+4);
+        long now = now();
+        if (vital != 0 && now-tell >= 800 && ClientOptions.EDGE.get()) {
+            int size = Math.min(10, (int)(w*.024));
+            int opacity = vital == 2 ? 21 : 13;
+            double u = (now-LAST[VITAL])/240.;
+            double peak = u < 1 && !reduced() ? (1-u)*(1-u) : 0;
+            for (int i=0; i<size; i++) {
+                int color = color(0xBB7865, (7+(opacity-7)*peak)*(1-i/(double)size)*(1-i/(double)size)/255);
+                gui.m_280509_(i, safeTop, i+1, h-48, color);
+                gui.m_280509_(w-1-i, safeTop, w-i, h-48, color);
+            }
+        }
+        if (now-tell < 420 && ClientOptions.EDGE.get()) {
+            gui.m_280509_(c-w*22/100, 0, c+w*22/100, Math.min(6, safeTop),
+                    color(0xE3AE6F, (26.0/255)*(1-smooth((now-tell-250)/170.))));
+        }
+        if (!ClientOptions.PROMPTS.get()) return;
+        if (!title && now-victory < 2020) {
+            int high = Math.min(Math.min(76, (int)Math.round(.178*h)), (w-40)/5);
+            int bottom = Math.min(h/2-16, promptBottom > safeTop ? (int)(.40*h)-14 : h/2-16);
+            high = Math.min(high, bottom-safeTop-6);
+            if (high >= 28) {
+                int y = Math.max(safeTop, Math.min((int)(.32*h)-high/2, bottom-high));
+                double a = smooth((now-victory)/160.)*(1-smooth((now-victory-1460)/560.));
+                Component text = Component.m_237115_("hud.wintertown.victory");
+                var font = game().f_91062_;
+                float size = Math.min(high/9f, (w-44f)/font.m_92852_(text));
+                int bandWidth = Math.min(w-24, (int)(font.m_92852_(text)*size) + 72);
+                for (int i=0; i<8; i++) {
+                    int span = bandWidth/2-i*bandWidth/60;
+                    gui.m_280509_(c-span, y-3, c+span, y+high+3, color(0x253639, a*.032));
+                }
+                var pose = gui.m_280168_();
+                pose.m_85836_();
+                pose.m_252880_(c, y, 0);
+                pose.m_85841_(size, size, 1);
+                gui.m_280430_(font, text, 0, 0, color(0xF3D89F, a));
+                pose.m_85849_();
+            }
+        }
+        if (defense != null && now-defense.born() < 560 && !title && now-victory >= 2020) {
+            int y = Math.round(.40f*h)-5;
+            if (promptBottom >= y) y = promptBottom+5;
+            if (y >= safeTop && y+10 < h/2-16)
+                drawText(gui, defense, c, y, 560, 184, now);
+        }
+        if (impact != null && now-impact.born() < 600 && !title && !rescue) {
+            int width = game().f_91062_.m_92852_(impact.message());
+            if (c+26+width < w-12)
+                drawText(gui, impact, c+26+width/2, h/2-6, 600, 172, now);
+        }
+    }
+
+    private static double smooth(double value) {
+        double t = Math.min(1, Math.max(0, value));
+        return t*t*(3-2*t);
+    }
+
+    private static int color(int rgb, double alpha) { return ((int)(alpha*255) << 24) | rgb; }
+
+    private static void drawText(GuiGraphics gui, Text text, int x, int y, int duration, int opacity, long now) {
+        double age = now-text.born();
+        double alpha = opacity/255.0 * smooth(age/60) * (1-smooth((age-duration+180)/180));
+        if (alpha > .02) gui.m_280430_(game().f_91062_, text.message(), x, y, color(text.color(), alpha));
+    }
+
+    @SubscribeEvent
+    public static void world(RenderLevelStageEvent event) {
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES || !visible() || reduced()) return;
+        long time = now();
+        SHADOWS.values().removeIf(shadow -> time-shadow.at() >= 450);
+        SPARKS.removeIf(spark -> time-spark.at() >= 140);
+        if (SHADOWS.isEmpty() && SPARKS.isEmpty()) return;
+        CueWorldRenderer.render(event, time, SHADOWS.values().stream().map(shadow ->
+                new CueWorldRenderer.Afterimage(shadow.pos(), shadow.yaw(), shadow.pose(), shadow.at())).toList(),
+                SPARKS.stream().map(spark ->
+                new CueWorldRenderer.ShieldSpark(spark.pos(), spark.yaw(), spark.at(), spark.remote())).toList());
+    }
+}

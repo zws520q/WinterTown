@@ -17,6 +17,8 @@ public final class CombatFx {
 
     public CombatFx() {
         MinecraftForge.EVENT_BUS.register(new BossFeedback());
+        MinecraftForge.EVENT_BUS.register(new town.winter.combatfx.server.CombatCues());
+        MinecraftForge.EVENT_BUS.register(new town.winter.combatfx.dodge.DodgeServer());
         MinecraftForge.EVENT_BUS.register(new town.winter.combatfx.server.scaling.BossScaling());
         var loading = net.minecraftforge.fml.ModLoadingContext.get();
         loading.registerConfig(net.minecraftforge.fml.config.ModConfig.Type.SERVER,
@@ -37,6 +39,8 @@ public final class CombatFx {
     private void setup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             CombatNetwork.register();
+            CueNetwork.register();
+            town.winter.combatfx.dodge.DodgeNetwork.register();
             boolean revival = version("hardcorerevival", "20.1.19") && version("balm", "7.3.44");
             boolean twilight = version("twilightforest", "4.3.2508");
             if (revival) RevivalHooks.install(twilight);
