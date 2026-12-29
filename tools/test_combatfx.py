@@ -43,6 +43,11 @@ class CombatFxPack(unittest.TestCase):
                 self.assertEqual(b"foreign", target.read_bytes())
                 with self.assertRaisesRegex(ValueError, "isolated"):
                     combatfx.install(jar, root / ".minecraft" / "versions")
+                previous = stage / "mods" / "wintertown-combatfx-1.20.1-0.1.0.jar"
+                previous.write_bytes(b"previous")
+                with self.assertRaisesRegex(ValueError, "already staged"):
+                    combatfx.install(jar, stage)
+                self.assertEqual(b"previous", previous.read_bytes())
                 jar.write_bytes(b"wrong")
                 with self.assertRaisesRegex(ValueError, "checksum"):
                     combatfx.install(jar, stage)
