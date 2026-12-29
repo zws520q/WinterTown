@@ -94,7 +94,7 @@ def verify_folder(side, folder, *, rows=None):
     missing = {key for _, key, _ in edges} - owners.keys()
     require(not missing, f"Missing mandatory providers: {missing}")
     for m in read_json(LOCK)["mods"]:
-        if side not in m["sides"]:
+        if m["filename"] not in rows:
             continue
         require(owners[m["ids"][0]] == m["filename"], m["filename"])
         for dep in m["dependencies"]:
@@ -222,20 +222,21 @@ def stage(side, dest):
     _stage_base(side, dest)
 
 
-def _stage_base(side, dest):
+def _stage_base(side, dest, *, excluded=()):
     """Caller validates the isolated release root before staging."""
     require(not dest.exists(), "Use an unused lab directory")
     cache = isolated(GATE / "jars")
     lock = read_json(LOCK)
     v04.stage(side, GATE.parent / "v04-gate/jars", dest)
     for m in lock["mods"] + lock["resourcepacks"]:
-        if side in m["sides"]:
+        if side in m["sides"] and m["filename"] not in excluded:
             src = isolated(cache / m["filename"])
             verify(src, "sha512", m["sha512"], m["fileSize"])
             target = dest / ("mods" if src.suffix == ".jar" else "resourcepacks") / src.name
             shutil.copyfile(src, target)
             verify(target, "sha512", m["sha512"], m["fileSize"])
-    report = verify_folder(side, dest / "mods")
+    rows = {name: row for name, row in inventory(side).items() if name not in excluded}
+    report = verify_folder(side, dest / "mods", rows=rows)
     v05_book.overlay(dest / "config/ftbquests/quests")
     shutil.copytree(BASE / "config", dest / "config", dirs_exist_ok=True)
     if side == "client":

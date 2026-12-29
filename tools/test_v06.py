@@ -90,8 +90,11 @@ class TrackOne(unittest.TestCase):
         self.assertEqual(dict(v06.crafting_overrides(jar)), expected)
 
     def test_delta(self):
-        for side, total in (("client", 120), ("server", 110)):
+        for side, total in (("client", 119), ("server", 110)):
             rows = v06.inventory(side)
+            removed = set(v06.v051.inventory(side)) - rows.keys()
+            expected_removed = {"Loot Beams Refork-forge-1.20.1-3.4.7.jar"} if side == "client" else set()
+            self.assertEqual(removed, expected_removed)
             self.assertEqual(len(rows), total)
             self.assertTrue(v051.inventory(side).items() <= rows.items())
             for m in read_json(v06.LOCK)["mods"]:

@@ -34,7 +34,7 @@ python -B tools/resident_pack.py client ..\lab\client\mods --jar $jar --librarie
 python -B tools/resident_pack.py server ..\lab\server\mods --jar $jar --libraries $libs --client-srg $client --out ..\lab\trial-server
 ```
 
-**输出的 `mods` 是完整目录。** 客户端 126 个 JAR，专服 116 个。测试副本使用新目录，旧目录留在副本外备份，避免两份 FTB Quests、FTB Library 或 OELib 同时加载。`--wh-only` 只输出一份 WH 文件，供旧的性能对照使用。
+**输出的 `mods` 是完整目录。** 客户端 125 个 JAR，专服 116 个。测试副本使用新目录，旧目录留在副本外备份，避免两份 FTB Quests、FTB Library 或 OELib 同时加载。`--wh-only` 只输出一份 WH 文件，供旧的性能对照使用。
 
 **输出的 `config` 是增量。** 合入测试副本，保留原来的 18 章和其他配置。新增章节和收件人文件见[订单说明](CONTACTQUESTS.md)。已有同名自定义配置时先核对。已有 `config/hardcorerevival-common.toml` 只需把 `rescueActionTicks` 改为 `140`，保留其他值。`config/paxi/datapacks/wintertown_friends` 通过同名配方 `contact:envelope` 覆盖信封，进入测试世界后可用 `/datapack list enabled` 核实已加载。
 
