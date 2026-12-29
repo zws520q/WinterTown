@@ -11,7 +11,7 @@ layout-meta {
 menu_background {
   background_type = image
   instance_identifier = wintertown_snow_town
-  source = [source:local]config/fancymenu/assets/snow-town.png
+  source = [source:local]config/fancymenu/assets/wintertown_bg.png
   parallax = false
 }
 
@@ -23,7 +23,7 @@ customization {
 element {
   element_type = image
   instance_identifier = wintertown_wordmark
-  source = [source:local]config/fancymenu/assets/wordmark.png
+  source = [source:local]config/fancymenu/assets/wintertown_logo.png
   anchor_point = mid-centered
   x = -110
   y = -113
@@ -39,8 +39,8 @@ element {
   y = -57
   width = 192
   height = 20
-  backgroundnormal = [source:local]config/fancymenu/assets/main-normal.png
-  backgroundhovered = [source:local]config/fancymenu/assets/main-focus.png
+  backgroundnormal = [source:local]config/fancymenu/assets/btn_normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/btn_hover.png
   backgroundinactive = [source:local]config/fancymenu/assets/main-disabled.png
   label_base_color = #F4F9FF
   label_hover_color = #FFDB93
@@ -55,8 +55,8 @@ element {
   y = -33
   width = 192
   height = 20
-  backgroundnormal = [source:local]config/fancymenu/assets/main-normal.png
-  backgroundhovered = [source:local]config/fancymenu/assets/main-focus.png
+  backgroundnormal = [source:local]config/fancymenu/assets/btn_normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/btn_hover.png
   backgroundinactive = [source:local]config/fancymenu/assets/main-disabled.png
   label_base_color = #F4F9FF
   label_hover_color = #FFDB93
@@ -71,8 +71,8 @@ element {
   y = -9
   width = 192
   height = 20
-  backgroundnormal = [source:local]config/fancymenu/assets/main-normal.png
-  backgroundhovered = [source:local]config/fancymenu/assets/main-focus.png
+  backgroundnormal = [source:local]config/fancymenu/assets/btn_normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/btn_hover.png
   backgroundinactive = [source:local]config/fancymenu/assets/main-disabled.png
   label_base_color = #F4F9FF
   label_hover_color = #FFDB93
@@ -87,8 +87,8 @@ element {
   y = 15
   width = 192
   height = 20
-  backgroundnormal = [source:local]config/fancymenu/assets/main-normal.png
-  backgroundhovered = [source:local]config/fancymenu/assets/main-focus.png
+  backgroundnormal = [source:local]config/fancymenu/assets/btn_normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/btn_hover.png
   backgroundinactive = [source:local]config/fancymenu/assets/main-disabled.png
   label_base_color = #F4F9FF
   label_hover_color = #FFDB93
@@ -103,8 +103,8 @@ element {
   y = 39
   width = 192
   height = 20
-  backgroundnormal = [source:local]config/fancymenu/assets/main-normal.png
-  backgroundhovered = [source:local]config/fancymenu/assets/main-focus.png
+  backgroundnormal = [source:local]config/fancymenu/assets/btn_normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/btn_hover.png
   backgroundinactive = [source:local]config/fancymenu/assets/main-disabled.png
   label_base_color = #F4F9FF
   label_hover_color = #FFDB93
