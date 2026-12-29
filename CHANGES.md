@@ -1,5 +1,12 @@
 # 更新记录
 
+## 2026-12-30　0.7.0 本地封包
+
+- 从 `integration/0.7.0-alpha` 合入分层雪镇主菜单、D1+D3 键位、Dynamic FPS 和双端 Java 17 建议配置。
+- CombatFX 0.3.0 接入服务端闪避充能、僵尸未结算攻击宽容、五类战斗反馈与两个首领生产扩血轮廓。新增十条原创短音，保留原 25 条音效字节。
+- 交付新版 PCL2 独立实例及双端封包脚本。朋友包按官方许可引用 FancyMenu。采用客户端极光着色器兼容资源解决本机 Intel 驱动冷启崩溃。
+- 安装、封包、实机未验项与规格差距以 `WinterTownLab/v070-release/REPORT.md` 为准。
+
 ## 2026-12-24　冒险主线与现成模组调研准备
 
 - 整理[冒险主线与独立生活路线](docs/adventure/README.md)、首领机制案例、19 条匿名体验反馈和[调研交接单](docs/adventure/MOD-SCOUT.md)，关联 [#12](https://github.com/zws520q/WinterTown/issues/12)。
