@@ -9,7 +9,6 @@ import shutil
 import tomllib
 import zipfile
 
-import alpha
 import combatfx
 import friend_pack
 import order_bridge
@@ -18,6 +17,7 @@ from pack import ROOT, read_json, require
 import resident_orders
 import resident_pack
 import v06
+import v07_quests
 
 RELEASE = ROOT / "v07-alpha"
 ORDER = ["wintertown", "wintertown_create", "wintertown_adventure",
@@ -74,6 +74,7 @@ def assemble(side, base, resident, receipt, cache, artifact, dest):
     for relative in friend_pack.overrides():
         copy_new(friend_pack.OVERRIDES / relative, dest / relative)
     resident_orders.write(dest)
+    v07_quests.install(dest)
     paxi = dest / "config/paxi"
     order_file = paxi / "datapack_load_order.json"
     require(read_json(order_file)["loadOrder"] == ORDER[:-1], "Base Paxi order")
@@ -135,18 +136,10 @@ def verify(root, side, pins):
     category = packs/"wintertown_friends/data/rpg_skill_tree/puffish_skills/categories/class/category.json"
     require(read_json(category)["exclusive_root"] and read_json(category)["spent_points_limit"] == 8, "Class rules")
     book = root/"config/ftbquests/quests"
-    chapters = list((book/"chapters").glob("*.snbt"))
-    resident_chapters = {path.name for path in resident_orders.CHAPTERS}
-    base_count = sum(len(read_json(path)["quests"]) for path in chapters if path.name not in resident_chapters)
-    require(len(chapters) == 21 and base_count == 1074, "Quest counts")
+    base, other, overlay, _ = v07_quests.load()
+    v07_quests.check_stage(book, base | overlay, other)
     for path, expected in resident_orders.files().items():
         require((root / path).read_text(encoding="utf-8") == expected, f"Resident quest content: {path}")
-    source = read_json(alpha.BOOK/"chapters/l04.snbt")
-    actual = read_json(book/"chapters/l04.snbt")
-    for old,new in zip(source["quests"], actual["quests"], strict=True):
-        require({k:v for k,v in old.items() if k!="rewards"} == {k:v for k,v in new.items() if k!="rewards"},
-                "L04 compass guide differs")
-    require(len(list((book/"reward_tables").glob("*.snbt"))) == 4, "Scheme A reward boxes")
     hooks = tomllib.loads((root/"defaultconfigs/rehooked-server.toml").read_text(encoding="utf-8"))["hook_stats"]
     require(len(hooks) == 6 and all(row["count"] == 1 and not row["creativeFlight"] for row in hooks.values()),
             "Hook rules")
