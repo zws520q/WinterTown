@@ -183,5 +183,17 @@
     "sounds": [
       "wintertown:fx/peril_charge"
     ]
+  },
+  "fx.story_dimension": {
+    "subtitle": "subtitles.wintertown.story_dimension",
+    "sounds": [
+      "wintertown:fx/story_dimension"
+    ]
+  },
+  "fx.story_moment": {
+    "subtitle": "subtitles.wintertown.story_moment",
+    "sounds": [
+      "wintertown:fx/story_moment"
+    ]
   }
 }

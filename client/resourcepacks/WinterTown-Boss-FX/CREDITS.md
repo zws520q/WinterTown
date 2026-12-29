@@ -30,3 +30,7 @@ Ten original procedural mono cues by WinterTown, generated with tools/v06_sound.
 - `parry_iron_a.ogg`, `parry_iron_b.ogg`
 - `hit_lacquer_a.ogg`, `hit_lacquer_b.ogg`, `crit_crystal.ogg`
 - `victory_bell.ogg`, `peril_heart.ogg`, `peril_charge.ogg`
+
+## CombatFX 0.4.0
+
+story_dimension.ogg 和 story_moment.ogg 为项目原创风铃。用 tools/v06_sound.py --combat04 对同组十二段声音做高频软化、有效片段响度约束和四倍过采样真峰值检查。

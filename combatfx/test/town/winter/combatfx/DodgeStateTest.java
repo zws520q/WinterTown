@@ -39,6 +39,13 @@ public final class DodgeStateTest {
         assert resume.start() && resume.charges() == 0 && resume.progress() == 17;
         assert !DodgeState.inputExpired(4, 8) && DodgeState.inputExpired(3, 8);
         assert !DodgeState.inputExpired(38, 42) && DodgeState.inputExpired(37, 42);
+        var link = new DodgeState(0, 3, 24);
+        assert link.start();
+        for (int tick = 0; tick <= 8; tick++) {
+            link.advance(tick);
+            assert link.followUpOpen() == (tick == 4 || tick == 5);
+            assert link.acting() == (tick < 6);
+        }
         System.out.println("Dodge ledger assertions passed");
     }
 }

@@ -70,9 +70,14 @@ public final class BossFeedback {
         var signal = new CombatNetwork.Signal(kind, boss.m_19879_(), adapter.payload(previous, current));
         for (ServerPlayer player : level.m_6907_()) {
             if (observed.participants.containsKey(player.m_20148_())
-                    && player.m_20280_(boss) <= DISTANCE_SQUARED
-                    && !player.m_19880_().contains("wt_quiet")
-                    && !player.m_19880_().contains("wt_mute")) CombatNetwork.send(player, signal);
+                    && player.m_20280_(boss) <= DISTANCE_SQUARED) {
+                if (!player.m_19880_().contains("wt_quiet") && !player.m_19880_().contains("wt_mute"))
+                    CombatNetwork.send(player, signal);
+                if (kind == CombatNetwork.LICH_BREAK || kind == CombatNetwork.IGNIS
+                        || kind == CombatNetwork.WHALE || kind == CombatNetwork.MINISTER
+                        || kind == CombatNetwork.GUARDIAN)
+                    StoryEvents.first(player, "combatfx:first_shield_break");
+            }
         }
     }
 

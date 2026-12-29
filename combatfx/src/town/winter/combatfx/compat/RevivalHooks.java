@@ -123,6 +123,7 @@ public final class RevivalHooks {
         if (!(event.getRescuer() instanceof ServerPlayer player)) return;
         if (event.getPlayer() instanceof ServerPlayer victim) {
             town.winter.combatfx.server.scaling.BossScaling.rescued(victim, player);
+            town.winter.combatfx.server.StoryEvents.first(player, "combatfx:first_teammate_rescue");
         }
         if (!rescue) return;
         active.remove(player);

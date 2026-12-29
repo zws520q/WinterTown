@@ -29,7 +29,6 @@ public final class ClientEffects {
     private record Motion(double yaw, double pitch, int duration, int hz, int cooldown) {}
     private record Pulse(Motion motion, long start) {}
     private record Notice(int kind, int subject, int data, long start) {}
-    private record Placement(int y, boolean decoration) {}
 
     private static final Motion CHIP = new Motion(.12, .06, 120, 8, 150);
     private static final Motion BREAK = new Motion(.45, .22, 240, 7, 400);
@@ -40,7 +39,9 @@ public final class ClientEffects {
     private static Notice notice;
     private static Notice scalingNotice;
     private static int bossBottom;
-    private static int promptBottom;
+    private static HudLayout.Box chatBounds;
+    private static java.lang.reflect.Field actionTime, actionText, itemTime, itemStack;
+    private static final java.util.List<HudLayout.Box> BOSS = new java.util.ArrayList<>();
     private static java.lang.reflect.Field titleTime;
     private static boolean reduceMotion;
     private static int rescueTarget = -1;
@@ -66,14 +67,24 @@ public final class ClientEffects {
                 try {
                     var field = net.minecraft.client.gui.Gui.class.getDeclaredField("f_93000_");
                     if (field.trySetAccessible()) titleTime = field;
+                    actionTime = accessibleGui("f_92991_");
+                    actionText = accessibleGui("f_92990_");
+                    itemTime = accessibleGui("f_92993_");
+                    itemStack = accessibleGui("f_92994_");
                 } catch (ReflectiveOperationException | RuntimeException ignored) {
                     // Access is optional. The regular safe zones still apply.
                 }
                 CombatNetwork.receiveOnClient(ClientEffects::receive);
                 DodgeClient.initialize();
                 CueClient.initialize();
+                StoryClient.initialize();
             });
         }
+    }
+
+    private static java.lang.reflect.Field accessibleGui(String name) throws ReflectiveOperationException {
+        var field = net.minecraft.client.gui.Gui.class.getDeclaredField(name);
+        return field.trySetAccessible() ? field : null;
     }
 
     public static boolean replacesNativeRescue() {
@@ -173,7 +184,9 @@ public final class ClientEffects {
 
     @SubscribeEvent
     public static void tick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !ready() || !replacesNativeRescue()) return;
+        if (event.phase != TickEvent.Phase.END) return;
+        StoryClient.tick();
+        if (!ready() || !replacesNativeRescue()) return;
         long time = now();
         if (endTime == 0 && time - lastPacket > 800) {
             updateRescue(new CombatNetwork.Signal(CANCEL, rescueTarget, 0), time);
@@ -212,32 +225,81 @@ public final class ClientEffects {
     @SubscribeEvent
     public static void beginFrame(RenderGuiEvent.Pre event) {
         bossBottom = 0;
-        promptBottom = 0;
+        BOSS.clear();
+        chatBounds = null;
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST, receiveCanceled = true)
     public static void bossBar(CustomizeGuiOverlayEvent.BossEventProgress event) {
-        bossBottom = Math.max(bossBottom, event.getY() + 14);
+        int w = event.getWindow().m_85445_();
+        int labelWidth = Minecraft.m_91087_().f_91062_.m_92852_(event.getBossEvent().m_18861_()) + 4;
+        int width = Math.max(200, labelWidth);
+        int start = Math.min(event.getX()-9, (w-width)/2);
+        BOSS.add(new HudLayout.Box(start, event.getY()-9, width, 24));
+        bossBottom = Math.max(bossBottom, event.getY()+15);
+    }
+
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST)
+    public static void chat(CustomizeGuiOverlayEvent.Chat event) {
+        var game = Minecraft.m_91087_();
+        var chat = game.f_91065_.m_93076_();
+        int height = chat.m_93814_();
+        if (height > 0) chatBounds = new HudLayout.Box(event.getPosX(),event.getPosY()-height-4,
+                chat.m_93813_()+10,height+4);
     }
 
     @SubscribeEvent
     public static void hud(RenderGuiEvent.Post event) {
-        if (!ready()) return;
+        var game = Minecraft.m_91087_();
+        if (!ready() || game.f_91066_.f_92062_
+                || game.f_91080_ != null && !(game.f_91080_ instanceof net.minecraft.client.gui.screens.ChatScreen)) return;
         var graphics = event.getGuiGraphics();
-        int w = graphics.m_280182_();
-        int h = graphics.m_280206_();
+        int w = graphics.m_280182_(), h = graphics.m_280206_(), c = (w+1)/2;
+        var layout = new HudLayout(w, h, Math.max(4, bossBottom + 4));
+        for (var box : BOSS) layout.reserve(box, 4);
+        layout.reserve(new HudLayout.Box(c-5, h/2-5, 10, 10), 2);
+        int hearts = Math.max(1, (int)Math.ceil((game.f_91074_.m_21233_()+game.f_91074_.m_6103_())/20));
+        int statsTop = h - Math.max(49, 44 + hearts*10);
+        layout.reserve(new HudLayout.Box(c-92, statsTop, 184, h-statsTop), 4);
+        reserveNativeText(layout, game);
+        boolean left = game.f_91074_.m_5737_() == net.minecraft.world.entity.HumanoidArm.RIGHT;
+        if (!game.f_91074_.m_21206_().m_41619_())
+            layout.reserve(new HudLayout.Box(left ? c-121 : c+96,h-24,25,24),4);
+        layout.reserve(new HudLayout.Box(8,8,Math.min(86,c-10),92), 2);
+        layout.reserve(new HudLayout.Box(Math.max(c+4,w-120),8,Math.min(112,w-c-12),76), 2);
+        if (chatBounds != null) layout.reserve(chatBounds,2);
+        if (game.f_91080_ instanceof net.minecraft.client.gui.screens.ChatScreen)
+            layout.reserve(new HudLayout.Box(0,h-19,w,19),2);
+        if (titleShowing()) layout.reserve(layout.centered(h/2-46,w-8,77), 2);
         long time = now();
         if (notice != null && time - notice.start() >= 1000) notice = null;
         if (scalingNotice != null && time - scalingNotice.start() >= 1600) scalingNotice = null;
+        if (replacesNativeRescue()) drawRescue(graphics, layout, time);
+        CueClient.victory(graphics, layout);
         if (ClientOptions.PROMPTS.get()) {
-            if (notice != null) drawNotice(graphics, w, h, time);
-            else if (scalingNotice != null) drawScalingNotice(graphics, w, h, time);
+            if (notice != null) drawNotice(graphics, layout, time);
+            else if (scalingNotice != null) drawScalingNotice(graphics, layout, time);
         }
-        if (replacesNativeRescue()) drawRescue(graphics, w, h, time);
-        if (!Minecraft.m_91087_().f_91066_.f_92062_) {
-            DodgeClient.render(graphics, event.getPartialTick(), reduceMotion || ClientOptions.REDUCE_MOTION.get());
-            CueClient.render(graphics, bossBottom, promptBottom, titleShowing(), replacesNativeRescue());
+        DodgeClient.render(graphics, layout, event.getPartialTick(), motionReduced());
+        StoryClient.render(graphics, layout);
+        CueClient.render(graphics, layout);
+    }
+
+    private static void reserveNativeText(HudLayout layout, Minecraft game) {
+        int h = layout.height;
+        try {
+            if (actionTime != null && actionText != null && actionTime.getInt(game.f_91065_) > 0
+                    && actionText.get(game.f_91065_) instanceof Component label)
+                layout.reserve(layout.centered(h-78,game.f_91062_.m_92852_(label)+8,12),2);
+            if (itemTime != null && itemStack != null && itemTime.getInt(game.f_91065_) > 0
+                    && itemStack.get(game.f_91065_) instanceof net.minecraft.world.item.ItemStack stack)
+                layout.reserve(layout.centered(h-64,game.f_91062_.m_92852_(stack.m_41786_())+8,11),2);
+            if (actionTime != null && itemTime != null) return;
+        } catch (IllegalAccessException unavailable) {
+            actionTime = null;
+            itemTime = null;
         }
+        layout.reserve(layout.centered(h-78,182,26),2);
     }
 
     private static boolean titleShowing() {
@@ -250,25 +312,7 @@ public final class ClientEffects {
         }
     }
 
-    private static Placement place(int y, int top, int bottom, int height, int windowHeight) {
-        boolean title = titleShowing();
-        int titleTop = windowHeight / 2 - 46;
-        int titleBottom = windowHeight / 2 + 31;
-        for (int shift : new int[] {0, 24, 48}) {
-            int attempt = y - shift;
-            if (attempt >= top && attempt + height <= bottom
-                    && (!title || attempt + height <= titleTop || attempt >= titleBottom)) {
-                return new Placement(attempt, true);
-            }
-        }
-        int upper = title ? Math.min(bottom, titleTop) : bottom;
-        if (upper - top >= 9) return new Placement(Math.max(top, Math.min(upper - 9, y)), false);
-        int lower = Math.max(top, titleBottom);
-        if (title && bottom - lower >= 9) return new Placement(lower, false);
-        return new Placement(-1, false);
-    }
-
-    private static void drawNotice(GuiGraphics graphics, int w, int h, long time) {
+    private static void drawNotice(GuiGraphics graphics, HudLayout layout, long time) {
         boolean chip = notice.kind() == LICH_CHIP;
         long elapsed = time - notice.start();
         double alpha = chip ? FxMath.fade(elapsed, 100, 400, 300) : FxMath.fade(elapsed, 120, 530, 350);
@@ -284,61 +328,56 @@ public final class ClientEffects {
             default -> null;
         };
         if (key == null) return;
-        var position = place((int) Math.round(h * .4) - 10, safeTop(), h - 48, 20, h);
-        if (position.y() < 0) return;
-        if (position.decoration()) fog(graphics, w / 2, position.y(), Math.min(160, w - 8), 20,
-                0x77cecd, (chip ? 36 : 54) * alpha);
-        text(graphics, Component.m_237110_("combatfx." + key, notice.data()), w / 2,
-                position.y() + (position.decoration() ? 6 : 0), chip ? 0xd2f2e7 : 0xe4ffff, alpha);
-        promptBottom = position.y() + (position.decoration() ? 24 : 13);
+        var label = Component.m_237110_("combatfx." + key, notice.data());
+        int width = Math.max(160, Minecraft.m_91087_().f_91062_.m_92852_(label)+12);
+        var box = layout.above((int)Math.round(layout.height*.4)-10, width, 20);
+        if (box == null) return;
+        fog(graphics, box.center(), box.y(), box.width(), box.height(), 0x77cecd, (chip ? 36 : 54)*alpha);
+        text(graphics, label, box.center(), box.y()+6, chip ? 0xd2f2e7 : 0xe4ffff, alpha);
     }
 
-    private static void drawScalingNotice(GuiGraphics graphics, int w, int h, long time) {
+    private static void drawScalingNotice(GuiGraphics graphics, HudLayout layout, long time) {
         double alpha = FxMath.fade(time - scalingNotice.start(), 100, 1150, 350);
-        var position = place((int) Math.round(h * .4) - 10, safeTop(), h - 48, 20, h);
-        if (position.y() < 0 || alpha <= 0) return;
-        if (position.decoration()) fog(graphics, w / 2, position.y(), Math.min(160, w - 8), 20,
-                0x77cecd, 36 * alpha);
+        if (alpha <= 0) return;
         int people = scalingNotice.data();
         var label = people == 6 ? Component.m_237115_("combatfx.boss_scale.six")
                 : Component.m_237110_("combatfx.boss_scale", people);
-        text(graphics, label, w / 2, position.y() + (position.decoration() ? 6 : 0), 0xd2f2e7, alpha);
-        promptBottom = position.y() + (position.decoration() ? 24 : 13);
+        int width = Math.max(160, Minecraft.m_91087_().f_91062_.m_92852_(label)+12);
+        var box = layout.above((int)Math.round(layout.height*.4)-10,width,20);
+        if (box == null) return;
+        fog(graphics, box.center(), box.y(), box.width(), box.height(), 0x77cecd, 36*alpha);
+        text(graphics, label, box.center(), box.y()+6, 0xd2f2e7, alpha);
     }
 
-    private static int safeTop() {
-        return bossBottom > 0 ? bossBottom + 4 : 48;
-    }
-
-    private static void drawRescue(GuiGraphics graphics, int w, int h, long time) {
+    private static void drawRescue(GuiGraphics graphics, HudLayout layout, long time) {
         long elapsed = endTime == 0 ? 0 : time - endTime;
         double alpha = endTime == 0 ? 1 : succeeded ? 1 - FxMath.clamp((elapsed - 450) / 250.0)
                 : 1 - FxMath.clamp(elapsed / 200.0);
         if (alpha <= 0) return;
         int offsetX = endTime == 0 ? offsetX() : succeeded ? (int) Math.round(endX * FxMath.rebound(elapsed)) : 0;
         int offsetY = endTime == 0 ? offsetY() : succeeded ? (int) Math.round(endY * FxMath.rebound(elapsed)) : 0;
-        int width = Math.min(120, w - 12);
-        var position = place((int) Math.round(h * .58) - 12, Math.max(safeTop() + 2, promptBottom + 2), h - 50, 20, h);
-        if (position.y() < 0) return;
-        int center = (int) Math.round(w * .5) + offsetX;
-        int y = position.y() + offsetY;
         var label = succeeded && endTime != 0 ? Component.m_237115_("combatfx.rescued")
                 : Component.m_237110_("combatfx.rescue", Math.min(99, (int) (progress * 100)));
-        text(graphics, label, center, y, 0xeef9e9, alpha);
-        if (width < 80 || !position.decoration()) return;
+        int width = Math.max(112, Minecraft.m_91087_().f_91062_.m_92852_(label)+4);
+        var position = layout.above((int)Math.round(layout.height*.58)-13,
+                width+8+2*Math.abs(offsetX), 22+2*Math.abs(offsetY));
+        if (position == null) return;
+        int center = position.center()+offsetX;
+        int y = position.y()+Math.abs(offsetY)+offsetY;
+        text(graphics, label, center, y, 0xf5e5c0, alpha);
         int left = center - width / 2;
         int barY = y + 12;
-        fog(graphics, center, barY - 2, width + 8, 12, 0x41685a, 26 * alpha);
-        rect(graphics, left, barY, left + width, barY + 8, 0x122b24, 100 * alpha);
-        rect(graphics, left, barY, left + width, barY + 1, 0xc4ebd3, 145 * alpha);
-        rect(graphics, left, barY + 7, left + width, barY + 8, 0xc4ebd3, 145 * alpha);
-        rect(graphics, left, barY + 1, left + 1, barY + 7, 0xc4ebd3, 145 * alpha);
-        rect(graphics, left + width - 1, barY + 1, left + width, barY + 7, 0xc4ebd3, 145 * alpha);
+        fog(graphics, center, barY - 2, width + 8, 12, 0x7a6142, 34 * alpha);
+        rect(graphics, left, barY, left + width, barY + 8, 0x302213, 100 * alpha);
+        rect(graphics, left, barY, left + width, barY + 1, 0xe9cd94, 145 * alpha);
+        rect(graphics, left, barY + 7, left + width, barY + 8, 0xe9cd94, 145 * alpha);
+        rect(graphics, left, barY + 1, left + 1, barY + 7, 0xe9cd94, 145 * alpha);
+        rect(graphics, left + width - 1, barY + 1, left + width, barY + 7, 0xe9cd94, 145 * alpha);
         for (int corner : new int[] {left, left + width - 2}) {
-            rect(graphics, corner, barY, corner + 2, barY + 2, 0xc4ebd3, 145 * alpha);
-            rect(graphics, corner, barY + 6, corner + 2, barY + 8, 0xc4ebd3, 145 * alpha);
+            rect(graphics, corner, barY, corner + 2, barY + 2, 0xe9cd94, 145 * alpha);
+            rect(graphics, corner, barY + 6, corner + 2, barY + 8, 0xe9cd94, 145 * alpha);
         }
-        int color = FxMath.rescueColor(progress);
+        int color = progress >= .75 ? 0xffe2a3 : 0xd4ab70;
         if (succeeded && endTime != 0 && elapsed < 140) {
             double flash = 1 - elapsed / 140.0;
             color = brighten(color, 1 + .4 * flash * flash);

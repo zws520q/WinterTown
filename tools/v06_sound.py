@@ -78,6 +78,8 @@ COMBAT_CUES = {
     "victory_bell": (2.200, .004, .180, -5, "victory"),
     "peril_heart": (.510, .005, .055, -11, "peril"),
     "peril_charge": (.560, .008, .060, -7, "charge"),
+    "story_dimension": (.950, .008, .100, -15, "story_dimension"),
+    "story_moment": (.790, .007, .090, -16, "story_moment"),
 }
 
 
@@ -158,6 +160,14 @@ def combat_design(name):
         sweep(.148, .148, 85, 55, -5)
         ring(0, ((180, -13, .024),))
         ring(.148, ((180, -18, .024),))
+    elif name == "story_dimension":
+        ring(.018, ((587.3, 0, .165), (880, -9, .135), (1510, -20, .120)), .012)
+        ring(.128, ((698.5, -5, .180), (1047, -13, .100)), .018)
+        echoes = ((.051, -19), (.093, -24))
+    elif name == "story_moment":
+        ring(.012, ((659.3, 0, .174), (989, -11, .115), (1290, -20, .078)), .010)
+        ring(.099, ((784, -10, .141), (1568, -18, .083)), .014)
+        echoes = ((.057, -20), (.109, -27))
     else:
         sweep(0, .275, 174, 235)
         sweep(.032, .275, 348, 471, -10)
@@ -171,11 +181,17 @@ def combat_design(name):
     return y * ramp(t/attack) * ramp((t[-1]-t)/release)
 
 
-def combat_ogg(name):
+def combat_ogg(name, master=False):
     command = ["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(RATE), "-ac", "1",
                "-i", "-", "-c:a", "libvorbis", "-q:a", "5", "-fflags", "+bitexact", "-f", "ogg", "-"]
     y = combat_design(name)
     ceiling = COMBAT_CUES[name][3]
+    if master:
+        # A soft high shelf preserves each transient. Limit body RMS while retaining the original peak hierarchy.
+        y = .20 * y + .80 * filtered(y, 35, 4200)
+        active = y[abs(y) >= abs(y).max() * .12]
+        body = np.sqrt(np.mean(active**2))
+        ceiling = min(ceiling - .9, 20*np.log10(amplitude(-17) * abs(y).max() / body))
     desired = amplitude(ceiling - .4)
     gain = desired / abs(y).max()
     for _ in range(3):
@@ -190,13 +206,15 @@ def combat_ogg(name):
     raise ValueError(f"{name}: decoded true peak did not converge")
 
 
-def build_combat(out):
+def build_combat(out, master=False):
     folder = out / "sounds/fx"
     folder.mkdir(parents=True, exist_ok=False)
     events = {}
     receipt = {}
     for name, (_, _, _, _, subtitle) in COMBAT_CUES.items():
-        ogg, peak = combat_ogg(name)
+        if not master and name.startswith("story_"):
+            continue
+        ogg, peak = combat_ogg(name, master)
         (folder / (name + ".ogg")).write_bytes(ogg)
         events["fx." + name] = {"subtitle": "subtitles.wintertown." + subtitle,
                                 "sounds": ["wintertown:fx/" + name]}
@@ -258,5 +276,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("out", type=Path)
     parser.add_argument("--combat03", action="store_true", help="Generate only the ten 0.3 cues into a fresh stage.")
+    parser.add_argument("--combat04", action="store_true", help="Master all twelve new cues in a fresh stage.")
     args = parser.parse_args()
-    (build_combat if args.combat03 else build)(args.out)
+    if args.combat04:
+        build_combat(args.out, master=True)
+    elif args.combat03:
+        build_combat(args.out)
+    else:
+        build(args.out)

@@ -1,0 +1,241 @@
+{
+  "schema_version": "wintertown-combatfx-cinematic-0.4.0",
+  "style_standard": "极简克制-有画面感-绝不中二-纯中文无括号英文-主标题4至8字-副句10至18字",
+  "presentation_hint": {
+    "surface": "淡透明像素雾面电影字幕",
+    "fade_in_ms": 650,
+    "hold_ms": 2600,
+    "fade_out_ms": 950
+  },
+  "dimensions": [
+    {
+      "id": "dim_overworld_winter",
+      "trigger_dimension": "minecraft:overworld",
+      "trigger_mode": "first_join",
+      "title": "冬日小镇启程",
+      "subtitle": "雪落镇口松林，远路从第一盏灯火开始。"
+    },
+    {
+      "id": "dim_the_nether",
+      "trigger_dimension": "minecraft:the_nether",
+      "trigger_mode": "first_enter",
+      "title": "下界焦土",
+      "subtitle": "岩浆在黑石下低涌，空气里满是硫磺气。"
+    },
+    {
+      "id": "dim_the_end",
+      "trigger_dimension": "minecraft:the_end",
+      "trigger_mode": "first_enter",
+      "title": "末地虚空",
+      "subtitle": "黑曜石高台无星无风，远方黑影掠过。"
+    },
+    {
+      "id": "dim_twilight_forest",
+      "trigger_dimension": "twilightforest:twilight_forest",
+      "trigger_mode": "first_enter",
+      "title": "暮色森林",
+      "subtitle": "树冠遮住整片天色，林间永远停在黄昏。"
+    },
+    {
+      "id": "dim_the_aether",
+      "trigger_dimension": "aether:the_aether",
+      "trigger_mode": "first_enter",
+      "title": "云端天境",
+      "subtitle": "浮岛悬在白雾之上，风带松针与清光。"
+    },
+    {
+      "id": "dim_undergarden",
+      "trigger_dimension": "undergarden:undergarden",
+      "trigger_mode": "first_enter",
+      "title": "深暗之园",
+      "subtitle": "地底苔原潮湿寂静，幽光藏在腐土深处。"
+    },
+    {
+      "id": "dim_eternal_starlight",
+      "trigger_dimension": "eternal_starlight:starlight",
+      "trigger_mode": "first_enter",
+      "title": "永恒星光",
+      "subtitle": "苍白星雨静静坠落，古碑仍守着夜空。"
+    },
+    {
+      "id": "dim_blue_skies_everbright",
+      "trigger_dimension": "blue_skies:everbright",
+      "trigger_mode": "first_enter",
+      "title": "蔚蓝浩空永昼",
+      "subtitle": "白日永不西沉，冷冽冰原映着淡蓝天光。"
+    },
+    {
+      "id": "dim_blue_skies_everdawn",
+      "trigger_dimension": "blue_skies:everdawn",
+      "trigger_mode": "first_enter",
+      "title": "蔚蓝浩空恒晓",
+      "subtitle": "薄暗笼罩深林，天际停在破晓前的一瞬。"
+    }
+  ],
+  "boss_encounters": [
+    {
+      "id": "boss_twilight_lich",
+      "entity_id": "twilightforest:lich",
+      "title": "高塔巫妖",
+      "subtitle": "五面护盾塔顶亮起，绿火先于脚步落来。"
+    },
+    {
+      "id": "boss_twilight_hydra",
+      "entity_id": "twilightforest:hydra",
+      "title": "火沼九头蛇",
+      "subtitle": "焦土深处抬起数双竖瞳，热浪扑面而来。"
+    },
+    {
+      "id": "boss_twilight_snow_queen",
+      "entity_id": "twilightforest:snow_queen",
+      "title": "极光冰雪女王",
+      "subtitle": "冰云载寒霜压近，殿顶雪花骤然静止。"
+    },
+    {
+      "id": "boss_aether_slider",
+      "entity_id": "aether:slider",
+      "title": "青铜滑行魔石",
+      "subtitle": "石室深处闷响渐近，巨石正猛然滑来。"
+    },
+    {
+      "id": "boss_aether_valkyrie_queen",
+      "entity_id": "aether:valkyrie_queen",
+      "title": "白银武神女王",
+      "subtitle": "长枪轻点石阶，云殿中骤起细碎雷鸣。"
+    },
+    {
+      "id": "boss_aether_sun_spirit",
+      "entity_id": "aether:sun_spirit",
+      "title": "黄金烈阳巨灵",
+      "subtitle": "烈焰照亮石窟，白昼的温度骤然逼人。"
+    },
+    {
+      "id": "boss_ancient_aether_mutated_plant",
+      "entity_id": "ancient_aether:mutated_aechor_plant",
+      "title": "变异箭毒花",
+      "subtitle": "花萼在廊下张开，毒刺顺着气流逼近。"
+    },
+    {
+      "id": "boss_deep_aether_eots",
+      "entity_id": "deep_aether:eots_controller",
+      "title": "黄铜狂瞳龙卷",
+      "subtitle": "风暴中心睁开冷眼，高塔气流开始倒卷。"
+    },
+    {
+      "id": "boss_lost_aether_aerwhale_king",
+      "entity_id": "lost_aether_content:aerwhale_king",
+      "title": "铂金帝王云鲸",
+      "subtitle": "白雾在巨影下翻涌，鲸鸣震动整片云海。"
+    },
+    {
+      "id": "boss_cataclysm_ignis",
+      "entity_id": "cataclysm:ignis",
+      "title": "焚烬焰魔",
+      "subtitle": "烈焰盾刃划开火幕，脚下黑砖骤然滚烫。"
+    },
+    {
+      "id": "boss_cataclysm_netherite_monstrosity",
+      "entity_id": "cataclysm:netherite_monstrosity",
+      "title": "下界合金巨兽",
+      "subtitle": "熔炉深处铁步轰响，熔岩顺着巨臂滴落。"
+    },
+    {
+      "id": "boss_cataclysm_ender_guardian",
+      "entity_id": "cataclysm:ender_guardian",
+      "title": "废弃末影守卫",
+      "subtitle": "古堡深厅重甲苏醒，紫光在拳锋间凝聚。"
+    },
+    {
+      "id": "boss_cataclysm_leviathan",
+      "entity_id": "cataclysm:the_leviathan",
+      "title": "深渊利维坦",
+      "subtitle": "暗蓝海渊卷起涡流，巨尾掠过冰冷海底。"
+    },
+    {
+      "id": "boss_goety_minister",
+      "entity_id": "goety:minister",
+      "title": "灾厄教父",
+      "subtitle": "不祥号角停在夜风里，权杖已立在身前。"
+    },
+    {
+      "id": "boss_goety_apostle",
+      "entity_id": "goety:apostle",
+      "title": "安息使徒",
+      "subtitle": "赤红天幕垂落荒原，黑火随箭雨倾泻。"
+    },
+    {
+      "id": "boss_starlight_gatekeeper",
+      "entity_id": "eternal_starlight:the_gatekeeper",
+      "title": "星光守门人",
+      "subtitle": "披风在冷风里微扬，古门试炼就此开始。"
+    },
+    {
+      "id": "boss_starlight_golem",
+      "entity_id": "eternal_starlight:starlight_golem",
+      "title": "锻造厂星光魔像",
+      "subtitle": "石躯在炉火中苏醒，四周能量柱亮起。"
+    },
+    {
+      "id": "boss_blue_skies_summoner",
+      "entity_id": "blue_skies:summoner",
+      "title": "高塔召唤师",
+      "subtitle": "塔顶蓝电闪动，人影在雾中一分为二。"
+    },
+    {
+      "id": "boss_blue_skies_alchemist",
+      "entity_id": "blue_skies:alchemist",
+      "title": "暗暮炼金术士",
+      "subtitle": "药瓶碎在石砖间，淡紫烟雾悄然漫开。"
+    },
+    {
+      "id": "boss_blue_skies_starlit_crusher",
+      "entity_id": "blue_skies:starlit_crusher",
+      "title": "星熠破灭之树",
+      "subtitle": "古木巨根震开石地，木刺从四面破土。"
+    },
+    {
+      "id": "boss_blue_skies_arachnarch",
+      "entity_id": "blue_skies:arachnarch",
+      "title": "猛毒幽咽蛛王",
+      "subtitle": "洞顶丝网微颤，毒雾在暗处缓缓下沉。"
+    }
+  ],
+  "moments": [
+    {
+      "id": "moment_first_perfect_dodge",
+      "trigger_event": "combatfx:first_perfect_dodge",
+      "title": "擦锋而过",
+      "subtitle": "风从衣角掠过，这一下你刚好躲开了。"
+    },
+    {
+      "id": "moment_first_shield_break",
+      "trigger_event": "combatfx:first_shield_break",
+      "title": "应声破防",
+      "subtitle": "护盾碎裂声清脆响起，现在轮到你反击。"
+    },
+    {
+      "id": "moment_first_teammate_rescue",
+      "trigger_event": "combatfx:first_teammate_rescue",
+      "title": "雪中伸手",
+      "subtitle": "拉住同伴的手，谁也没有被留在战场上。"
+    },
+    {
+      "id": "moment_first_resident_moved_in",
+      "trigger_event": "wintertown:first_resident_moved_in",
+      "title": "窗前添灯",
+      "subtitle": "空屋有了新住户，小镇的夜晚更暖了。"
+    },
+    {
+      "id": "moment_first_hearth_meal",
+      "trigger_event": "wintertown:first_hearth_meal",
+      "title": "炉火正暖",
+      "subtitle": "趁热喝完这一碗，外头的雪还下着呢。"
+    },
+    {
+      "id": "moment_first_parcel_delivered",
+      "trigger_event": "wintertown:first_parcel_delivered",
+      "title": "新雪来信",
+      "subtitle": "纸包落进邮筒，远方的人醒来就能收到。"
+    }
+  ]
+}

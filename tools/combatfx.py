@@ -11,7 +11,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "combatfx"
 LOCK = SOURCE / "artifact.lock.json"
-JAR = "wintertown-combatfx-1.20.1-0.3.0.jar"
+JAR = "wintertown-combatfx-1.20.1-0.4.0.jar"
 CLIENT = "client-1.20.1-20230612.114412-srg.jar"
 REQUIRED = {
     "server-1.20.1-20230612.114412-srg.jar",
@@ -69,6 +69,8 @@ def build(jdk, libraries, client, mods, out):
     subprocess.run(run_dodge_tests, check=True)
     run_cue_tests = [*run_tests[:-1], "town.winter.combatfx.CueStateTest"]
     subprocess.run(run_cue_tests, check=True)
+    run_hud_tests = [*run_tests[:-1], "town.winter.combatfx.client.HudLayoutTest"]
+    subprocess.run(run_hud_tests, check=True)
     entries = {"META-INF/MANIFEST.MF": MANIFEST}
     for folder in (classes, SOURCE / "resources"):
         for path in folder.rglob("*"):
@@ -84,7 +86,7 @@ def build(jdk, libraries, client, mods, out):
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             archive.writestr(info, data)
-    commands = [compile_cmd, test_cmd, run_tests, run_scaling_tests, run_dodge_tests, run_cue_tests]
+    commands = [compile_cmd, test_cmd, run_tests, run_scaling_tests, run_dodge_tests, run_cue_tests, run_hud_tests]
     receipt = {"version": version, "commands": commands, "exitCodes": [0] * len(commands),
                "name": JAR, "sha512": digest(product)}
     (out / "build.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf8")

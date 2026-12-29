@@ -53,6 +53,8 @@ public final class DodgeServer {
     private static int nextSession;
 
     private record Intent(DodgeNetwork.Input packet, long until) {}
+    private record FollowUp(Runnable action, Object level, int slot,
+                            net.minecraft.world.item.ItemStack item, long expires) {}
     private record LateHit(PathfinderMob mob, ServerPlayer target, long due, double reach) {
         boolean valid() {
             return mob.m_6084_() && target.m_6084_() && mob.m_9236_() == target.m_9236_()
@@ -73,6 +75,7 @@ public final class DodgeServer {
         Vec3 origin = Vec3.f_82478_;
         float yaw;
         Intent pending;
+        FollowUp followUp;
 
         PlayerRoll(DodgeState state) { this.state = state; }
     }
@@ -108,7 +111,7 @@ public final class DodgeServer {
     public void joined(PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || player instanceof FakePlayer) return;
         if (active && !DodgeNetwork.present(player)) {
-            player.f_8906_.m_9942_(Component.m_237113_("WinterTown 0.7.0 / CombatFX 0.3.0 required"));
+            player.f_8906_.m_9942_(Component.m_237113_("WinterTown 0.7.5 / CombatFX 0.4.0 required"));
             return;
         }
         if (active) update(player, state(player), DodgeNetwork.SYNC, 0, (short) 0, (short) 0);
@@ -312,6 +315,14 @@ public final class DodgeServer {
         int tick = now(p);
         boolean ground = grounded(p);
         boolean changed = step(p, roll, ground, tick);
+        if (roll.followUp != null && !roll.state.acting()) {
+            var follow = roll.followUp;
+            roll.followUp = null;
+            if (tick <= follow.expires() && live(p) && p.m_9236_() == follow.level()
+                    && p.m_150109_().f_35977_ == follow.slot()
+                    && net.minecraft.world.item.ItemStack.m_41728_(follow.item(), p.m_21205_()))
+                follow.action().run();
+        }
         attempt(p, roll, ground, tick);
         if (changed || tick % 10 == 0) {
             persist(p, roll);
@@ -334,9 +345,27 @@ public final class DodgeServer {
         return false;
     }
 
+    public static boolean bufferFollowUp(ServerPlayer player, Runnable action) {
+        if (!unlockOrBlock(player)) {
+            var roll = PLAYERS.get(player);
+            if (roll != null) roll.followUp = null;
+            return false;
+        }
+        var roll = PLAYERS.get(player);
+        if (roll.state.followUpOpen() && live(player) && roll.followUp == null)
+            roll.followUp = new FollowUp(action, player.m_9236_(), player.m_150109_().f_35977_,
+                    player.m_21205_().m_41777_(), (long)now(player)+roll.state.actionRemaining()+1);
+        return true;
+    }
+
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public void attack(AttackEntityEvent event) {
-        if (event.getEntity() instanceof ServerPlayer p && unlockOrBlock(p)) event.setCanceled(true);
+        if (!(event.getEntity() instanceof ServerPlayer p)) return;
+        var target = event.getTarget();
+        if (bufferFollowUp(p, () -> {
+            if (target.m_6084_() && target.m_9236_() == p.m_9236_()
+                    && p.canReach(target, 0) && p.m_142582_(target)) p.m_5706_(target);
+        })) event.setCanceled(true);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)

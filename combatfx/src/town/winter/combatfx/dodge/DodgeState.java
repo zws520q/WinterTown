@@ -6,6 +6,7 @@ public final class DodgeState {
     public static final int INTERVAL = 8;
     public static final int BUFFER = 4;
     public static final int COYOTE = 2;
+    public static final int FOLLOW_UP = 2;
     public static final int MAX_CHARGES = 7;
     private static final long NEVER = Long.MIN_VALUE / 2;
 
@@ -62,6 +63,7 @@ public final class DodgeState {
     public void cancelAction() { started = NEVER; tail = false; }
     public void releaseTail() { tail = false; }
     public boolean acting() { return actionRemaining() > 0; }
+    public boolean followUpOpen() { return acting() && actionRemaining() <= FOLLOW_UP; }
     public boolean guarded() { return acting() || tail && tick == started + ACTION; }
     public int remaining() { return (int) Math.max(0, ready - tick); }
     public int actionRemaining() { return (int) Math.max(0, started + ACTION - tick); }

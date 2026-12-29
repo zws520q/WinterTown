@@ -17,6 +17,7 @@ public final class CombatFx {
 
     public CombatFx() {
         MinecraftForge.EVENT_BUS.register(new BossFeedback());
+        MinecraftForge.EVENT_BUS.register(new town.winter.combatfx.server.StoryEvents());
         MinecraftForge.EVENT_BUS.register(new town.winter.combatfx.server.CombatCues());
         MinecraftForge.EVENT_BUS.register(new town.winter.combatfx.dodge.DodgeServer());
         MinecraftForge.EVENT_BUS.register(new town.winter.combatfx.server.scaling.BossScaling());
@@ -40,6 +41,7 @@ public final class CombatFx {
         event.enqueueWork(() -> {
             CombatNetwork.register();
             CueNetwork.register();
+            StoryNetwork.register();
             town.winter.combatfx.dodge.DodgeNetwork.register();
             boolean revival = version("hardcorerevival", "20.1.19") && version("balm", "7.3.44");
             boolean twilight = version("twilightforest", "4.3.2508");

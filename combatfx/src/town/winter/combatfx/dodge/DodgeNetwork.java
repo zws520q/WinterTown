@@ -13,7 +13,7 @@ import town.winter.combatfx.CombatFx;
 
 public final class DodgeNetwork {
     public static final int SYNC = 0, ACCEPTED = 1, REJECTED = 2, DISABLED = 3, REMOTE = 4;
-    private static final String VERSION = "1";
+    private static final String VERSION = "2";
     private static SimpleChannel channel;
     private static Consumer<View> receive = view -> {};
 

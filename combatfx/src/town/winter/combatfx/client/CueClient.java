@@ -325,10 +325,10 @@ public final class CueClient {
         event.setFOV(event.getFOV() + fovPower*envelope*ClientOptions.SHAKE.get().scale);
     }
 
-    static void render(GuiGraphics gui, int bossBottom, int promptBottom, boolean title, boolean rescue) {
+    static void render(GuiGraphics gui, HudLayout layout) {
         if (!visible()) return;
         int w = gui.m_280182_(), h = gui.m_280206_(), c = (w+1)/2;
-        int safeTop = Math.max(48, bossBottom+4);
+        int safeTop = layout.top;
         long now = now();
         if (vital != 0 && now-tell >= 800 && ClientOptions.EDGE.get()) {
             int size = Math.min(10, (int)(w*.024));
@@ -346,40 +346,39 @@ public final class CueClient {
                     color(0xE3AE6F, (26.0/255)*(1-smooth((now-tell-250)/170.))));
         }
         if (!ClientOptions.PROMPTS.get()) return;
-        if (!title && now-victory < 2020) {
-            int high = Math.min(Math.min(76, (int)Math.round(.178*h)), (w-40)/5);
-            int bottom = Math.min(h/2-16, promptBottom > safeTop ? (int)(.40*h)-14 : h/2-16);
-            high = Math.min(high, bottom-safeTop-6);
-            if (high >= 28) {
-                int y = Math.max(safeTop, Math.min((int)(.32*h)-high/2, bottom-high));
-                double a = smooth((now-victory)/160.)*(1-smooth((now-victory-1460)/560.));
-                Component text = Component.m_237115_("hud.wintertown.victory");
-                var font = game().f_91062_;
-                float size = Math.min(high/9f, (w-44f)/font.m_92852_(text));
-                int bandWidth = Math.min(w-24, (int)(font.m_92852_(text)*size) + 72);
-                for (int i=0; i<8; i++) {
-                    int span = bandWidth/2-i*bandWidth/60;
-                    gui.m_280509_(c-span, y-3, c+span, y+high+3, color(0x253639, a*.032));
-                }
-                var pose = gui.m_280168_();
-                pose.m_85836_();
-                pose.m_252880_(c, y, 0);
-                pose.m_85841_(size, size, 1);
-                gui.m_280430_(font, text, 0, 0, color(0xF3D89F, a));
-                pose.m_85849_();
-            }
+        if (defense != null && now-defense.born() < 560) {
+            int width = game().f_91062_.m_92852_(defense.message())+6;
+            var box = layout.above(Math.round(.40f*h)-5,width,11);
+            if (box != null) drawText(gui, defense, box.center(), box.y(), 560, 184, now);
         }
-        if (defense != null && now-defense.born() < 560 && !title && now-victory >= 2020) {
-            int y = Math.round(.40f*h)-5;
-            if (promptBottom >= y) y = promptBottom+5;
-            if (y >= safeTop && y+10 < h/2-16)
-                drawText(gui, defense, c, y, 560, 184, now);
+        if (impact != null && now-impact.born() < 600) {
+            int width = game().f_91062_.m_92852_(impact.message())+5;
+            var box = layout.claim(new HudLayout.Box(c+26,h/2-6,width,11),2);
+            if (box == null) box = layout.claim(new HudLayout.Box(c-26-width,h/2-6,width,11),2);
+            if (box != null) drawText(gui, impact, box.center(), box.y(), 600, 172, now);
         }
-        if (impact != null && now-impact.born() < 600 && !title && !rescue) {
-            int width = game().f_91062_.m_92852_(impact.message());
-            if (c+26+width < w-12)
-                drawText(gui, impact, c+26+width/2, h/2-6, 600, 172, now);
+    }
+
+    static void victory(GuiGraphics gui, HudLayout layout) {
+        long age = now()-victory;
+        if (!visible() || !ClientOptions.PROMPTS.get() || age < 0 || age >= 2020) return;
+        int physical = (int)Math.round(48 / game().m_91268_().m_85449_());
+        int glyphHeight = Math.max(8, physical);
+        int glyphWidth = glyphHeight*4;
+        int bandWidth = Math.min(layout.width-12, Math.max(150,glyphWidth+64));
+        var box = layout.near(Math.round(layout.height*.32f)-glyphHeight/2-3,bandWidth,glyphHeight+8);
+        if (box == null) return;
+        double a = reduced() ? 1 : smooth(age/160.)*(1-smooth((age-1460)/560.));
+        for (int x = box.x(); x < box.right(); x++) {
+            double spread = smooth(Math.min(x-box.x(),box.right()-1-x)/35.);
+            gui.m_280509_(x,box.y(),x+1,box.bottom(),color(0x836843,a*.19*spread));
+            gui.m_280509_(x,box.bottom()-2,x+1,box.bottom()-1,color(0xE8C987,a*.52*spread));
         }
+        var atlas = new ResourceLocation(CombatFx.ID, "textures/gui/victory.png");
+        gui.m_280246_(1, 1, 1, (float)a);
+        gui.m_280411_(atlas, box.center()-glyphWidth/2, box.y()+3, glyphWidth, glyphHeight,
+                0, 0, 96, 24, 96, 24);
+        gui.m_280246_(1, 1, 1, 1);
     }
 
     private static double smooth(double value) {

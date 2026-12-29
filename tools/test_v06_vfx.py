@@ -382,12 +382,13 @@ class Vfx(unittest.TestCase):
                                            "-ar", str(4*RATE), "-f", "f32le", "-"])
             peak = 20*np.log10(abs(np.frombuffer(pcm, "<f4")).max())
             self.assertLessEqual(peak, ceiling, name)
-            self.assertGreaterEqual(peak, ceiling - 1.5, name)
+            self.assertGreaterEqual(peak, ceiling - 4.5, name)
+            self.assertLessEqual(peak, -1.0, name)
 
     def test_shield_audio(self):
         # Includes all 17 prior cues plus the legacy font and its textures.
         old = sorted(p for p in ASSETS.rglob("*") if p.is_file()
-                     and p.name != "sounds.json" and p.stem not in BREAK_CUES and p.stem not in COMBAT_CUES)
+                     and p.parent.name != "lang" and p.name != "sounds.json" and p.stem not in BREAK_CUES and p.stem not in COMBAT_CUES)
         self.assertEqual(len([p for p in old if p.suffix == ".ogg"]), 17)
         self.assertEqual(hashlib.sha256(b"".join(p.read_bytes() for p in old)).hexdigest(),
                          "0f34974735d9f99378903dfb60e0a3ad5fd146f799894508a574f8e524eb07e8")

@@ -25,6 +25,9 @@ public final class DodgeClient {
     private static int predictedSequence;
     private static int predictedAt;
     private static boolean predictedAction;
+    private record Attack(net.minecraft.world.entity.Entity target, int slot,
+                          net.minecraft.world.item.ItemStack item, int expires) {}
+    private static Attack attack;
     private static int pressed = Integer.MIN_VALUE / 2;
     private static int receivedAt;
     private static int age;
@@ -56,17 +59,55 @@ public final class DodgeClient {
     @SubscribeEvent
     public static void key(InputEvent.Key event) {
         if (event.getAction() != PRESS || !takingInput()) return;
+        var input = InputConstants.m_84827_(event.getKey(), event.getScanCode());
+        if (Minecraft.m_91087_().f_91066_.f_92096_.isActiveAndMatches(input)) captureAttack();
         var binding = Keybindings.roll;
-        if (binding != null && binding.isActiveAndMatches(InputConstants.m_84827_(event.getKey(), event.getScanCode())))
-            pressed = tick;
+        if (binding != null && binding.isActiveAndMatches(input)) pressed = tick;
     }
 
     @SubscribeEvent
     public static void mouse(InputEvent.MouseButton.Pre event) {
         if (event.getAction() != PRESS || !takingInput()) return;
+        var input = InputConstants.Type.MOUSE.m_84895_(event.getButton());
+        if (Minecraft.m_91087_().f_91066_.f_92096_.isActiveAndMatches(input) && captureAttack())
+            event.setCanceled(true);
         var binding = Keybindings.roll;
-        if (binding != null && binding.isActiveAndMatches(InputConstants.Type.MOUSE.m_84895_(event.getButton())))
-            pressed = tick;
+        if (binding != null && binding.isActiveAndMatches(input)) pressed = tick;
+    }
+
+    private static boolean captureAttack() {
+        if (!acting()) return false;
+        int remaining = Math.max(0, view.action()-age);
+        if (predictedSequence != 0 && predictedAction)
+            remaining = Math.max(remaining,DodgeState.ACTION-(tick-predictedAt));
+        if (remaining > DodgeState.FOLLOW_UP || attack != null) return true;
+        var game = Minecraft.m_91087_();
+        if (game.f_91077_ instanceof net.minecraft.world.phys.EntityHitResult hit) {
+            var player = game.f_91074_;
+            attack = new Attack(hit.m_82443_(), player.m_150109_().f_35977_,
+                    player.m_21205_().m_41777_(), tick+DodgeState.FOLLOW_UP+1);
+        }
+        return true;
+    }
+
+    private static void flushAttack(Minecraft game) {
+        if (attack == null) return;
+        var player = game.f_91074_;
+        if (!takingInput() || tick > attack.expires() || player.m_150109_().f_35977_ != attack.slot()
+                || !net.minecraft.world.item.ItemStack.m_41728_(attack.item(),player.m_21205_())) {
+            attack = null;
+            return;
+        }
+        while (game.f_91066_.f_92096_.m_90859_()) { /* Consume the buffered press. */ }
+        if (acting()) return;
+        var target = attack.target();
+        attack = null;
+        if (target.m_6084_() && target.m_9236_() == player.m_9236_() && game.f_91072_ != null
+                && game.f_91077_ instanceof net.minecraft.world.phys.EntityHitResult hit
+                && hit.m_82443_() == target) {
+            game.f_91072_.m_105223_(player,target);
+            player.m_6674_(net.minecraft.world.InteractionHand.MAIN_HAND);
+        }
     }
 
     private static void visual(Player player, short x, short z) {
@@ -76,6 +117,7 @@ public final class DodgeClient {
 
     private static void reset(Object currentLevel) {
         view = null;
+        attack = null;
         level = currentLevel;
         sequence = 0;
         predictedSequence = 0;
@@ -127,6 +169,7 @@ public final class DodgeClient {
         if (level != game.f_91073_) reset(game.f_91073_);
         if (!active()) return;
         age = tick - receivedAt;
+        flushAttack(game);
         if (predictedSequence != 0 && tick - predictedAt > 30) predictedSequence = 0;
         var binding = Keybindings.roll;
         if (binding != null) while (binding.m_90859_()) { /* Raw press edges are handled above. */ }
@@ -158,7 +201,7 @@ public final class DodgeClient {
                 && view.charges() < view.limit() ? 1 : 0);
     }
 
-    static void render(GuiGraphics gui, float partialTick, boolean reduced) {
+    static void render(GuiGraphics gui, HudLayout layout, float partialTick, boolean reduced) {
         if (!takingInput() || view.limit() == 0) return;
         var game = Minecraft.m_91087_();
         int available = displayedCharges();
@@ -169,12 +212,18 @@ public final class DodgeClient {
         double opacity = full ? 1 - smooth((tick + partialTick - fullSince - 12)/8)
                 : smooth((tick + partialTick - showSince)/2.4);
         if (reduced) opacity = full ? 0 : 1;
-        if (opacity <= 0) return;
-        int c = (gui.m_280182_() + 1)/2;
-        int w = Math.min(116, gui.m_280182_() - c - 104);
-        if (w < 56 || gui.m_280206_() < 240) return;
-        int x = c + 96;
-        int y = gui.m_280206_() - 78;
+        int c = layout.center;
+        int w = Math.min(116, layout.width - c - 104);
+        if (w < 56 || layout.height < 240) return;
+        int baseY = layout.height - 78;
+        HudLayout.Box box = null;
+        for (var candidate : new HudLayout.Box[] {new HudLayout.Box(c+96,baseY,w,22),
+                new HudLayout.Box(c-96-w,baseY,w,22), new HudLayout.Box(c+96,baseY-26,w,22)}) {
+            box = layout.claim(candidate,4);
+            if (box != null) break;
+        }
+        if (opacity <= 0 || box == null) return;
+        int x = box.x(), y = box.y();
         int color = available == 0 ? 0xFFDB93 : 0xA9F6DA;
         gui.m_280509_(x, y, x + w, y + 22, alpha(0x10253B, opacity * .35));
         gui.m_280509_(x, y + 21, x + w, y + 22, alpha(0x94BBCB, opacity * .55));

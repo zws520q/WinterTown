@@ -26,6 +26,7 @@ public final class ClientOptions {
     static final ForgeConfigSpec.BooleanValue PARRY;
     static final ForgeConfigSpec.BooleanValue VICTORY;
     static final ForgeConfigSpec.BooleanValue PERIL;
+    static final ForgeConfigSpec.BooleanValue STORY;
     static final ForgeConfigSpec.DoubleValue GAIN;
 
     static {
@@ -46,6 +47,7 @@ public final class ClientOptions {
         PARRY = builder.define("perfectParry", true);
         VICTORY = builder.define("victory", true);
         PERIL = builder.define("peril", true);
+        STORY = builder.define("cinematicSubtitles", true);
         GAIN = builder.defineInRange("soundGain", 1.0, 0, 1);
         SPEC = builder.build();
     }
