@@ -135,6 +135,11 @@ def plaza():
     for x in (10, 14):
         p.box(x, 8, 12, x, 10, 12, "glowstone")
     p.spire(12, 12, 12, 4, BRASS)
+    for r, y in ((5, 12), (3, 14), (2, 16)):
+        for i in range(-r+1, r):
+            for d in (-r, r):
+                p.put(12+i, y, 12+d, SNOW)
+                p.put(12+d, y, 12+i, SNOW)
     return p
 
 
@@ -185,7 +190,12 @@ def observatory():
         p.box(x, 1, z, x, 4, z, D)
         p.put(x, 3, z, AM)
         p.put(x, 2, z, "glowstone")
-    p.box(6, 1, 8, 6, 3, 11, "bookshelf")
+    p.box(6, 1, 7, 6, 3, 10, "bookshelf")
+    p.box(6, 1, 11, 11, 4, 11, P)
+    p.box(11, 1, 12, 11, 4, 14, P)
+    p.door(9, 11)
+    p.box(7, 3, 11, 10, 3, 11, "purple_stained_glass")
+    p.put(11, 3, 13, "glowstone")
     p.put(8, 1, 10, "lectern")
     p.bed(8, 1, 13)
     p.put(9, 1, 14, AM)
@@ -306,7 +316,7 @@ def inn():
 
 
 def sanctuary():
-    p = Town("a16_portal_sanctuary", "跨维度传送门圣殿", "五色拱廊  /  雪松中庭",
+    p = Town("a16_portal_sanctuary", "跨维度传送门圣殿", "五色拱廊  /  星冠正门",
              "从西往东依次为暮色、天境、蔚蓝浩空、永恒星光、下界  ·  预留展位需自行启门", 21, 18)
     for x in range(1, 42, 8):
         for z in (7, 15):
@@ -333,6 +343,26 @@ def sanctuary():
             p.put(x+dx, 0, 6, accent)
             p.put(x+dx, 0, 11, "glowstone")
         p.box(x-2, 0, 10, x+2, 0, 12, "polished_andesite")
+    # Raised central portico stays north of all five clear bays.
+    for x in (17, 25):
+        p.box(x, 1, 3, x, 11, 3, D)
+        p.box(x, 9, 3, x, 9, 7, D)
+        for y in (1, 2, 8, 10):
+            p.put(x, y, 3, CUT)
+        p.put(x, 5, 3, "glowstone")
+        p.box(x, 1, 2, x, 2, 2, S)
+        p.put(x, 3, 2, H)
+    for dx in range(-5, 6):
+        x, y = 21+dx, 15-abs(dx)
+        p.box(x, 10, 3, x, y, 3, S)
+        p.box(x, y, 2, x, y, 7, D)
+        p.box(x, y+1, 2, x, y+1, 7, SNOW)
+        p.put(x, y, 2, BRASS)
+    for dx, dy in ((0, 1), (0, -1), (-1, 0), (1, 0)):
+        p.put(21+dx, 12+dy, 2, AM)
+    p.put(21, 12, 2, "glowstone")
+    p.hang(21, 3, 10, 7)
+    p.box(20, 0, 1, 22, 0, 7, "polished_andesite")
     return p
 
 

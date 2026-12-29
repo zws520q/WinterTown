@@ -126,6 +126,7 @@ class NewSet(unittest.TestCase):
     def test_public_spaces(self):
         c, _, path = self.data["a11"]
         self.assertEqual(c[12,1,12], "bell")
+        self.assertTrue(all(c[x,12,7] == "snow_block" for x in range(8,17)))
         for x in range(8,17):
             for z in range(8,17):
                 self.assertEqual(c[x,0,z], "stone_bricks")
@@ -135,6 +136,17 @@ class NewSet(unittest.TestCase):
                 self.assertNotIn((x,3,z), c)
         self.assertEqual(list(self.data["a12"][0].values()).count("barrel"),7)
         self.assertEqual(len(self.plans["a16"].reserve),5)
+        c, _, path = self.data["a16"]
+        self.assertEqual(c[21,16,3], "snow_block")
+        self.assertTrue(all((21,1,z) in path for z in range(8)))
+        c, _, path = self.data["a13"]
+        self.assertEqual(c[9,1,11], "spruce_door")
+        self.assertTrue({(9,1,11), (8,1,12), (9,1,10)} <= path)
+        bedroom = checks.flood([(8,1,12)], lambda pos: (
+            q for q in checks.nearby(pos, checks.SIDES) if q in path and q not in c))
+        self.assertNotIn((9,1,10), bedroom)
+        self.assertEqual(c[8,1,13], "red_bed")
+        self.assertEqual(c[6,1,9], "bookshelf")
         stands = self.plans["a14"].entities
         self.assertEqual(len(stands),2)
         for e in stands:

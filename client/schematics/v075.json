@@ -7,7 +7,7 @@
       22,
       25
     ],
-    "blocks": 1608,
+    "blocks": 1644,
     "states": 23,
     "entry": [
       12,
@@ -21,13 +21,13 @@
       "minecraft:chiseled_stone_bricks": 8,
       "minecraft:cut_copper": 21,
       "minecraft:deepslate_bricks": 206,
-      "minecraft:deepslate_tiles": 212,
+      "minecraft:deepslate_tiles": 180,
       "minecraft:glowstone": 26,
       "minecraft:gold_block": 2,
       "minecraft:lantern": 8,
       "minecraft:lightning_rod": 1,
       "minecraft:polished_andesite": 56,
-      "minecraft:snow_block": 4,
+      "minecraft:snow_block": 72,
       "minecraft:spruce_fence": 8,
       "minecraft:spruce_leaves": 324,
       "minecraft:spruce_log": 68,
@@ -37,7 +37,7 @@
       "minecraft:stripped_spruce_log": 28,
       "minecraft:white_wool": 18
     },
-    "sha512": "f06c2587492df574d9d657962fa937a228c0bd0dd0090fc380378ec0dd7cb7464f2b9d7837278b2850bd10f8c4eae82e1de9483cca44b70908b5aa37b62f1099"
+    "sha512": "07c4b31167c15d3387d0b66f43eeb7b26bd0609fbb37ee79221c4db01210622e96872bf0ea865764854c6017cff41eb953e87c0fed4c9a7323ff6e5b6c2deeb9"
   },
   "wt_a12_post_office.nbt": {
     "title": "红砖雪顶小镇邮局",
@@ -88,7 +88,7 @@
       25,
       21
     ],
-    "blocks": 1694,
+    "blocks": 1730,
     "states": 26,
     "entry": [
       10,
@@ -102,20 +102,20 @@
       "minecraft:deepslate_bricks": 323,
       "minecraft:deepslate_tiles": 365,
       "minecraft:enchanting_table": 1,
-      "minecraft:glowstone": 6,
+      "minecraft:glowstone": 7,
       "minecraft:lantern": 11,
       "minecraft:lectern": 1,
       "minecraft:lightning_rod": 1,
-      "minecraft:purple_stained_glass": 52,
+      "minecraft:purple_stained_glass": 56,
       "minecraft:red_bed": 1,
-      "minecraft:spruce_door": 2,
+      "minecraft:spruce_door": 3,
       "minecraft:spruce_fence": 56,
       "minecraft:spruce_log": 7,
-      "minecraft:spruce_planks": 221,
+      "minecraft:spruce_planks": 250,
       "minecraft:spruce_stairs": 5,
       "minecraft:stone_bricks": 574
     },
-    "sha512": "b7e1807979d98339bddfe87f00311797457b9dfa08f1fa95d74e14364d101b0994b0f984afd1a0f1c0157e385118dd0c719a5f0e63cf886fdd0f42e5463841e1"
+    "sha512": "f68105460b12696dc8bd67bbdf7af16d70e429124c80bfc62bf037986a8bdd7c207f0c25ea65f9f4c049fc877f273f60bcc7ded902fc46e90a18f09b3e15d76b"
   },
   "wt_a14_adventurer_guild.nbt": {
     "title": "冒险家工会大厅",
@@ -210,34 +210,35 @@
     "use": "从西往东依次为暮色、天境、蔚蓝浩空、永恒星光、下界  ·  预留展位需自行启门",
     "size": [
       43,
-      12,
+      17,
       19
     ],
-    "blocks": 1253,
-    "states": 17,
+    "blocks": 1440,
+    "states": 18,
     "entry": [
       21,
       1,
       0
     ],
     "materials": {
-      "minecraft:amethyst_block": 6,
-      "minecraft:chain": 10,
-      "minecraft:chiseled_stone_bricks": 24,
+      "minecraft:amethyst_block": 10,
+      "minecraft:chain": 12,
+      "minecraft:chiseled_stone_bricks": 30,
+      "minecraft:cut_copper": 11,
       "minecraft:cyan_wool": 6,
-      "minecraft:deepslate_bricks": 271,
-      "minecraft:glowstone": 22,
-      "minecraft:lantern": 22,
-      "minecraft:polished_andesite": 75,
+      "minecraft:deepslate_bricks": 344,
+      "minecraft:glowstone": 25,
+      "minecraft:lantern": 23,
+      "minecraft:polished_andesite": 96,
       "minecraft:red_wool": 6,
-      "minecraft:snow_block": 70,
-      "minecraft:spruce_fence": 24,
+      "minecraft:snow_block": 134,
+      "minecraft:spruce_fence": 20,
       "minecraft:spruce_leaves": 6,
       "minecraft:stone_brick_stairs": 20,
-      "minecraft:stone_bricks": 685,
+      "minecraft:stone_bricks": 691,
       "minecraft:white_wool": 6
     },
-    "sha512": "06afd143c98597963907408f625173164431ac02961bfb477efb3c5b5577c3aaa4b57c3d504293d2d5d5cf489a216e9a31101c443dc534e8434d14f0f071e28b"
+    "sha512": "047cb8a150c2fd0825b532356e5a0d7437277c776471db4bf93d7455ad6ca43cca8119a3ca9d48f4aeeb0c05dd4f863516c182b9c1ae9648034de92a180af2b1"
   },
   "wt_c13_smart_warehouse.nbt": {
     "title": "机械动力自动分类仓储站",
