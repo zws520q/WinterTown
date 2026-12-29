@@ -29,6 +29,8 @@ def decode(data):
         return stream.read(number(">H")).decode("ascii")
 
     def read(kind):
+        if kind == 6:
+            return number(">d")
         if kind == 3:
             return number(">i")
         if kind == 8:

@@ -27,6 +27,8 @@ def string(value):
 
 
 def tag(value):
+    if isinstance(value, float):
+        return b"\x06", struct.pack(">d", value)
     if isinstance(value, int):
         return b"\x03", struct.pack(">i", value)
     if isinstance(value, str):
@@ -57,7 +59,8 @@ def structure(layout, states):
         if entry not in palette:
             palette.append(entry)
         blocks.append(dict(pos=list(pos), state=palette.index(entry)))
-    obj = dict(DataVersion=3465, size=size, palette=palette, blocks=blocks, entities=[])
+    obj = dict(DataVersion=3465, size=size, palette=palette, blocks=blocks,
+               entities=getattr(layout, "entities", []))
     kind, payload = tag(obj)
     return kind + string("") + payload, obj
 

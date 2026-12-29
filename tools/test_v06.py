@@ -87,8 +87,9 @@ class ClientStructures(unittest.TestCase):
     def test_archive_and_staging(self):
         sources = list(blueprints.ROOT.glob("wintertown_create/*.nbt"))
         sources += list(blueprints.ROOT.glob("wintertown_arch/*.nbt"))
+        sources += list(blueprints.ROOT.glob("*.nbt"))
         expected = {p.name: p.read_bytes() for p in sources}
-        self.assertEqual(len({name.casefold() for name in expected}), 22)
+        self.assertEqual(len({name.casefold() for name in expected}), 32)
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp).resolve()
             starter.stage(root)

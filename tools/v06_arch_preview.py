@@ -8,6 +8,14 @@ import v06_arch_blueprints as bp
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 COLORS = {
+    "e1eff6": "snow_block",
+    "655b55": "andesite_casing track_station",
+    "343845": "belt hopper basin cooking_pot",
+    "c98946": "brass_belt_funnel cogwheel cutting_board",
+    "89949c": "shaft smart_chute mechanical_mixer stove track",
+    "731e21": "redstone_block",
+    "b16626": "redstone_lamp brewing_stand",
+    "ede1dc": "comparator",
     "725039": "spruce_planks spruce_stairs spruce_slab spruce_trapdoor",
     "4e342b": "spruce_log spruce_fence dark_oak_planks",
     "94623d": "stripped_spruce_log spruce_door barrel",
@@ -65,7 +73,29 @@ def shape(block, p):
             return bar(0, base, lo, 1, top, hi, b)
         return bar(lo, base, 0, hi, top, 1, b)
 
-    if block.endswith("_stairs"):
+    if block == "armor_stand":
+        yield bar(0.1, 0, 0.1, 0.9, 0.08, 0.9, "stone_bricks")
+        for x in (0.28, 0.62):
+            yield bar(x, 0.08, 0.43, x+0.10, 1.45, 0.57, "oak_planks")
+        yield bar(0.05, 1.40, 0.42, 0.95, 1.54, 0.58, "oak_planks")
+        yield bar(0.44, 1.54, 0.44, 0.56, 1.92, 0.56, "oak_planks")
+    elif block == "track":
+        for offset in (0.12, 0.68):
+            yield bar(-0.65, 0, offset, 1.65, 0.13, offset+0.18, "spruce_planks")
+        for offset in (-0.5, 1.38):
+            yield bar(offset, 0.13, 0, offset+0.12, 0.28, 1)
+    elif block == "belt":
+        yield bar(0, 0.18, 0.06, 1, 0.82, 0.94)
+        yield bar(0.4, 0.82, 0.06, 0.48, 0.85, 0.94, "shaft")
+    elif block == "brass_belt_funnel":
+        yield part(p["facing"], 0, 0.58, 0, 0.9)
+        yield part(p["facing"], 0.58, 0.62, 0.05, 0.52, "belt")
+    elif block in ("cutting_board", "comparator"):
+        yield bar(0.04, 0, 0.04, 0.96, 0.15, 0.96)
+    elif block in ("brewing_stand", "mechanical_mixer", "cooking_pot", "basin"):
+        yield bar(0.08, 0, 0.08, 0.92, 0.2 if block=="brewing_stand" else 0.72, 0.92)
+        yield bar(0.4, 0, 0.4, 0.6, 0.99, 0.6, "shaft")
+    elif block.endswith("_stairs"):
         top = p["half"] == "top"
         yield bar(0, 0.5 if top else 0, 0, 1, 1 if top else 0.5, 1)
         yield part(p["facing"], 0.5, 1, 0 if top else 0.5, 0.5 if top else 1)
@@ -109,7 +139,7 @@ def shape(block, p):
         yield bar(0, 0, 0, 1, 1, 1)
 
 
-def view(c, angle, w, h):
+def projection(c, angle, w, h):
     # Orthographic camera at opposite corners; south (+Z) points down on the plan.
     top = angle == 0
 
@@ -132,6 +162,12 @@ def view(c, angle, w, h):
         a, b = project(x, y, z)
         return round(ox + a * scale), round(oy + b * scale)
 
+    return xy, scale
+
+
+def view(c, angle, w, h, *, floor=None):
+    top = angle == 0
+    xy, scale = projection(c, angle, w, h)
     canvas = Image.new("RGBA", (w, h))
     draw = ImageDraw.Draw(canvas)
 
@@ -199,6 +235,8 @@ def view(c, angle, w, h):
             shape(block, props), key=lambda q: q[1] + q[4] + angle * (q[0] + q[2] + q[3] + q[5])
         ):
             rgb = tint(RGB[b], 1 + (((x * 67 + y * 43 + z * 17) % 11) - 5) * 0.009)
+            if top and y == floor:
+                rgb = tuple(round(0.54*v + 0.46*242) for v in rgb)
             a, d, g = x + i, y + j, z + k
             e, f, r = x + u, y + v, z + l
             if not top:
