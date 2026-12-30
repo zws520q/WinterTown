@@ -10,6 +10,4 @@ execute if score @s wf_style matches 7 run function wintertown_fx:sand/live
 execute if score @s wf_style matches 8 run function wintertown_fx:frost/live
 execute if score @s wf_style matches 9 run function wintertown_fx:hex/live
 execute if score @s wf_intro matches ..11 run scoreboard players add @s wf_intro 1
-execute if score @s wf_wave matches ..4 run scoreboard players add @s wf_wave 1
 execute if score @s wf_cd matches 1.. run scoreboard players remove @s wf_cd 1
-execute if score @s wf_queue matches 1 if score @s wf_wave matches 5 run function wintertown_fx:phase

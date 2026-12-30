@@ -132,8 +132,7 @@ class Vfx(unittest.TestCase):
         # Both per-tick combat and the player-kill advancement must reach
         # the dispatchers. A generated but unreferenced dispatcher is not enough.
         for chain in ("tick visit watch identify", "watch wake", "watch combat",
-                      "combat sample thresholds hit", "thresholds high phase",
-                      "thresholds low phase", "slay/sky candidate finish end",
+                      "combat sample thresholds hit", "slay/sky candidate finish end",
                       "tick cleanup age end"):
             path = chain.split()
             for parent, child in zip(path, path[1:]):
@@ -145,7 +144,7 @@ class Vfx(unittest.TestCase):
                           any(f"type={t}]" in line for t in (boss, AETHER))]
                 self.assertEqual(routes, [f"execute if entity @s[type={AETHER}] run "
                                           f"scoreboard players set @s wf_style {style}"])
-                for stage in ("wake", "live", "phase", "hit", "end"):
+                for stage in ("wake", "live", "hit", "end"):
                     command = f"execute if score @s wf_style matches {style} run function {NS}:halo/{stage}"
                     self.assertEqual(fn("combat" if stage == "live" else stage).splitlines().count(command), 1)
                     self.assertTrue(fn("halo/" + stage).strip())
@@ -332,10 +331,14 @@ class Vfx(unittest.TestCase):
         self.assertIn("wf_pin] unless score @s wf_stamp = #now wf_time run kill @s", fn("cleanup"))
         self.assertIn("wf_burst] at @s run function wintertown_fx:age", fn("cleanup"))
         self.assertIn("unless score @s wf_age matches 0..15 run kill @s", fn("age"))
-        for n in (66, 33):
-            self.assertIn(f"unless entity @s[tag=wf_{n}] if score #hp wf_math <=", fn("thresholds"))
-            self.assertEqual(code.count(f"tag @s add wf_{n}\n"), 1)
-        self.assertIn("wf_queue matches 1 if score @s wf_wave matches 5", fn("combat"))
+        for retired in ("wf_66", "wf_33", "wf_queue", "wf_wave", "????"):
+            self.assertNotIn(retired, code)
+        for retired in ("high", "low", "phase", *(style+"/phase" for style in PALETTE)):
+            self.assertTrue(fn(retired).startswith("# Retired"))
+        legacy = "wintertown_adventure:fx/"
+        self.assertNotIn("HurtTime", FUNCTIONS[legacy+"naga/contact"])
+        self.assertEqual(FUNCTIONS[legacy+"stun/frame"].strip(), "kill @s")
+        self.assertNotIn("ignis/phase", FUNCTIONS[legacy+"ignis/watch"])
         self.assertIn("generic.max_health get 1000", fn("sample"))
         self.assertIn("Health 1000", fn("sample"))
         self.assertIn("if score #loss wf_math >= #line", fn("thresholds"))
@@ -434,7 +437,6 @@ class Vfx(unittest.TestCase):
         self.assertIn("data get entity @s Is_Shield_Break 1", fn("break/ignis/sample"))
         self.assertLess(tick.index("wintertown_fx:cleanup"), tick.index("wintertown_fx:break/hud"))
         self.assertIn("tag=!wt_quiet,scores={wb_notice=1,wb_hud=0}", fn("break/hud"))
-        self.assertIn("wb_hud 34", fn("orbit/phase"))
         for body in FUNCTIONS.values():
             for line in body.splitlines():
                 if " run data " in line and "wb_" in line:
