@@ -1,0 +1,37 @@
+{
+  "base": "3e1b908794cbaa4287569d8fde22b7a9e3430731",
+  "client": [
+    "chefs-delight-1.0.5-forge-1.20.1.jar",
+    "cinematic-cookery-0.3.0-forge1.20.1.jar",
+    "cinematic-delight-0.3.0-forge1.20.1.jar",
+    "create-new-age-1.2.0+forge-mc1.20.1.jar",
+    "create_mobile_packages-1.20.1-0.6.1.jar",
+    "create_pattern_schematics-1.3.3.jar",
+    "CreativeCore_FORGE_v2.12.44_mc1.20.1.jar",
+    "ftb-xmod-compat-forge-2.1.2.jar",
+    "holdmyitems-1.20.1-4v2.1.jar",
+    "ItemPhysicLite_FORGE_v1.6.13_mc1.20.1.jar",
+    "miners_delight-1.20.1-1.4.5-backport.jar",
+    "notenoughanimations-forge-1.12.8-mc1.20.1.jar",
+    "twilightdelight-2.2.10.jar",
+    "undergardendelight-2.0.2-forge-1.20.1.jar",
+    "visuality-forge-2.2.0.jar"
+  ],
+  "dedicated_server": [
+    "chefs-delight-1.0.5-forge-1.20.1.jar",
+    "create-new-age-1.2.0+forge-mc1.20.1.jar",
+    "create_mobile_packages-1.20.1-0.6.1.jar",
+    "create_pattern_schematics-1.3.3.jar",
+    "ftb-xmod-compat-forge-2.1.2.jar",
+    "miners_delight-1.20.1-1.4.5-backport.jar",
+    "twilightdelight-2.2.10.jar",
+    "undergardendelight-2.0.2-forge-1.20.1.jar"
+  ],
+  "rejected_or_unused": {
+    "aether_delight_1.0.0_forge_1.20.1.jar": "20 Aether Redux recipe parsing faults during startup and again on reload",
+    "corn_delight-1.2.11-1.20.1.jar": "6 unsupported Mekanism recipe types during startup and again on reload",
+    "create_train_parts-0.7.1-1.20.1-6.0.8-291.jar": "CONSTRUCT ClassCastException: BogeyStyle cannot be cast to BogeyStyleAccessor",
+    "creategoggles-1.20.1-6.1.1-[FORGE].jar": "Missing required tag entry mekanism:mekasuit_helmet",
+    "mysterious_mountain_lib-1.7.0-1.20.1.jar": "Removed with the sole dependent candidate, Corn Delight"
+  }
+}

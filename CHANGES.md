@@ -269,3 +269,9 @@
 - 美食图鉴增加六块分区路标和查配方说明，沿用 290 道菜品的收集规则。蜂蜜曲奇说明同时列出工作台和动力压盘的做法。
 - CombatFX 客户端支持按住 Ctrl 左键点击地图上的单物品任务查看配方，可用 `questRecipeShortcuts` 开关控制。详情左键沿用已启用的官方桥接，必要时由 CombatFX 提供入口。
 - 静态验证覆盖任务几何、ID、中文文案、配方来源和现有打包检查。CombatFX 用 Java 17 编译并通过六组单测，游戏内交互待验。
+
+## 2026-12-30　0.7.6 模组扩容隔离门禁
+
+- [候选 SHA-512 锁清单](v07/trials/v076-mods/MODS.lock.json)锁定 20 个官方文件，[隔离通过清单](v07/trials/v076-mods/ADMITTED.json)记录客户端 15 个（含 CreativeCore）与专服 8 个。
+- 全量客户端冷启动进入标题界面，专服完成两次重载并正常停机。Create Train Parts、Create Goggles、Aether Delight、Corn Delight 退出本轮，Mysterious Mountain Lib 随 Corn Delight 退出。
+- 证据及玩法待测项记录在隔离实验目录的 REPORT.md。

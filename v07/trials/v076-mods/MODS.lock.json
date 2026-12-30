@@ -1,0 +1,324 @@
+{
+  "schema": 1,
+  "purpose": "Isolated trial candidates. The runtime gate records admission separately.",
+  "base": "3e1b908794cbaa4287569d8fde22b7a9e3430731",
+  "minecraft": "1.20.1",
+  "forge": "47.4.32",
+  "client": [
+    {
+      "name": "Aether Delight",
+      "version": "1.0.0",
+      "filename": "aether_delight_1.0.0_forge_1.20.1.jar",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/aether-delight/files/5029396",
+      "url": "https://edge.forgecdn.net/files/5029/396/aether_delight_1.0.0_forge_1.20.1.jar",
+      "bytes": 198771,
+      "sha512": "1bde180cbdc14d918d8d8b1d5d22a0bba23ed5f06f7fdbcf056f0dac6097449a8d12006bfb4700d2f0988352d3bb10cae234907e7010114290b30fadd7b24bab",
+      "side": "both",
+      "mod_ids": [
+        "aetherdelight"
+      ],
+      "dependency_library": false,
+      "hash_verification": "computed from official CurseForge CDN response"
+    },
+    {
+      "name": "Chef's Delight",
+      "version": "1.0.5",
+      "filename": "chefs-delight-1.0.5-forge-1.20.1.jar",
+      "source": "https://modrinth.com/mod/chefs-delight/version/2xW9d8wE",
+      "url": "https://cdn.modrinth.com/data/pvcsfne4/versions/2xW9d8wE/chefs-delight-1.0.5-forge-1.20.1.jar",
+      "bytes": 104288,
+      "sha512": "aa5a0e82b1745c32c56fd4d5b6b464f4157ce628b50125b298abe8792af253e7045e09cdf072afbb12c43cfbef7c5d5ba63da7a54438fb34e41ce6cb279a77f1",
+      "side": "both",
+      "mod_ids": [
+        "chefsdelight"
+      ],
+      "dependency_library": false,
+      "hash_verification": "official Modrinth SHA-512"
+    },
+    {
+      "name": "Cinematic Cookery",
+      "version": "0.3.0+forge1.20.1",
+      "filename": "cinematic-cookery-0.3.0-forge1.20.1.jar",
+      "source": "https://modrinth.com/mod/cinematic-cookery/version/DXWXcop6",
+      "url": "https://cdn.modrinth.com/data/FmIy1OeK/versions/DXWXcop6/cinematic-cookery-0.3.0-forge1.20.1.jar",
+      "bytes": 99927,
+      "sha512": "6c76a1d6458f5c03dfb0bb55b593440493884697a61e1deba6d29871d647690c6255821f6bf98184fc20f99f0d20b53e3c39a9abfe0eeb802c12f5a64763a37d",
+      "side": "client",
+      "mod_ids": [
+        "cinematic_cookery"
+      ],
+      "dependency_library": false,
+      "hash_verification": "official Modrinth SHA-512"
+    },
+    {
+      "name": "Cinematic Delight",
+      "version": "0.3.0",
+      "filename": "cinematic-delight-0.3.0-forge1.20.1.jar",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/cinematic-delight/files/9971133",
+      "url": "https://mediafilez.forgecdn.net/files/9971/133/cinematic-delight-0.3.0-forge1.20.1.jar",
+      "bytes": 195809,
+      "sha512": "8d14b2059caf0136a9258d561bbbc2882f3b488b267988709e9b40ead28dc0fa3de5010629e8fc592eea6fb2653d057f1cb0bacf64d5fed8fcff80560c7c91ae",
+      "side": "client",
+      "mod_ids": [
+        "cinematic_delight"
+      ],
+      "dependency_library": false,
+      "hash_verification": "computed from official CurseForge CDN response"
+    },
+    {
+      "name": "Corn Delight",
+      "version": "1.2.11",
+      "filename": "corn_delight-1.2.11-1.20.1.jar",
+      "source": "https://modrinth.com/mod/corn-delight/version/nT3l0ApB",
+      "url": "https://cdn.modrinth.com/data/uxLAKWU8/versions/nT3l0ApB/corn_delight-1.2.11-1.20.1.jar",
+      "bytes": 177556,
+      "sha512": "5e9f47b62715d43e4680f6111abcdb4aef4cb25786cb17328a9f4aebddcfd1eb6e8207cd182329bec527943cb7a062abd21052e4df21d8ba77f19d693a5e8ffb",
+      "side": "both",
+      "mod_ids": [
+        "corn_delight"
+      ],
+      "dependency_library": false,
+      "hash_verification": "official Modrinth SHA-512"
+    },
+    {
+      "name": "Create New Age",
+      "version": "1.2.0+mc1.20.1",
+      "filename": "create-new-age-1.2.0+forge-mc1.20.1.jar",
+      "source": "https://modrinth.com/mod/create-new-age/version/7vnwbouk",
+      "url": "https://cdn.modrinth.com/data/FTeXqI9v/versions/7vnwbouk/create-new-age-1.2.0%2Bforge-mc1.20.1.jar",
+      "bytes": 1206077,
+      "sha512": "2a24913624febc797275654dd31a6ef0aeb63da71d243b5ab9c58b7fc8e51455f24645bed87ec430bd166c69e23df044dcfcf5fc2bde1d8b7c1c3206724a7a07",
+      "side": "both",
+      "mod_ids": [
+        "create_new_age"
+      ],
+      "dependency_library": false,
+      "hash_verification": "official Modrinth SHA-512"
+    },
+    {
+      "name": "Create Mobile Packages",
+      "version": "0.6.1",
+      "filename": "create_mobile_packages-1.20.1-0.6.1.jar",
+      "source": "https://modrinth.com/mod/create-mobile-packages/version/5KlbqQtT",
+      "url": "https://cdn.modrinth.com/data/1vXRfEHZ/versions/5KlbqQtT/create_mobile_packages-1.20.1-0.6.1.jar",
+      "bytes": 489127,
+      "sha512": "d1f18d661472ebdc123ada0f075ecc2f5489a6ed182a533a8b7e3bafdf6bb0b9f622d977411a9dcb65b48695784b57a2fcfcce51624657ba42117edb730bb416",
+      "side": "both",
+      "mod_ids": [
+        "create_mobile_packages"
+      ],
+      "dependency_library": false,
+      "hash_verification": "official Modrinth SHA-512"
+    },
+    {
+      "name": "Create Pattern Schematics",
+      "version": "1.3.3",
+      "filename": "create_pattern_schematics-1.3.3.jar",
+      "source": "https://modrinth.com/mod/create-pattern-schematics/version/Rfwgb1aK",
+      "url": "https://cdn.modrinth.com/data/cpqKG67r/versions/Rfwgb1aK/create_pattern_schematics-1.3.3.jar",
+      "bytes": 220784,
+      "sha512": "04f49c34176970b1133099a181e74eea221c92b35cc6374fa63f7c248c6c8204afc9a6c596870e644d1d030b307811ab503d87d9482e0366e65280c145a6b897",
+      "side": "both",
+      "mod_ids": [
+        "create_pattern_schematics"
+      ],
+      "dependency_library": false,
+      "hash_verification": "official Modrinth SHA-512"
+    },
+    {
+      "name": "Create Train Parts",
+      "version": "0.7.1",
+      "filename": "create_train_parts-0.7.1-1.20.1-6.0.8-291.jar",
+      "source": "https://modrinth.com/mod/create-train-parts/version/slZtRJ6J",
+      "url": "https://cdn.modrinth.com/data/h0bu4oDk/versions/slZtRJ6J/create_train_parts-0.7.1-1.20.1-6.0.8-291.jar",
+      "bytes": 18428681,
+      "sha512": "45afcc360bc38bbdd2e2eaedefb96ece598e89a89ec252e5454ea6d8cb9d6de066c4d88a708ee8fc1ff50b01309cc57d6b57d04685378065596ff0dd6badcdf5",
+      "side": "both",
+      "mod_ids": [
+        "create_train_parts"
+      ],
+      "dependency_library": false,
+      "hash_verification": "official Modrinth SHA-512"
+    },
+    {
+      "name": "Create Goggles",
+      "version": "6.1.1",
+      "filename": "creategoggles-1.20.1-6.1.1-[FORGE].jar",
+      "source": "https://modrinth.com/mod/create-goggles/version/Nc2Ag5HT",
+      "url": "https://cdn.modrinth.com/data/L1RT5SJc/versions/Nc2Ag5HT/creategoggles-1.20.1-6.1.1-%5BFORGE%5D.jar",
+      "bytes": 384668,
+      "sha512": "29d509b747c502704e8a3c43dba921a3499d4eb6500d57d06f70a8da2e1e12804dafce4da5c2ce297f37f1d62d6900cb3b6dbec52b651b88420755ae9c76c848",
+      "side": "both",
+      "mod_ids": [
+        "creategoggles"
+      ],
+      "dependency_library": false,
+      "hash_verification": "official Modrinth SHA-512"
+    },
+    {
+      "name": "CreativeCore",
+      "version": "2.12.44",
+      "filename": "CreativeCore_FORGE_v2.12.44_mc1.20.1.jar",
+      "source": "https://modrinth.com/mod/creativecore/version/9rOgHPOe",
+      "url": "https://cdn.modrinth.com/data/OsZiaDHq/versions/9rOgHPOe/CreativeCore_FORGE_v2.12.44_mc1.20.1.jar",
+      "bytes": 1145058,
+      "sha512": "f87cd347d5669f35b103bc5a812332209df2c78b4ea2d808c865c9341c03967dd491b22f20d4357352599fe216b6fec83270454f556a1405625268d5f0b79d32",
+      "side": "client",
+      "mod_ids": [
+        "creativecore"
+      ],
+      "dependency_library": true,
+      "hash_verification": "official Modrinth SHA-512"
+    },
+    {
+      "name": "FTB XMod Compat",
+      "version": "2.1.2",
+      "filename": "ftb-xmod-compat-forge-2.1.2.jar",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/ftb-xmod-compat/files/6046020",
+      "url": "https://edge.forgecdn.net/files/6046/020/ftb-xmod-compat-forge-2.1.2.jar",
+      "bytes": 129682,
+      "sha512": "3af8070f1f582d3c0a61f141b2de0f20085979bac2f64ab35f51d4f998c1b59597a376ead8b65e34ef90c43f210d57e2fec151566b513b8cf30b9587e1572670",
+      "side": "both",
+      "mod_ids": [
+        "ftbxmodcompat"
+      ],
+      "dependency_library": false,
+      "hash_verification": "computed from official CurseForge CDN response"
+    },
+    {
+      "name": "Hold My Items - Reforged",
+      "version": "4v2.1",
+      "filename": "holdmyitems-1.20.1-4v2.1.jar",
+      "source": "https://www.curseforge.com/minecraft/mc-mods/hold-my-items-reforged/files/9425414",
+      "url": "https://edge.forgecdn.net/files/9425/414/holdmyitems-1.20.1-4v2.1.jar",
+      "bytes": 335620,
+      "sha512": "f2ed18fa735879225994f24b1f4a6485a71f6183c4f116b65ebab80a40618bb1ad15273ca9391a06bdca2be270061ddae52581141b74fa178be9067ad9b6a1a6",
+      "side": "client",
+      "mod_ids": [
+        "holdmyitems"
+      ],
+      "dependency_library": false,
+      "hash_verification": "computed from official CurseForge CDN response"
+    },
+    {
+      "name": "ItemPhysic Lite",
+      "version": "1.6.13",
+      "filename": "ItemPhysicLite_FORGE_v1.6.13_mc1.20.1.jar",
+      "source": "https://modrinth.com/mod/itemphysic-lite/version/frnHNN8n",
+      "url": "https://cdn.modrinth.com/data/OuyCgP8t/versions/frnHNN8n/ItemPhysicLite_FORGE_v1.6.13_mc1.20.1.jar",
+      "bytes": 21294,
+      "sha512": "6bc97b6f856a973125a8b7054cbe2d3cab119ab1392bf7cdf703312d7c7b9b331d94a6ef039835a0054b2f5c8d27040514f68ef9fdb5f31324072193cc9c1f64",
+      "side": "client",
+      "mod_ids": [
+        "itemphysiclite"
+      ],
+      "dependency_library": false,
+      "hash_verification": "official Modrinth SHA-512"
+    },
+    {
+      "name": "Miner's Delight",
+      "version": "1.4.5-backport",
+      "filename": "miners_delight-1.20.1-1.4.5-backport.jar",
+      "source": "https://modrinth.com/mod/miners-delight/version/p0INUam7",
+      "url": "https://cdn.modrinth.com/data/qMxbM4BQ/versions/p0INUam7/miners_delight-1.20.1-1.4.5-backport.jar",
+      "bytes": 548776,
+      "sha512": "82e64570bf122c86537635d1fb9efa3a65a5da5acd41d2217ebcae95e337d0675ba94f0eda38a0edaf6e41a3be45838e04759ff96cac64c880db85a8bac4b015",
+      "side": "both",
+      "mod_ids": [
+        "miners_delight"
+      ],
+      "dependency_library": false,
+      "hash_verification": "official Modrinth SHA-512"
+    },
+    {
+      "name": "Mysterious Mountain Lib",
+      "version": "1.7.0",
+      "filename": "mysterious_mountain_lib-1.7.0-1.20.1.jar",
+      "source": "https://modrinth.com/mod/mmlib/version/XkHBE04V",
+      "url": "https://cdn.modrinth.com/data/ntMyNH8c/versions/XkHBE04V/mysterious_mountain_lib-1.7.0-1.20.1.jar",
+      "bytes": 327275,
+      "sha512": "1033dbe4c8d9f168a60c9d280406a41dd1fe50a8a7db6b6f92b0ef0dcb17f1521d0b2b298e7b3039056cec547d1d5579ef9ab7908de4908aec55db917379a2b9",
+      "side": "both",
+      "mod_ids": [
+        "mysterious_mountain_lib"
+      ],
+      "dependency_library": true,
+      "hash_verification": "official Modrinth SHA-512"
+    },
+    {
+      "name": "Not Enough Animations",
+      "version": "1.12.8",
+      "filename": "notenoughanimations-forge-1.12.8-mc1.20.1.jar",
+      "source": "https://modrinth.com/mod/not-enough-animations/version/ZexkJKYT",
+      "url": "https://cdn.modrinth.com/data/MPCX6s5C/versions/ZexkJKYT/notenoughanimations-forge-1.12.8-mc1.20.1.jar",
+      "bytes": 1877968,
+      "sha512": "6019b5040b9dbd477d769f79a29d4a793d1c2d1e00a7efd804b252ef94294f1dbd434c0252cee5d50fecb265f1a9dfc7636da7eaab084083f7c3c0b005e67b9e",
+      "side": "client",
+      "mod_ids": [
+        "notenoughanimations"
+      ],
+      "dependency_library": false,
+      "hash_verification": "official Modrinth SHA-512"
+    },
+    {
+      "name": "Twilight's Flavors & Delight",
+      "version": "2.2.10",
+      "filename": "twilightdelight-2.2.10.jar",
+      "source": "https://modrinth.com/mod/twilight-delight/version/KISQwCjy",
+      "url": "https://cdn.modrinth.com/data/d6cSefpO/versions/KISQwCjy/twilightdelight-2.2.10.jar",
+      "bytes": 1754788,
+      "sha512": "e9cd0c23a1c2bcb70ea13f1ce49cccbd391c727da5e4a833a954f30faaff834a96e3c77fd4db42caab3d10704296ef5fd4e5d333f7cbaf6bb5d93089741bff2c",
+      "side": "both",
+      "mod_ids": [
+        "twilightdelight"
+      ],
+      "dependency_library": false,
+      "hash_verification": "official Modrinth SHA-512"
+    },
+    {
+      "name": "Undergarden Delight",
+      "version": "2.0.2",
+      "filename": "undergardendelight-2.0.2-forge-1.20.1.jar",
+      "source": "https://modrinth.com/mod/undergarden-delight/version/M9f9CF8z",
+      "url": "https://cdn.modrinth.com/data/H340jsJv/versions/M9f9CF8z/undergardendelight-2.0.2-forge-1.20.1.jar",
+      "bytes": 783144,
+      "sha512": "9f6831829c97919cc85b36083359dff73f64ec2faa1dca4739e693511ef8230e4ea5738c18caf121291aa55f11a53382fd958aef83e88b1a4e5180fad8bf3781",
+      "side": "both",
+      "mod_ids": [
+        "undergardendelight"
+      ],
+      "dependency_library": false,
+      "hash_verification": "official Modrinth SHA-512"
+    },
+    {
+      "name": "Visuality: Reforged",
+      "version": "2.2.0",
+      "filename": "visuality-forge-2.2.0.jar",
+      "source": "https://modrinth.com/mod/visuality-forge/version/XuoohJcp",
+      "url": "https://cdn.modrinth.com/data/z13R7Et1/versions/XuoohJcp/visuality-forge-2.2.0.jar",
+      "bytes": 226834,
+      "sha512": "dc38f799560ee952e5c3606681879a5f08a76e7bfdaddb3ec7d6e6ce0e77bc4aaa7f4d3161d6d06bc7ce9cbec8587facfe5a9bfaaba2146b5afd9b6e33f913e0",
+      "side": "client",
+      "mod_ids": [
+        "visuality"
+      ],
+      "dependency_library": false,
+      "hash_verification": "official Modrinth SHA-512"
+    }
+  ],
+  "dedicated_server": [
+    "aether_delight_1.0.0_forge_1.20.1.jar",
+    "chefs-delight-1.0.5-forge-1.20.1.jar",
+    "corn_delight-1.2.11-1.20.1.jar",
+    "create-new-age-1.2.0+forge-mc1.20.1.jar",
+    "create_mobile_packages-1.20.1-0.6.1.jar",
+    "create_pattern_schematics-1.3.3.jar",
+    "create_train_parts-0.7.1-1.20.1-6.0.8-291.jar",
+    "creategoggles-1.20.1-6.1.1-[FORGE].jar",
+    "ftb-xmod-compat-forge-2.1.2.jar",
+    "miners_delight-1.20.1-1.4.5-backport.jar",
+    "mysterious_mountain_lib-1.7.0-1.20.1.jar",
+    "twilightdelight-2.2.10.jar",
+    "undergardendelight-2.0.2-forge-1.20.1.jar"
+  ]
+}
