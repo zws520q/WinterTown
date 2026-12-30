@@ -204,9 +204,15 @@ def archive_server(source, target):
 
 def zip_packs(lab):
     stage = lab/"staging"
+    friends = stage/"friends"
+    client_lock = read(friends/"CLIENT_MODS.lock.json")
+    external = [client_lock["external"] | {"directory": "mods"},
+                *read(friends/SHADER_LOCK)["files"]]
+    skips = {f"{NAME}/{pin['directory']}/{pin['filename']}{suffix}"
+             for pin in external for suffix in ("", ".download")}
     result = {
         "server": archive_server(stage/"server", stage/f"{NAME}-server.zip"),
-        "client": archive(stage/"friends", stage/f"{NAME}-client-pcl2.zip", client=True),
+        "client": archive(friends, stage/f"{NAME}-client-pcl2.zip", client=True, skip=skips),
     }
     save(stage/"zip-audit.json", result)
 

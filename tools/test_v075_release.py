@@ -1,5 +1,6 @@
 """Regression checks for the reviewed WinterTown 0.7.5 release content."""
 import hashlib
+import json
 from pathlib import Path
 import re
 import shutil
@@ -12,9 +13,9 @@ from PIL import Image
 
 from v070_release import ROOT, read, validate_keys
 import v07_quests
-from v075_release import (CLIENT, FRIENDS, FX, MENU, SERVER_SHELL, SHADER_LOCK, TITLE_BUTTONS,
+from v075_release import (CLIENT, FRIENDS, FX, MENU, NAME, SERVER_SHELL, SHADER_LOCK, TITLE_BUTTONS,
                           TITLE_BUTTON_TEXTURES, archive_server, shader_bindings,
-                          stage_server_launcher, stage_shader_settings)
+                          stage_server_launcher, stage_shader_settings, zip_packs)
 from v06_sound import COMBAT_CUES
 
 
@@ -43,6 +44,33 @@ class ReleaseContent(unittest.TestCase):
                 self.assertEqual(pin["side"], "client")
                 self.assertFalse(pin["embed"])
                 self.assertFalse((root / pin["directory"] / pin["filename"]).exists())
+
+    def test_portable_archive_omits_external_files_even_after_local_install(self):
+        with tempfile.TemporaryDirectory() as directory:
+            lab = Path(directory)
+            stage = lab / "staging"
+            friends = stage / "friends"
+            server = stage / "server"
+            server.mkdir(parents=True)
+            (server / SERVER_SHELL).write_bytes(b"#!/bin/sh\n")
+            mods = friends / NAME / "mods"
+            mods.mkdir(parents=True)
+            for number in range(142):
+                (mods / f"bundled-{number}.jar").touch()
+            fancy = {"filename": "fancymenu-test.jar", "directory": "mods"}
+            (friends / "CLIENT_MODS.lock.json").write_text(json.dumps({"external": fancy}), "utf-8")
+            shutil.copyfile(FRIENDS / SHADER_LOCK, friends / SHADER_LOCK)
+            third_party = set()
+            for pin in [fancy, *read(friends / SHADER_LOCK)["files"]]:
+                relative = Path(NAME) / pin["directory"] / pin["filename"]
+                (friends / relative.parent).mkdir(exist_ok=True)
+                for suffix in ("", ".download"):
+                    member = relative.as_posix() + suffix
+                    (friends / member).touch()
+                    third_party.add(member)
+            zip_packs(lab)
+            with zipfile.ZipFile(stage / f"{NAME}-client-pcl2.zip") as package:
+                self.assertTrue(third_party.isdisjoint(package.namelist()))
 
     def test_server_zip_launcher_has_lf_and_unix_permissions(self):
         with tempfile.TemporaryDirectory() as directory:
