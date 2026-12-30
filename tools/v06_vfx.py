@@ -159,13 +159,6 @@ def orbit(frame, twist):
             yield polar(2.06+side*.26, angle, 1.12+side*.52+.24*cos(angle))
 
 
-def fronts(frame, twist):
-    for band in (0, 1):
-        for j in range(24):
-            angle = tau*(j+band*.5)/24 + twist+.12*frame
-            yield polar((3.6+2.4*frame)*(1-.25*band), angle, .25+.5*band)
-
-
 def fracture(twist):
     for j in range(6):
         a = twist+tau*(j+.5)/6
@@ -294,13 +287,7 @@ class Pack:
                      *(spark(accent, 1, relative(p), "0 0 0", .005) for p in helix(i, twist))]
             intros.append(f"execute if score @s wf_intro matches {4*i} run "
                           + self.frame(f"{s}/intro{i}", lines))
-            wave = list(fronts(i, twist))
-            lines = [*dust(s, wave[:24], 1.42, False), *dust(s, wave[24:], .92, True)]
-            if i == 0:
-                lines += [spark("flash", 1), spark("sonic_boom", 1), spark(accent, 4)]
-            live.append(f"execute if score @s wf_wave matches {2*i} run "
-                        + self.frame(f"{s}/wave{i}", lines))
-        # On first contact with a wounded boss, reserve the warning before the intro.
+            self.fn(f"draw/{s}/wave{i}", "# Retired health threshold warning.")
         self.fn(s+"/live", *live, *intros,
                 "execute if score @s wf_intro matches 11 run "+sound("veil", pitch, volume=.29))
         shards = list(fracture(twist))

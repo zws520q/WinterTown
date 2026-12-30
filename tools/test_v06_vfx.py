@@ -307,9 +307,6 @@ class Vfx(unittest.TestCase):
                 arc = positions(base+f"orbit{i}")
                 angles = np.arctan2(arc[:, 2], arc[:, 0])
                 self.assertTrue(np.all(np.diff(angles[:3]) > 0) and angles[3] > angles[4])
-                wave = radii(positions(base+f"wave{i}"))
-                np.testing.assert_allclose(wave[:24], 3.6+2.4*i, atol=.001)
-                np.testing.assert_allclose(wave[24:48], 2.7+1.8*i, atol=.001)
             rays = radii(positions(base+"hit")[:36]).reshape(6, 6)
             self.assertTrue((np.diff(rays, axis=1) > .4).all())
             shell = positions(base+"end8")[:56] - [0, 5, 0]
@@ -331,8 +328,8 @@ class Vfx(unittest.TestCase):
         self.assertIn("wf_pin] unless score @s wf_stamp = #now wf_time run kill @s", fn("cleanup"))
         self.assertIn("wf_burst] at @s run function wintertown_fx:age", fn("cleanup"))
         self.assertIn("unless score @s wf_age matches 0..15 run kill @s", fn("age"))
-        for retired in ("wf_66", "wf_33", "wf_queue", "wf_wave", "????"):
-            self.assertNotIn(retired, code)
+        for retired in ("wf_66", "wf_33", "wf_queue", "wf_wave", "领域震荡"):
+            self.assertFalse(retired in code, retired)
         for retired in ("high", "low", "phase", *(style+"/phase" for style in PALETTE)):
             self.assertTrue(fn(retired).startswith("# Retired"))
         legacy = "wintertown_adventure:fx/"
