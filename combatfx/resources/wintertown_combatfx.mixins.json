@@ -7,6 +7,7 @@
   "mixins": ["LifedrainTargetMixin", "ScalingDamageMixin", "DodgePublishMixin", "LateMeleeMixin", "CombatActionMixin",
              "PlayerAttackMixin", "CueDeliveryMixin", "RehookedRollMixin", "SimplySwordsRollMixin",
              "TownResidentStoryMixin", "TownParcelStoryMixin"],
-  "client": ["RevivalOverlayMixin", "RollManagerMixin", "NativeRollHudMixin", "LegacyVictoryTitleMixin"],
+  "client": ["RevivalOverlayMixin", "RollManagerMixin", "NativeRollHudMixin", "LegacyVictoryTitleMixin",
+             "client.jei.QuestRecipeMapMixin", "client.jei.QuestRecipeDetailMixin"],
   "injectors": {"defaultRequire": 0}
 }

@@ -19,7 +19,8 @@ REQUIRED = {
 }
 APIS = ("hardcorerevival-forge-1.20.1-20.1.19.jar", "balm-forge-1.20.1-7.3.44.jar",
         "combatroll-forge-1.3.3+1.20.1.jar", "rehooked-1.8.3-1.20.1.jar",
-        "twilightforest-1.20.1-4.3.2508-universal.jar")
+        "twilightforest-1.20.1-4.3.2508-universal.jar", "ftb-quests-forge-2001.4.22.jar",
+        "ftb-library-forge-2001.2.13.jar", "jei-1.20.1-forge-15.56.0.205.jar")
 MANIFEST = b"Manifest-Version: 1.0\r\nMixinConfigs: wintertown_combatfx.mixins.json\r\n\r\n"
 
 
@@ -71,6 +72,8 @@ def build(jdk, libraries, client, mods, out):
     subprocess.run(run_cue_tests, check=True)
     run_hud_tests = [*run_tests[:-1], "town.winter.combatfx.client.HudLayoutTest"]
     subprocess.run(run_hud_tests, check=True)
+    run_quest_recipe_tests = [*run_tests[:-1], "town.winter.combatfx.client.jei.QuestRecipePolicyTest"]
+    subprocess.run(run_quest_recipe_tests, check=True)
     entries = {"META-INF/MANIFEST.MF": MANIFEST}
     for folder in (classes, SOURCE / "resources"):
         for path in folder.rglob("*"):
@@ -86,7 +89,8 @@ def build(jdk, libraries, client, mods, out):
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             archive.writestr(info, data)
-    commands = [compile_cmd, test_cmd, run_tests, run_scaling_tests, run_dodge_tests, run_cue_tests, run_hud_tests]
+    commands = [compile_cmd, test_cmd, run_tests, run_scaling_tests, run_dodge_tests, run_cue_tests,
+                run_hud_tests, run_quest_recipe_tests]
     receipt = {"version": version, "commands": commands, "exitCodes": [0] * len(commands),
                "name": JAR, "sha512": digest(product)}
     (out / "build.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf8")
