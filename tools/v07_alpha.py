@@ -138,7 +138,7 @@ def verify(root, side, pins):
     chapters = list((book/"chapters").glob("*.snbt"))
     resident_chapters = {path.name for path in resident_orders.CHAPTERS}
     base_count = sum(len(read_json(path)["quests"]) for path in chapters if path.name not in resident_chapters)
-    require(len(chapters) == 21 and base_count == 1074, "Quest counts")
+    require(len(chapters) == 21 and base_count == 1080, "Quest counts")
     for path, expected in resident_orders.files().items():
         require((root / path).read_text(encoding="utf-8") == expected, f"Resident quest content: {path}")
     source = read_json(alpha.BOOK/"chapters/l04.snbt")

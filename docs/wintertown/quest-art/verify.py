@@ -192,7 +192,10 @@ def main():
         "dependency_line_completed_color: #95F7BC",
         "dependency_line_uncompleted_color: #E8CCB2",
     ]
-    assert len(list(ASSETS.rglob("*.png"))) == len(CODES)
+    assert len(list((ASSETS / "wintertown/textures/quests/bg").glob("*.png"))) == len(CODES)
+    with Image.open(ASSETS / "wintertown/textures/quests/c03_signposts.png") as signs:
+        assert signs.mode == "RGBA" and signs.size == (1024, 576)
+        assert signs.getchannel("A").getextrema() == (0, 255)
     entries = read_json(DOC / "images.json")
     assert set(entries) == set(CODES)
     credits = (PACK / "CREDITS.md").read_text("utf-8")

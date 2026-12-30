@@ -40,7 +40,8 @@ def collection_entries(book, pack):
         action = (functions / f"collection/{name}.mcfunction").read_text("utf8")
         require(action.splitlines() == [f"scoreboard players add @s wt_{name} 1"], f"{name} counter")
         quests = read_json(book / f"chapters/{name}.snbt")["quests"]
-        tasks = [t for q in quests for t in q["tasks"] if t["type"] == "item"]
+        tasks = [t for q in quests if not q.get("optional", False)
+                 for t in q["tasks"] if t["type"] == "item"]
         require(len(tasks) == len({t["item"] for t in tasks}) == size, f"{name} collection")
         for percent in (25, 50, 75, 100):
             milestone = read_json(root / f"{name}_{percent}.json")

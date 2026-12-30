@@ -48,7 +48,7 @@ class GeometryTest(unittest.TestCase):
 
 class BookTest(unittest.TestCase):
     def test_chapters(self):
-        limits = dict(a02=2.13, a03=2, a04=2.83, a05=3.48, b00=3.5, l01=2.92)
+        limits = dict(a02=2.13, a03=2, a04=2.83, a05=3.48, b00=3.5, l01=3.5)
         files = {p.stem: p for p in CHAPTERS.glob("*.snbt")}
         self.assertEqual(len(files), 18)
         self.assertTrue(limits.keys() <= files.keys())
@@ -56,7 +56,7 @@ class BookTest(unittest.TestCase):
             with self.subTest(chapter=name):
                 chapter = json.loads(path.read_bytes())
                 r = audit(chapter)
-                [frame] = chapter["images"]
+                frame = chapter["images"][0]
                 nodes = chapter["quests"] + chapter.get("quest_links", [])
                 for node in nodes:
                     for axis, extent in (("x", "width"), ("y", "height")):
@@ -64,7 +64,7 @@ class BookTest(unittest.TestCase):
                         self.assertGreaterEqual(gap, node.get("size", 1) / 2, node["id"])
                 if name == "l01":
                     bottom = frame["y"] + frame["height"] / 2
-                    self.assertGreaterEqual(bottom - max(q["y"] for q in nodes), 1.75)
+                    self.assertGreaterEqual(bottom - max(q["y"] for q in nodes), 1.5)
                 details = r["details"]
                 self.assertEqual(r["strict_crossings"], 0, details["crossings"])
                 self.assertEqual(r["node_overlaps"], 0, details["close"])

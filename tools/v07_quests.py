@@ -65,7 +65,7 @@ def baseline():
     files = {p.relative_to(alpha.BOOK): read_json(p) for p in alpha.BOOK.rglob("*.snbt")}
     files.update({p.relative_to(alpha.BOOK): data for p, data in planned.items()})
     chapters = {p.stem: data for p, data in files.items() if p.parent == Path("chapters")}
-    require(len(chapters) == 18 and sum(len(c["quests"]) for c in chapters.values()) == 1074,
+    require(len(chapters) == 18 and sum(len(c["quests"]) for c in chapters.values()) == 1080,
             "Unexpected pre-resident book")
     actors = residents.catalog()
     extra = {p.stem: residents.chapter(actors, p) for p in residents.CHAPTERS}

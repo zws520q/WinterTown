@@ -19,8 +19,11 @@
       "x": 0.0,
       "y": -17.0,
       "description": [
+        "查菜怎么做有三种办法。点开菜品，左键点详情里的物品图标。也可以在地图上按住 Ctrl 再左键点单件物品任务，或把鼠标停在图标上按 Ctrl+U。改过按键时，以配方表里的显示配方键为准。",
+        "左侧六个厨具和食物图标是路标。点开可以看区名，悬停在详情物品上按查看用途键可以翻相关菜谱。",
         "分六区收录 290 道计心美食：农夫主食汤煲与甜点 78 道、聚餐盛宴与分食拼盘 25 道、茶饮、奶酪与发酵美食 25 道、水产与海洋海鲜料理 35 道、下界辛辣与匠魂特色料理 84 道、异界风味与远征美食 43 道。",
-        "持有即点亮不消耗并全计入吃新菜加血；底部四档达标可手领纪念花盆。"
+        "持有即点亮不消耗并全计入吃新菜加血；底部四档达标可手领纪念花盆。",
+        "森罗菜品可到种田做菜章沿中式厨房路线查找。"
       ],
       "tasks": [
         {
@@ -698,12 +701,13 @@
     {
       "id": "4030000000000025",
       "title": "蜂蜜曲奇",
-      "subtitle": "农夫主食，回复 1 格饥饿值并计入加血",
+      "subtitle": "工作台合成或机械动力压块，吃了计入加血",
       "icon": "farmersdelight:honey_cookie",
       "x": -5.625,
       "y": -12.25,
       "description": [
-        "蜂蜜曲奇属于农夫主食汤煲与甜点，食用回复 1 格饥饿值并计入饮食加血里程碑。通过机械动力注液器、搅拌器或冲压机加工制成。"
+        "在工作台用小麦和蜂蜜瓶可以做蜂蜜曲奇。也可以用机械动力的动力压盘和工作盆，把面粉与蜂蜜压成曲奇。",
+        "第一次吃蜂蜜曲奇会计入吃新菜加血。点物品图标可以对照两种做法。"
       ],
       "tasks": [
         {
@@ -5659,6 +5663,144 @@
           "auto": "disabled"
         }
       ]
+    },
+    {
+      "id": "4034000000000001",
+      "title": "农夫主食汤煲与甜点",
+      "subtitle": "本区菜谱路标",
+      "icon": "farmersdelight:cooking_pot",
+      "shape": "hexagon",
+      "size": 1.35,
+      "x": -11.5,
+      "y": -14.75,
+      "optional": true,
+      "description": [
+        "这一片能找到工作台简餐、砧板甜点和厨锅热汤。想炖热汤，可以先看看厨锅的用途。",
+        "点物品图标查做法，悬停后按查看用途键查相关菜谱。"
+      ],
+      "tasks": [
+        {
+          "id": "4035000000000001",
+          "type": "item",
+          "item": "farmersdelight:cooking_pot",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4034000000000002",
+      "title": "聚餐盛宴与分食拼盘",
+      "subtitle": "本区菜谱路标",
+      "icon": "farmersdelight:roast_chicken_block",
+      "shape": "hexagon",
+      "size": 1.35,
+      "x": -11.5,
+      "y": -7.65,
+      "optional": true,
+      "description": [
+        "这里收录适合摆桌的大餐和拼盘。做好整盘烤鸡后摆在桌上，队友可以拿空碗分别盛食。",
+        "点物品图标查做法，悬停后按查看用途键查相关菜谱。"
+      ],
+      "tasks": [
+        {
+          "id": "4035000000000002",
+          "type": "item",
+          "item": "farmersdelight:roast_chicken_block",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4034000000000003",
+      "title": "茶饮奶酪与发酵美食",
+      "subtitle": "本区菜谱路标",
+      "icon": "herbalbrews:tea_kettle",
+      "shape": "hexagon",
+      "size": 1.35,
+      "x": -11.5,
+      "y": -4.3,
+      "optional": true,
+      "description": [
+        "茶和咖啡用茶壶，奶酪和发酵菜用发酵桶。想尝新涨血，可以先从热茶和奶酪做起。",
+        "点物品图标查做法，悬停后按查看用途键查相关菜谱。"
+      ],
+      "tasks": [
+        {
+          "id": "4035000000000003",
+          "type": "item",
+          "item": "herbalbrews:tea_kettle",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4034000000000004",
+      "title": "水产与海洋海鲜料理",
+      "subtitle": "本区菜谱路标",
+      "icon": "aquaculture:tackle_box",
+      "shape": "hexagon",
+      "size": 1.35,
+      "x": -11.5,
+      "y": -0.95,
+      "optional": true,
+      "description": [
+        "钓来的鱼可以切鱼排、做寿司或炖鱼汤。钓具箱能给鱼竿装浮标和鱼钩。",
+        "点物品图标查做法，悬停后按查看用途键查相关菜谱。"
+      ],
+      "tasks": [
+        {
+          "id": "4035000000000004",
+          "type": "item",
+          "item": "aquaculture:tackle_box",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4034000000000005",
+      "title": "下界辛辣与匠魂料理",
+      "subtitle": "本区菜谱路标",
+      "icon": "mynethersdelight:cooked_loin",
+      "shape": "hexagon",
+      "size": 1.35,
+      "x": -11.5,
+      "y": 3.65,
+      "optional": true,
+      "description": [
+        "去下界带回疣猪兽肉和辣味食材，也能按本区菜谱准备匠魂料理。",
+        "点物品图标查做法，悬停后按查看用途键查相关菜谱。"
+      ],
+      "tasks": [
+        {
+          "id": "4035000000000005",
+          "type": "item",
+          "item": "mynethersdelight:cooked_loin",
+          "consume_items": false
+        }
+      ]
+    },
+    {
+      "id": "4034000000000006",
+      "title": "异界风味与远征美食",
+      "subtitle": "本区菜谱路标",
+      "icon": "solcarrot:food_book",
+      "shape": "hexagon",
+      "size": 1.35,
+      "x": -11.5,
+      "y": 12.0,
+      "optional": true,
+      "description": [
+        "从其他维度带回食材后可以来这里找菜。食物清单能查看还有哪些新菜没吃过。",
+        "点物品图标查做法，悬停后按查看用途键查相关菜谱。"
+      ],
+      "tasks": [
+        {
+          "id": "4035000000000006",
+          "type": "item",
+          "item": "solcarrot:food_book",
+          "consume_items": false
+        }
+      ]
     }
   ],
   "quest_links": [
@@ -5694,6 +5836,16 @@
       "image": "wintertown:textures/quests/bg/bg_c03_cuisine.png",
       "alpha": 125,
       "order": -10
+    },
+    {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 80.0,
+      "height": 45.0,
+      "rotation": 0.0,
+      "image": "wintertown:textures/quests/c03_signposts.png",
+      "alpha": 255,
+      "order": -9
     }
   ]
 }

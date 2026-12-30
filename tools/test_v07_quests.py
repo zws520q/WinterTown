@@ -43,7 +43,7 @@ class QuestOverlay(unittest.TestCase):
                 self.assertEqual(current, json.loads(raw))
             else:
                 self.assertEqual(path.read_bytes(), raw)
-        self.assertEqual((self.report["chapters"], self.report["quests"]), (23, 1122))
+        self.assertEqual((self.report["chapters"], self.report["quests"]), (23, 1128))
         self.assertEqual(self.report["tasks"], {"item": 13, "checkmark": 23})
         self.assertEqual(self.report["rewards"], {"wt_daily_v1": 16, "wt_expedition_v1": 11,
                                                   "wt_boss_v2": 4, "wt_curio_v1": 3})

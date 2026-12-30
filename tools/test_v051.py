@@ -85,8 +85,8 @@ class Release(unittest.TestCase):
         self.assertEqual(config["miscellaneous"], dict(resetOnDeath=False, limitProgressionToSurvival=True))
 
     def test_history(self):
-        self.assertEqual(v051_book.check(), 1074)
-        self.assertEqual(len(v051_book.history(alpha.BOOK)), 2310)
+        self.assertEqual(v051_book.check(), 1080)
+        self.assertEqual(len(v051_book.history(alpha.BOOK)), 2329)
 
     def test_l02_copy_scope(self):
         for token in ["schematics/wintertown_starter/", "schematics/", ".nbt",

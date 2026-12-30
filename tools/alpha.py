@@ -72,6 +72,11 @@ def check_book(book=BOOK, *, adventure=False):
         require(ch["filename"] == name, f"Filename drift: {name}")
         require(ch["group"] == group_for[name[0]], name)
         images = ch.get("images", [])
+        if name == "c03":
+            signs = "wintertown:textures/quests/c03_signposts.png"
+            require(len(images) == 2 and images[1]["image"] == signs
+                    and (ART / "assets" / signs.replace(":", "/")).is_file(), "Missing C03 signposts")
+            images = images[:1]
         require(len(images) == 1, f"Expected one background: {name}")
         image = images[0]["image"]
         require(re.fullmatch(rf"wintertown:textures/quests/bg/bg_{name}_[a-z0-9_]+\.png", image)
@@ -132,7 +137,7 @@ def check_book(book=BOOK, *, adventure=False):
                for k in ("g00", "b00", "l01", "l02", "l03", "l04", "l05", "c03", "c04")}
     require(len(hub["quest_links"]) == 9 and
             targets == {link["linked_quest"] for link in hub["quest_links"]}, "L00 routes")
-    require(count == 1074 and len(ids) == 2310, "Unexpected quest or ID count")
+    require(count == 1080 and len(ids) == 2329, "Unexpected quest or ID count")
     require(len(routes) == len(expected) and set(routes) == expected, "Broken B00 navigation")
     require(granted == approved, "Missing approved manual rewards")
     return count
