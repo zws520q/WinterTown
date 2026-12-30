@@ -8,7 +8,13 @@ Minecraft 1.20.1 / Forge 47.4.32，Java 17 同一 JAR 用于客户端及专服�
 
 客户端配置 `wintertown_combatfx-client.toml` 保存震动、提示与救援栏偏好。用 `/combatfx shake off|half|full` 选择镜头强度。Windows 系统禁用界面动画时抑制震动，其他平台可用 JVM 参数 `-Dwintertown.reduceMotion=true`。用 `/combatfx mute` 或 `/combatfx unmute` 切换破盾提示。服务器尊重冬镇 `wt_quiet` 和 `wt_mute` 标签。
 
-`server/BossTransitions` 只观察六个已查证的服务端状态，按当刻变化生成反馈。新的 Boss 事件从该边界接入。未来的多人难度逻辑需要单独服务端规则和验收。
+`server/BossTransitions` 继续观察天鲸王、灾厄教父、末影守卫和九头蛇。焰魔和暮色巫妖由 Java 的原生战斗写点提供盾事件。
+
+## 0.5.0 焰魔与暮色巫妖
+
+焰魔使用 Cataclysm 3.31 和 Lionfish API 3.0，暮色巫妖使用 Twilight Forest 4.3.2508。两端用 0.5.0 并部署配套 Paxi 数据包。客户端的对应声音来自已启用的 `WinterTown-Boss-FX` 资源包。Java 会在旧破盾函数仍有效时停止对应的新发送。
+
+隔离服可用 JVM 参数 `-Dwintertown.combatfx.bossAudit=true` 记录 `BossShieldAudit`。按 `seq` 关联 `truth`、`decision` 和 `send`。`frame=-1` 表示巫妖的盾层写入没有对应动画帧。默认关闭日志。
 
 ## 0.3.0 正式联动
 
