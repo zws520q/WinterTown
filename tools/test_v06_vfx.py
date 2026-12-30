@@ -418,7 +418,6 @@ class Vfx(unittest.TestCase):
         self.assertIn("unless dimension eternal_starlight:starlight", poll)
         self.assertIn("tag=!wt_mute,gamemode=!spectator", poll)
         self.assertLess(tick.index("break/visit"), tick.index("run function wintertown_fx:visit"))
-        self.assertIn("nbt=!{ShadowClone:0b}", fn("break/visit"))
         self.assertIn("unless score @s wb_tick = #now wf_time", fn("break/visit"))
         self.assertIn("#last wf_time run function wintertown_fx:break/invalidate", fn("break/watch"))
         self.assertIn("reset * wb_tick", fn("load"))
@@ -434,7 +433,11 @@ class Vfx(unittest.TestCase):
             self.assertIn(f"data get entity @s {field} 1", sample)
             self.assertIn(f"if score @s wb_ok matches 1 if score @s wb_now matches {bounds}", sample)
             self.assertIn("if score @s wb_valid matches 0 run function wintertown_fx:break/invalidate", sample)
-        self.assertIn("data get entity @s Is_Shield_Break 1", fn("break/ignis/sample"))
+        for boss, routes in (("lich", ("sample", "update", "chip", "final", "tail")),
+                             ("ignis", ("sample", "update", "chip", "down"))):
+            self.assertNotIn(f"break/{boss}/sample", fn("break/watch"))
+            for route in routes:
+                self.assertTrue(fn(f"break/{boss}/{route}").startswith("# Shield feedback"))
         self.assertLess(tick.index("wintertown_fx:cleanup"), tick.index("wintertown_fx:break/hud"))
         self.assertIn("tag=!wt_quiet,scores={wb_notice=1,wb_hud=0}", fn("break/hud"))
         for body in FUNCTIONS.values():
@@ -474,17 +477,6 @@ class Vfx(unittest.TestCase):
             self.assertEqual(dispatched(boss, old, now, previous_flag, flag),
                              [f"{boss}/{event}"] if event else [], (boss, old, now, previous_flag, flag))
 
-        for layer in range(6, 1, -1):
-            expect("lich", layer, layer-1, "chip")
-        for old, now, event in ((1, 0, "final"), (4, 2, "chip"), (2, 0, "final"),
-                                (None, 4, None), (2, 6, None), (0, 0, None)):
-            expect("lich", old, now, event)
-        for old, now in ((0, 1), (1, 2), (2, 3)):
-            expect("ignis", old, now, "chip", previous_flag=0, flag=0)
-        expect("ignis", 0, 3, "down", previous_flag=0, flag=1)
-        expect("ignis", 3, 3, "down", previous_flag=0, flag=1)
-        expect("ignis", 1, 2, previous_flag=None, flag=0)
-        expect("ignis", 3, 3, previous_flag=1, flag=1)
         for boss, old, now in (("whale", 0, 60), ("staff", 1, 0), ("helmet", 0, 1), ("hydra", 5, 3)):
             expect(boss, old, now, "react")
             expect(boss, now, now)
@@ -496,11 +488,7 @@ class Vfx(unittest.TestCase):
             return sum(particles(line)[1] for line in fn(f"draw/break/{path}").splitlines()
                        if line.startswith("particle "))
 
-        for layer in range(1, 6):
-            self.assertLessEqual(cost(f"lich/chip{layer}") + cost("lich/extra"), 24)
-        self.assertLessEqual(cost("lich/final") + cost("lich/final_extra"), 48)
-        self.assertLessEqual(max(cost("lich/rings"), cost("lich/embers")), 32)
-        for effect in ("ignis/chip", "ignis/full_crack", "whale", "staff", "helmet", "hydra"):
+        for effect in ("whale", "staff", "helmet", "hydra"):
             self.assertLessEqual(cost(effect), 24)
 
 

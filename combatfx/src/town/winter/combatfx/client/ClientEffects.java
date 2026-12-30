@@ -9,6 +9,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.CustomizeGuiOverlayEvent;
 import net.minecraftforge.client.event.RegisterClientCommandsEvent;
@@ -21,6 +24,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import town.winter.combatfx.CombatFx;
 import town.winter.combatfx.CombatNetwork;
 import town.winter.combatfx.FxMath;
+import town.winter.combatfx.ShieldNetwork;
 
 import static town.winter.combatfx.CombatNetwork.*;
 
@@ -37,6 +41,7 @@ public final class ClientEffects {
     private static final List<Pulse> PULSES = new ArrayList<>();
     private static Object world;
     private static Notice notice;
+    private static final List<Notice> SHIELD_NOTICES = new ArrayList<>();
     private static Notice scalingNotice;
     private static int bossBottom;
     private static HudLayout.Box chatBounds;
@@ -75,6 +80,7 @@ public final class ClientEffects {
                     // Access is optional. The regular safe zones still apply.
                 }
                 CombatNetwork.receiveOnClient(ClientEffects::receive);
+                ShieldNetwork.receiveOnClient(ClientEffects::receiveShield);
                 DodgeClient.initialize();
                 CueClient.initialize();
                 StoryClient.initialize();
@@ -95,6 +101,7 @@ public final class ClientEffects {
         PULSES.clear();
         COOLDOWNS.clear();
         notice = null;
+        SHIELD_NOTICES.clear();
         scalingNotice = null;
         rescueTarget = -1;
         endTime = 0;
@@ -137,6 +144,32 @@ public final class ClientEffects {
                 && signal.kind() == LICH_CHIP && time - notice.start() < 350) return;
         notice = new Notice(signal.kind(), signal.subject(), signal.data(), time);
         pulse(signal.kind() == LICH_CHIP ? CHIP : BREAK, time);
+    }
+
+    private static void receiveShield(ShieldNetwork.Feedback feedback) {
+        if (!ready()) return;
+        String sound = switch (feedback.kind()) {
+            case LICH_CHIP -> "shield_glass";
+            case LICH_BREAK -> "shield_collapse";
+            case IGNIS -> "shield_slag_end";
+            case ShieldNetwork.IGNIS_CRACK -> "shield_slag";
+            default -> null;
+        };
+        if (sound == null) return;
+        long time = now();
+        boolean chip = feedback.kind() == LICH_CHIP || feedback.kind() == ShieldNetwork.IGNIS_CRACK;
+        if (ClientOptions.PROMPTS.get())
+            SHIELD_NOTICES.add(new Notice(feedback.kind(), feedback.subject(), feedback.data(), time));
+        if (shakeScale() > 0) PULSES.add(new Pulse(chip ? CHIP : BREAK, time));
+        if (ClientOptions.SOUNDS.get() && ClientOptions.GAIN.get() > 0) {
+            var id = new ResourceLocation("wintertown", "fx." + sound);
+            var manager = Minecraft.m_91087_().m_91106_();
+            float pitch = feedback.kind() == LICH_CHIP && feedback.data() == 1 ? 1.45f
+                    : feedback.kind() == ShieldNetwork.IGNIS_CRACK && feedback.data() == 3 ? .74f : 1f;
+            if (manager.m_120384_(id) != null)
+                manager.m_120367_(SimpleSoundInstance.m_119755_(SoundEvent.m_262824_(id), pitch,
+                        (float) (ClientOptions.GAIN.get() * (chip ? .82 : 1))));
+        }
     }
 
     private static void updateRescue(CombatNetwork.Signal signal, long time) {
@@ -273,11 +306,13 @@ public final class ClientEffects {
         if (titleShowing()) layout.reserve(layout.centered(h/2-46,w-8,77), 2);
         long time = now();
         if (notice != null && time - notice.start() >= 1000) notice = null;
+        SHIELD_NOTICES.removeIf(shield -> time - shield.start() >= 1000);
         if (scalingNotice != null && time - scalingNotice.start() >= 1600) scalingNotice = null;
         if (replacesNativeRescue()) drawRescue(graphics, layout, time);
         CueClient.victory(graphics, layout);
         if (ClientOptions.PROMPTS.get()) {
-            if (notice != null) drawNotice(graphics, layout, time);
+            for (Notice shield : SHIELD_NOTICES) drawNotice(graphics, layout, time, shield);
+            if (notice != null) drawNotice(graphics, layout, time, notice);
             else if (scalingNotice != null) drawScalingNotice(graphics, layout, time);
         }
         DodgeClient.render(graphics, layout, event.getPartialTick(), motionReduced());
@@ -312,8 +347,8 @@ public final class ClientEffects {
         }
     }
 
-    private static void drawNotice(GuiGraphics graphics, HudLayout layout, long time) {
-        boolean chip = notice.kind() == LICH_CHIP;
+    private static void drawNotice(GuiGraphics graphics, HudLayout layout, long time, Notice notice) {
+        boolean chip = notice.kind() == LICH_CHIP || notice.kind() == ShieldNetwork.IGNIS_CRACK;
         long elapsed = time - notice.start();
         double alpha = chip ? FxMath.fade(elapsed, 100, 400, 300) : FxMath.fade(elapsed, 120, 530, 350);
         if (alpha <= 0) return;
@@ -321,6 +356,7 @@ public final class ClientEffects {
             case LICH_CHIP -> "lich_chip";
             case LICH_BREAK -> "lich_break";
             case IGNIS -> "ignis";
+            case ShieldNetwork.IGNIS_CRACK -> "ignis_crack";
             case WHALE -> "whale";
             case MINISTER -> "minister";
             case GUARDIAN -> "guardian";
@@ -451,6 +487,7 @@ public final class ClientEffects {
         ClientOptions.SPEC.save();
         if (value) {
             notice = null;
+            SHIELD_NOTICES.clear();
             scalingNotice = null;
             PULSES.removeIf(p -> p.motion() != HEART);
         }

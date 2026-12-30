@@ -6,7 +6,7 @@
   "plugin": "town.winter.combatfx.mixin.CombatMixinPlugin",
   "mixins": ["LifedrainTargetMixin", "ScalingDamageMixin", "DodgePublishMixin", "LateMeleeMixin", "CombatActionMixin",
              "PlayerAttackMixin", "CueDeliveryMixin", "RehookedRollMixin", "SimplySwordsRollMixin",
-             "TownResidentStoryMixin", "TownParcelStoryMixin"],
+             "TownResidentStoryMixin", "TownParcelStoryMixin", "IgnisShieldMixin", "LichShieldMixin"],
   "client": ["RevivalOverlayMixin", "RollManagerMixin", "NativeRollHudMixin", "LegacyVictoryTitleMixin"],
   "injectors": {"defaultRequire": 0}
 }

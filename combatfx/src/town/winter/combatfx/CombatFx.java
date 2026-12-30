@@ -40,6 +40,7 @@ public final class CombatFx {
     private void setup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             CombatNetwork.register();
+            ShieldNetwork.register();
             CueNetwork.register();
             StoryNetwork.register();
             town.winter.combatfx.dodge.DodgeNetwork.register();

@@ -20,6 +20,9 @@ public final class CombatMixinPlugin implements IMixinConfigPlugin {
     public boolean shouldApplyMixin(String target, String mixin) {
         if (mixin.endsWith(".TownResidentStoryMixin") || mixin.endsWith(".TownParcelStoryMixin"))
             return version("wintertown_orders", "0.5.0");
+        if (mixin.endsWith(".IgnisShieldMixin"))
+            return version("cataclysm", "3.31") && version("lionfishapi", "3.0");
+        if (mixin.endsWith(".LichShieldMixin")) return version("twilightforest", "4.3.2508");
         if (mixin.endsWith(".RehookedRollMixin")) return version("rehooked", "1.8.3-1.20.1");
         if (mixin.endsWith(".SimplySwordsRollMixin")) return version("simplyswords", "1.70.2-1.20.1");
         if (mixin.endsWith(".CombatActionMixin") || mixin.endsWith(".PlayerAttackMixin")

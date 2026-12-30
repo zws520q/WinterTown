@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="wintertown_combatfx"
-version="0.4.0"
+version="0.5.0"
 displayName="WinterTown CombatFX"
 description="Authoritative dodge and combat feedback for WinterTown 0.7.0."
 displayTest="IGNORE_ALL_VERSION"
