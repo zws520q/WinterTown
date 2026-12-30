@@ -262,3 +262,10 @@
 
 - 0.7.5 客户端增加 Oculus 1.8.0，默认启用 Complementary Unbound r5.10.1，预装可切换的 Photon v1.4。朋友包通过官方锁表补齐光影文件并校验 SHA‑512，提供暖色手持光和低泛光预设。
 - 光影开关 F7、菜单 F9，解除重载键。建筑小帮手设置和范围分别调整到小键盘 `*` 和 `-`。进入 Blue Skies 的 Everbright 或 Everdawn 前关闭光影。
+
+
+## 2026-12-30　0.7.6 模组扩容隔离门禁
+
+- [候选 SHA-512 锁清单](v07/trials/v076-mods/MODS.lock.json)锁定 20 个官方文件，[隔离通过清单](v07/trials/v076-mods/ADMITTED.json)记录客户端 15 个（含 CreativeCore）与专服 8 个。
+- 全量客户端冷启动进入标题界面，专服完成两次重载并正常停机。Create Train Parts、Create Goggles、Aether Delight、Corn Delight 退出本轮，Mysterious Mountain Lib 随 Corn Delight 退出。
+- 证据及玩法待测项记录在隔离实验目录的 REPORT.md。
