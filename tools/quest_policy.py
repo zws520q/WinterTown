@@ -105,6 +105,8 @@ def copy_check(text, chapter=None):
     prose = BLUEPRINT.sub(" ", text) if chapter == "l02" else text
     if chapter in MANAGED:
         prose = MANAGED[chapter].sub(" ", prose)
+    if chapter == "c03":
+        prose = re.sub(r"(?<![A-Za-z])Ctrl(?:\+U|(?= 再左键))(?![A-Za-z])", " ", prose)
     if "结构指南针搜索「" in prose:
         require(chapter in {"a01", "a02", "a03", "a04", "a05", "a06", "b00"},
                 "Compass search outside adventure copy")

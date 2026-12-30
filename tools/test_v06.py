@@ -45,7 +45,7 @@ class SchemeARewards(unittest.TestCase):
                 copper += sum(coin_units.get(r["item"], 0) * r["count"] for r in new_rewards
                               if isinstance(r["item"], str))
             self.assertEqual(before, after, path.name)
-        self.assertEqual((len(chapters), quests, len(changed), copper), (18, 1074, 57, 2312))
+        self.assertEqual((len(chapters), quests, len(changed), copper), (18, 1080, 57, 2312))
         self.assertEqual(counts, {"wt_daily_v1": 5, "wt_expedition_v1": 13,
                                   "wt_curio_v1": 5, "wt_boss_v2": 34})
         self.assertLessEqual(design["bosses"].keys(), changed)
@@ -243,12 +243,12 @@ class TrackOne(unittest.TestCase):
         old = read_json(Path(__file__).with_name("v052_quest_ids.json"))
         new = {n: [q for q in rows if q["id"] not in old] for n, rows in chapters.items()}
         self.assertEqual({n: len(q) for n, q in new.items() if q},
-                         dict(a02=11, b00=3, l01=6, l02=7, l03=5))
+                         dict(a02=11, b00=3, c03=6, l01=6, l02=7, l03=5))
         for n, names in policy.MANAGED_FILES.items():
             text = "".join(line for q in new[n] for line in q["description"])
             self.assertCountEqual(policy.MANAGED[n].findall(text), names)
         for q in new["l01"]:
-            [task] = q["tasks"]
+            [task] = [task for task in q["tasks"] if not task.get("optional_task", False)]
             self.assertEqual(task["type"], "item")
             self.assertTrue(task["item"].startswith("kaleidoscope_cookery:"))
         for n in ("a02", "b00"):

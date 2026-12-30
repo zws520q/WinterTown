@@ -27,6 +27,7 @@ public final class ClientOptions {
     static final ForgeConfigSpec.BooleanValue VICTORY;
     static final ForgeConfigSpec.BooleanValue PERIL;
     static final ForgeConfigSpec.BooleanValue STORY;
+    private static final ForgeConfigSpec.BooleanValue QUEST_RECIPES;
     static final ForgeConfigSpec.DoubleValue GAIN;
 
     static {
@@ -48,8 +49,14 @@ public final class ClientOptions {
         VICTORY = builder.define("victory", true);
         PERIL = builder.define("peril", true);
         STORY = builder.define("cinematicSubtitles", true);
+        QUEST_RECIPES = builder.comment("Open JEI from item quests with Ctrl+left click on the map.")
+                .define("questRecipeShortcuts", true);
         GAIN = builder.defineInRange("soundGain", 1.0, 0, 1);
         SPEC = builder.build();
+    }
+
+    public static boolean questRecipeShortcuts() {
+        return QUEST_RECIPES.get();
     }
 
     private ClientOptions() {}

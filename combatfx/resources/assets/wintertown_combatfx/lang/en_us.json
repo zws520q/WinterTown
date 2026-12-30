@@ -1,5 +1,6 @@
 {
   "combatfx.boss_scale": "Boss reinforced · %s fighters",
+  "wintertown_combatfx.quest_recipe.none": "No visible recipe for this item",
   "combatfx.boss_scale.six": "Boss reinforced · 6+ fighters",
   "combatfx.rescue": "+ Reviving teammate %s%%",
   "combatfx.rescued": "+ Teammate revived",

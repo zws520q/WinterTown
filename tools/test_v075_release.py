@@ -194,7 +194,7 @@ class ReleaseContent(unittest.TestCase):
             self.assertEqual(hashlib.sha256((sounds/name).read_bytes()).hexdigest(),digest)
         self.assertEqual(len(COMBAT_CUES),12)
         _, _, _, report = v07_quests.load()
-        self.assertEqual((report["chapters"],report["quests"]), (23,1122))
+        self.assertEqual((report["chapters"],report["quests"]), (23,1128))
 
 
 if __name__ == "__main__":

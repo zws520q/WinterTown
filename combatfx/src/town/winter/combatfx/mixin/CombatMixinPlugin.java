@@ -18,6 +18,9 @@ public final class CombatMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String target, String mixin) {
+        if (mixin.contains(".client.jei."))
+            return version("ftbquests", "2001.4.22") && version("ftblibrary", "2001.2.13")
+                    && version("jei", "15.56.0.205");
         if (mixin.endsWith(".TownResidentStoryMixin") || mixin.endsWith(".TownParcelStoryMixin"))
             return version("wintertown_orders", "0.5.0");
         if (mixin.endsWith(".RehookedRollMixin")) return version("rehooked", "1.8.3-1.20.1");

@@ -1,5 +1,6 @@
 {
   "combatfx.boss_scale": "多人强化 · %s 人参战",
+  "wintertown_combatfx.quest_recipe.none": "这个物品暂无可查配方",
   "combatfx.boss_scale.six": "多人强化 · 6 人以上参战",
   "combatfx.rescue": "✚ 正在救援队友 %s%%",
   "combatfx.rescued": "✚ 救援成功",

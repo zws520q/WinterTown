@@ -141,7 +141,7 @@ class AlphaTests(unittest.TestCase):
         with patch.object(alpha, "copy_check", wraps=alpha.copy_check) as checked:
             alpha.check_book()
             self.assertGreaterEqual(checked.call_count, len(alpha.CHAPTERS))
-        self.assertEqual(alpha.check_book(), 1074)
+        self.assertEqual(alpha.check_book(), 1080)
         for side, size in (("client", 56), ("server", 53)):
             mods = alpha.inventory(side)
             self.assertEqual(len(mods), size)
@@ -190,7 +190,7 @@ class AlphaTests(unittest.TestCase):
                     current[task["id"]] = "task:" + quest["id"]
                 for reward in quest.get("rewards", []):
                     current[reward["id"]] = "reward:" + quest["id"]
-        self.assertEqual(len(current), 2310)
+        self.assertEqual(len(current), 2329)
         baseline = pack.read_json(Path(__file__).with_name("v052_quest_ids.json"))
         self.assertEqual(len(baseline), 2243)
         self.assertTrue(baseline.items() <= current.items())
@@ -257,7 +257,9 @@ class AlphaTests(unittest.TestCase):
     def test_shared_sites_do_not_require_moving_equipment(self):
         for name in ("l01", "l02"):
             chapter = pack.read_json(alpha.BOOK / f"chapters/{name}.snbt")
-            self.assertEqual([t["type"] for t in chapter["quests"][1]["tasks"]], ["checkmark"])
+            tasks = chapter["quests"][1]["tasks"]
+            self.assertEqual([t["type"] for t in tasks if not t.get("optional_task")], ["checkmark"])
+            self.assertTrue(all(not t.get("consume_items") for t in tasks))
 
     def test_no_write_to_existing_instance(self):
         with tempfile.TemporaryDirectory() as tmp:
