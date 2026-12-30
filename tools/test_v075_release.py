@@ -1,6 +1,7 @@
 """Regression checks for the reviewed WinterTown 0.7.5 release content."""
 import hashlib
 from pathlib import Path
+import re
 import stat
 import struct
 import tempfile
@@ -62,18 +63,43 @@ class ReleaseContent(unittest.TestCase):
 
     def test_reviewed_pngs_and_controls(self):
         menu = ROOT/"v07/client"/MENU
-        anchors = ((1920,1080,2),(880,176,6),(400,40,6),(400,40,6))
+        anchors = ((1920,1080,2),(960,240,6),(400,40,6),(400,40,6))
         for name,(w,h,color_type) in zip(ART,anchors,strict=True):
             data = (menu/"assets"/name).read_bytes()
             self.assertEqual(data[:8],b"\x89PNG\r\n\x1a\n")
             self.assertEqual(struct.unpack(">II",data[16:24]),(w,h))
             self.assertEqual(data[25],color_type)
         layout = (menu/"customization/wintertown_title.txt").read_text("utf8")
-        self.assertEqual(layout.count("width = 192"),5)
-        self.assertEqual(layout.count("is_hidden = true"),3)
-        self.assertTrue(all("/assets/"+asset in layout for asset in ART))
-        self.assertTrue(all(name in layout for name in ("title_screen","minecraft_splash_widget",
-                                                       "mc_titlescreen_realms_button")))
+        self.assertTrue(layout.startswith("type = fancymenu_layout\n"))
+        blocks = [(kind, dict(line.strip().split(" = ", 1) for line in body.splitlines()))
+                  for kind,body in re.findall(r"(?ms)^([a-z_-]+) \{\n(.*?)^\}", layout)]
+        backgrounds = [props for kind,props in blocks if kind == "menu_background"]
+        self.assertEqual(len(backgrounds), 1)
+        self.assertEqual(backgrounds[0]["background_type"], "image")
+        self.assertTrue(backgrounds[0]["image_path"].endswith("/assets/wintertown_bg.png"))
+        self.assertIn(("customization", {"action":"backgroundoptions", "keepaspectratio":"true"}), blocks)
+        self.assertTrue(all(props.get("element_type") != "vanilla_button" for _,props in blocks))
+        widgets = {props["instance_identifier"]: props for kind,props in blocks if kind == "vanilla_button"}
+        hidden = {"minecraft_logo_widget", "minecraft_splash_widget", "minecraft_realms_notification_icons_widget",
+                  "minecraft_branding_widget", "mc_titlescreen_realms_button",
+                  "mc_titlescreen_language_button", "mc_titlescreen_accessibility_button"}
+        self.assertEqual({name for name,props in widgets.items() if props.get("is_hidden") == "true"}, hidden)
+        ordered = [props for name,props in widgets.items() if name not in hidden]
+        self.assertEqual([props["instance_identifier"] for props in ordered], [
+            "mc_titlescreen_singleplayer_button", "mc_titlescreen_multiplayer_button",
+            "titlescreen_mods_button", "mc_titlescreen_options_button", "mc_titlescreen_quit_button"])
+        logo, = [props for kind,props in blocks if kind == "element" and props.get("element_type") == "image"]
+        self.assertTrue(logo["source"].endswith("/assets/wintertown_logo.png"))
+        self.assertEqual(int(logo["width"])*2, 500)
+        self.assertLessEqual(abs(int(logo["width"])/int(logo["height"])-4), .04)
+        y = [int(props["y"]) for props in ordered]
+        self.assertEqual([end-start for start,end in zip(y,y[1:])], [29]*4)
+        self.assertGreater(y[0], int(logo["y"])+int(logo["height"]))
+        for props in ordered:
+            self.assertEqual((props["anchor_point"], props["x"], props["width"], props["height"]),
+                             ("mid-centered", "-110", "220", "22"))
+            self.assertTrue(props["backgroundnormal"].endswith("/assets/btn_normal.png"))
+            self.assertTrue(props["backgroundhovered"].endswith("/assets/btn_hover.png"))
 
     def test_legacy_cues_and_quest_counts(self):
         sounds=ROOT/"client"/FX/"assets/wintertown"/"sounds/fx"

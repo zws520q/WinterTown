@@ -11,8 +11,9 @@ layout-meta {
 menu_background {
   background_type = image
   instance_identifier = wintertown_snow_town
-  source = [source:local]config/fancymenu/assets/wintertown_bg.png
+  image_path = [source:local]config/fancymenu/assets/wintertown_bg.png
   parallax = false
+  slide = false
 }
 
 customization {
@@ -25,141 +26,137 @@ element {
   instance_identifier = wintertown_wordmark
   source = [source:local]config/fancymenu/assets/wintertown_logo.png
   anchor_point = mid-centered
-  x = -110
-  y = -113
-  width = 220
-  height = 44
+  x = -125
+  y = -126
+  width = 250
+  height = 63
+  stay_on_screen = true
 }
 
-element {
-  element_type = vanilla_button
+vanilla_button {
   instance_identifier = mc_titlescreen_singleplayer_button
   anchor_point = mid-centered
-  x = -96
-  y = -57
-  width = 192
-  height = 20
+  x = -110
+  y = -49
+  width = 220
+  height = 22
   backgroundnormal = [source:local]config/fancymenu/assets/btn_normal.png
   backgroundhovered = [source:local]config/fancymenu/assets/btn_hover.png
-  backgroundinactive = [source:local]config/fancymenu/assets/main-disabled.png
+  background_texture_inactive = [source:local]config/fancymenu/assets/btn_normal.png
   label_base_color = #F4F9FF
-  label_hover_color = #FFDB93
-  label_shadow = false
+  label_hover_color = #FFF5DF
+  label_shadow = true
 }
 
-element {
-  element_type = vanilla_button
+vanilla_button {
   instance_identifier = mc_titlescreen_multiplayer_button
   anchor_point = mid-centered
-  x = -96
-  y = -33
-  width = 192
-  height = 20
+  x = -110
+  y = -20
+  width = 220
+  height = 22
   backgroundnormal = [source:local]config/fancymenu/assets/btn_normal.png
   backgroundhovered = [source:local]config/fancymenu/assets/btn_hover.png
-  backgroundinactive = [source:local]config/fancymenu/assets/main-disabled.png
+  background_texture_inactive = [source:local]config/fancymenu/assets/btn_normal.png
   label_base_color = #F4F9FF
-  label_hover_color = #FFDB93
-  label_shadow = false
+  label_hover_color = #FFF5DF
+  label_shadow = true
 }
 
-element {
-  element_type = vanilla_button
-  instance_identifier = mc_titlescreen_options_button
-  anchor_point = mid-centered
-  x = -96
-  y = -9
-  width = 192
-  height = 20
-  backgroundnormal = [source:local]config/fancymenu/assets/btn_normal.png
-  backgroundhovered = [source:local]config/fancymenu/assets/btn_hover.png
-  backgroundinactive = [source:local]config/fancymenu/assets/main-disabled.png
-  label_base_color = #F4F9FF
-  label_hover_color = #FFDB93
-  label_shadow = false
-}
-
-element {
-  element_type = vanilla_button
+vanilla_button {
   instance_identifier = titlescreen_mods_button
   anchor_point = mid-centered
-  x = -96
-  y = 15
-  width = 192
-  height = 20
+  x = -110
+  y = 9
+  width = 220
+  height = 22
   backgroundnormal = [source:local]config/fancymenu/assets/btn_normal.png
   backgroundhovered = [source:local]config/fancymenu/assets/btn_hover.png
-  backgroundinactive = [source:local]config/fancymenu/assets/main-disabled.png
+  background_texture_inactive = [source:local]config/fancymenu/assets/btn_normal.png
   label_base_color = #F4F9FF
-  label_hover_color = #FFDB93
-  label_shadow = false
+  label_hover_color = #FFF5DF
+  label_shadow = true
 }
 
-element {
-  element_type = vanilla_button
+vanilla_button {
+  instance_identifier = mc_titlescreen_options_button
+  anchor_point = mid-centered
+  x = -110
+  y = 38
+  width = 220
+  height = 22
+  backgroundnormal = [source:local]config/fancymenu/assets/btn_normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/btn_hover.png
+  background_texture_inactive = [source:local]config/fancymenu/assets/btn_normal.png
+  label_base_color = #F4F9FF
+  label_hover_color = #FFF5DF
+  label_shadow = true
+}
+
+vanilla_button {
   instance_identifier = mc_titlescreen_quit_button
   anchor_point = mid-centered
-  x = -96
-  y = 39
-  width = 192
-  height = 20
+  x = -110
+  y = 67
+  width = 220
+  height = 22
   backgroundnormal = [source:local]config/fancymenu/assets/btn_normal.png
   backgroundhovered = [source:local]config/fancymenu/assets/btn_hover.png
-  backgroundinactive = [source:local]config/fancymenu/assets/main-disabled.png
+  background_texture_inactive = [source:local]config/fancymenu/assets/btn_normal.png
   label_base_color = #F4F9FF
-  label_hover_color = #FFDB93
-  label_shadow = false
+  label_hover_color = #FFF5DF
+  label_shadow = true
 }
 
-element {
-  element_type = vanilla_button
-  instance_identifier = mc_titlescreen_language_button
-  anchor_point = mid-centered
-  x = -96
-  y = 67
-  width = 94
-  height = 20
-  backgroundnormal = [source:local]config/fancymenu/assets/tool-normal.png
-  backgroundhovered = [source:local]config/fancymenu/assets/tool-focus.png
-  backgroundinactive = [source:local]config/fancymenu/assets/tool-disabled.png
-  label_base_color = #F4F9FF
-  label_hover_color = #FFDB93
-  label_shadow = false
-}
-
-element {
-  element_type = vanilla_button
-  instance_identifier = mc_titlescreen_accessibility_button
-  anchor_point = mid-centered
-  x = 2
-  y = 67
-  width = 94
-  height = 20
-  backgroundnormal = [source:local]config/fancymenu/assets/tool-normal.png
-  backgroundhovered = [source:local]config/fancymenu/assets/tool-focus.png
-  backgroundinactive = [source:local]config/fancymenu/assets/tool-disabled.png
-  label_base_color = #F4F9FF
-  label_hover_color = #FFDB93
-  label_shadow = false
-}
-
-element {
-  element_type = vanilla_button
+vanilla_button {
   instance_identifier = minecraft_logo_widget
   is_hidden = true
   anchor_point = vanilla
 }
 
-element {
-  element_type = vanilla_button
+vanilla_button {
   instance_identifier = minecraft_splash_widget
   is_hidden = true
   anchor_point = vanilla
 }
 
-element {
-  element_type = vanilla_button
+vanilla_button {
+  instance_identifier = minecraft_realms_notification_icons_widget
+  is_hidden = true
+  anchor_point = vanilla
+}
+
+vanilla_button {
   instance_identifier = mc_titlescreen_realms_button
   is_hidden = true
   anchor_point = vanilla
+}
+
+vanilla_button {
+  instance_identifier = mc_titlescreen_language_button
+  is_hidden = true
+  anchor_point = vanilla
+}
+
+vanilla_button {
+  instance_identifier = mc_titlescreen_accessibility_button
+  is_hidden = true
+  anchor_point = vanilla
+}
+
+vanilla_button {
+  instance_identifier = minecraft_branding_widget
+  is_hidden = true
+  anchor_point = vanilla
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = wintertown_version_caption
+  source = WinterTown 0.7.5  ·  Forge 47.4.32
+  anchor_point = bottom-left
+  x = 8
+  y = -17
+  width = 190
+  height = 12
 }
