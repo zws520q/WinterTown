@@ -407,7 +407,7 @@
         {
           "id": "2011000000000007",
           "type": "item",
-          "item": "aquaculture:bobber",
+          "item": "stardew_fishing:cork_bobber",
           "consume_items": false,
           "optional_task": true
         }
