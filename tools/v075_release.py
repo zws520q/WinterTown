@@ -17,7 +17,13 @@ TOTAL = {"client": 143, "server": 128}
 SHARED = Path("config/ftbquests/quests")
 FX = Path("resourcepacks/WinterTown-Boss-FX")
 MENU = Path("config/fancymenu")
-ART = ("wintertown_bg.png", "wintertown_logo.png", "btn_normal.png", "btn_hover.png")
+TITLE_BUTTONS = ("singleplayer", "multiplayer", "mods", "options", "quit")
+TITLE_BUTTON_TEXTURES = tuple(
+    f"v4/{button}_{state}.png" for button in TITLE_BUTTONS for state in ("normal", "hover")
+)
+TITLE_RUNTIME_ART = ("wintertown_bg.png", "wintertown_logo.png", "left_scrim.png", "snow_overlay.gif",
+                     "v4/version.png", *TITLE_BUTTON_TEXTURES)
+ART = (*TITLE_RUNTIME_ART, "btn_normal.png", "btn_hover.png")
 
 
 def validate_client(root):
@@ -26,7 +32,7 @@ def validate_client(root):
         actual = root / MENU / "assets" / asset
         require(sha(actual) == sha(ROOT / "v07/client" / MENU / "assets" / asset), f"Title art: {asset}")
     layout = (root / MENU / "customization/wintertown_title.txt").read_text("utf8")
-    require(all(f"/assets/{asset}" in layout for asset in ART), "FancyMenu art wiring")
+    require(all(f"/assets/{asset}" in layout for asset in TITLE_RUNTIME_ART), "FancyMenu art wiring")
     blueprints = root / "schematics"
     require(len(list(blueprints.glob("*.nbt"))) == 38, "Blueprint count")
     audio = root / FX / "assets/wintertown"

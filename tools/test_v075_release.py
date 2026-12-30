@@ -3,14 +3,16 @@ import hashlib
 from pathlib import Path
 import re
 import stat
-import struct
 import tempfile
 import unittest
 import zipfile
 
+from PIL import Image
+
 from v070_release import ROOT, read
 import v07_quests
-from v075_release import ART, FX, MENU, SERVER_SHELL, archive_server, stage_server_launcher
+from v075_release import (FX, MENU, SERVER_SHELL, TITLE_BUTTONS, TITLE_BUTTON_TEXTURES,
+                          archive_server, stage_server_launcher)
 from v06_sound import COMBAT_CUES
 
 
@@ -62,44 +64,71 @@ class ReleaseContent(unittest.TestCase):
         self.assertEqual(len(ids),36)
 
     def test_reviewed_pngs_and_controls(self):
-        menu = ROOT/"v07/client"/MENU
-        anchors = ((1920,1080,2),(960,240,6),(400,40,6),(400,40,6))
-        for name,(w,h,color_type) in zip(ART,anchors,strict=True):
-            data = (menu/"assets"/name).read_bytes()
-            self.assertEqual(data[:8],b"\x89PNG\r\n\x1a\n")
-            self.assertEqual(struct.unpack(">II",data[16:24]),(w,h))
-            self.assertEqual(data[25],color_type)
-        layout = (menu/"customization/wintertown_title.txt").read_text("utf8")
+        menu = ROOT / "v07/client" / MENU
+        assets = menu / "assets"
+        for name, size in {
+            "wintertown_bg.png": (1920, 1080), "left_scrim.png": (1920, 1080),
+            "wintertown_logo.png": (900, 280), "v4/version.png": (180, 24),
+            **dict.fromkeys(("btn_normal.png", "btn_hover.png", *TITLE_BUTTON_TEXTURES), (420, 48)),
+        }.items():
+            with self.subTest(asset=name), Image.open(assets / name) as image:
+                self.assertEqual((image.format, image.size), ("PNG", size))
+                self.assertEqual(image.mode, "RGB" if name == "wintertown_bg.png" else "RGBA")
+        with Image.open(assets / "left_scrim.png") as scrim:
+            self.assertIsNone(scrim.getchannel("A").crop((884, 0, 1920, 1080)).getbbox())
+        with Image.open(assets / "snow_overlay.gif") as snow:
+            self.assertEqual((snow.size, snow.n_frames, snow.info["loop"]), ((960, 540), 36, 0))
+            self.assertIn("transparency", snow.info)
+            for frame in range(snow.n_frames):
+                snow.seek(frame)
+                self.assertEqual(snow.info["duration"], 80)
+        for state in ("normal", "hover"):
+            with Image.open(assets / f"btn_{state}.png") as raw:
+                for button in TITLE_BUTTONS:
+                    with Image.open(assets / f"v4/{button}_{state}.png") as labeled:
+                        self.assertEqual(labeled.crop((0, 0, 42, 48)).tobytes(),
+                                         raw.crop((0, 0, 42, 48)).tobytes())
+                        self.assertNotEqual(labeled.tobytes(), raw.tobytes())
+
+        layout = (menu / "customization/wintertown_title.txt").read_text("utf8")
         self.assertTrue(layout.startswith("type = fancymenu_layout\n"))
         blocks = [(kind, dict(line.strip().split(" = ", 1) for line in body.splitlines()))
-                  for kind,body in re.findall(r"(?ms)^([a-z_-]+) \{\n(.*?)^\}", layout)]
-        backgrounds = [props for kind,props in blocks if kind == "menu_background"]
+                  for kind, body in re.findall(r"(?ms)^([a-z_-]+) \{\n(.*?)^\}", layout)]
+        backgrounds = [props for kind, props in blocks if kind == "menu_background"]
         self.assertEqual(len(backgrounds), 1)
         self.assertEqual(backgrounds[0]["background_type"], "image")
         self.assertTrue(backgrounds[0]["image_path"].endswith("/assets/wintertown_bg.png"))
-        self.assertIn(("customization", {"action":"backgroundoptions", "keepaspectratio":"true"}), blocks)
-        self.assertTrue(all(props.get("element_type") != "vanilla_button" for _,props in blocks))
-        widgets = {props["instance_identifier"]: props for kind,props in blocks if kind == "vanilla_button"}
+        self.assertIn(("customization", {"action": "backgroundoptions", "keepaspectratio": "true"}), blocks)
+        self.assertIn(("customization", {"action": "setscale", "scale": "2"}), blocks)
+        self.assertIn(("customization", {"action": "autoscale", "basewidth": "1920", "baseheight": "1080"}), blocks)
+        images = [props for kind, props in blocks if kind == "element" and props.get("element_type") == "image"]
+        self.assertEqual([item["source"].split("/")[-1] for item in images],
+                         ["snow_overlay.gif", "left_scrim.png", "wintertown_logo.png", "version.png"])
+        for image in images[:2]:
+            self.assertEqual((image["stretch_x"], image["stretch_y"]), ("true", "true"))
+        self.assertEqual(tuple(images[2][key] for key in ("x", "y", "width", "height")),
+                         ("56", "65", "450", "140"))
+        widgets = {props["instance_identifier"]: props for kind, props in blocks
+                   if kind == "vanilla_button" or props.get("element_type") == "custom_button"}
         hidden = {"minecraft_logo_widget", "minecraft_splash_widget", "minecraft_realms_notification_icons_widget",
                   "minecraft_branding_widget", "mc_titlescreen_realms_button",
-                  "mc_titlescreen_language_button", "mc_titlescreen_accessibility_button"}
-        self.assertEqual({name for name,props in widgets.items() if props.get("is_hidden") == "true"}, hidden)
-        ordered = [props for name,props in widgets.items() if name not in hidden]
-        self.assertEqual([props["instance_identifier"] for props in ordered], [
-            "mc_titlescreen_singleplayer_button", "mc_titlescreen_multiplayer_button",
-            "titlescreen_mods_button", "mc_titlescreen_options_button", "mc_titlescreen_quit_button"])
-        logo, = [props for kind,props in blocks if kind == "element" and props.get("element_type") == "image"]
-        self.assertTrue(logo["source"].endswith("/assets/wintertown_logo.png"))
-        self.assertEqual(int(logo["width"])*2, 500)
-        self.assertLessEqual(abs(int(logo["width"])/int(logo["height"])-4), .04)
-        y = [int(props["y"]) for props in ordered]
-        self.assertEqual([end-start for start,end in zip(y,y[1:])], [29]*4)
-        self.assertGreater(y[0], int(logo["y"])+int(logo["height"]))
-        for props in ordered:
-            self.assertEqual((props["anchor_point"], props["x"], props["width"], props["height"]),
-                             ("mid-centered", "-110", "220", "22"))
-            self.assertTrue(props["backgroundnormal"].endswith("/assets/btn_normal.png"))
-            self.assertTrue(props["backgroundhovered"].endswith("/assets/btn_hover.png"))
+                  "mc_titlescreen_language_button", "mc_titlescreen_accessibility_button", "titlescreen_mods_button",
+                  "mc_titlescreen_singleplayer_button", "mc_titlescreen_multiplayer_button",
+                  "mc_titlescreen_options_button", "mc_titlescreen_quit_button"}
+        self.assertEqual({name for name, props in widgets.items() if props.get("is_hidden") == "true"}, hidden)
+        self.assertLess(int(widgets["titlescreen_mods_button"]["x"]), -210)
+        targets = ("mc_titlescreen_singleplayer_button", "mc_titlescreen_multiplayer_button",
+                   "titlescreen_mods_button", "mc_titlescreen_options_button", "mc_titlescreen_quit_button")
+        controls = [props for kind, props in blocks if props.get("element_type") == "custom_button"]
+        self.assertEqual([item["instance_identifier"] for item in controls],
+                         [f"wintertown_{name}_button" for name in TITLE_BUTTONS])
+        for name, item, target, y in zip(TITLE_BUTTONS, controls, targets, (212, 245, 277, 310, 342), strict=True):
+            self.assertEqual(item["buttonaction"], "mimicbutton")
+            self.assertEqual(item["value"], f"title_screen:{target}")
+            self.assertEqual(tuple(item[key] for key in ("anchor_point", "x", "y", "width", "height", "label_scale")),
+                             ("top-left", "59", str(y), "210", "24", "0.0"))
+            self.assertTrue(item["backgroundnormal"].endswith(f"/assets/v4/{name}_normal.png"))
+            self.assertTrue(item["backgroundhovered"].endswith(f"/assets/v4/{name}_hover.png"))
 
     def test_legacy_cues_and_quest_counts(self):
         sounds=ROOT/"client"/FX/"assets/wintertown"/"sounds/fx"
