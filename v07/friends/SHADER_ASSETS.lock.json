@@ -1,0 +1,34 @@
+{
+  "files": [
+    {
+      "filename": "oculus-mc1.20.1-1.8.0.jar",
+      "directory": "mods",
+      "url": "https://cdn.modrinth.com/data/GchcoXML/versions/iQ1SwGc3/oculus-mc1.20.1-1.8.0.jar",
+      "size": 2851119,
+      "sha512": "1bb4ac77400d6684347988ed298a692c2cb15cf7923693607eb8739b171a20fef7412259e9e157111d9ce21779badab386029956f7d2283a9e611722a373e9d5",
+      "license": "LGPL-3.0-only",
+      "side": "client",
+      "embed": false
+    },
+    {
+      "filename": "ComplementaryUnbound_r5.10.1.zip",
+      "directory": "shaderpacks",
+      "url": "https://cdn.modrinth.com/data/R6NEzAwj/versions/6R8q1g3h/ComplementaryUnbound_r5.10.1.zip",
+      "size": 567670,
+      "sha512": "a4dd92aad49c96db70c12e5958febb45aea39db9d05705b9e7cab564c3e24c7b41ed39ce900a955747f2505728198b996320117429a26854781ec47264dbad02",
+      "license": "Complementary Shaders License 1.8",
+      "side": "client",
+      "embed": false
+    },
+    {
+      "filename": "photon_v1.4.zip",
+      "directory": "shaderpacks",
+      "url": "https://cdn.modrinth.com/data/lLqFfGNs/versions/BnGklH5y/photon_v1.4.zip",
+      "size": 3857333,
+      "sha512": "2dec87084dccf91a72a06235ecbfb3627f066699b5f70583f06077cba61433aedbfa6af28eb68bf1cdc726149cc3d9a587517cfab59e6a24e9d6a40b6874d655",
+      "license": "Photon Shaders License",
+      "side": "client",
+      "embed": false
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 import hashlib
 from pathlib import Path
 import re
+import shutil
 import stat
 import tempfile
 import unittest
@@ -9,14 +10,40 @@ import zipfile
 
 from PIL import Image
 
-from v070_release import ROOT, read
+from v070_release import ROOT, read, validate_keys
 import v07_quests
-from v075_release import (FX, MENU, SERVER_SHELL, TITLE_BUTTONS, TITLE_BUTTON_TEXTURES,
-                          archive_server, stage_server_launcher)
+from v075_release import (CLIENT, FRIENDS, FX, MENU, SERVER_SHELL, SHADER_LOCK, TITLE_BUTTONS,
+                          TITLE_BUTTON_TEXTURES, archive_server, shader_bindings,
+                          stage_server_launcher, stage_shader_settings)
 from v06_sound import COMBAT_CUES
 
 
 class ReleaseContent(unittest.TestCase):
+    def test_shader_settings_keep_wintertown_keys_and_move_unmodified_collisions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "config").mkdir()
+            shutil.copyfile(CLIENT / "config/forgematica.json", root / "config/forgematica.json")
+            stage_shader_settings(CLIENT / "options.txt", root)
+            validate_keys(root, shader_bindings())
+            options = dict(line.split(":", 1) for line in (root / "options.txt").read_text("utf-8").splitlines())
+            for binding, expected in {
+                "reload": "key.keyboard.unknown",
+                "toggleShaders": "key.keyboard.f7",
+                "shaderPackSelection": "key.keyboard.f9",
+            }.items():
+                self.assertEqual(options["key_iris.keybind." + binding], expected)
+                if binding != "reload":
+                    self.assertEqual(list(options.values()).count(expected), 1)
+            self.assertIn("shaderPack=ComplementaryUnbound_r5.10.1.zip",
+                          (root / "config/oculus.properties").read_text("utf-8").splitlines())
+            self.assertEqual({path.name for path in (root / "shaderpacks").iterdir()},
+                             {"ComplementaryUnbound_r5.10.1.zip.txt", "photon_v1.4.zip.txt"})
+            for pin in read(FRIENDS / SHADER_LOCK)["files"]:
+                self.assertEqual(pin["side"], "client")
+                self.assertFalse(pin["embed"])
+                self.assertFalse((root / pin["directory"] / pin["filename"]).exists())
+
     def test_server_zip_launcher_has_lf_and_unix_permissions(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

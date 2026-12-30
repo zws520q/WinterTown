@@ -176,10 +176,10 @@ key_gui.xaero_alternative_list_players:key.keyboard.unknown
 key_gui.xaero_toggle_tracked_players_on_map:key.keyboard.unknown
 key_gui.xaero_toggle_tracked_players_in_world:key.keyboard.unknown
 key_gui.xaero_toggle_pac_chunk_claims:key.keyboard.unknown
-key_key.buildinggadgets2.settings_menu:key.keyboard.f9
+key_key.buildinggadgets2.settings_menu:key.keyboard.keypad.multiply
 key_key.buildinggadgets2.undo:key.keyboard.keypad.6:CONTROL
 key_key.buildinggadgets2.anchor:key.keyboard.f10
-key_key.buildinggadgets2.range:key.keyboard.f7
+key_key.buildinggadgets2.range:key.keyboard.keypad.subtract
 key_key.contactquests.mail_log:key.keyboard.unknown
 key_key.aether_redux.shoot_fireball.desc:key.keyboard.left
 key_key.goety.focusCircle:key.keyboard.f6
@@ -197,3 +197,6 @@ key_key.goety.lich.lichForm:key.keyboard.keypad.9
 key_key.goety.lich.laugh:key.keyboard.f9:CONTROL
 key_key.goety.activate_curio:key.keyboard.home
 key_key.goety.dismiss:key.keyboard.keypad.decimal
+key_iris.keybind.reload:key.keyboard.unknown
+key_iris.keybind.toggleShaders:key.keyboard.f7
+key_iris.keybind.shaderPackSelection:key.keyboard.f9

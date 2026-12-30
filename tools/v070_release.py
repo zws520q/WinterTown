@@ -77,17 +77,19 @@ def copy_tree(source, target, skip=()):
             copy(path, target/path.relative_to(source))
 
 
-def validate_keys(root):
+def validate_keys(root, changes=None):
     path = root/"options.txt"
     raw = path.read_bytes()
     require(not raw.startswith((b"\xef\xbb\xbf", b"\xff\xfe", b"\xfe\xff")), "Options encoding")
     entries = [tuple(line.split(":", 1)) for line in raw.decode("utf-8").splitlines()]
     require(len(entries) == len(dict(entries)), "Duplicate option")
     options = dict(entries)
-    for key, value in OPTIONS.items():
+    changes = changes or {}
+    for key, value in (OPTIONS | changes).items():
         require(options.get(key) == value, f"Keybinding {key}")
     assigned = Counter(value for key,value in entries if key.startswith("key_") and value != "key.keyboard.unknown")
-    require(sum(assigned.values()) == 143 and assigned["key.keyboard.m"] == 0, "D1 binding coverage")
+    added = sum(key.startswith("key_iris.") and value != "key.keyboard.unknown" for key, value in changes.items())
+    require(sum(assigned.values()) == 143 + added and assigned["key.keyboard.m"] == 0, "D1 binding coverage")
     repeats = {key: count for key,count in assigned.items() if count > 1}
     expected = {"key.mouse.left", "key.mouse.right", "key.keyboard.w", "key.keyboard.a",
                 "key.keyboard.left.shift", "key.keyboard.left.control", "key.mouse.middle", "key.keyboard.down",
