@@ -169,11 +169,28 @@ def convert_landmark(template):
     return dict(edits)
 
 
+def adapt_station(template):
+    if int(template["DataVersion"]) != TARGET_VERSION:
+        raise ValueError("Station repair expects a Structure NBT from Java 1.20.1")
+    changed = set()
+    for index, row in enumerate(template["palette"]):
+        props = row.get("Properties", {})
+        if row["Name"] == "create:fluid_tank" and props.get("light_level") == "0":
+            del props["light_level"]
+            changed.add(index)
+    entities = template["entities"]
+    template["entities"] = nbt.List[nbt.Compound](entry for entry in entities if entry["nbt"])
+    return {"removed_fluid_tank_light_level": sum(entry["state"] in changed for entry in template["blocks"]),
+            "removed_empty_entity_records": len(entities) - len(template["entities"])}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("registry", type=Path)
     parser.add_argument("source", type=Path)
-    parser.add_argument("--landmark-output", type=Path)
+    outputs = parser.add_mutually_exclusive_group()
+    outputs.add_argument("--landmark-output", type=Path)
+    outputs.add_argument("--station-output", type=Path)
     args = parser.parse_args()
     source = nbt.load(args.source, gzipped=True)
     template = read_litematic(source) if "Regions" in source else source
@@ -185,10 +202,16 @@ def main():
                "source_title": str(source.get("Metadata", {}).get("Name", "")),
                "metadata_author": str(source.get("Metadata", {}).get("Author", "")),
                "before": inspect(template, defaults, states)}
+    output = args.landmark_output or args.station_output
     if args.landmark_output:
         if "Regions" not in source:
             raise ValueError("Landmark conversion expects the reviewed Litematic input")
         receipt["mapped_blocks"] = convert_landmark(template)
+    if args.station_output:
+        if "Regions" in source:
+            raise ValueError("Station repair expects Structure NBT")
+        receipt["repair"] = adapt_station(template)
+    if output:
         receipt["after"] = inspect(template, defaults, states)
         if receipt["after"]["missing_blocks"] or receipt["after"]["illegal_states"]:
             raise ValueError(json.dumps(receipt, ensure_ascii=False))
@@ -196,10 +219,10 @@ def main():
         binary = io.BytesIO()
         template.write(binary)
         data = gzip.compress(binary.getvalue(), mtime=0)
-        with args.landmark_output.open("xb") as stream:
+        with output.open("xb") as stream:
             stream.write(data)
-        assert nbt.load(args.landmark_output, gzipped=True) == template
-        receipt["output"] = args.landmark_output.name
+        assert nbt.load(output, gzipped=True) == template
+        receipt["output"] = output.name
         receipt["output_sha256"] = hashlib.sha256(data).hexdigest()
     print(json.dumps(receipt, indent=2, ensure_ascii=False))
 
