@@ -82,56 +82,20 @@ element {
 
 element {
   element_type = custom_button
-  instance_identifier = wintertown_singleplayer_button
-  label = 单人游戏
+  instance_identifier = wintertown_quit_button
+  label = 退出游戏
   buttonaction = mimicbutton
-  value = title_screen:mc_titlescreen_singleplayer_button
+  value = title_screen:mc_titlescreen_quit_button
   anchor_point = top-left
   x = 59
-  y = 212
+  y = 342
   width = 210
   height = 24
   label_scale = 0.0
   label_shadow = false
-  backgroundnormal = [source:local]config/fancymenu/assets/v4/singleplayer_normal.png
-  backgroundhovered = [source:local]config/fancymenu/assets/v4/singleplayer_hover.png
-  background_texture_inactive = [source:local]config/fancymenu/assets/v4/singleplayer_normal.png
-}
-
-element {
-  element_type = custom_button
-  instance_identifier = wintertown_multiplayer_button
-  label = 多人游戏
-  buttonaction = mimicbutton
-  value = title_screen:mc_titlescreen_multiplayer_button
-  anchor_point = top-left
-  x = 59
-  y = 245
-  width = 210
-  height = 24
-  label_scale = 0.0
-  label_shadow = false
-  backgroundnormal = [source:local]config/fancymenu/assets/v4/multiplayer_normal.png
-  backgroundhovered = [source:local]config/fancymenu/assets/v4/multiplayer_hover.png
-  background_texture_inactive = [source:local]config/fancymenu/assets/v4/multiplayer_normal.png
-}
-
-element {
-  element_type = custom_button
-  instance_identifier = wintertown_mods_button
-  label = Mod
-  buttonaction = mimicbutton
-  value = title_screen:titlescreen_mods_button
-  anchor_point = top-left
-  x = 59
-  y = 277
-  width = 210
-  height = 24
-  label_scale = 0.0
-  label_shadow = false
-  backgroundnormal = [source:local]config/fancymenu/assets/v4/mods_normal.png
-  backgroundhovered = [source:local]config/fancymenu/assets/v4/mods_hover.png
-  background_texture_inactive = [source:local]config/fancymenu/assets/v4/mods_normal.png
+  backgroundnormal = [source:local]config/fancymenu/assets/v4/quit_normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/v4/quit_hover.png
+  background_texture_inactive = [source:local]config/fancymenu/assets/v4/quit_normal.png
 }
 
 element {
@@ -154,20 +118,56 @@ element {
 
 element {
   element_type = custom_button
-  instance_identifier = wintertown_quit_button
-  label = 退出游戏
+  instance_identifier = wintertown_mods_button
+  label = Mod
   buttonaction = mimicbutton
-  value = title_screen:mc_titlescreen_quit_button
+  value = title_screen:titlescreen_mods_button
   anchor_point = top-left
   x = 59
-  y = 342
+  y = 277
   width = 210
   height = 24
   label_scale = 0.0
   label_shadow = false
-  backgroundnormal = [source:local]config/fancymenu/assets/v4/quit_normal.png
-  backgroundhovered = [source:local]config/fancymenu/assets/v4/quit_hover.png
-  background_texture_inactive = [source:local]config/fancymenu/assets/v4/quit_normal.png
+  backgroundnormal = [source:local]config/fancymenu/assets/v4/mods_normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/v4/mods_hover.png
+  background_texture_inactive = [source:local]config/fancymenu/assets/v4/mods_normal.png
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = wintertown_multiplayer_button
+  label = 多人游戏
+  buttonaction = mimicbutton
+  value = title_screen:mc_titlescreen_multiplayer_button
+  anchor_point = top-left
+  x = 59
+  y = 245
+  width = 210
+  height = 24
+  label_scale = 0.0
+  label_shadow = false
+  backgroundnormal = [source:local]config/fancymenu/assets/v4/multiplayer_normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/v4/multiplayer_hover.png
+  background_texture_inactive = [source:local]config/fancymenu/assets/v4/multiplayer_normal.png
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = wintertown_singleplayer_button
+  label = 单人游戏
+  buttonaction = mimicbutton
+  value = title_screen:mc_titlescreen_singleplayer_button
+  anchor_point = top-left
+  x = 59
+  y = 212
+  width = 210
+  height = 24
+  label_scale = 0.0
+  label_shadow = false
+  backgroundnormal = [source:local]config/fancymenu/assets/v4/singleplayer_normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/v4/singleplayer_hover.png
+  background_texture_inactive = [source:local]config/fancymenu/assets/v4/singleplayer_normal.png
 }
 
 vanilla_button {

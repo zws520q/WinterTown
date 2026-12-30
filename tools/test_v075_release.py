@@ -119,7 +119,8 @@ class ReleaseContent(unittest.TestCase):
         self.assertLess(int(widgets["titlescreen_mods_button"]["x"]), -210)
         targets = ("mc_titlescreen_singleplayer_button", "mc_titlescreen_multiplayer_button",
                    "titlescreen_mods_button", "mc_titlescreen_options_button", "mc_titlescreen_quit_button")
-        controls = [props for kind, props in blocks if props.get("element_type") == "custom_button"]
+        # FancyMenu prepends its custom widgets to the screen's focus list.
+        controls = list(reversed([props for kind, props in blocks if props.get("element_type") == "custom_button"]))
         self.assertEqual([item["instance_identifier"] for item in controls],
                          [f"wintertown_{name}_button" for name in TITLE_BUTTONS])
         for name, item, target, y in zip(TITLE_BUTTONS, controls, targets, (212, 245, 277, 310, 342), strict=True):
