@@ -281,3 +281,8 @@
 - [候选 SHA-512 锁清单](v07/trials/v076-mods/MODS.lock.json)锁定 20 个官方文件，[隔离通过清单](v07/trials/v076-mods/ADMITTED.json)记录客户端 15 个（含 CreativeCore）与专服 8 个。
 - 全量客户端冷启动进入标题界面，专服完成两次重载并正常停机。Create Train Parts、Create Goggles、Aether Delight、Corn Delight 退出本轮，Mysterious Mountain Lib 随 Corn Delight 退出。
 - 证据及玩法待测项记录在隔离实验目录的 REPORT.md。
+## WinterTown 0.7.6 · 社区蓝图第一阶段
+
+- 新增社区蓝图本地取件校验和单区域投影转换入口，使用隔离 Forge 注册表核对方块及状态。桃花亭、河畔铁匠铺和 Day 7 小车站的本地候选通过方块注册表校验。
+- 提供原有 32 套主蓝图与 6 套入门蓝图的中文命名映射，适用于独立客户端分发副本。
+- 社区文件的作者许可、雪镇布景、车站列车装配与机械产线运行仍在验货阶段。
