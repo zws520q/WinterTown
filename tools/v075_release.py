@@ -26,6 +26,7 @@ TITLE_RUNTIME_ART = ("wintertown_bg.png", "wintertown_logo.png", "left_scrim.png
 ART = (*TITLE_RUNTIME_ART, "btn_normal.png", "btn_hover.png")
 CLIENT = ROOT / "v07/client"
 FRIENDS = ROOT / "v07/friends"
+TITLE_LAYOUT = FRIENDS / "0.7.5/wintertown_title-v4.txt"
 SHADER_LOCK = "SHADER_ASSETS.lock.json"
 SHADER_SETUP = "install-shaders.bat"
 SHADER_CONFIG = Path("config/oculus.properties")
@@ -122,7 +123,7 @@ def client_data(source, runtime):
     for name in ART:
         copy(ROOT/"v07/client"/MENU/"assets"/name, runtime/MENU/"assets"/name)
     layout = MENU/"customization/wintertown_title.txt"
-    shutil.copyfile(ROOT/"v07/client"/layout, runtime/layout)
+    shutil.copyfile(TITLE_LAYOUT, runtime/layout)
     stage_shader_settings(source/"options.txt", runtime)
     copy_tree(source/"PCL", runtime/"PCL")
     profile = read(source/f"{PREVIOUS}.json")

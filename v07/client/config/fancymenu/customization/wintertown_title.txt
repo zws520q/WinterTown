@@ -9,11 +9,9 @@ layout-meta {
 }
 
 menu_background {
-  background_type = image
-  instance_identifier = wintertown_snow_town
-  image_path = [source:local]config/fancymenu/assets/wintertown_bg.png
-  parallax = false
-  slide = false
+  background_type = slideshow
+  instance_identifier = wintertown_title_v2
+  slideshow_name = wintertown_title_v2
 }
 
 customization {
@@ -34,50 +32,92 @@ customization {
 
 element {
   element_type = image
-  instance_identifier = wintertown_snow
-  source = [source:local]config/fancymenu/assets/snow_overlay.gif
+  instance_identifier = wintertown_title_v2_logo
+  source = [source:local]config/fancymenu/assets/title-v2/logo.png
   anchor_point = top-left
-  x = 0
-  y = 0
-  width = 960
-  height = 540
-  stretch_x = true
-  stretch_y = true
+  x = 60
+  y = 50
+  width = 330
+  height = 132
 }
 
 element {
   element_type = image
-  instance_identifier = wintertown_scrim
-  source = [source:local]config/fancymenu/assets/left_scrim.png
+  instance_identifier = wintertown_title_v2_ornament
+  source = [source:local]config/fancymenu/assets/title-v2/ornament.png
   anchor_point = top-left
-  x = 0
-  y = 0
-  width = 960
-  height = 540
-  stretch_x = true
-  stretch_y = true
+  x = 72
+  y = 218
+  width = 9
+  height = 214
 }
 
 element {
   element_type = image
-  instance_identifier = wintertown_wordmark
-  source = [source:local]config/fancymenu/assets/wintertown_logo.png
-  anchor_point = top-left
-  x = 56
-  y = 65
-  width = 450
-  height = 140
-}
-
-element {
-  element_type = image
-  instance_identifier = wintertown_version
-  source = [source:local]config/fancymenu/assets/v4/version.png
+  instance_identifier = wintertown_title_v2_version
+  source = [source:local]config/fancymenu/assets/title-v2/version.png
   anchor_point = bottom-right
-  x = -130
-  y = -18
-  width = 90
+  x = -150
+  y = -20
+  width = 135
   height = 12
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = wintertown_realms_button
+  label = Minecraft Realms
+  buttonaction = mimicbutton
+  value = title_screen:mc_titlescreen_realms_button
+  anchor_point = bottom-right
+  x = -172
+  y = -23
+  width = 18
+  height = 18
+  label_scale = 0.0
+  label_shadow = false
+  nine_slice_custom_background = false
+  backgroundnormal = [source:local]config/fancymenu/assets/title-v2/realms_normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/title-v2/realms_hover.png
+  background_texture_inactive = [source:local]config/fancymenu/assets/title-v2/realms_disabled.png
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = wintertown_accessibility_button
+  label = 无障碍
+  buttonaction = mimicbutton
+  value = title_screen:mc_titlescreen_accessibility_button
+  anchor_point = bottom-right
+  x = -194
+  y = -23
+  width = 18
+  height = 18
+  label_scale = 0.0
+  label_shadow = false
+  nine_slice_custom_background = false
+  backgroundnormal = [source:local]config/fancymenu/assets/title-v2/accessibility_normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/title-v2/accessibility_hover.png
+  background_texture_inactive = [source:local]config/fancymenu/assets/title-v2/accessibility_disabled.png
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = wintertown_language_button
+  label = 语言
+  buttonaction = mimicbutton
+  value = title_screen:mc_titlescreen_language_button
+  anchor_point = bottom-right
+  x = -216
+  y = -23
+  width = 18
+  height = 18
+  label_scale = 0.0
+  label_shadow = false
+  nine_slice_custom_background = false
+  backgroundnormal = [source:local]config/fancymenu/assets/title-v2/language_normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/title-v2/language_hover.png
+  background_texture_inactive = [source:local]config/fancymenu/assets/title-v2/language_disabled.png
 }
 
 element {
@@ -87,51 +127,54 @@ element {
   buttonaction = mimicbutton
   value = title_screen:mc_titlescreen_quit_button
   anchor_point = top-left
-  x = 59
-  y = 342
-  width = 210
-  height = 24
+  x = 80
+  y = 369
+  width = 208
+  height = 29
   label_scale = 0.0
   label_shadow = false
-  backgroundnormal = [source:local]config/fancymenu/assets/v4/quit_normal.png
-  backgroundhovered = [source:local]config/fancymenu/assets/v4/quit_hover.png
-  background_texture_inactive = [source:local]config/fancymenu/assets/v4/quit_normal.png
-}
-
-element {
-  element_type = custom_button
-  instance_identifier = wintertown_options_button
-  label = 选项...
-  buttonaction = mimicbutton
-  value = title_screen:mc_titlescreen_options_button
-  anchor_point = top-left
-  x = 59
-  y = 310
-  width = 210
-  height = 24
-  label_scale = 0.0
-  label_shadow = false
-  backgroundnormal = [source:local]config/fancymenu/assets/v4/options_normal.png
-  backgroundhovered = [source:local]config/fancymenu/assets/v4/options_hover.png
-  background_texture_inactive = [source:local]config/fancymenu/assets/v4/options_normal.png
+  nine_slice_custom_background = false
+  backgroundnormal = [source:local]config/fancymenu/assets/title-v2/quit_normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/title-v2/quit_hover.png
+  background_texture_inactive = [source:local]config/fancymenu/assets/title-v2/quit_disabled.png
 }
 
 element {
   element_type = custom_button
   instance_identifier = wintertown_mods_button
-  label = Mod
+  label = 模组
   buttonaction = mimicbutton
   value = title_screen:titlescreen_mods_button
   anchor_point = top-left
-  x = 59
-  y = 277
-  width = 210
-  height = 24
+  x = 80
+  y = 331
+  width = 208
+  height = 29
   label_scale = 0.0
   label_shadow = false
-  backgroundnormal = [source:local]config/fancymenu/assets/v4/mods_normal.png
-  backgroundhovered = [source:local]config/fancymenu/assets/v4/mods_hover.png
-  background_texture_inactive = [source:local]config/fancymenu/assets/v4/mods_normal.png
+  nine_slice_custom_background = false
+  backgroundnormal = [source:local]config/fancymenu/assets/title-v2/mods_normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/title-v2/mods_hover.png
+  background_texture_inactive = [source:local]config/fancymenu/assets/title-v2/mods_disabled.png
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = wintertown_options_button
+  label = 游戏选项
+  buttonaction = mimicbutton
+  value = title_screen:mc_titlescreen_options_button
+  anchor_point = top-left
+  x = 80
+  y = 293
+  width = 208
+  height = 29
+  label_scale = 0.0
+  label_shadow = false
+  nine_slice_custom_background = false
+  backgroundnormal = [source:local]config/fancymenu/assets/title-v2/options_normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/title-v2/options_hover.png
+  background_texture_inactive = [source:local]config/fancymenu/assets/title-v2/options_disabled.png
 }
 
 element {
@@ -141,15 +184,16 @@ element {
   buttonaction = mimicbutton
   value = title_screen:mc_titlescreen_multiplayer_button
   anchor_point = top-left
-  x = 59
-  y = 245
-  width = 210
-  height = 24
+  x = 80
+  y = 255
+  width = 208
+  height = 29
   label_scale = 0.0
   label_shadow = false
-  backgroundnormal = [source:local]config/fancymenu/assets/v4/multiplayer_normal.png
-  backgroundhovered = [source:local]config/fancymenu/assets/v4/multiplayer_hover.png
-  background_texture_inactive = [source:local]config/fancymenu/assets/v4/multiplayer_normal.png
+  nine_slice_custom_background = false
+  backgroundnormal = [source:local]config/fancymenu/assets/title-v2/multiplayer_normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/title-v2/multiplayer_hover.png
+  background_texture_inactive = [source:local]config/fancymenu/assets/title-v2/multiplayer_disabled.png
 }
 
 element {
@@ -159,15 +203,16 @@ element {
   buttonaction = mimicbutton
   value = title_screen:mc_titlescreen_singleplayer_button
   anchor_point = top-left
-  x = 59
-  y = 212
-  width = 210
-  height = 24
+  x = 80
+  y = 217
+  width = 208
+  height = 29
   label_scale = 0.0
   label_shadow = false
-  backgroundnormal = [source:local]config/fancymenu/assets/v4/singleplayer_normal.png
-  backgroundhovered = [source:local]config/fancymenu/assets/v4/singleplayer_hover.png
-  background_texture_inactive = [source:local]config/fancymenu/assets/v4/singleplayer_normal.png
+  nine_slice_custom_background = false
+  backgroundnormal = [source:local]config/fancymenu/assets/title-v2/singleplayer_normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/title-v2/singleplayer_hover.png
+  background_texture_inactive = [source:local]config/fancymenu/assets/title-v2/singleplayer_disabled.png
 }
 
 vanilla_button {
@@ -189,12 +234,6 @@ vanilla_button {
 }
 
 vanilla_button {
-  instance_identifier = mc_titlescreen_quit_button
-  is_hidden = true
-  anchor_point = vanilla
-}
-
-vanilla_button {
   instance_identifier = titlescreen_mods_button
   is_hidden = true
   anchor_point = top-left
@@ -206,15 +245,27 @@ vanilla_button {
 }
 
 vanilla_button {
-  instance_identifier = title_screen_copyright_button
-  anchor_point = bottom-left
-  x = 8
-  y = -13
-  width = 200
-  height = 12
-  label_scale = 0.82
-  label_alignment = left
-  label_base_color = #ACB7C5
+  instance_identifier = mc_titlescreen_quit_button
+  is_hidden = true
+  anchor_point = vanilla
+}
+
+vanilla_button {
+  instance_identifier = mc_titlescreen_language_button
+  is_hidden = true
+  anchor_point = vanilla
+}
+
+vanilla_button {
+  instance_identifier = mc_titlescreen_accessibility_button
+  is_hidden = true
+  anchor_point = vanilla
+}
+
+vanilla_button {
+  instance_identifier = mc_titlescreen_realms_button
+  is_hidden = true
+  anchor_point = vanilla
 }
 
 vanilla_button {
@@ -236,25 +287,55 @@ vanilla_button {
 }
 
 vanilla_button {
-  instance_identifier = mc_titlescreen_realms_button
-  is_hidden = true
-  anchor_point = vanilla
-}
-
-vanilla_button {
-  instance_identifier = mc_titlescreen_language_button
-  is_hidden = true
-  anchor_point = vanilla
-}
-
-vanilla_button {
-  instance_identifier = mc_titlescreen_accessibility_button
-  is_hidden = true
-  anchor_point = vanilla
-}
-
-vanilla_button {
   instance_identifier = minecraft_branding_widget
   is_hidden = true
   anchor_point = vanilla
+}
+
+vanilla_button {
+  instance_identifier = 430514
+  anchor_point = bottom-right
+  x = -238
+  y = -23
+  width = 18
+  height = 18
+  label_scale = 0.0
+  backgroundnormal = [source:local]config/fancymenu/assets/title-v2/announcements_normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/title-v2/announcements_hover.png
+}
+
+vanilla_button {
+  instance_identifier = 270334
+  anchor_point = bottom-right
+  x = -238
+  y = -23
+  width = 18
+  height = 18
+  label_scale = 0.0
+  backgroundnormal = [source:local]config/fancymenu/assets/title-v2/announcements_normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/title-v2/announcements_hover.png
+}
+
+vanilla_button {
+  instance_identifier = 190244
+  anchor_point = bottom-right
+  x = -238
+  y = -23
+  width = 18
+  height = 18
+  label_scale = 0.0
+  backgroundnormal = [source:local]config/fancymenu/assets/title-v2/announcements_normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/title-v2/announcements_hover.png
+}
+
+vanilla_button {
+  instance_identifier = title_screen_copyright_button
+  anchor_point = bottom-left
+  x = 8
+  y = -13
+  width = 200
+  height = 12
+  label_scale = 0.82
+  label_alignment = left
+  label_base_color = #ACB7C5
 }

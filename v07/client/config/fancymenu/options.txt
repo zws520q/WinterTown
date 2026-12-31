@@ -10,3 +10,7 @@ B:show_customization_overlay = 'false';
 ##[tutorial]
 
 B:show_welcome_screen = 'false';
+
+##[loading]
+
+S:preload_resources = '[slideshow]wintertown_title_v2';

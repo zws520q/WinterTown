@@ -1,0 +1,260 @@
+type = fancymenu_layout
+
+layout-meta {
+  identifier = title_screen
+  is_enabled = true
+  layout_index = 0
+  widget_identifier_revision = 2
+  render_custom_elements_behind_vanilla = true
+}
+
+menu_background {
+  background_type = image
+  instance_identifier = wintertown_snow_town
+  image_path = [source:local]config/fancymenu/assets/wintertown_bg.png
+  parallax = false
+  slide = false
+}
+
+customization {
+  action = backgroundoptions
+  keepaspectratio = true
+}
+
+customization {
+  action = setscale
+  scale = 2
+}
+
+customization {
+  action = autoscale
+  basewidth = 1920
+  baseheight = 1080
+}
+
+element {
+  element_type = image
+  instance_identifier = wintertown_snow
+  source = [source:local]config/fancymenu/assets/snow_overlay.gif
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 960
+  height = 540
+  stretch_x = true
+  stretch_y = true
+}
+
+element {
+  element_type = image
+  instance_identifier = wintertown_scrim
+  source = [source:local]config/fancymenu/assets/left_scrim.png
+  anchor_point = top-left
+  x = 0
+  y = 0
+  width = 960
+  height = 540
+  stretch_x = true
+  stretch_y = true
+}
+
+element {
+  element_type = image
+  instance_identifier = wintertown_wordmark
+  source = [source:local]config/fancymenu/assets/wintertown_logo.png
+  anchor_point = top-left
+  x = 56
+  y = 65
+  width = 450
+  height = 140
+}
+
+element {
+  element_type = image
+  instance_identifier = wintertown_version
+  source = [source:local]config/fancymenu/assets/v4/version.png
+  anchor_point = bottom-right
+  x = -130
+  y = -18
+  width = 90
+  height = 12
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = wintertown_quit_button
+  label = 退出游戏
+  buttonaction = mimicbutton
+  value = title_screen:mc_titlescreen_quit_button
+  anchor_point = top-left
+  x = 59
+  y = 342
+  width = 210
+  height = 24
+  label_scale = 0.0
+  label_shadow = false
+  backgroundnormal = [source:local]config/fancymenu/assets/v4/quit_normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/v4/quit_hover.png
+  background_texture_inactive = [source:local]config/fancymenu/assets/v4/quit_normal.png
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = wintertown_options_button
+  label = 选项...
+  buttonaction = mimicbutton
+  value = title_screen:mc_titlescreen_options_button
+  anchor_point = top-left
+  x = 59
+  y = 310
+  width = 210
+  height = 24
+  label_scale = 0.0
+  label_shadow = false
+  backgroundnormal = [source:local]config/fancymenu/assets/v4/options_normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/v4/options_hover.png
+  background_texture_inactive = [source:local]config/fancymenu/assets/v4/options_normal.png
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = wintertown_mods_button
+  label = Mod
+  buttonaction = mimicbutton
+  value = title_screen:titlescreen_mods_button
+  anchor_point = top-left
+  x = 59
+  y = 277
+  width = 210
+  height = 24
+  label_scale = 0.0
+  label_shadow = false
+  backgroundnormal = [source:local]config/fancymenu/assets/v4/mods_normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/v4/mods_hover.png
+  background_texture_inactive = [source:local]config/fancymenu/assets/v4/mods_normal.png
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = wintertown_multiplayer_button
+  label = 多人游戏
+  buttonaction = mimicbutton
+  value = title_screen:mc_titlescreen_multiplayer_button
+  anchor_point = top-left
+  x = 59
+  y = 245
+  width = 210
+  height = 24
+  label_scale = 0.0
+  label_shadow = false
+  backgroundnormal = [source:local]config/fancymenu/assets/v4/multiplayer_normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/v4/multiplayer_hover.png
+  background_texture_inactive = [source:local]config/fancymenu/assets/v4/multiplayer_normal.png
+}
+
+element {
+  element_type = custom_button
+  instance_identifier = wintertown_singleplayer_button
+  label = 单人游戏
+  buttonaction = mimicbutton
+  value = title_screen:mc_titlescreen_singleplayer_button
+  anchor_point = top-left
+  x = 59
+  y = 212
+  width = 210
+  height = 24
+  label_scale = 0.0
+  label_shadow = false
+  backgroundnormal = [source:local]config/fancymenu/assets/v4/singleplayer_normal.png
+  backgroundhovered = [source:local]config/fancymenu/assets/v4/singleplayer_hover.png
+  background_texture_inactive = [source:local]config/fancymenu/assets/v4/singleplayer_normal.png
+}
+
+vanilla_button {
+  instance_identifier = mc_titlescreen_singleplayer_button
+  is_hidden = true
+  anchor_point = vanilla
+}
+
+vanilla_button {
+  instance_identifier = mc_titlescreen_multiplayer_button
+  is_hidden = true
+  anchor_point = vanilla
+}
+
+vanilla_button {
+  instance_identifier = mc_titlescreen_options_button
+  is_hidden = true
+  anchor_point = vanilla
+}
+
+vanilla_button {
+  instance_identifier = mc_titlescreen_quit_button
+  is_hidden = true
+  anchor_point = vanilla
+}
+
+vanilla_button {
+  instance_identifier = titlescreen_mods_button
+  is_hidden = true
+  anchor_point = top-left
+  x = -800
+  y = -800
+  width = 1
+  height = 1
+  stay_on_screen = false
+}
+
+vanilla_button {
+  instance_identifier = title_screen_copyright_button
+  anchor_point = bottom-left
+  x = 8
+  y = -13
+  width = 200
+  height = 12
+  label_scale = 0.82
+  label_alignment = left
+  label_base_color = #ACB7C5
+}
+
+vanilla_button {
+  instance_identifier = minecraft_logo_widget
+  is_hidden = true
+  anchor_point = vanilla
+}
+
+vanilla_button {
+  instance_identifier = minecraft_splash_widget
+  is_hidden = true
+  anchor_point = vanilla
+}
+
+vanilla_button {
+  instance_identifier = minecraft_realms_notification_icons_widget
+  is_hidden = true
+  anchor_point = vanilla
+}
+
+vanilla_button {
+  instance_identifier = mc_titlescreen_realms_button
+  is_hidden = true
+  anchor_point = vanilla
+}
+
+vanilla_button {
+  instance_identifier = mc_titlescreen_language_button
+  is_hidden = true
+  anchor_point = vanilla
+}
+
+vanilla_button {
+  instance_identifier = mc_titlescreen_accessibility_button
+  is_hidden = true
+  anchor_point = vanilla
+}
+
+vanilla_button {
+  instance_identifier = minecraft_branding_widget
+  is_hidden = true
+  anchor_point = vanilla
+}

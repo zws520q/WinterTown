@@ -13,7 +13,7 @@ from PIL import Image
 
 from v070_release import ROOT, read, validate_keys
 import v07_quests
-from v075_release import (CLIENT, FRIENDS, FX, MENU, NAME, SERVER_SHELL, SHADER_LOCK, TITLE_BUTTONS,
+from v075_release import (CLIENT, FRIENDS, FX, MENU, NAME, SERVER_SHELL, SHADER_LOCK, TITLE_BUTTONS, TITLE_LAYOUT,
                           TITLE_BUTTON_TEXTURES, archive_server, shader_bindings,
                           stage_server_launcher, stage_shader_settings, zip_packs)
 from v06_sound import COMBAT_CUES
@@ -145,7 +145,7 @@ class ReleaseContent(unittest.TestCase):
                                          raw.crop((0, 0, 42, 48)).tobytes())
                         self.assertNotEqual(labeled.tobytes(), raw.tobytes())
 
-        layout = (menu / "customization/wintertown_title.txt").read_text("utf8")
+        layout = TITLE_LAYOUT.read_text("utf8")
         self.assertTrue(layout.startswith("type = fancymenu_layout\n"))
         blocks = [(kind, dict(line.strip().split(" = ", 1) for line in body.splitlines()))
                   for kind, body in re.findall(r"(?ms)^([a-z_-]+) \{\n(.*?)^\}", layout)]

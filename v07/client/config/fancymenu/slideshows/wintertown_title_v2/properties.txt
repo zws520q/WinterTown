@@ -1,0 +1,8 @@
+type = slideshow
+
+slideshow-meta {
+  name = wintertown_title_v2
+  duration = 10.8
+  fadespeed = 2.78
+  randomize = false
+}
