@@ -47,7 +47,7 @@ public final class StoryNetwork {
             if (LINES.containsKey(notice.id())) ctx.enqueueWork(() -> receive.accept(notice));
             ctx.setPacketHandled(true);
         }, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
-        CombatFx.LOG.info("CombatFX 0.4.0 story ready: {} cinematic subtitle triggers", LINES.size());
+        CombatFx.LOG.info("CombatFX 0.5.0 story ready: {} cinematic subtitle triggers", LINES.size());
     }
 
     private static void load(com.google.gson.JsonArray rows, String triggerKey,

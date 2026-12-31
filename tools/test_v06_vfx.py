@@ -132,8 +132,7 @@ class Vfx(unittest.TestCase):
         # Both per-tick combat and the player-kill advancement must reach
         # the dispatchers. A generated but unreferenced dispatcher is not enough.
         for chain in ("tick visit watch identify", "watch wake", "watch combat",
-                      "combat sample thresholds hit", "thresholds high phase",
-                      "thresholds low phase", "slay/sky candidate finish end",
+                      "combat sample thresholds hit", "slay/sky candidate finish end",
                       "tick cleanup age end"):
             path = chain.split()
             for parent, child in zip(path, path[1:]):
@@ -145,7 +144,7 @@ class Vfx(unittest.TestCase):
                           any(f"type={t}]" in line for t in (boss, AETHER))]
                 self.assertEqual(routes, [f"execute if entity @s[type={AETHER}] run "
                                           f"scoreboard players set @s wf_style {style}"])
-                for stage in ("wake", "live", "phase", "hit", "end"):
+                for stage in ("wake", "live", "hit", "end"):
                     command = f"execute if score @s wf_style matches {style} run function {NS}:halo/{stage}"
                     self.assertEqual(fn("combat" if stage == "live" else stage).splitlines().count(command), 1)
                     self.assertTrue(fn("halo/" + stage).strip())
@@ -308,9 +307,6 @@ class Vfx(unittest.TestCase):
                 arc = positions(base+f"orbit{i}")
                 angles = np.arctan2(arc[:, 2], arc[:, 0])
                 self.assertTrue(np.all(np.diff(angles[:3]) > 0) and angles[3] > angles[4])
-                wave = radii(positions(base+f"wave{i}"))
-                np.testing.assert_allclose(wave[:24], 3.6+2.4*i, atol=.001)
-                np.testing.assert_allclose(wave[24:48], 2.7+1.8*i, atol=.001)
             rays = radii(positions(base+"hit")[:36]).reshape(6, 6)
             self.assertTrue((np.diff(rays, axis=1) > .4).all())
             shell = positions(base+"end8")[:56] - [0, 5, 0]
@@ -332,10 +328,14 @@ class Vfx(unittest.TestCase):
         self.assertIn("wf_pin] unless score @s wf_stamp = #now wf_time run kill @s", fn("cleanup"))
         self.assertIn("wf_burst] at @s run function wintertown_fx:age", fn("cleanup"))
         self.assertIn("unless score @s wf_age matches 0..15 run kill @s", fn("age"))
-        for n in (66, 33):
-            self.assertIn(f"unless entity @s[tag=wf_{n}] if score #hp wf_math <=", fn("thresholds"))
-            self.assertEqual(code.count(f"tag @s add wf_{n}\n"), 1)
-        self.assertIn("wf_queue matches 1 if score @s wf_wave matches 5", fn("combat"))
+        for retired in ("wf_66", "wf_33", "wf_queue", "wf_wave", "领域震荡"):
+            self.assertFalse(retired in code, retired)
+        for retired in ("high", "low", "phase", *(style+"/phase" for style in PALETTE)):
+            self.assertTrue(fn(retired).startswith("# Retired"))
+        legacy = "wintertown_adventure:fx/"
+        self.assertNotIn("HurtTime", FUNCTIONS[legacy+"naga/contact"])
+        self.assertEqual(FUNCTIONS[legacy+"stun/frame"].strip(), "kill @s")
+        self.assertNotIn("ignis/phase", FUNCTIONS[legacy+"ignis/watch"])
         self.assertIn("generic.max_health get 1000", fn("sample"))
         self.assertIn("Health 1000", fn("sample"))
         self.assertIn("if score #loss wf_math >= #line", fn("thresholds"))
@@ -348,7 +348,7 @@ class Vfx(unittest.TestCase):
         old = sorted(p for p in ASSETS.rglob("*") if p.is_file() and
                      (p.name == "fx.json" or p.stem in LEGACY))
         self.assertEqual(hashlib.sha256(b"".join(p.read_bytes() for p in old)).hexdigest(),
-                         "3d7cd107693ebbc94ecab9ea02f528be7fd18b861c0586a15c582af500439aac")
+                         "cc95af2560e52e7d07430b5d330c66753e850965f45c5048331e69051b6fa20d")
         events = read(ASSETS/"sounds.json")
         expected = {"fx."+s: {"sounds": ["wintertown:fx/"+s]} for s in [*LEGACY, *CUES, *BREAK_CUES]}
         expected.update({"fx."+s: {"subtitle": "subtitles.wintertown."+cue[4],
@@ -415,7 +415,6 @@ class Vfx(unittest.TestCase):
         self.assertIn("unless dimension eternal_starlight:starlight", poll)
         self.assertIn("tag=!wt_mute,gamemode=!spectator", poll)
         self.assertLess(tick.index("break/visit"), tick.index("run function wintertown_fx:visit"))
-        self.assertIn("nbt=!{ShadowClone:0b}", fn("break/visit"))
         self.assertIn("unless score @s wb_tick = #now wf_time", fn("break/visit"))
         self.assertIn("#last wf_time run function wintertown_fx:break/invalidate", fn("break/watch"))
         self.assertIn("reset * wb_tick", fn("load"))
@@ -431,10 +430,13 @@ class Vfx(unittest.TestCase):
             self.assertIn(f"data get entity @s {field} 1", sample)
             self.assertIn(f"if score @s wb_ok matches 1 if score @s wb_now matches {bounds}", sample)
             self.assertIn("if score @s wb_valid matches 0 run function wintertown_fx:break/invalidate", sample)
-        self.assertIn("data get entity @s Is_Shield_Break 1", fn("break/ignis/sample"))
+        for boss, routes in (("lich", ("sample", "update", "chip", "final", "tail")),
+                             ("ignis", ("sample", "update", "chip", "down"))):
+            self.assertNotIn(f"break/{boss}/sample", fn("break/watch"))
+            for route in routes:
+                self.assertTrue(fn(f"break/{boss}/{route}").startswith("# Shield feedback"))
         self.assertLess(tick.index("wintertown_fx:cleanup"), tick.index("wintertown_fx:break/hud"))
         self.assertIn("tag=!wt_quiet,scores={wb_notice=1,wb_hud=0}", fn("break/hud"))
-        self.assertIn("wb_hud 34", fn("orbit/phase"))
         for body in FUNCTIONS.values():
             for line in body.splitlines():
                 if " run data " in line and "wb_" in line:
@@ -472,17 +474,6 @@ class Vfx(unittest.TestCase):
             self.assertEqual(dispatched(boss, old, now, previous_flag, flag),
                              [f"{boss}/{event}"] if event else [], (boss, old, now, previous_flag, flag))
 
-        for layer in range(6, 1, -1):
-            expect("lich", layer, layer-1, "chip")
-        for old, now, event in ((1, 0, "final"), (4, 2, "chip"), (2, 0, "final"),
-                                (None, 4, None), (2, 6, None), (0, 0, None)):
-            expect("lich", old, now, event)
-        for old, now in ((0, 1), (1, 2), (2, 3)):
-            expect("ignis", old, now, "chip", previous_flag=0, flag=0)
-        expect("ignis", 0, 3, "down", previous_flag=0, flag=1)
-        expect("ignis", 3, 3, "down", previous_flag=0, flag=1)
-        expect("ignis", 1, 2, previous_flag=None, flag=0)
-        expect("ignis", 3, 3, previous_flag=1, flag=1)
         for boss, old, now in (("whale", 0, 60), ("staff", 1, 0), ("helmet", 0, 1), ("hydra", 5, 3)):
             expect(boss, old, now, "react")
             expect(boss, now, now)
@@ -494,11 +485,7 @@ class Vfx(unittest.TestCase):
             return sum(particles(line)[1] for line in fn(f"draw/break/{path}").splitlines()
                        if line.startswith("particle "))
 
-        for layer in range(1, 6):
-            self.assertLessEqual(cost(f"lich/chip{layer}") + cost("lich/extra"), 24)
-        self.assertLessEqual(cost("lich/final") + cost("lich/final_extra"), 48)
-        self.assertLessEqual(max(cost("lich/rings"), cost("lich/embers")), 32)
-        for effect in ("ignis/chip", "ignis/full_crack", "whale", "staff", "helmet", "hydra"):
+        for effect in ("whale", "staff", "helmet", "hydra"):
             self.assertLessEqual(cost(effect), 24)
 
 

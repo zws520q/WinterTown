@@ -6,6 +6,7 @@
   "combatfx.rescued": "+ Teammate revived",
   "combatfx.lich_chip": "Shield chipped · %s layers left",
   "combatfx.lich_break": "Lich shield shattered",
+  "combatfx.ignis_crack": "Ignis shield cracked ? %s/3",
   "combatfx.ignis": "Ignis lost its shield",
   "combatfx.whale": "Aerwhale King stunned",
   "combatfx.minister": "Minister's staff broken",

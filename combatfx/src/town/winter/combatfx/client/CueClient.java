@@ -1,6 +1,7 @@
 package town.winter.combatfx.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.ArrayDeque;
 import java.util.Comparator;
 import java.util.Deque;
@@ -362,23 +363,29 @@ public final class CueClient {
     static void victory(GuiGraphics gui, HudLayout layout) {
         long age = now()-victory;
         if (!visible() || !ClientOptions.PROMPTS.get() || age < 0 || age >= 2020) return;
-        int physical = (int)Math.round(48 / game().m_91268_().m_85449_());
-        int glyphHeight = Math.max(8, physical);
-        int glyphWidth = glyphHeight*4;
-        int bandWidth = Math.min(layout.width-12, Math.max(150,glyphWidth+64));
-        var box = layout.near(Math.round(layout.height*.32f)-glyphHeight/2-3,bandWidth,glyphHeight+8);
+        final int textureWidth = 1232;
+        final int textureHeight = 312;
+        float aspect = (float) textureWidth / textureHeight;
+        int glyphWidth = Math.min(Math.round(layout.width * .64f), Math.round(layout.height * .34f * aspect));
+        int glyphHeight = Math.round(glyphWidth / aspect);
+        int bandWidth = Math.round(glyphWidth * 1.08f);
+        int pad = Math.max(3, glyphHeight / 15);
+        var box = layout.near(Math.round(layout.height * .32f) - glyphHeight / 2 - pad,
+                bandWidth, glyphHeight + pad * 2);
         if (box == null) return;
         double a = reduced() ? 1 : smooth(age/160.)*(1-smooth((age-1460)/560.));
-        for (int x = box.x(); x < box.right(); x++) {
-            double spread = smooth(Math.min(x-box.x(),box.right()-1-x)/35.);
-            gui.m_280509_(x,box.y(),x+1,box.bottom(),color(0x836843,a*.19*spread));
-            gui.m_280509_(x,box.bottom()-2,x+1,box.bottom()-1,color(0xE8C987,a*.52*spread));
-        }
+        gui.m_280509_(box.x(), box.y(), box.right(), box.bottom(), ((int) Math.round(95 * a)) << 24);
         var atlas = new ResourceLocation(CombatFx.ID, "textures/gui/victory.png");
-        gui.m_280246_(1, 1, 1, (float)a);
-        gui.m_280411_(atlas, box.center()-glyphWidth/2, box.y()+3, glyphWidth, glyphHeight,
-                0, 0, 96, 24, 96, 24);
-        gui.m_280246_(1, 1, 1, 1);
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        try {
+            gui.m_280246_(1, 1, 1, (float) a);
+            gui.m_280411_(atlas, box.center() - glyphWidth / 2, box.y() + pad, glyphWidth, glyphHeight,
+                    0, 0, textureWidth, textureHeight, textureWidth, textureHeight);
+        } finally {
+            gui.m_280246_(1, 1, 1, 1);
+            RenderSystem.disableBlend();
+        }
     }
 
     private static double smooth(double value) {

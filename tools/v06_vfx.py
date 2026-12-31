@@ -159,13 +159,6 @@ def orbit(frame, twist):
             yield polar(2.06+side*.26, angle, 1.12+side*.52+.24*cos(angle))
 
 
-def fronts(frame, twist):
-    for band in (0, 1):
-        for j in range(24):
-            angle = tau*(j+band*.5)/24 + twist+.12*frame
-            yield polar((3.6+2.4*frame)*(1-.25*band), angle, .25+.5*band)
-
-
 def fracture(twist):
     for j in range(6):
         a = twist+tau*(j+.5)/6
@@ -294,16 +287,9 @@ class Pack:
                      *(spark(accent, 1, relative(p), "0 0 0", .005) for p in helix(i, twist))]
             intros.append(f"execute if score @s wf_intro matches {4*i} run "
                           + self.frame(f"{s}/intro{i}", lines))
-            wave = list(fronts(i, twist))
-            lines = [*dust(s, wave[:24], 1.42, False), *dust(s, wave[24:], .92, True)]
-            if i == 0:
-                lines += [spark("flash", 1), spark("sonic_boom", 1), spark(accent, 4)]
-            live.append(f"execute if score @s wf_wave matches {2*i} run "
-                        + self.frame(f"{s}/wave{i}", lines))
-        # On first contact with a wounded boss, reserve the warning before the intro.
+            self.fn(f"draw/{s}/wave{i}", "# Retired health threshold warning.")
         self.fn(s+"/live", *live, *intros,
                 "execute if score @s wf_intro matches 11 run "+sound("veil", pitch, volume=.29))
-        self.fn(s+"/phase", *title("\ue001", "领域震荡", color), sound("surge", pitch))
         shards = list(fracture(twist))
         cracks = [next(dust(s, [pt], 1.56-.18*(j % 6), j % 6 in (1, 4)))
                   for j, pt in enumerate(shards)]
@@ -408,30 +394,21 @@ class Pack:
                 "execute unless score @s wf_intro matches 0 if score #beat wf_time matches 3 run "+F+"sample",
                 *self.route("live"),
                 "execute if score @s wf_intro matches ..11 run "+P+"add @s wf_intro 1",
-                "execute if score @s wf_wave matches ..4 run "+P+"add @s wf_wave 1",
-                "execute if score @s wf_cd matches 1.. run "+P+"remove @s wf_cd 1",
-                "execute if score @s wf_queue matches 1 if score @s wf_wave matches 5 run "+F+"phase")
+                "execute if score @s wf_cd matches 1.. run "+P+"remove @s wf_cd 1")
         # Compare cross-products, never a floored percentage. Attribute get includes modifiers.
         self.fn("sample",
                 "execute store result score @s wf_hp run data get entity @s Health 1000",
                 "execute store result score @s wf_max run attribute @s minecraft:generic.max_health get 1000",
                 "execute if score @s wf_max matches 1..21474836 run "+F+"thresholds")
         self.fn("thresholds",
-                P+"operation #hp wf_math = @s wf_hp", P+"operation #hp wf_math *= #100 wf_math",
-                P+"operation #line wf_math = @s wf_max", P+"operation #line wf_math *= #66 wf_math",
-                "execute unless entity @s[tag=wf_66] if score #hp wf_math <= #line wf_math run "+F+"high",
-                P+"operation #line wf_math = @s wf_max", P+"operation #line wf_math *= #33 wf_math",
-                "execute unless entity @s[tag=wf_33] if score #hp wf_math <= #line wf_math run "+F+"low",
                 P+"operation #line wf_math = @s wf_max", P+"operation #line wf_math *= #8 wf_math",
                 P+"operation #loss wf_math = @s wf_prev", P+"operation #loss wf_math -= @s wf_hp",
                 P+"operation #loss wf_math *= #100 wf_math",
                 "execute if score @s wf_prev matches 1..21474836 unless score @s wf_cd matches 1.. "
                 "if score #loss wf_math >= #line wf_math unless score @s wb_hit = #now wf_time run "+F+"hit",
                 P+"operation @s wf_prev = @s wf_hp")
-        self.fn("high", "tag @s add wf_66", F+"phase")
-        self.fn("low", "tag @s add wf_33", P+"set @s wf_queue 1",
-                "execute unless score @s wf_wave matches 0..4 run "+F+"phase")
-        self.fn("phase", P+"set @s wf_queue 0", P+"set @s wf_wave 0", *self.route("phase"))
+        for path in ("high", "low", "phase", *(style+"/phase" for style in PALETTE)):
+            self.fn(path, "# Retired health threshold warning.")
         self.fn("hit", P+"set @s wf_cd 9", *self.route("hit"))
 
     def compile(self):
@@ -443,12 +420,12 @@ class Pack:
             self.style(s, idx)
         for idx, s in enumerate(GATES, 1):
             self.gate(s, idx)
-        objectives = ("time dim entry budget seen style kind intro wave queue cd hp max prev "
+        objectives = ("time dim entry budget seen style kind intro cd hp max prev "
                       "math id stamp age").split()
         self.fn("load", *(f"scoreboard objectives add wf_{k} dummy" for k in objectives),
                 *(f"scoreboard objectives add wb_{k} dummy" for k in SHIELD_OBJECTIVES),
                 P+"reset * wb_tick", P+"reset * wb_hit", P+"reset * wb_notice",
-                *(P+f"set #{k} wf_math {k}" for k in (8, 33, 66, 100)))
+                *(P+f"set #{k} wf_math {k}" for k in (8, 100)))
         self.fn("tick",
                 P+"operation #last wf_time = #now wf_time",
                 "execute store result score #now wf_time run time query gametime",

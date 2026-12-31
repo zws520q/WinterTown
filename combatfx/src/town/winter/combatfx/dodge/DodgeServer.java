@@ -111,7 +111,7 @@ public final class DodgeServer {
     public void joined(PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || player instanceof FakePlayer) return;
         if (active && !DodgeNetwork.present(player)) {
-            player.f_8906_.m_9942_(Component.m_237113_("WinterTown 0.7.5 / CombatFX 0.4.0 required"));
+            player.f_8906_.m_9942_(Component.m_237113_("WinterTown 0.7.6 / CombatFX 0.5.0 required"));
             return;
         }
         if (active) update(player, state(player), DodgeNetwork.SYNC, 0, (short) 0, (short) 0);

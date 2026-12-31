@@ -11,7 +11,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "combatfx"
 LOCK = SOURCE / "artifact.lock.json"
-JAR = "wintertown-combatfx-1.20.1-0.4.0.jar"
+JAR = "wintertown-combatfx-1.20.1-0.5.0.jar"
 CLIENT = "client-1.20.1-20230612.114412-srg.jar"
 REQUIRED = {
     "server-1.20.1-20230612.114412-srg.jar",
@@ -19,8 +19,8 @@ REQUIRED = {
 }
 APIS = ("hardcorerevival-forge-1.20.1-20.1.19.jar", "balm-forge-1.20.1-7.3.44.jar",
         "combatroll-forge-1.3.3+1.20.1.jar", "rehooked-1.8.3-1.20.1.jar",
-        "twilightforest-1.20.1-4.3.2508-universal.jar", "ftb-quests-forge-2001.4.22.jar",
-        "ftb-library-forge-2001.2.13.jar", "jei-1.20.1-forge-15.56.0.205.jar")
+        "twilightforest-1.20.1-4.3.2508-universal.jar", "L_Enders_Cataclysm-3.31.jar", "lionfishapi-3.0.jar",
+        "ftb-quests-forge-2001.4.22.jar", "ftb-library-forge-2001.2.13.jar", "jei-1.20.1-forge-15.56.0.205.jar")
 MANIFEST = b"Manifest-Version: 1.0\r\nMixinConfigs: wintertown_combatfx.mixins.json\r\n\r\n"
 
 

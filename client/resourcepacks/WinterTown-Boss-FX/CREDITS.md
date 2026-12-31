@@ -34,3 +34,7 @@ Ten original procedural mono cues by WinterTown, generated with tools/v06_sound.
 ## CombatFX 0.4.0
 
 story_dimension.ogg 和 story_moment.ogg 为项目原创风铃。用 tools/v06_sound.py --combat04 对同组十二段声音做高频软化、有效片段响度约束和四倍过采样真峰值检查。
+
+## Victory lettering
+
+The four-character victory bitmap uses Zhi Mang Xing by Wei Zhimang. The complete SIL Open Font License 1.1 is included in ZhiMangXing-OFL.txt.

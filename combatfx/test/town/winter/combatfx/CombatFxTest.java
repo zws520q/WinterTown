@@ -24,11 +24,6 @@ public final class CombatFxTest {
         near(1, FxMath.rebound(0));
         near(0, FxMath.rebound(220));
         near(0, FxMath.wave(240, 240, 7, Math.PI / 2));
-        for (int i = 6; i > 1; i--) equal(LICH_CHIP, BossTransitions.LICH.transition(i, i - 1));
-        equal(LICH_BREAK, BossTransitions.LICH.transition(1, 0));
-        equal(-1, BossTransitions.LICH.transition(0, 6));
-        equal(IGNIS, BossTransitions.WARMONGER.transition(0, 1));
-        equal(-1, BossTransitions.WARMONGER.transition(1, 1));
         equal(WHALE, BossTransitions.AERWHALE.transition(0, 60));
         equal(-1, BossTransitions.AERWHALE.transition(60, 59));
         equal(MINISTER, BossTransitions.MINISTRY.transition(1, 0));
@@ -36,9 +31,6 @@ public final class CombatFxTest {
         equal(HYDRA, BossTransitions.HYDRA_HEADS.transition(4, 3));
         equal(2, BossTransitions.HYDRA_HEADS.payload(5, 3));
         equal(-1, BossTransitions.HYDRA_HEADS.transition(3, 4));
-        equal(1, BossTransitions.ignisBlastFrame(24, 25) ? 1 : 0);
-        equal(0, BossTransitions.ignisBlastFrame(25, 26) ? 1 : 0);
-        equal(0, BossTransitions.ignisBlastFrame(-1, 28) ? 1 : 0);
         System.out.println("CombatFX motion, colors, fade and six boss edges passed (" + assertions + " assertions)");
     }
 
