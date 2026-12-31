@@ -7,3 +7,4 @@
 *.cmd text eol=crlf
 *.mrpack binary
 *.nbt binary
+ZhiMangXing-OFL.txt -text whitespace=-blank-at-eol

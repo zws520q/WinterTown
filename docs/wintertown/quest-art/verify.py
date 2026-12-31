@@ -73,9 +73,22 @@ def check_fx():
         assert path.name in credits and f"U+{code:04X}" in credits
         with Image.open(path) as im:
             assert im.format == "PNG" and im.mode == "RGBA"
-            assert im.size == (240 if code in (0xE002, 0xE003) else 128, 128)
-            alpha = np.asarray(im)[:, :, 3]
-            assert not alpha[[0, -1]].any() and not alpha[:, [0, -1]].any()
+            pixels = np.asarray(im)
+            alpha = pixels[:, :, 3]
+            if name == "boss_slain":
+                assert im.size == (1232, 312) and set(np.unique(alpha)) == {0, 255}, path
+                assert (pixels[:, :, :3][alpha == 255] == 255).all(), path
+                assert np.array_equal(alpha, alpha[::4, ::4].repeat(4, axis=0).repeat(4, axis=1)), path
+                repo = FX.parents[2]
+                jar_assets = repo / "combatfx/resources/assets/wintertown_combatfx"
+                assert path.read_bytes() == (jar_assets / "textures/gui/victory.png").read_bytes()
+                license_name = "ZhiMangXing-OFL.txt"
+                license_text = (FX / license_name).read_bytes()
+                assert license_text == (jar_assets / license_name).read_bytes()
+                assert b"SIL OPEN FONT LICENSE Version 1.1" in license_text
+            else:
+                assert im.size == (240 if code == 0xE002 else 128, 128), path
+                assert not alpha[[0, -1]].any() and not alpha[:, [0, -1]].any()
             assert (alpha == 255).sum() > 1000, path
             glyphs.add(im.tobytes())
             print(f"U+{code:04X} {path.name} {im.width}x{im.height} {path.stat().st_size} B")
