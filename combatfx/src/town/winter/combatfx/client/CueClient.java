@@ -383,13 +383,11 @@ public final class CueClient {
                 layout.height * .40f / VICTORY_TEXT_HEIGHT);
         int glyphWidth = Math.round(VICTORY_TEXT_WIDTH * scale);
         int glyphHeight = Math.round(VICTORY_TEXT_HEIGHT * scale);
-        int bandWidth = Math.round(glyphWidth * 1.08f);
-        int pad = Math.max(3, glyphHeight / 15);
-        var box = layout.near(Math.round(layout.height * .32f) - glyphHeight / 2 - pad,
-                bandWidth, glyphHeight + pad * 2);
+        var box = layout.nearScaled(Math.round(layout.height * .32f), glyphWidth, glyphHeight);
         if (box == null) return;
+        scale *= (float) box.width() / glyphWidth;
         double a = reduced() ? 1 : smooth(age/160.)*(1-smooth((age-1460)/560.));
-        int glyphY = box.y() + pad;
+        int glyphY = box.y();
         int fogY = glyphY - Math.round(VICTORY_TEXT_TOP * scale);
         int fogWidth = Math.round(VICTORY_CANVAS_WIDTH * scale);
         int fogHeight = Math.round(VICTORY_CANVAS_HEIGHT * scale);
@@ -414,7 +412,7 @@ public final class CueClient {
                         VICTORY_CANVAS_WIDTH - 1, 0, 1, VICTORY_CANVAS_HEIGHT,
                         VICTORY_CANVAS_WIDTH, VICTORY_CANVAS_HEIGHT);
             }
-            gui.m_280411_(VICTORY_TEXT, glyphX, glyphY, glyphWidth, glyphHeight,
+            gui.m_280411_(VICTORY_TEXT, glyphX, glyphY, box.width(), box.height(),
                     0, 0, VICTORY_TEXT_WIDTH, VICTORY_TEXT_HEIGHT, VICTORY_TEXT_WIDTH, VICTORY_TEXT_HEIGHT);
         } finally {
             gui.m_280246_(1, 1, 1, 1);
