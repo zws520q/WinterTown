@@ -5,8 +5,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.client.GuiMessage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -46,6 +48,7 @@ public final class ClientEffects {
     private static int bossBottom;
     private static HudLayout.Box chatBounds;
     private static java.lang.reflect.Field actionTime, actionText, itemTime, itemStack;
+    private static java.lang.reflect.Field chatLines;
     private static final java.util.List<HudLayout.Box> BOSS = new java.util.ArrayList<>();
     private static java.lang.reflect.Field titleTime;
     private static boolean reduceMotion;
@@ -76,6 +79,8 @@ public final class ClientEffects {
                     actionText = accessibleGui("f_92990_");
                     itemTime = accessibleGui("f_92993_");
                     itemStack = accessibleGui("f_92994_");
+                    var lines = ChatComponent.class.getDeclaredField("f_93761_");
+                    if (lines.trySetAccessible()) chatLines = lines;
                 } catch (ReflectiveOperationException | RuntimeException ignored) {
                     // Access is optional. The regular safe zones still apply.
                 }
@@ -277,6 +282,24 @@ public final class ClientEffects {
         var game = Minecraft.m_91087_();
         var chat = game.f_91065_.m_93076_();
         int height = chat.m_93814_();
+        int rows = chat.m_93816_();
+        if (chatLines != null && game.f_91080_ == null && rows > 0) {
+            try {
+                if (chatLines.get(chat) instanceof List<?> lines) {
+                    int tick = game.f_91065_.m_93079_();
+                    int visibleRows = 0;
+                    for (Object entry : lines) {
+                        if (visibleRows == rows || !(entry instanceof GuiMessage.Line line)
+                                || tick - line.f_240350_() >= 200) break;
+                        visibleRows++;
+                    }
+                    // Reserve the occupied rows of the unopened chat, rather than its configured maximum.
+                    height = (int) Math.ceil((double) height * visibleRows / rows);
+                }
+            } catch (IllegalAccessException ignored) {
+                // The full chat area remains reserved if the line list is inaccessible.
+            }
+        }
         if (height > 0) chatBounds = new HudLayout.Box(event.getPosX(),event.getPosY()-height-4,
                 chat.m_93813_()+10,height+4);
     }
