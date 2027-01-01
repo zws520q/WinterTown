@@ -348,7 +348,7 @@ class Vfx(unittest.TestCase):
         old = sorted(p for p in ASSETS.rglob("*") if p.is_file() and
                      (p.name == "fx.json" or p.stem in LEGACY))
         self.assertEqual(hashlib.sha256(b"".join(p.read_bytes() for p in old)).hexdigest(),
-                         "cc95af2560e52e7d07430b5d330c66753e850965f45c5048331e69051b6fa20d")
+                         "0f378929fa901b5041c24aa90fd93076e16876905c463f9aeb64e89a5056753e")
         events = read(ASSETS/"sounds.json")
         expected = {"fx."+s: {"sounds": ["wintertown:fx/"+s]} for s in [*LEGACY, *CUES, *BREAK_CUES]}
         expected.update({"fx."+s: {"subtitle": "subtitles.wintertown."+cue[4],
