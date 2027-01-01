@@ -1,5 +1,6 @@
 package town.winter.combatfx.client;
 
+import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.ArrayDeque;
@@ -44,6 +45,15 @@ public final class CueClient {
     private static final Deque<Long> ONSETS = new ArrayDeque<>();
     private static final long[] LAST = new long[7];
     private static final boolean[] ALT = new boolean[3];
+    private static final ResourceLocation VICTORY_FONT = new ResourceLocation("wintertown", "fx");
+    private static final ResourceLocation VICTORY_TEXT = new ResourceLocation(CombatFx.ID, "textures/gui/victory.png");
+    private static final ResourceLocation VICTORY_FOG = new ResourceLocation(CombatFx.ID, "textures/gui/victory_fog.png");
+    private static final int VICTORY_CANVAS_WIDTH = 1920;
+    private static final int VICTORY_CANVAS_HEIGHT = 1080;
+    private static final int VICTORY_TEXT_LEFT = 346;
+    private static final int VICTORY_TEXT_TOP = 191;
+    private static final int VICTORY_TEXT_WIDTH = 1228;
+    private static final int VICTORY_TEXT_HEIGHT = 311;
     private static final KeyMapping COMBO_KEY = new KeyMapping("key.wintertown_combatfx.combo",
             InputConstants.f_84822_.m_84873_(), "key.categories.wintertown_combatfx");
     private static Object world;
@@ -266,9 +276,15 @@ public final class CueClient {
     }
 
     public static boolean consumeTitle(Component title) {
-        if (title == null || now() > oldTitleUntil || !title.getString().equals("\ue003")
-                || !title.m_7383_().m_131192_().equals(new ResourceLocation("wintertown", "fx"))) return false;
-        oldTitleUntil = 0;
+        if (title == null || !title.getString().equals("\ue003")
+                || !title.m_7383_().m_131192_().equals(VICTORY_FONT)) return false;
+        long time = now();
+        if (time <= oldTitleUntil) {
+            oldTitleUntil = 0;
+            return true;
+        }
+        if (!visible() || !ClientOptions.VICTORY.get() || !ClientOptions.PROMPTS.get()) return false;
+        if (time-victory >= 2200) victory = time;
         return true;
     }
 
@@ -363,27 +379,46 @@ public final class CueClient {
     static void victory(GuiGraphics gui, HudLayout layout) {
         long age = now()-victory;
         if (!visible() || !ClientOptions.PROMPTS.get() || age < 0 || age >= 2020) return;
-        final int textureWidth = 1232;
-        final int textureHeight = 312;
-        float aspect = (float) textureWidth / textureHeight;
-        int glyphWidth = Math.min(Math.round(layout.width * .64f), Math.round(layout.height * .34f * aspect));
-        int glyphHeight = Math.round(glyphWidth / aspect);
+        float scale = Math.min((float) layout.width / VICTORY_CANVAS_WIDTH,
+                layout.height * .40f / VICTORY_TEXT_HEIGHT);
+        int glyphWidth = Math.round(VICTORY_TEXT_WIDTH * scale);
+        int glyphHeight = Math.round(VICTORY_TEXT_HEIGHT * scale);
         int bandWidth = Math.round(glyphWidth * 1.08f);
         int pad = Math.max(3, glyphHeight / 15);
         var box = layout.near(Math.round(layout.height * .32f) - glyphHeight / 2 - pad,
                 bandWidth, glyphHeight + pad * 2);
         if (box == null) return;
         double a = reduced() ? 1 : smooth(age/160.)*(1-smooth((age-1460)/560.));
-        gui.m_280509_(box.x(), box.y(), box.right(), box.bottom(), ((int) Math.round(95 * a)) << 24);
-        var atlas = new ResourceLocation(CombatFx.ID, "textures/gui/victory.png");
+        int glyphY = box.y() + pad;
+        int fogY = glyphY - Math.round(VICTORY_TEXT_TOP * scale);
+        int fogWidth = Math.round(VICTORY_CANVAS_WIDTH * scale);
+        int fogHeight = Math.round(VICTORY_CANVAS_HEIGHT * scale);
+        int fogLeft = (layout.width - fogWidth) / 2;
+        int fogRight = fogLeft + fogWidth;
+        int glyphX = fogLeft + Math.round(VICTORY_TEXT_LEFT * scale);
         RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
+        RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA,
+                GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, GlStateManager.SourceFactor.ONE,
+                GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
         try {
             gui.m_280246_(1, 1, 1, (float) a);
-            gui.m_280411_(atlas, box.center() - glyphWidth / 2, box.y() + pad, glyphWidth, glyphHeight,
-                    0, 0, textureWidth, textureHeight, textureWidth, textureHeight);
+            // On very wide screens extend the outer fog columns while keeping the shadow aligned with the letters.
+            if (fogLeft > 0) {
+                gui.m_280411_(VICTORY_FOG, 0, fogY, fogLeft, fogHeight,
+                        0, 0, 1, VICTORY_CANVAS_HEIGHT, VICTORY_CANVAS_WIDTH, VICTORY_CANVAS_HEIGHT);
+            }
+            gui.m_280411_(VICTORY_FOG, fogLeft, fogY, fogWidth, fogHeight,
+                    0, 0, VICTORY_CANVAS_WIDTH, VICTORY_CANVAS_HEIGHT, VICTORY_CANVAS_WIDTH, VICTORY_CANVAS_HEIGHT);
+            if (fogRight < layout.width) {
+                gui.m_280411_(VICTORY_FOG, fogRight, fogY, layout.width - fogRight, fogHeight,
+                        VICTORY_CANVAS_WIDTH - 1, 0, 1, VICTORY_CANVAS_HEIGHT,
+                        VICTORY_CANVAS_WIDTH, VICTORY_CANVAS_HEIGHT);
+            }
+            gui.m_280411_(VICTORY_TEXT, glyphX, glyphY, glyphWidth, glyphHeight,
+                    0, 0, VICTORY_TEXT_WIDTH, VICTORY_TEXT_HEIGHT, VICTORY_TEXT_WIDTH, VICTORY_TEXT_HEIGHT);
         } finally {
             gui.m_280246_(1, 1, 1, 1);
+            RenderSystem.defaultBlendFunc();
             RenderSystem.disableBlend();
         }
     }

@@ -391,7 +391,7 @@ class Vfx(unittest.TestCase):
                      and p.parent.name != "lang" and p.name != "sounds.json" and p.stem not in BREAK_CUES and p.stem not in COMBAT_CUES)
         self.assertEqual(len([p for p in old if p.suffix == ".ogg"]), 17)
         self.assertEqual(hashlib.sha256(b"".join(p.read_bytes() for p in old)).hexdigest(),
-                         "adcc9ced6fbc8b829c59c132ab2869ab9b129562f1a8dffa486f45aa65e2cf46")
+                         "32c41bb9a51199b51c9c2bfe921a89b381cd3cb5790d6cc41c1004cd24bbe3f7")
         rendered = set()
         for name, (duration, *_) in BREAK_CUES.items():
             path = ASSETS / f"sounds/fx/{name}.ogg"

@@ -76,12 +76,16 @@ def check_fx():
             pixels = np.asarray(im)
             alpha = pixels[:, :, 3]
             if name == "boss_slain":
-                assert im.size == (1232, 312) and set(np.unique(alpha)) == {0, 255}, path
-                assert (pixels[:, :, :3][alpha == 255] == 255).all(), path
-                assert np.array_equal(alpha, alpha[::4, ::4].repeat(4, axis=0).repeat(4, axis=1)), path
+                assert im.size == (1228, 311) and set(np.unique(alpha)) == {0, 255}, path
+                assert (pixels[:, :, :3][alpha == 255] == (244, 244, 237)).all(), path
                 repo = FX.parents[2]
                 jar_assets = repo / "combatfx/resources/assets/wintertown_combatfx"
                 assert path.read_bytes() == (jar_assets / "textures/gui/victory.png").read_bytes()
+                with Image.open(jar_assets / "textures/gui/victory_fog.png") as fog:
+                    assert fog.mode == "RGBA" and fog.size == (1920, 1080)
+                    fog_alpha = np.asarray(fog)[:, :, 3]
+                    assert not fog_alpha[[0, -1]].any() and fog_alpha.max() == 154
+                    assert np.array_equal(fog_alpha[:, 0], fog_alpha[:, -1]) and fog_alpha[:, 0].max() == 92
                 license_name = "ZhiMangXing-OFL.txt"
                 license_text = (FX / license_name).read_bytes()
                 assert license_text == (jar_assets / license_name).read_bytes()
