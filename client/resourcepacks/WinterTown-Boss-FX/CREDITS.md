@@ -24,16 +24,20 @@ Original material effects synthesized in `tools/v06_sound.py` for the shield upd
 
 ## CombatFX 0.3.0
 
-Ten original procedural mono cues by WinterTown, generated with tools/v06_sound.py --combat03. No sampled source audio.
+Original procedural mono cues by WinterTown, generated with tools/v06_sound.py. No sampled source audio.
 
 - `dodge_jade_a.ogg`, `dodge_jade_b.ogg`
 - `parry_iron_a.ogg`, `parry_iron_b.ogg`
-- `hit_lacquer_a.ogg`, `hit_lacquer_b.ogg`, `crit_crystal.ogg`
+- `hit_lacquer_a.ogg`, `hit_lacquer_b.ogg`
 - `victory_bell.ogg`, `peril_heart.ogg`, `peril_charge.ogg`
 
 ## CombatFX 0.4.0
 
-story_dimension.ogg 和 story_moment.ogg 为项目原创风铃。用 tools/v06_sound.py --combat04 对同组十二段声音做高频软化、有效片段响度约束和四倍过采样真峰值检查。
+story_moment.ogg 为项目原创风铃。用 tools/v06_sound.py --combat04 对战斗和剧情音做高频软化、有效片段响度约束和四倍过采样真峰值检查。
+
+## CombatFX 0.5.0
+
+`dodge_wind.ogg` 是本人完美闪避的 124 毫秒原创音效。以高频滤波噪声和短分音衰减合成破风与金属尾音，使用同一套编码和真峰值校验。
 
 ## Victory lettering
 
