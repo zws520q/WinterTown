@@ -231,7 +231,8 @@ public final class CueClient {
                         remote ? subject.m_20182_() : null, 16);
             }
             case HIT -> {
-                boolean critical = (cue.flags() & CRITICAL) != 0 && ClientOptions.CRITICAL.get();
+                boolean confirmedCritical = (cue.flags() & CRITICAL) != 0;
+                boolean critical = confirmedCritical && ClientOptions.CRITICAL.get();
                 if (!critical && !ClientOptions.COMBO.get()) return;
                 int n = ClientOptions.COMBO.get() ? cue.detail() : 1;
                 if (visual && (critical || n > 1)) {
@@ -241,8 +242,7 @@ public final class CueClient {
                     impact = new Text(message, critical ? 0xEAD3A0 : 0xC4D9D3, time);
                 }
                 if (critical && visual) pulseFov(time, .28);
-                if (audio && critical) play("crit_crystal", null, HIT, .38f, CombatCueState.pitch(n), 140, 4, null, 0);
-                if (audio && !critical) pair("hit_lacquer", 2, HIT, .27f, CombatCueState.pitch(n), 100, 2, null, 0);
+                if (audio && !confirmedCritical) pair("hit_lacquer", 2, HIT, .27f, CombatCueState.pitch(n), 100, 2, null, 0);
             }
             case VICTORY -> {
                 if (!ClientOptions.VICTORY.get() || !hasSound("victory_bell")) return;

@@ -160,12 +160,6 @@
       "wintertown:fx/hit_lacquer_b"
     ]
   },
-  "fx.crit_crystal": {
-    "subtitle": "subtitles.wintertown.crit",
-    "sounds": [
-      "wintertown:fx/crit_crystal"
-    ]
-  },
   "fx.victory_bell": {
     "subtitle": "subtitles.wintertown.victory",
     "sounds": [
@@ -182,12 +176,6 @@
     "subtitle": "subtitles.wintertown.charge",
     "sounds": [
       "wintertown:fx/peril_charge"
-    ]
-  },
-  "fx.story_dimension": {
-    "subtitle": "subtitles.wintertown.story_dimension",
-    "sounds": [
-      "wintertown:fx/story_dimension"
     ]
   },
   "fx.story_moment": {

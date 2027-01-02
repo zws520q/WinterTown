@@ -74,11 +74,9 @@ COMBAT_CUES = {
     "parry_iron_b": (.380, .001, .032, -5, "parry"),
     "hit_lacquer_a": (.110, .001, .014, -10, "hit"),
     "hit_lacquer_b": (.124, .001, .016, -10, "hit"),
-    "crit_crystal": (.226, .001, .025, -7, "crit"),
     "victory_bell": (2.200, .004, .180, -5, "victory"),
     "peril_heart": (.510, .005, .055, -11, "peril"),
     "peril_charge": (.560, .008, .060, -7, "charge"),
-    "story_dimension": (.950, .008, .100, -15, "story_dimension"),
     "story_moment": (.790, .007, .090, -16, "story_moment"),
 }
 
@@ -103,7 +101,7 @@ def filtered(signal, low, high):
 def combat_design(name):
     duration, attack, release, _, _ = COMBAT_CUES[name]
     t = np.arange(round(RATE * duration)) / RATE
-    rng = np.random.default_rng(70301 + list(COMBAT_CUES).index(name))
+    rng = np.random.default_rng(70310 if name == "peril_charge" else 70301 + list(COMBAT_CUES).index(name))
     y = np.zeros_like(t)
 
     def sweep(start, length, first, last, db=0):
@@ -144,10 +142,6 @@ def combat_design(name):
         sweep(0, .042 if second else .038, 238 if second else 222, 156 if second else 154)
         ring(0, ((661 if second else 659, -5, .029 if second else .026),))
         texture(0, .009 if second else .007, 950 if second else 1100, 2250 if second else 2400, -12)
-    elif name == "crit_crystal":
-        sweep(0, .050, 165, 140)
-        ring(.005, ((660, 0, .050), (990, -7, .042), (1580, -15, .024)))
-        texture(.005, .008, 1800, 3300, -14)
     elif name == "victory_bell":
         ring(0, ((109, 0, .480), (218, -4, .430), (327, -10, .275), (561, -17, .160)), .004)
         age = np.maximum(0, t - .120)
@@ -160,10 +154,6 @@ def combat_design(name):
         sweep(.148, .148, 85, 55, -5)
         ring(0, ((180, -13, .024),))
         ring(.148, ((180, -18, .024),))
-    elif name == "story_dimension":
-        ring(.018, ((587.3, 0, .165), (880, -9, .135), (1510, -20, .120)), .012)
-        ring(.128, ((698.5, -5, .180), (1047, -13, .100)), .018)
-        echoes = ((.051, -19), (.093, -24))
     elif name == "story_moment":
         ring(.012, ((659.3, 0, .174), (989, -11, .115), (1290, -20, .078)), .010)
         ring(.099, ((784, -10, .141), (1568, -18, .083)), .014)
