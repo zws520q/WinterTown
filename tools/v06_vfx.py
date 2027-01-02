@@ -235,8 +235,8 @@ class Pack:
                 f"run {F}draw/{path}")
 
     def gate(self, style, idx):
-        dim, name, poetry, extra = GATES[style]
-        color, _, accent, _ = PALETTE[style]
+        dim, _, _, extra = GATES[style]
+        _, _, accent, _ = PALETTE[style]
         base = "gate/"+style
         self.obj("advancements/"+base, {
             "criteria": {"enter": {"trigger": "minecraft:changed_dimension", "conditions": {"to": dim}}},
@@ -257,7 +257,7 @@ class Pack:
         for i in range(11):
             key = f"{base}/f{i}"
             lines.append(f"execute if score @s wf_entry matches {4*i} run {F}{key}")
-            self.fn(key, *(title(name, poetry, color, True) if i == 1 else []),
+            self.fn(key, *([reserve_hud('@s[tag=!wt_quiet]', 34)] if i == 1 else []),
                     *gate_particles(style, i, accent, extra))
         self.fn(base+"/animate", *lines)
 

@@ -1,7 +1,4 @@
 scoreboard players set @s[tag=!wt_quiet] wb_hud 34
-title @s[tag=!wt_quiet] times 2 24 6
-title @s[tag=!wt_quiet] subtitle {"text": "\u4e91\u6d77\u4e4b\u4e0a\uff0c\u91d1\u7fbd\u521d\u5f00", "color": "#ffca5b"}
-title @s[tag=!wt_quiet] title {"text": "\u5929\u5883", "color": "#ffca5b"}
 particle minecraft:dust_color_transition 1.000 0.792 0.357 0.68 1.000 0.976 0.875 ~-1.415 ~0.965 ~-0.044 0 0 0 0 1 normal @s[tag=!wt_quiet]
 particle minecraft:dust_color_transition 1.000 0.792 0.357 0.74 1.000 0.976 0.875 ~-1.674 ~0.976 ~-0.052 0 0 0 0 1 normal @s[tag=!wt_quiet]
 particle minecraft:dust_color_transition 1.000 0.792 0.357 0.79 1.000 0.976 0.875 ~-1.934 ~1.044 ~-0.106 0 0 0 0 1 normal @s[tag=!wt_quiet]

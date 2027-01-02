@@ -95,8 +95,7 @@ final class StoryClient {
         fadeAt = -1;
         resetPosition();
         if (ClientOptions.SOUNDS.get() && ClientOptions.GAIN.get() > 0) {
-            var id = new ResourceLocation("wintertown", active.line().dimension()
-                    ? "fx.story_dimension" : "fx.story_moment");
+            var id = new ResourceLocation("wintertown", "fx.story_moment");
             if (game.m_91106_().m_120384_(id) != null)
                 game.m_91106_().m_120367_(SimpleSoundInstance.m_119755_(
                         SoundEvent.m_262824_(id), 1, (float) (ClientOptions.GAIN.get()*.28)));

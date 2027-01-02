@@ -36,20 +36,6 @@ public final class StoryEvents {
         if (StoryNetwork.send(player, id)) seen(player).m_128379_(id, true);
     }
 
-    private static void dimension(ServerPlayer player) {
-        first(player, player.m_9236_().m_46472_().m_135782_().toString());
-    }
-
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void join(PlayerEvent.PlayerLoggedInEvent e) {
-        if (e.getEntity() instanceof ServerPlayer player) dimension(player);
-    }
-
-    @SubscribeEvent
-    public void enter(PlayerEvent.PlayerChangedDimensionEvent e) {
-        if (e.getEntity() instanceof ServerPlayer player) dimension(player);
-    }
-
     @SubscribeEvent
     public void clone(PlayerEvent.Clone e) {
         if (e.getOriginal() instanceof ServerPlayer original && e.getEntity() instanceof ServerPlayer player) {

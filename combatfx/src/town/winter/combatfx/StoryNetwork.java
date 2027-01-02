@@ -16,7 +16,7 @@ import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
 
 public final class StoryNetwork {
-    public record Line(String id, String title, String subtitle, boolean important, boolean dimension) {}
+    public record Line(String id, String title, String subtitle, boolean important) {}
     public record Notice(String id, long dimension) {}
     private static final Map<String, Line> LINES = new HashMap<>();
     private static final Map<String, String> TRIGGERS = new HashMap<>();
@@ -30,9 +30,8 @@ public final class StoryNetwork {
         try (var input = StoryNetwork.class.getResourceAsStream(resource);
              var reader = new InputStreamReader(input, StandardCharsets.UTF_8)) {
             var data = JsonParser.parseReader(reader).getAsJsonObject();
-            load(data.getAsJsonArray("dimensions"), "trigger_dimension", true, true, 9);
-            load(data.getAsJsonArray("boss_encounters"), "entity_id", true, false, 21);
-            load(data.getAsJsonArray("moments"), "trigger_event", false, false, 6);
+            load(data.getAsJsonArray("boss_encounters"), "entity_id", true, 21);
+            load(data.getAsJsonArray("moments"), "trigger_event", false, 6);
         } catch (Exception failure) {
             throw new IllegalStateException("Invalid CombatFX cinematic subtitle manifest", failure);
         }
@@ -51,12 +50,12 @@ public final class StoryNetwork {
     }
 
     private static void load(com.google.gson.JsonArray rows, String triggerKey,
-                             boolean important, boolean dimension, int count) {
+                             boolean important, int count) {
         if (rows.size() != count) throw new IllegalArgumentException(triggerKey);
         for (var item : rows) {
             var row = item.getAsJsonObject();
             var line = new Line(row.get("id").getAsString(), row.get("title").getAsString(),
-                    row.get("subtitle").getAsString(), important, dimension);
+                    row.get("subtitle").getAsString(), important);
             String trigger = row.get(triggerKey).getAsString();
             if (LINES.putIfAbsent(line.id(), line) != null || TRIGGERS.putIfAbsent(trigger, line.id()) != null)
                 throw new IllegalArgumentException(line.id());
