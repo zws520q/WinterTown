@@ -10,10 +10,12 @@ import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.ParticleStatus;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
@@ -27,6 +29,7 @@ import net.minecraftforge.client.event.sound.PlaySoundEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import org.joml.Vector3f;
 import town.winter.combatfx.CombatFx;
 import town.winter.combatfx.CueNetwork;
 import town.winter.combatfx.server.CombatCueState;
@@ -45,6 +48,9 @@ public final class CueClient {
     private static final Deque<Long> ONSETS = new ArrayDeque<>();
     private static final long[] LAST = new long[7];
     private static final boolean[] ALT = new boolean[3];
+    private static final DustParticleOptions DODGE_DUST =
+            new DustParticleOptions(new Vector3f(.69f, .81f, .88f), .72f);
+    private static final int DODGE_FLASH_MS = 150;
     private static final ResourceLocation VICTORY_FONT = new ResourceLocation("wintertown", "fx");
     private static final ResourceLocation VICTORY_TEXT = new ResourceLocation(CombatFx.ID, "textures/gui/victory.png");
     private static final ResourceLocation VICTORY_FOG = new ResourceLocation(CombatFx.ID, "textures/gui/victory_fog.png");
@@ -70,6 +76,7 @@ public final class CueClient {
     private static int parrySign = 1;
     private static long fov;
     private static double fovPower;
+    private static long dodgeFlash;
     private static long victory;
     private static long tell;
     private static long oldTitleUntil;
@@ -105,7 +112,7 @@ public final class CueClient {
         PLAYING.forEach(item -> sounds.m_120399_(item.sound()));
         PLAYING.clear();
         defense = impact = null;
-        parry = fov = victory = tell = oldTitleUntil = oldSoundUntil = 0;
+        parry = fov = dodgeFlash = victory = tell = oldTitleUntil = oldSoundUntil = 0;
         vital = heartCount = 0;
     }
 
@@ -203,7 +210,7 @@ public final class CueClient {
                         block.m_123343_()+cue.z()/256.);
                 if (subject.m_20182_().m_82557_(origin) > 64
                         || !mc.f_91073_.m_6857_().m_61937_(block)) return;
-                if (visual && !reduced() && ClientOptions.AFTERIMAGE.get()) {
+                if (remote && visual && !reduced() && ClientOptions.AFTERIMAGE.get()) {
                     if (SHADOWS.size() >= 6 && !SHADOWS.containsKey(cue.subject())) {
                         var far = SHADOWS.entrySet().stream().filter(item -> item.getValue().remote())
                                 .max(Comparator.comparingDouble(item -> item.getValue().pos().m_82557_(mc.f_91074_.m_20182_())));
@@ -213,10 +220,16 @@ public final class CueClient {
                         SHADOWS.put(cue.subject(), new Shadow(origin, cue.yaw(), cue.detail(), time, remote));
                 }
                 if (!remote && visual) {
-                    defense = new Text(Component.m_237115_("hud.wintertown.perfect_dodge"), 0xC2DBD8, time);
-                    pulseFov(time, .55);
+                    if (!reduced()) {
+                        dodgeFlash = time;
+                        if (ClientOptions.DODGE_FOV.get()) pulseFov(time, .55);
+                    }
+                    dodgeParticles(subject, origin, cue.yaw());
                 }
-                if (audio) pair("dodge_jade", 0, DODGE, .52f, 1, 350, remote ? 1 : 6, remote ? origin : null, 24);
+                if (audio) {
+                    if (remote) pair("dodge_jade", 0, DODGE, .52f, 1, 350, 1, origin, 24);
+                    else play("dodge_wind", null, DODGE, .52f, 1, 350, 6, null, 0);
+                }
             }
             case PARRY -> {
                 if (!ClientOptions.PARRY.get()) return;
@@ -273,6 +286,33 @@ public final class CueClient {
 
     private static void pulseFov(long time, double power) {
         if (time - fov >= 300 && !reduced() && ClientOptions.FOV.get()) { fov = time; fovPower = power; }
+    }
+
+    private static void dodgeParticles(Entity subject, Vec3 origin, int yaw) {
+        var mc = game();
+        ParticleStatus setting = mc.f_91066_.m_231929_().m_231551_();
+        if (setting == ParticleStatus.MINIMAL) return;
+        boolean reduced = reduced();
+        int count = reduced || setting == ParticleStatus.DECREASED ? 4 : 8;
+        Vec3 position = subject.m_20182_();
+        Vec3 travel = position.m_82546_(origin);
+        Vec3 direction = new Vec3(travel.f_82479_, 0, travel.f_82481_);
+        if (direction.m_82556_() < .01) {
+            double angle = yaw * Math.PI / 128;
+            direction = new Vec3(-Math.sin(angle), 0, Math.cos(angle));
+        }
+        direction = direction.m_82541_();
+        Vec3 eye = mc.f_91063_.m_109153_().m_90583_();
+        for (int i = 0; i < count; i++) {
+            double angle = Math.toRadians(23 + 62.0 * i / (count - 1));
+            double dx = direction.f_82481_*Math.cos(angle) - direction.f_82479_*Math.sin(angle);
+            double dz = -direction.f_82479_*Math.cos(angle) - direction.f_82481_*Math.sin(angle);
+            Vec3 pos = position.m_82520_(dx*(.38 + i*.035), .12 + (i%3)*.06, dz*(.38 + i*.035));
+            if (eye.m_82557_(pos) < .8*.8) continue;
+            double speed = reduced ? .025 : .055;
+            mc.f_91073_.m_7106_(DODGE_DUST, pos.f_82479_, pos.f_82480_, pos.f_82481_,
+                    dx*speed, .014, dz*speed);
+        }
     }
 
     public static boolean consumeTitle(Component title) {
@@ -347,6 +387,9 @@ public final class CueClient {
         int w = gui.m_280182_(), h = gui.m_280206_(), c = (w+1)/2;
         int safeTop = layout.top;
         long now = now();
+        if (ClientOptions.EDGE.get() && !reduced()) {
+            renderDodgeFlash(gui, w, h, now - dodgeFlash);
+        }
         if (vital != 0 && now-tell >= 800 && ClientOptions.EDGE.get()) {
             int size = Math.min(10, (int)(w*.024));
             int opacity = vital == 2 ? 21 : 13;
@@ -373,6 +416,24 @@ public final class CueClient {
             var box = layout.claim(new HudLayout.Box(c+26,h/2-6,width,11),2);
             if (box == null) box = layout.claim(new HudLayout.Box(c-26-width,h/2-6,width,11),2);
             if (box != null) drawText(gui, impact, box.center(), box.y(), 600, 172, now);
+        }
+    }
+
+    private static void renderDodgeFlash(GuiGraphics gui, int width, int height, long age) {
+        if (age < 0 || age >= DODGE_FLASH_MS || width < 8 || height < 60) return;
+        double opacity = .13 * smooth(age/18.) * (1-smooth((age-18.)/(DODGE_FLASH_MS-18)));
+        int top = Math.round(height*.52f);
+        int bottom = Math.round(height*.88f);
+        int stride = Math.max(1, (bottom-top)/24);
+        for (int y = top; y < bottom; y += stride) {
+            int next = Math.min(y+stride, bottom);
+            double v = ((y+next)*.5 - top)/(bottom-top);
+            double fade = smooth(Math.min(v, 1-v)/.30);
+            for (int x = 0; x < 3; x++) {
+                int rgb = color(0xDCEFFA, opacity*fade*(3-x)/3.);
+                gui.m_280509_(x, y, x+1, next, rgb);
+                gui.m_280509_(width-x-1, y, width-x, next, rgb);
+            }
         }
     }
 

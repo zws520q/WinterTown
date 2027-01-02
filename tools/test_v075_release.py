@@ -103,8 +103,9 @@ class ReleaseContent(unittest.TestCase):
         path = ROOT/"combatfx/resources/assets/wintertown_combatfx/story/cinematic_subtitles.json"
         self.assertFalse(path.read_bytes().startswith(b"\xef\xbb\xbf"))
         story = read(path)
-        groups = [(story[k],name,n) for k,name,n in (("dimensions","trigger_dimension",9),
-            ("boss_encounters","entity_id",21),("moments","trigger_event",6))]
+        self.assertNotIn("dimensions", story)
+        groups = [(story[k],name,n) for k,name,n in (
+            ("boss_encounters","entity_id",21),("moments","trigger_event",5))]
         ids, triggers = set(), set()
         for rows,key,count in groups:
             self.assertEqual(len(rows),count)
@@ -116,7 +117,8 @@ class ReleaseContent(unittest.TestCase):
                     triggers.add(row[key])
                     for field in ("title","subtitle"):
                         self.assertRegex(row[field],r"^[\u3400-\u9fff\u3001\u3002\uff0c\uff01\uff1f\uff1b\uff1a]+$")
-        self.assertEqual(len(ids),36)
+        self.assertEqual(len(ids),26)
+        self.assertNotIn("combatfx:first_perfect_dodge", triggers)
 
     def test_reviewed_pngs_and_controls(self):
         menu = ROOT / "v07/client" / MENU
@@ -192,7 +194,10 @@ class ReleaseContent(unittest.TestCase):
         self.assertEqual(len(old),25)
         for name, digest in old.items():
             self.assertEqual(hashlib.sha256((sounds/name).read_bytes()).hexdigest(),digest)
-        self.assertEqual(len(COMBAT_CUES),12)
+        self.assertEqual(len(COMBAT_CUES),11)
+        self.assertIn("dodge_wind", COMBAT_CUES)
+        self.assertNotIn("crit_crystal", COMBAT_CUES)
+        self.assertNotIn("story_dimension", COMBAT_CUES)
         _, _, _, report = v07_quests.load()
         self.assertEqual((report["chapters"],report["quests"]), (23,1128))
 

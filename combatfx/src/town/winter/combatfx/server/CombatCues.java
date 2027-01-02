@@ -128,7 +128,6 @@ public final class CombatCues {
     }
 
     public static void dodge(ServerPlayer player, Vec3 pos, float direction) {
-        StoryEvents.first(player, "combatfx:first_perfect_dodge");
         var state = state(player);
         int time = tick(player);
         if (time - state.lastDefense < 8 || !DodgeServer.live(player)) return;

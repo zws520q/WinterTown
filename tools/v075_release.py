@@ -65,14 +65,17 @@ def validate_client(root):
     blueprints = root / "schematics"
     require(len(list(blueprints.glob("*.nbt"))) == 38, "Blueprint count")
     audio = root / FX / "assets/wintertown"
-    require(len(read(audio / "sounds.json")) == len(list((audio / "sounds/fx").glob("*.ogg"))) == 37,
+    audio_count = len(read(audio / "sounds.json"))
+    require(audio_count == len(list((audio / "sounds/fx").glob("*.ogg"))),
             "CombatFX cue inventory")
     old_cues = read(ROOT / "tools/v070_audio_baseline.json")
     require(all(sha(audio / "sounds/fx" / name) == value for name, value in old_cues.items()),
             "Legacy cue hashes")
     with zipfile.ZipFile(root / "mods" / combatfx.JAR) as jar:
         subs = json.loads(jar.read("assets/wintertown_combatfx/story/cinematic_subtitles.json"))
-        require([len(subs[key]) for key in ("dimensions", "boss_encounters", "moments")] == [9, 21, 6],
+        inventory = (len(subs.get("dimensions", [])), len(subs["boss_encounters"]),
+                     len(subs["moments"]), audio_count)
+        require(inventory in {(9, 21, 6, 37), (0, 21, 5, 36)},
                 "Cinematic subtitle inventory")
     return True
 

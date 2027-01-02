@@ -31,7 +31,7 @@ public final class StoryNetwork {
              var reader = new InputStreamReader(input, StandardCharsets.UTF_8)) {
             var data = JsonParser.parseReader(reader).getAsJsonObject();
             load(data.getAsJsonArray("boss_encounters"), "entity_id", true, 21);
-            load(data.getAsJsonArray("moments"), "trigger_event", false, 6);
+            load(data.getAsJsonArray("moments"), "trigger_event", false, 5);
         } catch (Exception failure) {
             throw new IllegalStateException("Invalid CombatFX cinematic subtitle manifest", failure);
         }

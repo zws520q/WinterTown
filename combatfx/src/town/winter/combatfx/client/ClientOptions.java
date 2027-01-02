@@ -20,6 +20,7 @@ public final class ClientOptions {
     static final ForgeConfigSpec.BooleanValue SPARKS;
     static final ForgeConfigSpec.BooleanValue EDGE;
     static final ForgeConfigSpec.BooleanValue FOV;
+    static final ForgeConfigSpec.BooleanValue DODGE_FOV;
     static final ForgeConfigSpec.BooleanValue REMOTE;
     static final ForgeConfigSpec.BooleanValue REDUCE_MOTION;
     static final ForgeConfigSpec.BooleanValue DODGE;
@@ -42,6 +43,7 @@ public final class ClientOptions {
         SPARKS = builder.define("sparks", true);
         EDGE = builder.define("edge", true);
         FOV = builder.define("fovPulse", true);
+        DODGE_FOV = builder.define("perfectDodgeFovPulse", false);
         REMOTE = builder.define("remoteFx", true);
         REDUCE_MOTION = builder.define("reduceMotion", false);
         DODGE = builder.define("perfectDodge", true);

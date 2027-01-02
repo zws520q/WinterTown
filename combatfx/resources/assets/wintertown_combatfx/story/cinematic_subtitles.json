@@ -137,12 +137,6 @@
   ],
   "moments": [
     {
-      "id": "moment_first_perfect_dodge",
-      "trigger_event": "combatfx:first_perfect_dodge",
-      "title": "擦锋而过",
-      "subtitle": "风从衣角掠过，这一下你刚好躲开了。"
-    },
-    {
       "id": "moment_first_shield_break",
       "trigger_event": "combatfx:first_shield_break",
       "title": "应声破防",

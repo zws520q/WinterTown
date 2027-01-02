@@ -78,6 +78,7 @@ COMBAT_CUES = {
     "peril_heart": (.510, .005, .055, -11, "peril"),
     "peril_charge": (.560, .008, .060, -7, "charge"),
     "story_moment": (.790, .007, .090, -16, "story_moment"),
+    "dodge_wind": (.124, .001, .024, -7, "dodge"),
 }
 
 
@@ -124,7 +125,11 @@ def combat_design(name):
 
     second = name.endswith("_b")
     echoes = ()
-    if name.startswith("dodge"):
+    if name == "dodge_wind":
+        texture(0, .062, 2050, 6900, 0)
+        sweep(.005, .041, 3000, 1850, -14)
+        ring(.030, ((1840, -5, .024), (2973, -12, .017), (4610, -18, .011)))
+    elif name.startswith("dodge"):
         sweep(0, .048 if second else .054, 128 if second else 132, 58 if second else 62)
         texture(0, .048 if second else .054, 620 if second else 510, 1800 if second else 1600,
                 -11 if second else -10)

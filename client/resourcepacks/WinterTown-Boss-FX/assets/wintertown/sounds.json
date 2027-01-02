@@ -178,6 +178,12 @@
       "wintertown:fx/peril_charge"
     ]
   },
+  "fx.dodge_wind": {
+    "subtitle": "subtitles.wintertown.dodge",
+    "sounds": [
+      "wintertown:fx/dodge_wind"
+    ]
+  },
   "fx.story_moment": {
     "subtitle": "subtitles.wintertown.story_moment",
     "sounds": [
